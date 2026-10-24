@@ -1,0 +1,299 @@
+// Qaryati - agreed 14-table database schema (draft before initial migration)
+// Prisma 7.10.x / PostgreSQL 17
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// 1. Administrative areas (governorates, districts, municipalities)
+model AdministrativeArea {
+  id        Int     @id @default(autoincrement())
+  name_ar   String
+  name_en   String?
+  area_type String
+  parent_id Int?
+
+  parent   AdministrativeArea?  @relation("AreaHierarchy", fields: [parent_id], references: [id], onDelete: Restrict)
+  children AdministrativeArea[] @relation("AreaHierarchy")
+  villages Village[]
+
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  @@index([parent_id])
+  @@map("Administrative_Areas")
+}
+
+// 2. Villages
+model Village {
+  id                     Int      @id @default(autoincrement())
+  name_ar                String
+  name_en                String?
+  name_origin            String?  @db.Text
+  administrative_area_id Int
+  description            String?  @db.Text
+  local_administration   String?
+  latitude               Decimal? @db.Decimal(9, 6)
+  longitude              Decimal? @db.Decimal(9, 6)
+  elevation              Int?
+  land_area              Decimal? @db.Decimal(10, 2)
+
+  administrative_area AdministrativeArea @relation(fields: [administrative_area_id], references: [id], onDelete: Restrict)
+  names               VillageName[]
+  relations_from      VillageRelation[]  @relation("VillageRelationFrom")
+  relations_to        VillageRelation[]  @relation("VillageRelationTo")
+  population_records  PopulationRecord[]
+  historical_events   HistoricalEvent[]
+  heritage_items      HeritageItem[]
+  agriculture         Agriculture[]
+  landmarks           Landmark[]
+  facilities          Facility[]
+
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  @@index([administrative_area_id])
+  @@map("Villages")
+}
+
+// 3. Alternative, historical, and transliterated village names
+model VillageName {
+  id         Int     @id @default(autoincrement())
+  village_id Int
+  name       String
+  language   String
+  name_type  String
+  source_id  Int?
+  notes      String? @db.Text
+
+  village Village @relation(fields: [village_id], references: [id], onDelete: Restrict)
+  source  Source? @relation(fields: [source_id], references: [id], onDelete: SetNull)
+
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  @@index([village_id])
+  @@index([source_id])
+  @@map("Village_Names")
+}
+
+// 4. Village-to-village relationships
+model VillageRelation {
+  id                 Int      @id @default(autoincrement())
+  village_id         Int
+  related_village_id Int
+  relation_type      String
+  distance_km        Decimal? @db.Decimal(8, 2)
+  notes              String?  @db.Text
+
+  village         Village @relation("VillageRelationFrom", fields: [village_id], references: [id], onDelete: Restrict)
+  related_village Village @relation("VillageRelationTo", fields: [related_village_id], references: [id], onDelete: Restrict)
+
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  @@unique([village_id, related_village_id])
+  @@index([related_village_id])
+  @@map("Village_Relations")
+}
+
+// 5. Population counts by reference year
+model PopulationRecord {
+  id               Int     @id @default(autoincrement())
+  village_id       Int
+  population_count Int
+  reference_date   Int
+  source_id        Int?
+  notes            String? @db.Text
+
+  village Village @relation(fields: [village_id], references: [id], onDelete: Restrict)
+  source  Source? @relation(fields: [source_id], references: [id], onDelete: SetNull)
+
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  @@index([village_id, reference_date])
+  @@index([source_id])
+  @@map("Population_Records")
+}
+
+// 6. Historical events
+model HistoricalEvent {
+  id          Int       @id @default(autoincrement())
+  village_id  Int
+  title       String
+  description String    @db.Text
+  event_date  DateTime? @db.Date
+  source_id   Int?
+
+  village Village @relation(fields: [village_id], references: [id], onDelete: Restrict)
+  source  Source? @relation(fields: [source_id], references: [id], onDelete: SetNull)
+
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  @@index([village_id])
+  @@index([source_id])
+  @@map("Historical_Events")
+}
+
+// 7. Cultural heritage items
+model HeritageItem {
+  id          Int    @id @default(autoincrement())
+  village_id  Int
+  name        String
+  description String @db.Text
+  category    String
+  source_id   Int?
+
+  village Village @relation(fields: [village_id], references: [id], onDelete: Restrict)
+  source  Source? @relation(fields: [source_id], references: [id], onDelete: SetNull)
+
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  @@index([village_id])
+  @@index([source_id])
+  @@map("Heritage_Items")
+}
+
+// 8. Agriculture and economic activities
+model Agriculture {
+  id            Int     @id @default(autoincrement())
+  village_id    Int
+  activity_name String
+  activity_type String
+  description   String? @db.Text
+  source_id     Int?
+
+  village Village @relation(fields: [village_id], references: [id], onDelete: Restrict)
+  source  Source? @relation(fields: [source_id], references: [id], onDelete: SetNull)
+
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  @@index([village_id])
+  @@index([source_id])
+  @@map("Agriculture")
+}
+
+// 9. Landmarks
+model Landmark {
+  id            Int      @id @default(autoincrement())
+  village_id    Int
+  name          String
+  description   String?  @db.Text
+  landmark_type String
+  latitude      Decimal? @db.Decimal(9, 6)
+  longitude     Decimal? @db.Decimal(9, 6)
+  source_id     Int?
+
+  village Village @relation(fields: [village_id], references: [id], onDelete: Restrict)
+  source  Source? @relation(fields: [source_id], references: [id], onDelete: SetNull)
+
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  @@index([village_id])
+  @@index([source_id])
+  @@map("Landmarks")
+}
+
+// 10. Public facilities
+model Facility {
+  id            Int      @id @default(autoincrement())
+  village_id    Int
+  name          String
+  facility_type String
+  description   String?  @db.Text
+  latitude      Decimal? @db.Decimal(9, 6)
+  longitude     Decimal? @db.Decimal(9, 6)
+  source_id     Int?
+
+  village Village @relation(fields: [village_id], references: [id], onDelete: Restrict)
+  source  Source? @relation(fields: [source_id], references: [id], onDelete: SetNull)
+
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  @@index([village_id])
+  @@index([source_id])
+  @@map("Facilities")
+}
+
+// 11. Data sources used to verify village information
+model Source {
+  id               Int       @id @default(autoincrement())
+  title            String
+  publisher        String?
+  source_url       String?
+  publication_date DateTime? @db.Date
+  accessed_at      DateTime?
+  notes            String?   @db.Text
+
+  village_names      VillageName[]
+  population_records PopulationRecord[]
+  historical_events  HistoricalEvent[]
+  heritage_items     HeritageItem[]
+  agriculture        Agriculture[]
+  landmarks          Landmark[]
+  facilities         Facility[]
+
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  @@map("Sources")
+}
+
+// 12. Application users
+model User {
+  id            Int     @id @default(autoincrement())
+  name          String
+  email         String  @unique
+  password_hash String
+  role_id       Int
+  is_active     Boolean @default(true)
+
+  role       Role       @relation(fields: [role_id], references: [id], onDelete: Restrict)
+  audit_logs AuditLog[]
+
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  @@index([role_id])
+  @@map("Users")
+}
+
+// 13. Roles: admin, editor, viewer
+model Role {
+  id          Int     @id @default(autoincrement())
+  name        String  @unique
+  description String? @db.Text
+
+  users User[]
+
+  @@map("Roles")
+}
+
+// 14. Audit trails for changes to platform content
+model AuditLog {
+  id          Int      @id @default(autoincrement())
+  user_id     Int
+  action      String
+  entity_type String
+  entity_id   Int
+  old_values  Json?
+  new_values  Json?
+  created_at  DateTime @default(now())
+
+  user User @relation(fields: [user_id], references: [id], onDelete: Restrict)
+
+  @@index([user_id])
+  @@index([entity_type, entity_id])
+  @@map("Audit_Logs")
+}

@@ -1,0 +1,19 @@
+services:
+  db:
+    image: postgres:17
+    container_name: qaryati-postgres
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_USER: qaryati_user
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: qaryati_db
+
+    ports:
+      - "127.0.0.1:5433:5432"
+
+    volumes:
+      - qaryati_pgdata:/var/lib/postgresql/data
+
+volumes:
+  qaryati_pgdata:
