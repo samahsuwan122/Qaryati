@@ -1,0 +1,70 @@
+name: Village Geography CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - 'feature/**'
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: villages-geography-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Typecheck, build, API and PostgreSQL tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: qaryati_ci
+          POSTGRES_PASSWORD: qaryati_ci_only
+          POSTGRES_DB: postgres
+        ports:
+          - 5432/tcp
+        options: >-
+          --health-cmd "pg_isready -U qaryati_ci -d postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Generate Prisma Client
+        env:
+          DATABASE_URL: postgresql://qaryati_ci:qaryati_ci_only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/postgres
+        run: npx --no-install prisma generate --config prisma7.config.ts
+      - name: Typecheck application
+        run: npm run typecheck
+      - name: Build application
+        run: npm run build
+      - name: Typecheck tests and seed
+        run: npm run test:typecheck
+      - name: Unit and HTTP tests
+        run: npm test
+      - name: Validate OpenAPI
+        run: npm run docs:validate
+      - name: Validate CI and performance foundation
+        run: npm run perf:validate
+      - name: PostgreSQL integration tests in a new disposable database
+        env:
+          # Disposable service credentials. job.services is available at step scope.
+          DATABASE_URL: postgresql://qaryati_ci:qaryati_ci_only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/postgres
+          TEST_ADMIN_DATABASE_URL: postgresql://qaryati_ci:qaryati_ci_only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/postgres
+        run: npm run test:integration
+      - name: Whitespace check
+        run: git diff --check

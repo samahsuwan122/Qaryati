@@ -161,6 +161,8 @@ This checks YAML syntax/duplicate keys, OpenAPI schema/references, unique operat
 
 The [requirements checklist](villages-geography-requirements-checklist.md) maps features to files/tests, partial requirements and shared responsibilities. This module and its ADR do not claim project-wide authentication, external integrations, load testing or Docker deployment are complete.
 
+The module now also has a [GitHub Actions CI foundation](villages-geography-ci.md) and an [isolated k6 read-testing harness](../tests/performance/README.md). Actual availability, estimated query-plan observations and unmeasured baseline fields are recorded in the [performance analysis](villages-geography-performance.md). Functional CI does not imply a completed load test or production deployment; authenticated write testing remains dependent on users-auth. No repository query, index or public API contract was changed for these foundations.
+
 ## Local execution and write restrictions
 
 Configure DATABASE_URL locally in .env (never commit credentials). Install existing lockfile dependencies with npm ci. Generate the ignored Prisma client only if missing or stale:

@@ -20,6 +20,8 @@ Review date: 2026-10-25. Scope: `feature/villages-geography`, this module only. 
 | Reproducible isolated database tests | `tests/run-integration.cjs` | New random database + original migration + finally cleanup; no reset of development DB |
 | Importable API specification | `docs/api/villages-geography.openapi.yaml`, all 15 operations | `npm.cmd run docs:validate`: YAML syntax/duplicate keys, OpenAPI schema/references and operation IDs |
 | Engineering/provenance decisions | `docs/villages-geography-design.md`, `docs/adr/0001-village-geography-integrity-and-provenance.md` | Source/schema/route cross-check; remaining proposals explicitly labeled |
+| CI workflow foundation | `.github/workflows/villages-geography-ci.yml`; PR, feature-push, manual and reusable triggers | YAML/permission/context/required-step checks in `npm.cmd run perf:validate`; real GitHub-hosted run pending push |
+| Bounded reproducible read-load foundation | `tests/performance/read.k6.js`, `read-config.mjs`, `run-read.cjs`, fixture and dedicated PostgreSQL compose | Five offline foundation checks and four isolated fixture reads; actual k6 execution remains outstanding |
 
 ## Partially completed requirements
 
@@ -30,7 +32,8 @@ Review date: 2026-10-25. Scope: `feature/villages-geography`, this module only. 
 | Integrity across external writers | Database pair/FK/range constraints; parent-lock name duplicate protection in this API | Database-wide normalized name uniqueness and duplicate reconciliation need team approval |
 | API error consistency | Structured new errors and DB failures; detailed village body-validation errors | Legacy message-only village path/query/missing/deletion errors preserved for compatibility; shared migration pending |
 | Village identity | Current names and administrative references stored; optional pilot identities | No automatic merge by current name; homonyms and conflicts require review |
-| Performance | Indexed FKs/pairs, bounded village pages, nested geography read without per-neighbor requests | No load-test evidence, query-plan benchmark, child pagination or snapshot-consistent pagination claim |
+| Performance | Indexed FKs/pairs, bounded pages, nested geography read; bounded k6 read harness and actual estimated plans from an isolated fixture | No executed k6 baseline or before/after improvement; no authenticated write load, child-pagination or snapshot-consistency claim |
+| CI execution | Reusable workflow with Node 24, locked install, generated client and isolated PostgreSQL checks | First real Actions run and repository-admin required-check configuration remain pending; YAML alone is not a hosted success result |
 | Course alignment | Feature-to-code/test mapping in this checklist | Actual instructor rubric, minimum coverage target and required ADR count have not been provided |
 
 ## Other team members' responsibilities
@@ -38,7 +41,7 @@ Review date: 2026-10-25. Scope: `feature/villages-geography`, this module only. 
 - **users-auth:** authentication, roles, permission checks, caller/reviewer identity, audit logging and production write integration. Schema presence alone does not prove these are implemented.
 - **integrations:** external API clients, validation/reconciliation of imported data and source acquisition. No external integration completion is claimed.
 - **population, history-heritage, agriculture and facilities:** their feature logic and endpoint tests. Their source FKs were inspected only to understand the shared provenance model; their modules were not changed.
-- **Shared deployment/infrastructure ownership:** Docker/Compose deployment, CI/CD, production configuration, database privileges/backups and operational monitoring. A compose.yaml file does not establish a tested deployment.
+- **Shared deployment/infrastructure ownership:** application deployment/CD, production configuration, database privileges/backups and operational monitoring. This module now supplies a functional CI workflow and an optional isolated benchmark database container; neither establishes a tested production deployment.
 
 ## Open integration dependencies
 
@@ -47,6 +50,8 @@ Review date: 2026-10-25. Scope: `feature/villages-geography`, this module only. 
 3. Agree Source read/lifecycle ownership and reference retention. ON DELETE SET NULL is current database behavior, not a complete evidence retention policy.
 4. Approve provenance schema changes through the shared ERD and migration process before implementation.
 5. Decide when to unify response errors and whether a shared OpenAPI document will reference this module specification.
+6. Complete the real users-auth/permission/audit contract before implementing the [authenticated write-load scenario](../tests/performance/AUTHENTICATED-WRITES.md). Do not use development flags or fabricated credentials as substitutes.
+7. Obtain actual read-load baselines with k6 and agree SLOs/write budgets before treating provisional thresholds as course acceptance criteria. Review any proposed search indexes through the shared migration process.
 
 ## Instructor/team decisions still needed
 
@@ -66,6 +71,7 @@ npm.cmd run test:typecheck
 npm.cmd test
 npm.cmd run test:integration
 npm.cmd run docs:validate
+npm.cmd run perf:validate
 git diff --check
 ```
 
@@ -91,3 +97,15 @@ QA fixed silently ignored village-create fields, overflowing village IDs/adminis
 Execution environment: Windows PowerShell, Node 24.18.0, PostgreSQL integration tests against a new randomly named database. The sandbox prevented the initial tooling download/audit request, so network tooling and tsx tests used approved execution outside that sandbox. A temporary blocked download was stopped and retried; no skipped or failed execution was counted as a passing test.
 
 The feature branch was preserved. No development records, existing migrations, generated client, environment files, other feature modules, commits or remote branches were changed by this batch.
+
+## CI and performance foundation follow-up (2026-10-25)
+
+The earlier QA record above describes the preceding batch. This follow-up adds [CI documentation](villages-geography-ci.md), [performance instructions](../tests/performance/README.md) and [analysis with unmeasured metrics explicitly marked](villages-geography-performance.md). It changes no API behavior or Prisma migration.
+
+The k6 script covers list, search, detail and geography reads, with per-endpoint average/p95 latency, request rate and semantic error rate, plus saved raw/summary artifacts when k6 actually runs. It restricts the target to a runner-created loopback server and creates/drops only a newly named database. The runner does not read local .env or fall back to DATABASE_URL. Its five offline checks cover unsafe targets/load, database ownership, secret/output environment filtering, summaries, ES module syntax and CI structure.
+
+A dedicated PostgreSQL 17 container was used to validate synthetic fixture setup, four preflight reads, estimated query plans and cleanup. k6 was absent (including no local k6 image); perf:read correctly exited nonzero before starting a benchmark. This missing-tool execution was not counted as a passing load test. There are no measured benchmark averages, percentiles, throughput/error rates or before/after performance gains.
+
+The original 43 tests remain the functional regression gate. The five new offline foundation checks are separate under perf:validate. A real hosted Actions result, an executed k6 baseline and the authenticated write-load requirement remain pending. No production service is targeted and no production index was changed.
+
+Final local verification for this follow-up: typecheck, build, test:typecheck, docs:validate and git diff --check passed; npm test passed all 31 unit/HTTP tests and test:integration passed all 12 PostgreSQL tests with zero failures/skips. The integration run used the separate temporary PostgreSQL container rather than the development server. perf:validate passed all five foundation checks. perf:smoke passed four preflight reads and database cleanup. perf:read exited nonzero because k6 was unavailable, so there is no successful load-test result. The invocation-specific PostgreSQL container/network were removed after verification. No commit or push was performed.

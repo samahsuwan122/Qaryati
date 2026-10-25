@@ -12,7 +12,10 @@
     "test:integration": "node tests/run-integration.cjs",
     "seed:pilot": "tsx prisma/seed-pilot.ts",
     "test:typecheck": "tsc -p tests/tsconfig.json",
-    "docs:validate": "node tests/validate-openapi.cjs"
+    "docs:validate": "node tests/validate-openapi.cjs",
+    "perf:validate": "node --test tests/performance/foundation.test.cjs",
+    "perf:read": "node tests/performance/run-read.cjs",
+    "perf:smoke": "node tests/performance/run-read.cjs --smoke"
   },
   "repository": {
     "type": "git",

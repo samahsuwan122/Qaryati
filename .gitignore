@@ -161,3 +161,6 @@ vite.config.ts.timestamp-*
 .claude/
 .windsurf/
 skills-lock.json
+
+# Local performance artifacts (synthetic payloads, metrics and environment metadata)
+/tests/performance/results/
