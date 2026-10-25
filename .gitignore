@@ -153,3 +153,11 @@ vite.config.ts.timestamp-*
 .env.*
 !.env.example
 /generated/prisma
+# Prisma generated client
+/src/generated/prisma/
+
+# Local development assistant files
+.agents/
+.claude/
+.windsurf/
+skills-lock.json

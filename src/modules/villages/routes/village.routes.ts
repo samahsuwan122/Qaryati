@@ -1,23 +1,45 @@
 import { Router } from "express";
 
-import type { CreateVillageDto, VillageResponseDto } from "../dto/village.dto";
+import type {
+  CreateVillageDto,
+  VillageResponseDto,
+  VillageListQueryDto,
+  VillageListResponseDto,
+} from "../dto/village.dto";
 
 import { validateVillageCreateRequest } from "../middleware/village-validation.middleware";
 
-import { makeCreateVillageController } from "../controllers/village.controller";
+import {
+  makeCreateVillageController,
+  makeGetVillageByIdController,
+} from "../controllers/village.controller";
 
-// Define the expected village creation operation.
+import { makeListVillagesController } from "../controllers/village-list.controller";
+
 type CreateVillageUseCase = (
   input: CreateVillageDto,
 ) => Promise<VillageResponseDto>;
 
-// Create the village router.
+type GetVillageByIdUseCase = (id: number) => Promise<VillageResponseDto | null>;
+
+type ListVillagesUseCase = (
+  query: VillageListQueryDto,
+) => Promise<VillageListResponseDto>;
+
 export function createVillageRouter(
   createVillage: CreateVillageUseCase,
+  listVillages: ListVillagesUseCase,
+  getVillageById: GetVillageByIdUseCase,
 ): Router {
   const router = Router();
 
-  // POST /api/v1/villages
+  // GET - Search, filter, sort, and paginate villages
+  router.get("/", makeListVillagesController(listVillages));
+
+  // GET - Retrieve one village by ID
+  router.get("/:id", makeGetVillageByIdController(getVillageById));
+
+  // POST - Create a new village
   router.post(
     "/",
     validateVillageCreateRequest,

@@ -20,3 +20,30 @@ export interface VillageResponseDto {
   latitude?: number;
   longitude?: number;
 }
+
+// Supported sorting fields
+export type VillageSortField = "id" | "name_ar" | "name_en";
+
+// Sorting directions
+export type SortOrder = "asc" | "desc";
+
+// Search, filter, sorting, and pagination options
+export interface VillageListQueryDto {
+  search?: string;
+  governorate_id?: number;
+  sort: VillageSortField;
+  order: SortOrder;
+  page: number;
+  limit: number;
+}
+
+// Response for a list of villages
+export interface VillageListResponseDto {
+  data: VillageResponseDto[];
+  pagination: {
+    page: number;
+    limit: number;
+    total: number;
+    totalPages: number;
+  };
+}

@@ -1,12 +1,17 @@
-import type { CreateVillageDto, VillageResponseDto } from "../dto/village.dto";
+import type {
+  CreateVillageDto,
+  VillageResponseDto,
+  VillageListQueryDto,
+  VillageListResponseDto,
+} from "../dto/village.dto";
 
 import type { VillageRepository } from "../repositories/village.repository";
 
+// Create a new village
 export function makeCreateVillageService(
   repository: VillageRepository,
 ): (input: CreateVillageDto) => Promise<VillageResponseDto> {
   return async (input: CreateVillageDto): Promise<VillageResponseDto> => {
-    // Normalize and select the allowed village fields.
     const villageData: CreateVillageDto = {
       name_ar: input.name_ar.trim(),
       governorate_id: input.governorate_id,
@@ -36,7 +41,42 @@ export function makeCreateVillageService(
       }),
     };
 
-    // Delegate persistence to the repository.
     return repository.create(villageData);
+  };
+}
+
+// Get all villages
+export function makeGetAllVillagesService(
+  repository: VillageRepository,
+): () => Promise<VillageResponseDto[]> {
+  return async (): Promise<VillageResponseDto[]> => {
+    return repository.findAll();
+  };
+}
+
+// Get one village by ID
+export function makeGetVillageByIdService(
+  repository: VillageRepository,
+): (id: number) => Promise<VillageResponseDto | null> {
+  return async (id: number): Promise<VillageResponseDto | null> => {
+    return repository.findById(id);
+  };
+}
+
+// Search, filter, sort, and paginate villages
+export function makeListVillagesService(
+  repository: VillageRepository,
+): (query: VillageListQueryDto) => Promise<VillageListResponseDto> {
+  return async (
+    query: VillageListQueryDto,
+  ): Promise<VillageListResponseDto> => {
+    const normalizedQuery: VillageListQueryDto = {
+      ...query,
+      ...(query.search !== undefined && {
+        search: query.search.trim(),
+      }),
+    };
+
+    return repository.findPage(normalizedQuery);
   };
 }
