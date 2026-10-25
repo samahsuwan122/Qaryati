@@ -15,7 +15,8 @@
     "docs:validate": "node tests/validate-openapi.cjs",
     "perf:validate": "node --test tests/performance/foundation.test.cjs",
     "perf:read": "node tests/performance/run-read.cjs",
-    "perf:smoke": "node tests/performance/run-read.cjs --smoke"
+    "perf:smoke": "node tests/performance/run-read.cjs --smoke",
+    "perf:profile": "node tests/performance/profile-search.cjs"
   },
   "repository": {
     "type": "git",

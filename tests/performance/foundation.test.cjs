@@ -6,6 +6,45 @@ const path = require('node:path');
 const YAML = require('yaml');
 const { assertOwnedDatabase } = require('./fixture.cjs');
 const { localAdminUrl, k6Environment } = require('./run-read.cjs');
+const { observePg, explainSelect } = require('./observe-pg.cjs');
+
+test('diagnostic EXPLAIN accepts only one captured SELECT; mutation statements are refused', () => {
+  assert.ok(explainSelect('SELECT id FROM "Villages" WHERE id=$1').startsWith('EXPLAIN (ANALYZE,'));
+  for (const sql of ['DELETE FROM "Villages"', 'UPDATE "Villages" SET name_en=NULL', 'SELECT 1; DELETE FROM "Villages"', 'BEGIN']) assert.throws(() => explainSelect(sql));
+});
+
+test('pg observation preserves Promise/callback results, arguments, errors and restoration', async () => {
+  const result = { rows: [{ id: 7 }] };
+  const failure = Object.assign(new Error('synthetic observer failure'), { code: 'TEST_ONLY' });
+  const seen = [];
+  class Client {
+    query(config, callback) {
+      seen.push(config);
+      if (callback) { callback(null, result); return undefined; }
+      return config.text === 'FAIL' ? Promise.reject(failure) : Promise.resolve(result);
+    }
+  }
+  class Pool {
+    connect(callback) { if (callback) { callback(null,result); return undefined; } return Promise.resolve(result); }
+  }
+  const original = Client.prototype.query;
+  const request = { queries: [], acquisitions: [] };
+  const restore = observePg({ Client, Pool }, () => request);
+  try {
+    const config = { text: 'SELECT $1', values: [7] };
+    assert.equal(await new Client().query(config), result);
+    assert.equal(seen[0], config);
+    await new Promise((resolve,reject) => new Client().query(config, (error,value) => { if (error) reject(error); else { assert.equal(value,result); resolve(); } }));
+    assert.equal(await new Pool().connect(), result);
+    await new Promise((resolve,reject) => new Pool().connect((error,value) => { if (error) reject(error); else { assert.equal(value,result); resolve(); } }));
+    await assert.rejects(new Client().query({ text:'FAIL' }), error => error === failure);
+    assert.equal(request.queries.length,3);
+    assert.equal(request.queries.at(-1).errorCode,'TEST_ONLY');
+    assert.deepEqual(request.queries[0].params,[7]);
+    assert.equal(request.acquisitions.length,2);
+  } finally { restore(); }
+  assert.equal(Client.prototype.query, original);
+});
 
 test('the performance harness refuses remote targets and unowned database mutations', async () => {
   const { readSettings } = await import('./read-config.mjs');

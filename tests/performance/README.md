@@ -96,4 +96,30 @@ See [the performance analysis](../../docs/villages-geography-performance.md). A 
 
 Authenticated write-load testing remains [a strategy and users-auth dependency](AUTHENTICATED-WRITES.md), with no runnable bypass. Functional CI is documented [here](../../docs/villages-geography-ci.md); PR CI does not install or run a load generator on shared runners.
 
+## Repeated runs and actual SQL diagnostics
+
+The analysis document now also records three equivalent repeated runs and an actual-SQL investigation. Keep the existing load and fixture unchanged, run sequentially (not alongside profiling, builds or regression suites), and stop on a failed run:
+
+```powershell
+$env:PERF_VUS='2'
+$env:PERF_SECONDS='30'
+$env:PERF_RAW='true'
+for ($benchmarkRound=1; $benchmarkRound -le 3; $benchmarkRound++) {
+  npm.cmd run perf:read
+  if ($LASTEXITCODE -ne 0) { throw "Benchmark round $benchmarkRound failed." }
+}
+# After all load runs finish, separately:
+npm.cmd run perf:profile
+```
+
+Use the same explicit PERF_ADMIN_DATABASE_URL and dedicated Compose service described above. The profile command creates/drops its **own** random database, imports the real compiled application only after overriding DATABASE_URL, and preserves the existing API/security behavior. It observes actual pg Client.query and Pool.connect calls in this test process only; no SQL, query arguments/results, production logger or adapter implementation is changed. The offline foundation suite checks both Promise/callback pass-through behavior and restoration.
+
+The diagnostic experiment is intentionally separate from k6: one first-use HTTP call, ten fixed search cases, three excluded warm-up calls per case, and ten measured serial HTTP calls per case (131 total). Cases cover English/lowercase, Arabic, administrative filtering, ID/name sorts, offset pages, empty matches and the fact that additional names are not searched by the current-name API. Request timers include client JSON parsing and instrumentation; they are not interchangeable with the k6 HTTP-duration metric. Fixed case order is a potential cache/JIT/time confound and is not a controlled language-performance comparison.
+
+It records SQL and bound parameters actually emitted by Prisma, then replays each case's captured page/count SELECT with EXPLAIN (ANALYZE, BUFFERS, VERBOSE, SETTINGS, FORMAT JSON), five times per SELECT (100 plans). EXPLAIN is restricted to single SELECT statements inside a READ ONLY transaction, with a 5-second statement timeout and 1-second lock timeout. These are real PostgreSQL execution measurements, unlike the original representative estimated plans. EXPLAIN adds instrumentation overhead, excludes network delivery and does not decompose application CPU. There are no index changes or writes to village data after fixture setup.
+
+Twenty SELECT 1 calls on a persistent connection and five fresh-client connection/SELECT 1 controls illustrate transport/connection overhead separately. Pool acquisition includes connection setup on first use; reused-client timings are distinct. No connection-pool saturation claim under k6 load follows from this serial diagnostic.
+
+Full output is saved as `results/profile-<UTC timestamp>/search-profile.json`, including the owned database name, captured queries, timings, all plan JSONs and cleanup outcome. This file contains only synthetic fixture parameters and no connection credentials. A compact reviewed evidence snapshot for the recorded investigation is committed under `docs/performance/`; raw local artifacts remain ignored. Read the analysis for exact results, variability and limitations before proposing any optimization.
+
 Metric semantics follow the official [k6 metrics reference](https://grafana.com/docs/k6/latest/using-k6/metrics/) and [custom-summary documentation](https://grafana.com/docs/k6/latest/results-output/end-of-test/custom-summary/).
