@@ -71,6 +71,8 @@ export function validateCreateVillage(input: unknown): VillageValidationResult {
     errors.push("longitude must be between -180 and 180.");
   }
 
+  if ('elevation' in data && (typeof data.elevation !== 'number' || !Number.isInteger(data.elevation) || data.elevation < -2147483648 || data.elevation > 2147483647)) errors.push('elevation must be a PostgreSQL integer.');
+  if ('land_area' in data && (typeof data.land_area !== 'number' || !Number.isFinite(data.land_area) || data.land_area < 0 || data.land_area > 99999999.99 || Math.abs(data.land_area * 100 - Math.round(data.land_area * 100)) > 1e-6)) errors.push('land_area must be nonnegative with at most two decimal places, maximum 99999999.99.');
   return {
     valid: errors.length === 0,
     errors,

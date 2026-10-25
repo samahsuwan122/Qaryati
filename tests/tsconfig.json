@@ -8,6 +8,7 @@
   },
   "include": [
     "../src/**/*.ts",
+    "../prisma/seed-pilot.ts",
     "./**/*.ts"
   ],
   "exclude": [

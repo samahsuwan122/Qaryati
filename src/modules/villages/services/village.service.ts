@@ -5,9 +5,12 @@ import type {
   VillageListResponseDto,
 } from "../dto/village.dto";
 
-import type { VillageRepository } from "../repositories/village.repository";
+import type {
+  VillageRepository,
+  VillageDeleteResult,
+} from "../repositories/village.repository";
 
-// Create a new village
+// CREATE - Create a new village
 export function makeCreateVillageService(
   repository: VillageRepository,
 ): (input: CreateVillageDto) => Promise<VillageResponseDto> {
@@ -32,6 +35,8 @@ export function makeCreateVillageService(
         local_administration: input.local_administration.trim(),
       }),
 
+      ...(input.elevation !== undefined && { elevation: input.elevation }),
+      ...(input.land_area !== undefined && { land_area: input.land_area }),
       ...(input.latitude !== undefined && {
         latitude: input.latitude,
       }),
@@ -45,7 +50,7 @@ export function makeCreateVillageService(
   };
 }
 
-// Get all villages
+// READ - Get all villages
 export function makeGetAllVillagesService(
   repository: VillageRepository,
 ): () => Promise<VillageResponseDto[]> {
@@ -54,7 +59,7 @@ export function makeGetAllVillagesService(
   };
 }
 
-// Get one village by ID
+// READ - Get one village by ID
 export function makeGetVillageByIdService(
   repository: VillageRepository,
 ): (id: number) => Promise<VillageResponseDto | null> {
@@ -63,7 +68,7 @@ export function makeGetVillageByIdService(
   };
 }
 
-// Search, filter, sort, and paginate villages
+// READ - Search, filter, sort, and paginate villages
 export function makeListVillagesService(
   repository: VillageRepository,
 ): (query: VillageListQueryDto) => Promise<VillageListResponseDto> {
@@ -72,11 +77,72 @@ export function makeListVillagesService(
   ): Promise<VillageListResponseDto> => {
     const normalizedQuery: VillageListQueryDto = {
       ...query,
+
       ...(query.search !== undefined && {
         search: query.search.trim(),
       }),
     };
 
     return repository.findPage(normalizedQuery);
+  };
+}
+
+// UPDATE - Modify selected village fields
+export function makeUpdateVillageService(
+  repository: VillageRepository,
+): (
+  id: number,
+  input: Partial<CreateVillageDto>,
+) => Promise<VillageResponseDto | null> {
+  return async (
+    id: number,
+    input: Partial<CreateVillageDto>,
+  ): Promise<VillageResponseDto | null> => {
+    const villageData: Partial<CreateVillageDto> = {
+      ...(input.name_ar !== undefined && {
+        name_ar: input.name_ar.trim(),
+      }),
+
+      ...(input.name_en !== undefined && {
+        name_en: input.name_en.trim(),
+      }),
+
+      ...(input.name_origin !== undefined && {
+        name_origin: input.name_origin.trim(),
+      }),
+
+      ...(input.governorate_id !== undefined && {
+        governorate_id: input.governorate_id,
+      }),
+
+      ...(input.location_description !== undefined && {
+        location_description: input.location_description.trim(),
+      }),
+
+      ...(input.local_administration !== undefined && {
+        local_administration: input.local_administration.trim(),
+      }),
+
+      ...(input.elevation !== undefined && { elevation: input.elevation }),
+      ...(input.land_area !== undefined && { land_area: input.land_area }),
+      ...(input.latitude !== undefined && {
+        latitude: input.latitude,
+      }),
+
+      ...(input.longitude !== undefined && {
+        longitude: input.longitude,
+      }),
+    };
+
+    return repository.update(id, villageData);
+  };
+}
+
+// DELETE - Delete a village safely
+export function makeDeleteVillageService(
+  repository: VillageRepository,
+): (id: number) => Promise<VillageDeleteResult> {
+  return async (id: number): Promise<VillageDeleteResult> => {
+    return repository.deleteById(id);
   };
 }

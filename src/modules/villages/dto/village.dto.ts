@@ -7,6 +7,8 @@ export interface CreateVillageDto {
   local_administration?: string;
   latitude?: number;
   longitude?: number;
+  elevation?: number;
+  land_area?: number;
 }
 
 export interface VillageResponseDto {
@@ -19,6 +21,8 @@ export interface VillageResponseDto {
   local_administration?: string;
   latitude?: number;
   longitude?: number;
+  elevation?: number;
+  land_area?: number;
 }
 
 // Supported sorting fields

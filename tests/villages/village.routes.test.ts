@@ -28,7 +28,9 @@ test("Village Routes HTTP tests", async (t) => {
   };
 
   // Mount the router at its real API path.
-  app.use("/api/v1/villages", createVillageRouter(mockCreateVillage));
+  app.use("/api/v1/villages", createVillageRouter(mockCreateVillage,
+    async q => ({ data: [], pagination: { page: q.page, limit: q.limit, total: 0, totalPages: 0 } }),
+    async () => null, async () => null, async () => 'not_found'));
 
   // Start a temporary test server.
   const server = await new Promise<Server>((resolve, reject) => {
@@ -85,13 +87,14 @@ test("Village Routes HTTP tests", async (t) => {
       assert.equal(createCalls, 1);
     });
 
-    // Test 3: GET is not implemented yet.
-    await t.test("returns 404 for GET", async () => {
+    // Test 3: Existing GET remains available.
+    await t.test("returns paginated 200 for GET", async () => {
       const response = await fetch(baseUrl, {
         method: "GET",
       });
 
-      assert.equal(response.status, 404);
+      assert.equal(response.status, 200);
+      assert.deepEqual((await response.json()).data, []);
     });
   } finally {
     await new Promise<void>((resolve, reject) => {

@@ -12,6 +12,11 @@ test("trims village text fields", async () => {
   const received: CreateVillageDto[] = [];
 
   const mockRepository: VillageRepository = {
+    async findAll() { return []; },
+    async findById() { return null; },
+    async findPage(q) { return { data: [], pagination: { ...q, total: 0, totalPages: 0 } }; },
+    async update() { return null; },
+    async deleteById() { return "not_found"; },
     async create(input) {
       received.push(input);
 
@@ -51,6 +56,11 @@ test("accepts missing optional fields", async () => {
   const received: CreateVillageDto[] = [];
 
   const mockRepository: VillageRepository = {
+    async findAll() { return []; },
+    async findById() { return null; },
+    async findPage(q) { return { data: [], pagination: { ...q, total: 0, totalPages: 0 } }; },
+    async update() { return null; },
+    async deleteById() { return "not_found"; },
     async create(input) {
       received.push(input);
       return { id: 2, ...input };
@@ -76,6 +86,11 @@ test("accepts missing optional fields", async () => {
 // Test 3: Zero is a valid numeric value.
 test("preserves zero coordinates", async () => {
   const mockRepository: VillageRepository = {
+    async findAll() { return []; },
+    async findById() { return null; },
+    async findPage(q) { return { data: [], pagination: { ...q, total: 0, totalPages: 0 } }; },
+    async update() { return null; },
+    async deleteById() { return "not_found"; },
     async create(input) {
       return { id: 3, ...input };
     },
@@ -97,6 +112,11 @@ test("preserves zero coordinates", async () => {
 // Test 4: Repository errors must propagate.
 test("propagates repository errors", async () => {
   const mockRepository: VillageRepository = {
+    async findAll() { return []; },
+    async findById() { return null; },
+    async findPage(q) { return { data: [], pagination: { ...q, total: 0, totalPages: 0 } }; },
+    async update() { return null; },
+    async deleteById() { return "not_found"; },
     async create() {
       throw new Error("Mock database failure");
     },

@@ -9,8 +9,11 @@ import type { Prisma } from "../../../generated/prisma/client";
 
 import { prisma } from "../../../shared/prisma";
 
-// Convert database village data into API response format
-function toVillageResponse(village: {
+// Result of attempting to delete a village
+export type VillageDeleteResult = "deleted" | "not_found" | "has_dependencies";
+
+// Convert database records into API responses
+export function toVillageResponse(village: {
   id: number;
   name_ar: string;
   name_en: string | null;
@@ -20,8 +23,12 @@ function toVillageResponse(village: {
   local_administration: string | null;
   latitude: { toNumber(): number } | null;
   longitude: { toNumber(): number } | null;
+  elevation: number | null;
+  land_area: { toNumber(): number } | null;
 }): VillageResponseDto {
   return {
+    ...(village.elevation !== null && { elevation: village.elevation }),
+    ...(village.land_area !== null && { land_area: village.land_area.toNumber() }),
     id: village.id,
     name_ar: village.name_ar,
     governorate_id: village.administrative_area_id,
@@ -61,14 +68,23 @@ export interface VillageRepository {
   findById(id: number): Promise<VillageResponseDto | null>;
 
   findPage(query: VillageListQueryDto): Promise<VillageListResponseDto>;
+
+  update(
+    id: number,
+    input: Partial<CreateVillageDto>,
+  ): Promise<VillageResponseDto | null>;
+
+  deleteById(id: number): Promise<VillageDeleteResult>;
 }
 
 // PostgreSQL implementation using Prisma
 export class PrismaVillageRepository implements VillageRepository {
-  // Create a village
+  // CREATE - Add a village
   async create(input: CreateVillageDto): Promise<VillageResponseDto> {
     const village = await prisma.village.create({
       data: {
+          ...(input.elevation !== undefined && { elevation: input.elevation }),
+          ...(input.land_area !== undefined && { land_area: input.land_area }),
         name_ar: input.name_ar,
         administrative_area_id: input.governorate_id,
 
@@ -101,7 +117,7 @@ export class PrismaVillageRepository implements VillageRepository {
     return toVillageResponse(village);
   }
 
-  // Get all villages
+  // READ - Get all villages
   async findAll(): Promise<VillageResponseDto[]> {
     const villages = await prisma.village.findMany({
       orderBy: {
@@ -112,12 +128,10 @@ export class PrismaVillageRepository implements VillageRepository {
     return villages.map(toVillageResponse);
   }
 
-  // Get one village by ID
+  // READ - Get one village by ID
   async findById(id: number): Promise<VillageResponseDto | null> {
     const village = await prisma.village.findUnique({
-      where: {
-        id,
-      },
+      where: { id },
     });
 
     if (village === null) {
@@ -127,9 +141,8 @@ export class PrismaVillageRepository implements VillageRepository {
     return toVillageResponse(village);
   }
 
-  // Search, filter, sort, and paginate villages
+  // READ - Search, filter, sort, and paginate villages
   async findPage(query: VillageListQueryDto): Promise<VillageListResponseDto> {
-    // Search and governorate filters
     const where: Prisma.VillageWhereInput = {};
 
     if (query.search) {
@@ -153,7 +166,6 @@ export class PrismaVillageRepository implements VillageRepository {
       where.administrative_area_id = query.governorate_id;
     }
 
-    // Sorting with a stable ID tie-breaker
     let orderBy: Prisma.VillageOrderByWithRelationInput[];
 
     if (query.sort === "name_ar") {
@@ -164,10 +176,8 @@ export class PrismaVillageRepository implements VillageRepository {
       orderBy = [{ id: query.order }];
     }
 
-    // Pagination
     const skip = (query.page - 1) * query.limit;
 
-    // Fetch page data and total matching count
     const [villages, total] = await prisma.$transaction([
       prisma.village.findMany({
         where,
@@ -191,5 +201,92 @@ export class PrismaVillageRepository implements VillageRepository {
         totalPages: Math.ceil(total / query.limit),
       },
     };
+  }
+
+  // UPDATE - Modify selected village fields
+  async update(
+    id: number,
+    input: Partial<CreateVillageDto>,
+  ): Promise<VillageResponseDto | null> {
+    try {
+      const village = await prisma.village.update({
+        where: { id },
+
+        data: {
+          ...(input.elevation !== undefined && { elevation: input.elevation }),
+          ...(input.land_area !== undefined && { land_area: input.land_area }),
+          ...(input.name_ar !== undefined && {
+            name_ar: input.name_ar,
+          }),
+
+          ...(input.name_en !== undefined && {
+            name_en: input.name_en,
+          }),
+
+          ...(input.name_origin !== undefined && {
+            name_origin: input.name_origin,
+          }),
+
+          ...(input.governorate_id !== undefined && {
+            administrative_area_id: input.governorate_id,
+          }),
+
+          ...(input.location_description !== undefined && {
+            description: input.location_description,
+          }),
+
+          ...(input.local_administration !== undefined && {
+            local_administration: input.local_administration,
+          }),
+
+          ...(input.latitude !== undefined && {
+            latitude: input.latitude,
+          }),
+
+          ...(input.longitude !== undefined && {
+            longitude: input.longitude,
+          }),
+        },
+      });
+
+      return toVillageResponse(village);
+    } catch (error) {
+      if (
+        typeof error === "object" &&
+        error !== null &&
+        "code" in error &&
+        error.code === "P2025"
+      ) {
+        return null;
+      }
+
+      throw error;
+    }
+  }
+
+  // DELETE - Delete a village while protecting relations
+  async deleteById(id: number): Promise<VillageDeleteResult> {
+    try {
+      await prisma.village.delete({
+        where: { id },
+      });
+
+      return "deleted";
+    } catch (error) {
+      if (typeof error === "object" && error !== null && "code" in error) {
+        // Village does not exist
+        if (error.code === "P2025") {
+          return "not_found";
+        }
+
+        // Village has related records in another table
+        if (error.code === "P2003") {
+          return "has_dependencies";
+        }
+      }
+
+      // Unexpected database errors must not be hidden
+      throw error;
+    }
   }
 }
