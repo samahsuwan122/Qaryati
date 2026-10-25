@@ -2,6 +2,10 @@
 
 This document describes the implementation, using Express 5, TypeScript, PostgreSQL 17 and Prisma 7. Routes call controllers, controllers call services, and services call repositories. Authentication remains owned by users-auth.
 
+The module owns village identity, additional names, administrative-area retrieval and registered village-to-village relations. It does not own population, heritage, agriculture, source acquisition, user identity or audit workflows. `docs/architecture.md` remains the shared initial proposal (its database stack is still labeled planned); this document describes the implemented module without asserting completion of other modules.
+
+Routes select operations and perform boundary validation; controllers translate HTTP calls and forward exceptions; services enforce business/reference/scope rules; repositories map DTOs and query Prisma. `server.ts` composes dependencies using `shared/prisma.ts`. No controller queries Prisma, and no new cross-module repository dependency was introduced.
+
 ## Database mappings
 
 | Prisma model | PostgreSQL table | API mapping |
@@ -90,6 +94,72 @@ Both villages must exist; self-relations return 400. Missing villages or scoped 
 Village creation/update retain required Arabic name, positive governorate_id, optional nonblank text, latitude [-90,90] and longitude [-180,180]. elevation is an optional signed 32-bit integer (negative elevations are valid); land_area is optional nonnegative Decimal(10,2), maximum 99999999.99. Both are now accepted and mapped on POST/PATCH and all village reads. distance_km is Decimal(8,2), 0 through 999999.99. Inputs with more than two decimal places are rejected instead of silently rounded. These new numeric fields do not accept null on village writes, matching existing optional village input conventions. The shared team must agree measurement units for elevation/land_area before data entry; schema alone does not specify them.
 
 Existing village-specific controllers retain their legacy message responses where applicable to preserve compatibility. The new geography endpoints and central database error handler use the structured error object above.
+
+The positive signed Int32 bound now also applies to existing village GET/PATCH IDs and village write governorate_id values. Village POST rejects unknown body keys just as PATCH does, including a mistaken source_id: silently dropping such a field would suggest provenance was saved. JSON over Express's default 100 KB limit returns structured 413/PAYLOAD_TOO_LARGE rather than an unexpected 500.
+
+Unicode and Arabic text are preserved after trimming surrounding whitespace. No script restriction, transliteration, diacritic stripping, Arabic-letter folding or Unicode normalization is imposed. Zero coordinates and negative elevation remain valid. Coordinates are stored at six decimal places by PostgreSQL; additional fractional digits are rounded by the database. Case-insensitive additional-name comparison uses the database collation, which is not a complete linguistic matching policy. Current village names are not unique in the shared schema: homonymous villages are not automatically merged or rejected. Duplicate identity reconciliation requires human review rather than a new blanket constraint.
+
+Unknown village-list query keys retain their existing ignored behavior. Repeated supported keys that become arrays are rejected by scalar validation. Positive integer query values cannot have leading zeroes. Blank search is treated as no search. Name sorts retain an ascending ID tie breaker in both directions; PostgreSQL default null ordering applies to English names. A page beyond the last page returns an empty array while preserving actual total and totalPages.
+
+## Provenance and data-quality policy
+
+| Geographic data | Current evidence support | Limitation |
+| --- | --- | --- |
+| Additional/historical/alternative names | Optional VillageName.source_id -> Sources.id, validated and returned by CRUD/list/geography | One reference per record; may be null. Presence does not assert verification. Source objects are not expanded. |
+| Current Arabic/English names and name origin | No source FK on Village | Cannot currently trace these assertions to a source through this module. |
+| Area membership, description and local administration | No source FK on Village or AdministrativeArea | A valid administrative FK does not mean the classification is verified. |
+| Latitude, longitude, elevation and land area | No source FK, observation date, unit/method or verification column | Validated shape/ranges do not establish geographic truth. |
+| Relations, relation_type and distance_km | No source FK or measurement-method field on VillageRelation | Real-world relationship and distance accuracy are not independently verified. |
+| Landmark/facility coordinates in the shared schema | Landmark and Facility have source_id | These features belong to other modules and are not managed by this API. |
+
+Source stores title, optional publisher/source_url/publication_date/accessed_at/notes and timestamps. This module validates an existing Source ID; it does not create reference material, invent URLs or fetch/endorse source contents. Other shared models with source_id include population records, historical events, heritage items and agriculture; their endpoints were not changed.
+
+Policy for data entry and review:
+
+- **Unknown values:** omit unknown optional village attributes. Never use zero, an empty string, a guessed coordinate or a fabricated origin as an unknown-value placeholder. Zero is a real value. Nullable name source_id/notes and relation distance_km/notes can be cleared with null. Village PATCH cannot currently clear columns with null; that API extension needs an agreed contract.
+- **Missing evidence:** leave source_id null/omitted and record uncertainty in an existing notes field when appropriate. Do not create a fictitious Source. Attributes without a source FK remain explicitly unprovenanced; notes are not a structured evidence relationship.
+- **Conflicting claims:** do not silently replace one claim or duplicate a name solely to hold another source ID. Keep existing data until reviewed; collect competing references and rationale in the team's agreed review record. This module cannot store multiple evidence links or dated competing values for one attribute.
+- **Corrections:** apply a scoped PATCH after review and preserve rationale/reference in available notes or the agreed team review record. Reviewer identity, prior values and complete audit history require shared users-auth/audit integration. No automatic audit entry or approval workflow is claimed.
+- **Verification:** there is no verification-status column or API filter. A saved record, non-null source_id, FK, timestamp, seed or successful validation must not be described as independently verified. Labels need an agreed schema and reviewer ownership first.
+- **Source removal:** ON DELETE SET NULL clears VillageName.source_id while preserving the name; integration tests verify this. No Source deletion endpoint is exposed here. Evidence retention/deactivation policy needs coordination with the source owner.
+
+Richer provenance needs a team-reviewed claim/evidence association with attribute/value, Source links, observation/validity dates, units or distance method, verification status and authenticated reviewer identity. This is a proposal in the [focused ADR](adr/0001-village-geography-integrity-and-provenance.md), not a migration. No shared tables, FKs or migrations changed in this QA batch.
+
+## Transactions, indexes and tradeoffs
+
+| Operation | Boundary and reason |
+| --- | --- |
+| Name create/update | Transaction locks parent village with SELECT FOR UPDATE, re-reads the scoped updated name, checks tuple and writes. Serializes API duplicates without an unapproved migration. |
+| Relationship create | Existence/pair checks provide useful messages; existing unordered-pair index handles races (P2002 -> 409). A pre-check alone is insufficient. |
+| Relationship update/delete | Service verifies either endpoint matches the path village. Concurrent removal becomes P2025/404; villages are never deleted by a relation mutation. |
+| Village list | Existing Prisma transaction reads page/count. Default Read Committed can observe different committed snapshots under concurrent writes. Snapshot consistency and keyset pagination remain future decisions. |
+| Geography | One nested Prisma operation; potentially several batched SQL queries, without a per-neighbor request loop. |
+| Seed | One transaction and advisory transaction lock serialize seed invocations. Identity conflict aborts all inserts. No reset, deletes or updates. |
+
+Existing indexes, in addition to primary-key B-trees:
+
+| Table | Indexes |
+| --- | --- |
+| Administrative_Areas | parent_id |
+| Villages | administrative_area_id |
+| Village_Names | village_id and source_id |
+| Village_Relations | Unique ordered (village_id, related_village_id), related_village_id, expression unique unordered LEAST/GREATEST pair |
+
+No new index was added. There is no dedicated substring/trigram search index or case-insensitive name-tuple unique index. Query-plan benchmarking and load tests were not performed; indexes alone do not establish production throughput. Unpaginated name/neighbor collections preserve the current contract; large-collection behavior needs review.
+
+Foreign keys restrict deleting villages/areas with dependencies. Database checks enforce coordinate bounds, nonnegative area/distance and no-self relations. API validation improves feedback; database constraints remain the final authority for concurrent/external writers. Neither proves factual accuracy.
+
+## OpenAPI and review evidence
+
+The [OpenAPI 3.0.3 specification](api/villages-geography.openapi.yaml) covers all 15 module operations, request/query/path fields, exact response shapes, legacy/structured errors, nullable/omitted fields and conditional routes. Examples are synthetic. Import into Apidog as OpenAPI 3.0 and set the server port to PORT. A live Apidog import was not performed.
+
+```powershell
+npm.cmd run docs:validate
+```
+
+This checks YAML syntax/duplicate keys, OpenAPI schema/references, unique operation IDs and endpoint count with development-only tooling. No Swagger UI or runtime documentation dependency was added. The tooling requires Node >=22.19; review used Node 24.18.0. Structural validation does not itself prove every runtime example; HTTP tests separately exercise actual responses.
+
+The [requirements checklist](villages-geography-requirements-checklist.md) maps features to files/tests, partial requirements and shared responsibilities. This module and its ADR do not claim project-wide authentication, external integrations, load testing or Docker deployment are complete.
 
 ## Local execution and write restrictions
 

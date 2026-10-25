@@ -15,6 +15,14 @@ export function validateCreateVillage(input: unknown): VillageValidationResult {
   }
 
   const data = input as Record<string, unknown>;
+  const allowedFields = [
+    'name_ar', 'name_en', 'name_origin', 'governorate_id',
+    'location_description', 'local_administration',
+    'latitude', 'longitude', 'elevation', 'land_area',
+  ];
+  for (const field of Object.keys(data)) {
+    if (!allowedFields.includes(field)) errors.push(`${field} is not allowed.`);
+  }
 
   // Validate Arabic name.
   if (typeof data.name_ar !== "string" || data.name_ar.trim() === "") {
@@ -44,7 +52,7 @@ export function validateCreateVillage(input: unknown): VillageValidationResult {
   if (
     typeof data.governorate_id !== "number" ||
     !Number.isInteger(data.governorate_id) ||
-    data.governorate_id <= 0
+    data.governorate_id <= 0 || data.governorate_id > 2147483647
   ) {
     errors.push("governorate_id must be a positive integer.");
   }

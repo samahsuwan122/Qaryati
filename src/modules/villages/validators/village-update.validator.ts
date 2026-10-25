@@ -72,7 +72,7 @@ export function validateUpdateVillage(input: unknown): VillageValidationResult {
     if (
       typeof data.governorate_id !== "number" ||
       !Number.isSafeInteger(data.governorate_id) ||
-      data.governorate_id <= 0
+      data.governorate_id <= 0 || data.governorate_id > 2147483647
     ) {
       errors.push("governorate_id must be a positive integer.");
     }

@@ -10,6 +10,7 @@ export const geographyErrorHandler: ErrorRequestHandler = (error, _req, res, _ne
   else if (error?.code === 'P2003') { status = 409; code = 'INVALID_REFERENCE'; message = 'Referenced record is missing or still in use.'; }
   else if (error?.code === 'P2025') { status = 404; code = 'NOT_FOUND'; message = 'Record not found.'; }
   else if (error?.type === 'entity.parse.failed') { status = 400; code = 'VALIDATION_ERROR'; message = 'Invalid JSON body.'; }
+  else if (error?.type === 'entity.too.large') { status = 413; code = 'PAYLOAD_TOO_LARGE'; message = 'JSON body exceeds the request size limit.'; }
   if (status === 500) console.error('Unexpected API error', error);
   res.status(status).json({ error: { code, message } });
 };

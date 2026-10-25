@@ -77,6 +77,73 @@ test('PostgreSQL geography API and existing village API', async t => {
       assert.equal((await request(`/villages/${b}/neighbors/${relationId}`, 'DELETE')).status, 204);
       assert.equal(await prisma.village.count(), 2);
     });
+    await t.test('Arabic is trimmed without losing characters; stable sorts and pagination', async () => {
+      const ids: number[] = [];
+      try {
+        for (let i = 0; i < 2; i++) {
+          const result = await request('/villages', 'POST', { name_ar: '  قرية اختبار توأم  ', name_en: '  Synthetic twin  ', governorate_id: area.id, latitude: 0, elevation: -430 });
+          assert.equal(result.status, 201); ids.push(result.body.id);
+          assert.equal(result.body.name_ar, 'قرية اختبار توأم'); assert.equal(result.body.name_en, 'Synthetic twin');
+          assert.equal(result.body.latitude, 0); assert.equal(result.body.elevation, -430);
+        }
+        const query = `/villages?search=${encodeURIComponent('قرية اختبار توأم')}&sort=name_ar&order=desc`;
+        const sorted = await request(query); assert.deepEqual(sorted.body.data.map((v: { id: number }) => v.id), ids);
+        const second = await request(`${query}&page=2&limit=1`); assert.equal(second.body.data[0].id, ids[1]); assert.equal(second.body.pagination.totalPages, 2);
+        const empty = await request(`${query}&page=3&limit=1`); assert.deepEqual(empty.body.data, []); assert.equal(empty.body.pagination.total, 2);
+        const blank = await request('/villages?search=%20%20'); assert.equal(blank.status, 200);
+      } finally { await prisma.village.deleteMany({ where: { id: { in: ids } } }); }
+    });
+    await t.test('source IDs survive reads; source removal sets null; ownership protects names and relations', async () => {
+      const third = await prisma.village.create({ data: { name_ar: 'Synthetic unrelated', administrative_area_id: area.id } });
+      const source = await prisma.source.create({ data: { title: 'Synthetic provenance fixture; not a real reference' } });
+      let aliasId = 0, edgeId = 0;
+      try {
+        const created = await request(`/villages/${a}/names`, 'POST', { name: '  اسم اختبار إضافي  ', language: 'ar', name_type: 'Alternative', source_id: source.id });
+        assert.equal(created.status, 201); aliasId = created.body.id; assert.equal(created.body.name, 'اسم اختبار إضافي'); assert.equal(created.body.source_id, source.id);
+        const names = await request(`/villages/${a}/names`); assert.equal(names.body.find((n: { id: number }) => n.id === aliasId).source_id, source.id);
+        const geography = await request(`/villages/${a}/geography`); assert.equal(geography.body.names.find((n: { id: number }) => n.id === aliasId).source_id, source.id);
+        assert.equal((await request(`/villages/${b}/names/${aliasId}`, 'DELETE')).status, 404);
+        assert.ok(await prisma.villageName.findUnique({ where: { id: aliasId } }));
+        const pair = await Promise.all([
+          request(`/villages/${a}/neighbors`, 'POST', { related_village_id: b, relation_type: 'fixture' }),
+          request(`/villages/${b}/neighbors`, 'POST', { related_village_id: a, relation_type: 'fixture' }),
+        ]);
+        assert.deepEqual(pair.map(result => result.status).sort(), [201, 409]); edgeId = pair.find(result => result.status === 201)!.body.id;
+        for (const method of ['PATCH', 'DELETE']) assert.equal((await request(`/villages/${third.id}/neighbors/${edgeId}`, method, method === 'PATCH' ? { notes: 'wrong scope' } : undefined)).status, 404);
+        assert.ok(await prisma.villageRelation.findUnique({ where: { id: edgeId } }));
+        await prisma.source.delete({ where: { id: source.id } });
+        const cleared = await request(`/villages/${a}/names`); assert.equal(cleared.body.find((n: { id: number }) => n.id === aliasId).source_id, null);
+        assert.equal((await request(`/villages/${a}/names/${aliasId}`, 'PATCH', { source_id: source.id })).status, 400);
+        // Exercise an actual foreign-key race result without relying on a mocked error.
+        await assert.rejects(prisma.villageName.create({ data: { village_id: a, name: 'invalid reference fixture', language: 'en', name_type: 'Alternative', source_id: source.id } }), (error: any) => error.code === 'P2003');
+      } finally {
+        if (aliasId) await prisma.villageName.deleteMany({ where: { id: aliasId } });
+        if (edgeId) await prisma.villageRelation.deleteMany({ where: { id: edgeId } });
+        await prisma.source.deleteMany({ where: { id: source.id } });
+        await prisma.village.delete({ where: { id: third.id } });
+      }
+    });
+    await t.test('empty, malformed, unsupported and overflowing requests return client errors', async () => {
+      for (const input of [null, {}, [], { name_ar: 'x', governorate_id: area.id, source_id: 1 }, { name_ar: 'x', governorate_id: 2147483648 }]) assert.equal((await request('/villages', 'POST', input)).status, 400);
+      assert.equal((await request(`/villages/${a}`, 'PATCH', {})).status, 400);
+      assert.equal((await request(`/villages/${a}`, 'PATCH', { governorate_id: 2147483648 })).status, 400);
+      for (const method of ['GET', 'PATCH']) assert.equal((await request('/villages/2147483648', method, method === 'PATCH' ? { elevation: 0 } : undefined)).status, 400);
+      for (const query of ['page=0', 'limit=101', 'page=2147483647&limit=100', 'sort=notes', 'order=DESC', 'search=a&search=b']) assert.equal((await request(`/villages?${query}`)).status, 400);
+      for (const resource of ['names', 'neighbors']) assert.equal((await request(`/villages/${a}/${resource}/1`, 'PATCH', {})).status, 400);
+      const malformed = await fetch(base + '/villages', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{' });
+      assert.equal(malformed.status, 400); assert.equal((await malformed.json()).error.code, 'VALIDATION_ERROR');
+    });
+    await t.test('conditional village DELETE protects dependencies and deletes only an isolated fixture', async () => {
+      const fixture = await prisma.village.create({ data: { name_ar: 'Disposable delete fixture', administrative_area_id: area.id } });
+      const name = await prisma.villageName.create({ data: { village_id: fixture.id, name: 'Disposable alias', language: 'en', name_type: 'Alternative' } });
+      assert.equal((await request(`/villages/${fixture.id}`, 'DELETE')).status, 409);
+      assert.ok(await prisma.village.findUnique({ where: { id: fixture.id } }));
+      await prisma.villageName.delete({ where: { id: name.id } });
+      assert.equal((await request(`/villages/${fixture.id}`, 'DELETE')).status, 204);
+      assert.equal((await request(`/villages/${fixture.id}`, 'DELETE')).status, 404);
+      assert.equal((await request(`/villages/${fixture.id}`)).status, 404);
+      assert.equal(await prisma.village.count(), 2);
+    });
     await t.test('pilot seed is idempotent and preserves existing villages', async () => {
       for (let i = 0; i < 2; i++) execFileSync(process.execPath, ['--import', 'tsx', 'prisma/seed-pilot.ts'], { env: process.env, stdio: 'pipe' });
       assert.equal(await prisma.village.count(), 6);

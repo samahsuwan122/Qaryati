@@ -20,7 +20,7 @@ async function main() {
     try { await db.query(readFileSync('prisma/migrations/20261024214005_init_qaryati/migration.sql', 'utf8')); }
     finally { await db.end(); }
     const child = spawnSync(process.execPath, ['--import', 'tsx', '--test', 'tests/integration/geography.test.ts'], {
-      stdio: 'inherit', env: { ...process.env, DATABASE_URL: url.toString(), TEST_DATABASE_URL: url.toString(), NODE_ENV: 'development', ENABLE_GEOGRAPHY_LOCAL_WRITES: 'true' }
+      stdio: 'inherit', env: { ...process.env, DATABASE_URL: url.toString(), TEST_DATABASE_URL: url.toString(), NODE_ENV: 'development', ENABLE_GEOGRAPHY_LOCAL_WRITES: 'true', ENABLE_VILLAGE_DELETE_TEST: 'true' }
     });
     if (child.error) throw child.error;
     process.exitCode = child.status ?? 1;

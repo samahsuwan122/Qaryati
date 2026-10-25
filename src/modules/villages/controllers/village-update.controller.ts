@@ -27,7 +27,7 @@ export function makeUpdateVillageController(
 
       const id = Number(rawId);
 
-      if (!Number.isSafeInteger(id) || id <= 0) {
+      if (!Number.isSafeInteger(id) || id <= 0 || id > 2147483647) {
         res.status(400).json({
           message: "Invalid village ID",
         });
