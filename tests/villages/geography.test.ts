@@ -56,3 +56,49 @@ test('new writes stay disabled in production and errors are structured', async (
     assert.equal(badJson.status, 400);
   } finally { await new Promise<void>(resolve => server.close(() => resolve())); }
 });
+
+test('local geography guard protects each write without intercepting sibling routes or reads', async () => {
+  const before = process.env.NODE_ENV;
+  process.env.NODE_ENV = 'development';
+  let writes = 0;
+  const write = async () => { writes++; return { id: 1 }; };
+  const service = { saveName: write, deleteName: write, createNeighbor: write, changeNeighbor: write, names: async () => [] } as unknown as GeographyService;
+  const app = express();
+  app.use(express.json());
+  // Test-only peer substitution; every real connection stays on loopback.
+  app.use((req, _res, next) => {
+    Object.defineProperty(req.socket, 'remoteAddress', { configurable: true, value: req.headers['x-test-local'] === 'true' ? '127.0.0.1' : '203.0.113.10' });
+    next();
+  });
+  try { app.use('/api/v1', createGeographyRouter(service, true)); }
+  finally { if (before === undefined) delete process.env.NODE_ENV; else process.env.NODE_ENV = before; }
+  app.post('/api/v1/sibling', (_req, res) => { res.status(201).json({ ok: true }); });
+  app.use(geographyErrorHandler);
+  const server = app.listen(0, '127.0.0.1');
+  await new Promise<void>(resolve => server.once('listening', resolve));
+  const base = `http://127.0.0.1:${(server.address() as AddressInfo).port}/api/v1`;
+  const cases = [
+    ['POST', '/villages/1/names', { name: 'Example', language: 'en', name_type: 'alternative' }, 201],
+    ['PATCH', '/villages/1/names/1', { notes: 'Example' }, 200],
+    ['DELETE', '/villages/1/names/1', undefined, 204],
+    ['POST', '/villages/1/neighbors', { related_village_id: 2, relation_type: 'nearby' }, 201],
+    ['PATCH', '/villages/1/neighbors/1', { notes: 'Example' }, 200],
+    ['DELETE', '/villages/1/neighbors/1', undefined, 204],
+  ] as const;
+  try {
+    for (const [method, path, body] of cases) {
+      const response = await fetch(base + path, { method, headers: { 'Content-Type': 'application/json' }, body: body === undefined ? undefined : JSON.stringify(body) });
+      assert.equal(response.status, 403, method + ' ' + path);
+      assert.equal((await response.json()).error.code, 'FORBIDDEN');
+    }
+    assert.equal(writes, 0);
+    assert.equal((await fetch(base + '/sibling', { method: 'POST' })).status, 201);
+    assert.equal((await fetch(base + '/villages/1/names')).status, 200);
+    for (const [method, path, body, status] of cases) {
+      const response = await fetch(base + path, { method, headers: { 'Content-Type': 'application/json', 'x-test-local': 'true' }, body: body === undefined ? undefined : JSON.stringify(body) });
+      assert.equal(response.status, status, method + ' ' + path);
+      await response.arrayBuffer();
+    }
+    assert.equal(writes, 6);
+  } finally { await new Promise<void>(resolve => server.close(() => resolve())); }
+});
