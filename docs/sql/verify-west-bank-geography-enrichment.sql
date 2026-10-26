@@ -22,7 +22,8 @@ SELECT a.id,a.name_ar,a.name_en,count(v.id) AS localities
 FROM "Administrative_Areas" a LEFT JOIN "Villages" v ON v.administrative_area_id=a.id
 WHERE lower(a.area_type)='governorate' GROUP BY a.id ORDER BY a.id;
 
--- The original IDs must remain 1,2,3,4. ID 5 is absent in the approved pilot.
+-- IDs 1,2,3,4 remain unchanged. Corrected locality IDs are exactly 1 through 33.
+SELECT array_agg(id ORDER BY id)=ARRAY(SELECT generate_series(1,33)) AS contiguous_ids FROM "Villages";
 SELECT id,name_ar,name_en,administrative_area_id,description,created_at,updated_at
 FROM "Villages" WHERE id IN (1,2,3,4) ORDER BY id;
 SELECT v.id,v.name_ar,v.name_en,a.name_ar AS governorate,v.latitude,v.longitude,

@@ -6,16 +6,24 @@ import altitudeAudit from '../../docs/data/west-bank-geography-elevation-audit.j
 import { dataset } from '../../prisma/pilot/west-bank';
 import { enrichment, planEnrichment, sourceKey, validateEnrichmentManifest, validateEnrichmentTarget } from '../../prisma/pilot/geography-enrichment';
 import { enrichmentFixture } from '../helpers/enrichment-fixture';
+import villageOrder from '../../prisma/data/west-bank-village-id-order.json';
 
 test('enrichment maps exactly the 33 PCBS identities and three per governorate', () => {
   validateEnrichmentManifest();
   assert.deepEqual(enrichment.localities.map(l => l.pcbsCode).sort(), dataset.localities.map(l => l.pcbsCode).sort());
   assert.equal(new Set(enrichment.localities.map(l => l.villageId)).size, 33);
-  assert.ok(!enrichment.localities.some(l => l.villageId === 5), 'IDs are not assumed contiguous');
+  assert.deepEqual(enrichment.localities.map(l => l.villageId).sort((a,b)=>a-b),Array.from({length:33},(_,i)=>i+1), 'Reviewed mapping uses the corrected real IDs');
+  for(const r of villageOrder.localities) {
+    const actual=enrichment.localities.find(l=>l.pcbsCode===r.pcbsCode)!;
+    assert.equal(actual.villageId,r.villageId);assert.equal(actual.governorateId,r.governorateId);
+    assert.equal(actual.name_ar,r.name_ar);
+  }
   for (const g of dataset.governorates) {
     const selected = enrichment.localities.filter(l => l.pcbsCode.startsWith(g.key));
     assert.equal(selected.length, 3);
     assert.equal(new Set(selected.map(l => l.governorateId)).size, 1);
+    const ids=selected.map(l=>l.villageId).sort((a,b)=>a-b);
+    assert.deepEqual(ids,[ids[0],ids[0]+1,ids[0]+2]);
   }
   const manifest = structuredClone(enrichment);
   manifest.localities[0].pcbsCode = manifest.localities[1].pcbsCode;
@@ -69,8 +77,8 @@ test('reported elevations follow visually inspected PDF numerals, not corrupted 
     assert.equal(fact?.value ?? null, row.visuallyAcceptedSignedMeters);
     assert.equal(enrichment.sources[row.source].sha256, row.sourceSha256);
   }
-  assert.equal(enrichment.localities.find(l => l.villageId === 20)!.fields.elevation!.value, 350);
-  assert.equal(enrichment.localities.find(l => l.villageId === 22)!.fields.elevation!.value, 285);
+  assert.equal(enrichment.localities.find(l => l.pcbsCode === '301760')!.fields.elevation!.value, 350);
+  assert.equal(enrichment.localities.find(l => l.pcbsCode === '301850')!.fields.elevation!.value, 285);
   assert.equal(altitudeAudit.records.filter(r => r.visuallyAcceptedSignedMeters === null).length, 3);
 });
 

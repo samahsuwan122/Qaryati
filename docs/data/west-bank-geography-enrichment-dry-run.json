@@ -52,6 +52,7 @@
     "longitude": [],
     "description": [],
     "name_origin": [
+      5,
       6,
       7,
       8,
@@ -60,11 +61,11 @@
       11,
       12,
       13,
-      14,
       1,
       2,
       3,
       4,
+      14,
       15,
       16,
       17,
@@ -82,23 +83,23 @@
       29,
       30,
       31,
-      32,
-      33,
-      34
-    ],
-    "elevation": [
-      6,
-      7,
-      8,
-      12,
-      13,
-      14,
-      4,
-      28,
       32,
       33
     ],
+    "elevation": [
+      5,
+      6,
+      7,
+      11,
+      12,
+      13,
+      4,
+      27,
+      31,
+      32
+    ],
     "land_area": [
+      5,
       6,
       7,
       8,
@@ -107,11 +108,11 @@
       11,
       12,
       13,
-      14,
       1,
       2,
       3,
       4,
+      14,
       15,
       16,
       17,
@@ -130,10 +131,10 @@
       30,
       31,
       32,
-      33,
-      34
+      33
     ],
     "local_administration": [
+      5,
       6,
       7,
       8,
@@ -142,11 +143,11 @@
       11,
       12,
       13,
-      14,
       1,
       2,
       3,
       4,
+      14,
       15,
       16,
       17,
@@ -165,14 +166,13 @@
       30,
       31,
       32,
-      33,
-      34
+      33
     ]
   },
   "mappings": [
     {
       "pcbsCode": "010010",
-      "villageId": 6,
+      "villageId": 5,
       "name_ar": "رمانة",
       "existing": {
         "latitude": null,
@@ -196,7 +196,7 @@
     },
     {
       "pcbsCode": "010005",
-      "villageId": 7,
+      "villageId": 6,
       "name_ar": "زبوبا",
       "existing": {
         "latitude": null,
@@ -220,7 +220,7 @@
     },
     {
       "pcbsCode": "010030",
-      "villageId": 8,
+      "villageId": 7,
       "name_ar": "الجلمة",
       "existing": {
         "latitude": null,
@@ -244,7 +244,7 @@
     },
     {
       "pcbsCode": "050420",
-      "villageId": 9,
+      "villageId": 8,
       "name_ar": "بردلة",
       "existing": {
         "latitude": null,
@@ -270,7 +270,7 @@
     },
     {
       "pcbsCode": "050450",
-      "villageId": 10,
+      "villageId": 9,
       "name_ar": "عين البيضا",
       "existing": {
         "latitude": null,
@@ -296,7 +296,7 @@
     },
     {
       "pcbsCode": "050550",
-      "villageId": 11,
+      "villageId": 10,
       "name_ar": "تياسير",
       "existing": {
         "latitude": null,
@@ -322,7 +322,7 @@
     },
     {
       "pcbsCode": "100690",
-      "villageId": 12,
+      "villageId": 11,
       "name_ar": "كفر اللبد",
       "existing": {
         "latitude": null,
@@ -346,7 +346,7 @@
     },
     {
       "pcbsCode": "100710",
-      "villageId": 13,
+      "villageId": 12,
       "name_ar": "كفا",
       "existing": {
         "latitude": null,
@@ -370,7 +370,7 @@
     },
     {
       "pcbsCode": "100595",
-      "villageId": 14,
+      "villageId": 13,
       "name_ar": "إكتابا",
       "existing": {
         "latitude": null,
@@ -495,7 +495,7 @@
     },
     {
       "pcbsCode": "200945",
-      "villageId": 15,
+      "villageId": 14,
       "name_ar": "جيت",
       "existing": {
         "latitude": null,
@@ -521,7 +521,7 @@
     },
     {
       "pcbsCode": "200925",
-      "villageId": 16,
+      "villageId": 15,
       "name_ar": "كفر قدوم",
       "existing": {
         "latitude": null,
@@ -547,7 +547,7 @@
     },
     {
       "pcbsCode": "251250",
-      "villageId": 17,
+      "villageId": 16,
       "name_ar": "دير إستيا",
       "existing": {
         "latitude": null,
@@ -573,7 +573,7 @@
     },
     {
       "pcbsCode": "251300",
-      "villageId": 18,
+      "villageId": 17,
       "name_ar": "مردا",
       "existing": {
         "latitude": null,
@@ -599,7 +599,7 @@
     },
     {
       "pcbsCode": "251425",
-      "villageId": 19,
+      "villageId": 18,
       "name_ar": "كفر الديك",
       "existing": {
         "latitude": null,
@@ -625,7 +625,7 @@
     },
     {
       "pcbsCode": "301760",
-      "villageId": 20,
+      "villageId": 19,
       "name_ar": "بلعين",
       "existing": {
         "latitude": null,
@@ -651,7 +651,7 @@
     },
     {
       "pcbsCode": "301755",
-      "villageId": 21,
+      "villageId": 20,
       "name_ar": "كفر نعمة",
       "existing": {
         "latitude": null,
@@ -677,7 +677,7 @@
     },
     {
       "pcbsCode": "301850",
-      "villageId": 22,
+      "villageId": 21,
       "name_ar": "بيت سيرا",
       "existing": {
         "latitude": null,
@@ -703,7 +703,7 @@
     },
     {
       "pcbsCode": "351140",
-      "villageId": 23,
+      "villageId": 22,
       "name_ar": "الجفتلك",
       "existing": {
         "latitude": null,
@@ -729,7 +729,7 @@
     },
     {
       "pcbsCode": "351510",
-      "villageId": 24,
+      "villageId": 23,
       "name_ar": "فصايل",
       "existing": {
         "latitude": null,
@@ -755,7 +755,7 @@
     },
     {
       "pcbsCode": "351110",
-      "villageId": 25,
+      "villageId": 24,
       "name_ar": "الزبيدات",
       "existing": {
         "latitude": null,
@@ -781,7 +781,7 @@
     },
     {
       "pcbsCode": "401930",
-      "villageId": 26,
+      "villageId": 25,
       "name_ar": "بيت دقو",
       "existing": {
         "latitude": null,
@@ -807,7 +807,7 @@
     },
     {
       "pcbsCode": "401980",
-      "villageId": 27,
+      "villageId": 26,
       "name_ar": "القبيبة",
       "existing": {
         "latitude": null,
@@ -833,7 +833,7 @@
     },
     {
       "pcbsCode": "402020",
-      "villageId": 28,
+      "villageId": 27,
       "name_ar": "بيت سوريك",
       "existing": {
         "latitude": null,
@@ -857,7 +857,7 @@
     },
     {
       "pcbsCode": "452175",
-      "villageId": 29,
+      "villageId": 28,
       "name_ar": "بتير",
       "existing": {
         "latitude": null,
@@ -883,7 +883,7 @@
     },
     {
       "pcbsCode": "452300",
-      "villageId": 30,
+      "villageId": 29,
       "name_ar": "إرطاس",
       "existing": {
         "latitude": null,
@@ -909,7 +909,7 @@
     },
     {
       "pcbsCode": "452235",
-      "villageId": 31,
+      "villageId": 30,
       "name_ar": "وادي فوكين",
       "existing": {
         "latitude": null,
@@ -935,7 +935,7 @@
     },
     {
       "pcbsCode": "502680",
-      "villageId": 32,
+      "villageId": 31,
       "name_ar": "بيت عينون",
       "existing": {
         "latitude": null,
@@ -959,7 +959,7 @@
     },
     {
       "pcbsCode": "502765",
-      "villageId": 33,
+      "villageId": 32,
       "name_ar": "بيت مقدوم",
       "existing": {
         "latitude": null,
@@ -983,7 +983,7 @@
     },
     {
       "pcbsCode": "502855",
-      "villageId": 34,
+      "villageId": 33,
       "name_ar": "قلقس",
       "existing": {
         "latitude": null,
@@ -1217,7 +1217,7 @@
   "relationshipPlan": [
     {
       "villageId": 1,
-      "relatedVillageId": 23,
+      "relatedVillageId": 22,
       "distance_km": null,
       "action": "insert"
     },
@@ -1229,7 +1229,13 @@
     },
     {
       "villageId": 2,
-      "relatedVillageId": 18,
+      "relatedVillageId": 17,
+      "distance_km": null,
+      "action": "insert"
+    },
+    {
+      "villageId": 4,
+      "relatedVillageId": 14,
       "distance_km": null,
       "action": "insert"
     },
@@ -1246,38 +1252,32 @@
       "action": "insert"
     },
     {
-      "villageId": 4,
-      "relatedVillageId": 17,
+      "villageId": 14,
+      "relatedVillageId": 15,
       "distance_km": null,
       "action": "insert"
     },
     {
-      "villageId": 15,
-      "relatedVillageId": 16,
+      "villageId": 8,
+      "relatedVillageId": 9,
       "distance_km": null,
       "action": "insert"
     },
     {
-      "villageId": 9,
-      "relatedVillageId": 10,
+      "villageId": 19,
+      "relatedVillageId": 20,
       "distance_km": null,
       "action": "insert"
     },
     {
-      "villageId": 20,
-      "relatedVillageId": 21,
+      "villageId": 22,
+      "relatedVillageId": 23,
       "distance_km": null,
       "action": "insert"
     },
     {
-      "villageId": 23,
-      "relatedVillageId": 24,
-      "distance_km": null,
-      "action": "insert"
-    },
-    {
-      "villageId": 26,
-      "relatedVillageId": 27,
+      "villageId": 25,
+      "relatedVillageId": 26,
       "distance_km": null,
       "action": "insert"
     }
@@ -1291,15 +1291,6 @@
     "No VillageName insertions: transliterations and ambiguous historical candidates are withheld.",
     "Existing non-null values and their timestamps are preserved; no implicit updated_at change."
   ],
-  "inputHashes": {
-    "prisma/data/west-bank-geography-enrichment.json": "499d09d7a7f378b508a102951331f55fb8a3eb43176207b772b3ebfdf4b5db62",
-    "prisma/pilot/geography-enrichment.ts": "e43433a8a3c074f7162bfc5f45fa19b0a6765292e041916998f1d4aee9aaab28",
-    "prisma/seed-geography-enrichment.ts": "da96a4039ea8665b5a49a713880b3ec4c035a427c0efebd97dc459f2e0ee7c16",
-    "docs/data/west-bank-geography-coordinate-evidence.json": "979bf23fc1777b56a3b45afe558644bff3b406f0d0487d984923fd1f29e5d17e",
-    "docs/data/west-bank-geography-elevation-audit.json": "ba3ed3227548cc536df653c4b90be543d053f2e0c5d4eb90d7a89725d1ed4317",
-    "docs/data/west-bank-geography-final-review.json": "4b6455add35828b81b104630a2490357311be84f144f252c21faa2e2f4d501ba",
-    "prisma/schema.prisma": "ef062f52ee04f2086343e8d3eaf735d9b3481feba51648012a01734cd28fb080"
-  },
   "preservationVerification": {
     "allTablesUnchanged": true,
     "sequencesUnchanged": true,
@@ -1381,5 +1372,16 @@
         "sha256": "1407c93780fa3d681bf0bb55890072fa2127d37a1adb9a341217934571e35a4b"
       }
     ]
-  }
+  },
+  "villageIdNamespace": "Current village IDs after 2026-10-26 correction: old 1-4 unchanged, old 6-34 mapped to 5-33. Original event artifacts are retained in ignored backups/village-id-correction-20261026/pre-correction-files/.",
+  "historicalInputHashes": {
+    "prisma/data/west-bank-geography-enrichment.json": "499d09d7a7f378b508a102951331f55fb8a3eb43176207b772b3ebfdf4b5db62",
+    "prisma/pilot/geography-enrichment.ts": "e43433a8a3c074f7162bfc5f45fa19b0a6765292e041916998f1d4aee9aaab28",
+    "prisma/seed-geography-enrichment.ts": "da96a4039ea8665b5a49a713880b3ec4c035a427c0efebd97dc459f2e0ee7c16",
+    "docs/data/west-bank-geography-coordinate-evidence.json": "979bf23fc1777b56a3b45afe558644bff3b406f0d0487d984923fd1f29e5d17e",
+    "docs/data/west-bank-geography-elevation-audit.json": "ba3ed3227548cc536df653c4b90be543d053f2e0c5d4eb90d7a89725d1ed4317",
+    "docs/data/west-bank-geography-final-review.json": "4b6455add35828b81b104630a2490357311be84f144f252c21faa2e2f4d501ba",
+    "prisma/schema.prisma": "ef062f52ee04f2086343e8d3eaf735d9b3481feba51648012a01734cd28fb080"
+  },
+  "historicalEventNote": "Historical pre-enrichment dry-run, not a fresh execution after ID correction. Village references are translated to current IDs; original hashes and artifacts refer to the original run."
 }

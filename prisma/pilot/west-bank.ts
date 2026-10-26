@@ -1,4 +1,6 @@
 import data from '../data/west-bank-pilot.json';
+import descriptions from '../data/west-bank-locality-descriptions.json';
+import villageOrder from '../data/west-bank-village-id-order.json';
 import type { Prisma } from '../../src/generated/prisma/client';
 
 export const dataset = data;
@@ -19,6 +21,7 @@ export function validateDataset(): void {
   if (data.referenceYear !== 2017 || data.governorates.length !== 11 || data.localities.length !== 33) throw new Error('Unexpected pilot scope.');
   const governors = new Set(data.governorates.map(g => g.key));
   if (governors.size !== 11 || new Set(data.localities.map(l => l.pcbsCode)).size !== 33) throw new Error('Duplicate pilot identifiers.');
+  if (villageOrder.localities.length !== 33 || new Set(villageOrder.localities.map(l=>l.pcbsCode)).size !== 33 || villageOrder.localities.some((l,i)=>l.villageId!==i+1 || !data.localities.some(p=>p.pcbsCode===l.pcbsCode&&p.governorate===l.governorateKey&&p.name_ar===l.name_ar))) throw new Error('Invalid pilot creation order.');
   for (const gov of data.governorates) {
     if (!gov.name_ar.trim() || !gov.name_en.trim() || !Number.isInteger(gov.sourcePage) || data.localities.filter(l => l.governorate === gov.key).length !== 3) throw new Error('Invalid governorate evidence/membership.');
   }
@@ -49,7 +52,9 @@ export function planSeed(areas: ExistingArea[], villages: ExistingVillage[]) {
     if (existing && (existing.area_type.toLowerCase() !== 'governorate' || !agrees(existing, item))) conflicts.push(`Governorate ${item.key} has conflicting type or bilingual identity (ID ${existing.id}).`);
     return { item, existing };
   });
-  const localities = data.localities.map(item => {
+  // Only insertion order changes. Never renumber existing records in a seed.
+  // On a fresh empty installation with its initial sequence, these become 1–33.
+  const localities = villageOrder.localities.map(order => data.localities.find(l=>l.pcbsCode===order.pcbsCode)!).map(item => {
     const found = villages.filter(row => matches(row, item));
     if (found.length > 1) conflicts.push(`Ambiguous locality ${item.pcbsCode}: IDs ${found.map(r => r.id).join(',')}.`);
     const existing = found.length === 1 ? found[0] : undefined;
@@ -73,7 +78,7 @@ export function planSeed(areas: ExistingArea[], villages: ExistingVillage[]) {
         villages: localities.filter(l => l.existing).map(l => ({ pcbsCode: l.item.pcbsCode, id: l.existing!.id, name_ar: l.existing!.name_ar, name_en: l.existing!.name_en }))
       },
       conflicts, missingRequiredEvidence: [] as string[],
-      unverifiedOptionalFields: ['latitude', 'longitude', 'elevation', 'land_area', 'name_origin', 'description', 'local_administration', 'historical names', 'neighbors', 'distances'],
+      unverifiedOptionalFields: ['latitude', 'longitude', 'elevation', 'land_area', 'name_origin', 'local_administration', 'historical names', 'neighbors', 'distances'],
       expectedFinalTotals: conflicts.length ? null : { governorates: areas.filter(a => a.area_type.toLowerCase() === 'governorate').length + areaAdditions, villages: villages.length + villageAdditions },
       selectedTargetTotals: { governorates: 11, localities: 33 },
       note: 'Existing rows are never updated or deleted, including null fields. Unrelated records are preserved and may increase global totals beyond the selected target.'
@@ -96,11 +101,18 @@ export async function applySeed(tx: Prisma.TransactionClient) {
   const plan = await inspectSeed(tx);
   if (plan.conflicts.length) throw new Error('Pilot conflicts; transaction aborted. Run dry-run and review.');
   const ids = new Map<string, number>();
-  for (const { item, existing } of plan.governorates) {
+  const governorateOrder=(key:string)=>villageOrder.localities.find(l=>l.governorateKey===key)!.governorateId;
+  // Empty installations reproduce the current governorate IDs as well. On a
+  // populated database, every existing area's identity and ID still wins.
+  for (const { item, existing } of [...plan.governorates].sort((a,b)=>governorateOrder(a.item.key)-governorateOrder(b.item.key))) {
     const area = existing ?? await tx.administrativeArea.create({ data: { name_ar: item.name_ar, name_en: item.name_en, area_type: 'governorate' } });
     ids.set(item.key, area.id);
   }
-  for (const { item, existing } of plan.localities) if (!existing) await tx.village.create({ data: { name_ar: item.name_ar, name_en: item.name_en, administrative_area_id: ids.get(item.governorate)! } });
+  for (const { item, existing } of plan.localities) if (!existing) {
+    const description=descriptions.revisions.find(r=>r.pcbsCode===item.pcbsCode)?.after;
+    if(!description) throw new Error('Pilot description evidence missing; rolling back.');
+    await tx.village.create({ data: { name_ar: item.name_ar, name_en: item.name_en, administrative_area_id: ids.get(item.governorate)!, description } });
+  }
   const after = await inspectSeed(tx);
   if (after.conflicts.length || after.report.proposedAdditions.governorates.length || after.report.proposedAdditions.villages.length) throw new Error('Pilot verification failed; rolling back.');
   return { before: plan.report, after: after.report };

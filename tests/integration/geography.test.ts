@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import type { AddressInfo } from 'node:net';
 import { execFileSync } from 'node:child_process';
 import { applySeed, inspectSeed, dataset } from '../../prisma/pilot/west-bank';
+import descriptions from '../../prisma/data/west-bank-locality-descriptions.json';
 
 test('PostgreSQL geography API and existing village API', async t => {
   const url = process.env.TEST_DATABASE_URL;
@@ -177,7 +178,11 @@ test('PostgreSQL geography API and existing village API', async t => {
       assert.deepEqual(after.conflicts, []);
       for (const g of after.governorates) assert.equal(after.localities.filter(l => l.item.governorate === g.item.key && l.existing?.administrative_area_id === g.existing?.id).length, 3);
       const created = once.filter(v => !prior.some(p => p.id === v.id));
-      for (const row of created) for (const field of ['name_origin', 'description', 'local_administration', 'latitude', 'longitude', 'elevation', 'land_area'] as const) assert.equal(row[field], null);
+      for (const row of created) {
+        for (const field of ['name_origin', 'local_administration', 'latitude', 'longitude', 'elevation', 'land_area'] as const) assert.equal(row[field], null);
+        const locality=dataset.localities.find(l=>l.name_ar===row.name_ar)!;
+        assert.equal(row.description,descriptions.revisions.find(r=>r.pcbsCode===locality.pcbsCode)!.after);
+      }
       assert.deepEqual(await prisma.villageName.findMany({ orderBy: { id: 'asc' } }), priorNames);
       assert.deepEqual(await prisma.villageRelation.findMany({ orderBy: { id: 'asc' } }), priorRelations);
       assert.equal(dataset.localities.length - 4, created.length);

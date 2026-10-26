@@ -1,4 +1,10 @@
+> Current locality ID mapping: governorate groups after the separately backed-up [grouping operation](../village-governorate-id-order.md). This living evidence index uses the new IDs; earlier dated event reports retain their historical IDs. PCBS, governorate and external feature IDs are unchanged.
+
 # West Bank pilot: final geography evidence review and applied enrichment
+
+Current descriptions were rewritten in the separately backed-up [Arabic description revision](../locality-descriptions.md). The 33 record tables show the current wording. Earlier enrichment-event dates and counts remain historical; all original source records and references are retained.
+
+Current ID namespace: 1–33 grouped by governorate; see [current mapping](../village-governorate-id-order.md). Earlier [gap correction](../villages-id-correction.md) and enrichment-event timestamps remain historical. Locality sections and neighbor references below use current IDs.
 **Applied successfully on 2026-10-26T16:12:17.564Z to local 127.0.0.1:5433/qaryati_db.** This is the selected PCBS 2017 pilot: 11 West Bank governorates, 33 localities, three per governorate, 25 rural and eight urban. No locality or governorate was created, replaced or deleted.
 The final review **excluded all 23 proposed name-origin accounts**. A published local narrative or a possible linguistic derivation is not a verified etymology. Their exact proposed text, source and individual rejection reason remain research-only; none was written to `name_origin`. This final decision supersedes the earlier preparation-stage proposal to insert 23 attributed accounts.
 Records: [approved manifest](../../prisma/data/west-bank-geography-enrichment.json), [final field-by-field review](west-bank-geography-final-review.json), [coordinate evidence](west-bank-geography-coordinate-evidence.json), [visual altitude audit](west-bank-geography-elevation-audit.json), [actual reviewed pre-apply dry-run](west-bank-geography-enrichment-dry-run.json), [actual apply and verification](west-bank-geography-enrichment-apply.json).
@@ -17,7 +23,7 @@ Records: [approved manifest](../../prisma/data/west-bank-geography-enrichment.js
 | Alternative-name records | 0 | 0 |
 | Land-area / local-administration values | 0 / 0 | 0 / 0 |
 All 33 coordinates are **approximate locality reference locations**, not official locality centers, administrative area boundaries, cadastral extents or surveyed points. Storage to six decimal places does not establish positional accuracy.
-The existing description of village 1 remains «قرية فلسطينية تقع شرق مدينة نابلس». ARIJ describes a southeast position; its different proposed text was reported and not written. Existing names (including Huwara and Qalqilya), governorate relationships, IDs and all existing non-null values, including timestamps, were preserved. The actual IDs are 1–4 and 6–34; ID 5 was already absent.
+The enrichment event originally preserved village 1’s old description. A later explicitly authorized description revision now uses the verified southeast position and rewrites all 33 descriptions; see [the full comparison](../locality-descriptions.md). Existing names (including Huwara and Qalqilya), governorate relationships, all geographic/non-key values, including timestamps, were preserved; the subsequent authorized ID correction remapped primary and foreign keys. The earlier gap correction moved former 6–34 to 5–33. A later separately backed-up grouping operation moved 11 keys to make each governorate consecutive; see [current mapping](../village-governorate-id-order.md). IDs 1–4 remain unchanged.
 
 ## Backup and controlled application
 A **new** full PostgreSQL custom-format database backup was created at 2026-10-26T16:09:47.646Z, before any data write:
@@ -34,7 +40,7 @@ npm.cmd run seed:geography -- --apply
 The seed used its existing transaction, locks, identity checks, conflict checks and null-only updates. No safety check was bypassed. The post-apply verification matched every Village field to the exact planned changes and compared every pre-existing non-null value individually. No existing timestamp was rewritten. No schema or migration changed.
 
 ## Preservation, integrity and idempotency
-- 11 governorates and 33 localities remain; exactly three per governorate. All original 33 IDs, including 1–4, are preserved.
+- 11 governorates and 33 localities remain; exactly three per governorate. All 33 locality records are preserved. IDs 1–4 remain unchanged; subsequent ID references use the corrected 1–33 namespace.
 - All 12 tables outside Villages/Sources/Village_Relations were byte-for-byte equal as sorted JSON rows before/after. This includes Administrative_Areas, Village_Names, teammates’ content tables, Users/Roles/Audit_Logs and _prisma_migrations.
 - Only Sources_id_seq and Village_Relations_id_seq advanced for the new rows. Village/area and unrelated sequences did not change.
 - All 33 coordinates equal their approved six-decimal source values. All 32 missing descriptions and 23 accepted elevations equal the manifest; the original description is unchanged. All 33 name_origin values remain NULL.
@@ -114,13 +120,13 @@ The seed reuses unambiguous canonical document URLs or unique title/publisher ma
 ## All 33 reviewed and applied locality records
 The field tables describe the **actual applied/current values**. Excluded name-origin accounts remain explicitly research-only below each relevant locality. No transliteration is promoted to a historical name. No optional fact was inferred to fill a NULL.
 
-### 6. رمانة — Rummana
-Existing ID 6; PCBS 010010; جنين / Jenin; governorate ID 3; PCBS 2017 Rural. Stored English name **Rummana** is preserved.
+### 7. رمانة — Rummana
+Existing ID 7; PCBS 010010; جنين / Jenin; governorate ID 3; PCBS 2017 Rural. Stored English name **Rummana** is preserved.
 | Field | Actual value | Source / locator | Reliability or exclusion |
 |---|---|---|---|
 
 | latitude, longitude | 32.523948, 35.205900 | [OpenStreetMap contributors / Geofabrik; 2026](http://download.geofabrik.de/asia/israel-and-palestine-261024.osm.pbf); [node 332787202](https://www.openstreetmap.org/node/332787202); modified 2026-09-30 12:58:47+00:00; version 8 | approximate OSM locality label node; not surveyed center; place/village; WGS84, no official-center/boundary claim |
-| description | تقع رمانة شمال غرب مدينة جنين على منحدر تل وفق مسار التراث الفلسطيني. | [Palestinian Heritage Trail; date unknown](https://www.paltrails.ps/content/hike-trail/rummana-to-burqin.html); locality/location paragraph or eastern-entry table | institutional location statement; no undocumented distances |
+| description | تقع رمانة شمال غرب مدينة جنين، وتتبع محافظة جنين في الضفة الغربية. | [Palestinian Heritage Trail](https://www.paltrails.ps/content/hike-trail/rummana-to-burqin.html); locality/location paragraph or eastern-entry table; [PCBS](https://www.pcbs.gov.ps/Downloads/book2498.pdf); Physical PDF page 34, PCBS 2017 locality table | Current concise Arabic wording; source attribution retained here |
 | name_origin | NULL | No origin value approved | All 23 proposed narratives were excluded; no verified etymology asserted |
 | elevation | NULL | No accepted unambiguous locality-specific evidence | Withheld rather than inferred |
 | historical / alternative names | No rows | No sufficiently corroborated locality-scoped name approved | Transliterations and garden/region candidates withheld |
@@ -132,13 +138,13 @@ Existing ID 6; PCBS 010010; جنين / Jenin; governorate ID 3; PCBS 2017 Rural.
 **Other profile neighbors, research only:** none selected. No additional villages or targets created.
 **Limitations:** Institutional narratives differ on the name: pomegranate lexical gloss versus Roman-olive association. Etymology remains NULL; no land total chosen across different historical boundaries. No independently verified name origin, historical name or locality elevation selected from the inspected institutional material.
 
-### 7. زبوبا — Zububa
-Existing ID 7; PCBS 010005; جنين / Jenin; governorate ID 3; PCBS 2017 Rural. Stored English name **Zububa** is preserved.
+### 8. زبوبا — Zububa
+Existing ID 8; PCBS 010005; جنين / Jenin; governorate ID 3; PCBS 2017 Rural. Stored English name **Zububa** is preserved.
 | Field | Actual value | Source / locator | Reliability or exclusion |
 |---|---|---|---|
 
 | latitude, longitude | 32.544129, 35.223358 | [OpenStreetMap contributors / Geofabrik; 2026](http://download.geofabrik.de/asia/israel-and-palestine-261024.osm.pbf); [node 332787149](https://www.openstreetmap.org/node/332787149); modified 2026-10-02 22:15:22+00:00; version 8 | approximate OSM locality label node; not surveyed center; place/village; WGS84, no official-center/boundary claim |
-| description | تقع زبوبا شمال غرب جنين بمحاذاة الخط الأخضر وفق دراسة معهد ماس. | [Palestine Economic Policy Research Institute (MAS); date unknown](https://mas.ps/cached_uploads/download/migrated_files/20142210142134-1640016321.pdf); printed page 16, Zububa locality paragraph | institutional location statement; no undocumented distances |
+| description | تقع زبوبا شمال غرب مدينة جنين، وتتبع محافظة جنين في الضفة الغربية. | [Palestine Economic Policy Research Institute (MAS)](https://mas.ps/cached_uploads/download/migrated_files/20142210142134-1640016321.pdf); printed page 16, Zububa locality paragraph; [PCBS](https://www.pcbs.gov.ps/Downloads/book2498.pdf); Physical PDF page 34, PCBS 2017 locality table | Current concise Arabic wording; source attribution retained here |
 | name_origin | NULL | No origin value approved | All 23 proposed narratives were excluded; no verified etymology asserted |
 | elevation | NULL | No accepted unambiguous locality-specific evidence | Withheld rather than inferred |
 | historical / alternative names | No rows | No sufficiently corroborated locality-scoped name approved | Transliterations and garden/region candidates withheld |
@@ -150,13 +156,13 @@ Existing ID 7; PCBS 010005; جنين / Jenin; governorate ID 3; PCBS 2017 Rural.
 **Other profile neighbors, research only:** none selected. No additional villages or targets created.
 **Limitations:** No independently verified name origin, historical name or locality elevation selected from the inspected institutional material.
 
-### 8. الجلمة — Al Jalama
-Existing ID 8; PCBS 010030; جنين / Jenin; governorate ID 3; PCBS 2017 Rural. Stored English name **Al Jalama** is preserved.
+### 9. الجلمة — Al Jalama
+Existing ID 9; PCBS 010030; جنين / Jenin; governorate ID 3; PCBS 2017 Rural. Stored English name **Al Jalama** is preserved.
 | Field | Actual value | Source / locator | Reliability or exclusion |
 |---|---|---|---|
 
 | latitude, longitude | 32.508513, 35.313256 | [OpenStreetMap contributors / Geofabrik; 2026](http://download.geofabrik.de/asia/israel-and-palestine-261024.osm.pbf); [node 332785255](https://www.openstreetmap.org/node/332785255); modified 2026-09-30 12:58:47+00:00; version 8 | approximate OSM locality label node; not surveyed center; place/village; WGS84, no official-center/boundary claim |
-| description | تقع قرية الجلمة شمال مدينة جنين بحسب وصف منشور في مركز معلومات وفا. | [WAFA information center / Palestinian Electricity Transmission Company; date unknown](https://info.wafa.ps/pages/details/30667); locality/location paragraph or eastern-entry table | institutional location statement; no undocumented distances |
+| description | تقع الجلمة شمال مدينة جنين، وتتبع محافظة جنين في الضفة الغربية. | [WAFA information center / Palestinian Electricity Transmission Company](https://info.wafa.ps/pages/details/30667); locality/location paragraph or eastern-entry table; [PCBS](https://www.pcbs.gov.ps/Downloads/book2498.pdf); Physical PDF page 34, PCBS 2017 locality table | Current concise Arabic wording; source attribution retained here |
 | name_origin | NULL | No origin value approved | All 23 proposed narratives were excluded; no verified etymology asserted |
 | elevation | NULL | No accepted unambiguous locality-specific evidence | Withheld rather than inferred |
 | historical / alternative names | No rows | No sufficiently corroborated locality-scoped name approved | Transliterations and garden/region candidates withheld |
@@ -168,13 +174,13 @@ Existing ID 8; PCBS 010030; جنين / Jenin; governorate ID 3; PCBS 2017 Rural.
 **Other profile neighbors, research only:** none selected. No additional villages or targets created.
 **Limitations:** No independently verified name origin, historical name or locality elevation selected from the inspected institutional material.
 
-### 9. بردلة — Bardala
-Existing ID 9; PCBS 050420; طوباس والأغوار الشمالية / Tubas & Northern Valleys; governorate ID 4; PCBS 2017 Rural. Stored English name **Bardala** is preserved.
+### 10. بردلة — Bardala
+Existing ID 10; PCBS 050420; طوباس والأغوار الشمالية / Tubas & Northern Valleys; governorate ID 4; PCBS 2017 Rural. Stored English name **Bardala** is preserved.
 | Field | Actual value | Source / locator | Reliability or exclusion |
 |---|---|---|---|
 
 | latitude, longitude | 32.386215, 35.480699 | [OpenStreetMap contributors / Geofabrik; 2026](http://download.geofabrik.de/asia/israel-and-palestine-261024.osm.pbf); [node 333786211](https://www.openstreetmap.org/node/333786211); modified 2026-10-05 11:54:58+00:00; version 9 | approximate OSM locality label node; not surveyed center; place/village; WGS84, no official-center/boundary claim |
-| description | تقع بردلة شمال شرق مدينة طوباس في شمال الأغوار؛ يذكر أريج عين البيضا وكردلة شرقها وجنوب شرقها. | [Applied Research Institute – Jerusalem (ARIJ); 2006](http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=97); PDF page 3, location paragraph | institutional profile; Arabic paraphrase; historical boundaries |
+| description | تقع بردلة شمال شرق مدينة طوباس، وتتبع محافظة طوباس والأغوار الشمالية في الضفة الغربية. | [Applied Research Institute – Jerusalem (ARIJ)](http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=97); PDF page 3, location paragraph; [PCBS](https://www.pcbs.gov.ps/Downloads/book2498.pdf); Physical PDF page 38, PCBS 2017 locality table | Current concise Arabic wording; source attribution retained here |
 | name_origin | NULL | No origin value approved | All 23 proposed narratives were excluded; no verified etymology asserted |
 | elevation | -71 m | [Applied Research Institute – Jerusalem (ARIJ); 2006](http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=97); PDF page 3, altitude paragraph | reported locality altitude in meters relative to sea level; not elevation of the chosen point; physical PDF altitude paragraph visually checked on 2026-10-26 |
 | historical / alternative names | No rows | No sufficiently corroborated locality-scoped name approved | Transliterations and garden/region candidates withheld |
@@ -184,17 +190,17 @@ Existing ID 9; PCBS 050420; طوباس والأغوار الشمالية / Tubas
 
 **Excluded research account — not applied:** «ينقل أريج رواية اشتقاق الاسم من بردويل، وهو اسم أمير ارتبط بالمنطقة قديمًا.» Source: [Applied Research Institute – Jerusalem (ARIJ); 2006](http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=97); PDF page 4, History. **Reason:** Ancient-prince/Bardaweel narrative lacks an independently identified naming record.
 
-**Applied relationships:** عين البيضا (ID 10). All distances NULL.
+**Applied relationships:** عين البيضا (ID 11). All distances NULL.
 **Other profile neighbors, research only:** عين البيضا؛ كردلة. No additional villages or targets created.
 **Limitations:** Historical observations and approximate point accuracy; no verified alternative names or unit-approved area.
 
-### 10. عين البيضا — 'Ein el Beida
-Existing ID 10; PCBS 050450; طوباس والأغوار الشمالية / Tubas & Northern Valleys; governorate ID 4; PCBS 2017 Rural. Stored English name **'Ein el Beida** is preserved.
+### 11. عين البيضا — 'Ein el Beida
+Existing ID 11; PCBS 050450; طوباس والأغوار الشمالية / Tubas & Northern Valleys; governorate ID 4; PCBS 2017 Rural. Stored English name **'Ein el Beida** is preserved.
 | Field | Actual value | Source / locator | Reliability or exclusion |
 |---|---|---|---|
 
 | latitude, longitude | 32.380681, 35.510344 | [OpenStreetMap contributors / Geofabrik; 2026](http://download.geofabrik.de/asia/israel-and-palestine-261024.osm.pbf); [node 333786286](https://www.openstreetmap.org/node/333786286); modified 2026-10-05 11:54:58+00:00; version 7 | approximate OSM locality label node; not surveyed center; place/village; WGS84, no official-center/boundary claim |
-| description | تقع عين البيضا شمال مدينة طوباس في الأغوار الشمالية؛ يذكر أريج نهر الأردن شرقها وبردلة وكردلة غربها. | [Applied Research Institute – Jerusalem (ARIJ); 2006](http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=98); PDF page 3, location paragraph | institutional profile; Arabic paraphrase; historical boundaries |
+| description | تقع عين البيضا شمال مدينة طوباس، وتتبع محافظة طوباس والأغوار الشمالية في الضفة الغربية. | [Applied Research Institute – Jerusalem (ARIJ)](http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=98); PDF page 3, location paragraph; [PCBS](https://www.pcbs.gov.ps/Downloads/book2498.pdf); Physical PDF page 38, PCBS 2017 locality table | Current concise Arabic wording; source attribution retained here |
 | name_origin | NULL | No origin value approved | All 23 proposed narratives were excluded; no verified etymology asserted |
 | elevation | -166 m | [Applied Research Institute – Jerusalem (ARIJ); 2006](http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=98); PDF page 3, altitude paragraph | reported locality altitude in meters relative to sea level; not elevation of the chosen point; physical PDF altitude paragraph visually checked on 2026-10-26 |
 | historical / alternative names | No rows | No sufficiently corroborated locality-scoped name approved | Transliterations and garden/region candidates withheld |
@@ -204,17 +210,17 @@ Existing ID 10; PCBS 050450; طوباس والأغوار الشمالية / Tuba
 
 **Excluded research account — not applied:** «يربط أريج اسم التجمع بعين ماء كانت تجري في القرية؛ لا تُستنتج حالة العين الحالية من ملف 2006.» Source: [Applied Research Institute – Jerusalem (ARIJ); 2006](http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=98); PDF page 4, History. **Reason:** A spring association is plausible but the profile alone does not independently establish the naming event.
 
-**Applied relationships:** بردلة (ID 9). All distances NULL.
+**Applied relationships:** بردلة (ID 10). All distances NULL.
 **Other profile neighbors, research only:** بردلة؛ كردلة. No additional villages or targets created.
 **Limitations:** Historical observations and approximate point accuracy; no verified alternative names or unit-approved area.
 
-### 11. تياسير — Tayasir
-Existing ID 11; PCBS 050550; طوباس والأغوار الشمالية / Tubas & Northern Valleys; governorate ID 4; PCBS 2017 Rural. Stored English name **Tayasir** is preserved.
+### 12. تياسير — Tayasir
+Existing ID 12; PCBS 050550; طوباس والأغوار الشمالية / Tubas & Northern Valleys; governorate ID 4; PCBS 2017 Rural. Stored English name **Tayasir** is preserved.
 | Field | Actual value | Source / locator | Reliability or exclusion |
 |---|---|---|---|
 
 | latitude, longitude | 32.339211, 35.396533 | [OpenStreetMap contributors / Geofabrik; 2026](http://download.geofabrik.de/asia/israel-and-palestine-261024.osm.pbf); [node 333786588](https://www.openstreetmap.org/node/333786588); modified 2021-04-14 00:37:05+00:00; version 5 | approximate OSM locality label node; not surveyed center; place/village; WGS84, no official-center/boundary claim |
-| description | تقع تياسير شمال مدينة طوباس، ويذكر أريج العقبة شرقها وعقابا غربها وطوباس والثغرة جنوبها. | [Applied Research Institute – Jerusalem (ARIJ); 2006](http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=104); PDF page 3, location paragraph | institutional profile; Arabic paraphrase; historical boundaries |
+| description | تقع تياسير شمال مدينة طوباس، وتتبع محافظة طوباس والأغوار الشمالية في الضفة الغربية. | [Applied Research Institute – Jerusalem (ARIJ)](http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=104); PDF page 3, location paragraph; [PCBS](https://www.pcbs.gov.ps/Downloads/book2498.pdf); Physical PDF page 38, PCBS 2017 locality table | Current concise Arabic wording; source attribution retained here |
 | name_origin | NULL | No origin value approved | All 23 proposed narratives were excluded; no verified etymology asserted |
 | elevation | 300 m | [Applied Research Institute – Jerusalem (ARIJ); 2006](http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=104); PDF page 3, altitude paragraph | reported locality altitude in meters relative to sea level; not elevation of the chosen point; physical PDF altitude paragraph visually checked on 2026-10-26 |
 | historical / alternative names | No rows | No sufficiently corroborated locality-scoped name approved | Transliterations and garden/region candidates withheld |
@@ -228,13 +234,13 @@ Existing ID 11; PCBS 050550; طوباس والأغوار الشمالية / Tuba
 **Other profile neighbors, research only:** العقبة؛ عقابا؛ إبزيق؛ سلحب؛ طوباس؛ الثغرة. No additional villages or targets created.
 **Limitations:** Historical observations and approximate point accuracy; no verified alternative names or unit-approved area.
 
-### 12. كفر اللبد — Kafr al Labad
-Existing ID 12; PCBS 100690; طولكرم / Tulkarm; governorate ID 5; PCBS 2017 Urban. Stored English name **Kafr al Labad** is preserved.
+### 13. كفر اللبد — Kafr al Labad
+Existing ID 13; PCBS 100690; طولكرم / Tulkarm; governorate ID 5; PCBS 2017 Urban. Stored English name **Kafr al Labad** is preserved.
 | Field | Actual value | Source / locator | Reliability or exclusion |
 |---|---|---|---|
 
 | latitude, longitude | 32.296101, 35.107543 | [OpenStreetMap contributors / Geofabrik; 2026](http://download.geofabrik.de/asia/israel-and-palestine-261024.osm.pbf); [node 332962623](https://www.openstreetmap.org/node/332962623); modified 2026-09-30 12:58:47+00:00; version 6 | approximate OSM locality label node; not surveyed center; place/village; WGS84, no official-center/boundary claim |
-| description | تقع كفر اللبد شرق مدينة طولكرم وإلى الجنوب من عنبتا وفق مركز أبحاث الأراضي. | [Land Research Center (LRC), published by POICA; 2009-08-04](https://poica.org/2009/08/%D8%A3%D8%B9%D9%85%D8%A7%D9%84-%D8%AA%D9%88%D8%B3%D9%8A%D8%B9-%D9%81%D9%8A-%D9%85%D8%B3%D8%AA%D8%B9%D9%85%D8%B1%D8%A9-%D8%A3%D9%81%D9%86%D9%8A-%D8%AD%D9%8A%D9%81%D8%AA%D8%B3-%D8%B9%D9%84%D9%89/); locality/location paragraph or eastern-entry table | institutional location statement; no undocumented distances |
+| description | تقع كفر اللبد شرق مدينة طولكرم، وتتبع محافظة طولكرم في الضفة الغربية. | [Land Research Center (LRC), published by POICA](https://poica.org/2009/08/%D8%A3%D8%B9%D9%85%D8%A7%D9%84-%D8%AA%D9%88%D8%B3%D9%8A%D8%B9-%D9%81%D9%8A-%D9%85%D8%B3%D8%AA%D8%B9%D9%85%D8%B1%D8%A9-%D8%A3%D9%81%D9%86%D9%8A-%D8%AD%D9%8A%D9%81%D8%AA%D8%B3-%D8%B9%D9%84%D9%89/); locality/location paragraph or eastern-entry table; [PCBS](https://www.pcbs.gov.ps/Downloads/book2498.pdf); Physical PDF page 39, PCBS 2017 locality table | Current concise Arabic wording; source attribution retained here |
 | name_origin | NULL | No origin value approved | All 23 proposed narratives were excluded; no verified etymology asserted |
 | elevation | NULL | No accepted unambiguous locality-specific evidence | Withheld rather than inferred |
 | historical / alternative names | No rows | No sufficiently corroborated locality-scoped name approved | Transliterations and garden/region candidates withheld |
@@ -246,13 +252,13 @@ Existing ID 12; PCBS 100690; طولكرم / Tulkarm; governorate ID 5; PCBS 2017
 **Other profile neighbors, research only:** none selected. No additional villages or targets created.
 **Limitations:** No independently verified name origin, historical name or locality elevation selected from the inspected institutional material.
 
-### 13. كفا — Kafa
-Existing ID 13; PCBS 100710; طولكرم / Tulkarm; governorate ID 5; PCBS 2017 Rural. Stored English name **Kafa** is preserved.
+### 14. كفا — Kafa
+Existing ID 14; PCBS 100710; طولكرم / Tulkarm; governorate ID 5; PCBS 2017 Rural. Stored English name **Kafa** is preserved.
 | Field | Actual value | Source / locator | Reliability or exclusion |
 |---|---|---|---|
 
 | latitude, longitude | 32.293080, 35.050448 | [OpenStreetMap contributors / Geofabrik; 2026](http://download.geofabrik.de/asia/israel-and-palestine-261024.osm.pbf); [node 432413354](https://www.openstreetmap.org/node/432413354); modified 2021-04-15 00:44:23+00:00; version 3 | approximate OSM locality label node; not surveyed center; place/village; WGS84, no official-center/boundary claim |
-| description | كفا تجمع فلسطيني ضمن محافظة طولكرم بحسب جداول PCBS لعام 2017. | [Palestinian Central Bureau of Statistics; 2019](https://www.pcbs.gov.ps/Downloads/book2498.pdf); PDF page 39, Table 4 | institutional location statement; no undocumented distances |
+| description | تقع كفا في الضفة الغربية من فلسطين، وتتبع محافظة طولكرم. | [Palestinian Central Bureau of Statistics](https://www.pcbs.gov.ps/Downloads/book2498.pdf); PDF page 39, Table 4; [PCBS](https://www.pcbs.gov.ps/Downloads/book2498.pdf); Physical PDF page 39, PCBS 2017 locality table | Current concise Arabic wording; source attribution retained here |
 | name_origin | NULL | No origin value approved | All 23 proposed narratives were excluded; no verified etymology asserted |
 | elevation | NULL | No accepted unambiguous locality-specific evidence | Withheld rather than inferred |
 | historical / alternative names | No rows | No sufficiently corroborated locality-scoped name approved | Transliterations and garden/region candidates withheld |
@@ -264,13 +270,13 @@ Existing ID 13; PCBS 100710; طولكرم / Tulkarm; governorate ID 5; PCBS 2017
 **Other profile neighbors, research only:** none selected. No additional villages or targets created.
 **Limitations:** No independently verified name origin, historical name or locality elevation selected from the inspected institutional material.
 
-### 14. إكتابا — Iktaba
-Existing ID 14; PCBS 100595; طولكرم / Tulkarm; governorate ID 5; PCBS 2017 Rural. Stored English name **Iktaba** is preserved.
+### 15. إكتابا — Iktaba
+Existing ID 15; PCBS 100595; طولكرم / Tulkarm; governorate ID 5; PCBS 2017 Rural. Stored English name **Iktaba** is preserved.
 | Field | Actual value | Source / locator | Reliability or exclusion |
 |---|---|---|---|
 
 | latitude, longitude | 32.323715, 35.047320 | [OpenStreetMap contributors / Geofabrik; 2026](http://download.geofabrik.de/asia/israel-and-palestine-261024.osm.pbf); [node 333129376](https://www.openstreetmap.org/node/333129376); modified 2024-04-14 13:58:53+00:00; version 5 | approximate OSM locality label node; not surveyed center; place/village; WGS84, no official-center/boundary claim |
-| description | إكتابا تجمع فلسطيني ضمن محافظة طولكرم بحسب جداول PCBS لعام 2017. | [Palestinian Central Bureau of Statistics; 2019](https://www.pcbs.gov.ps/Downloads/book2498.pdf); PDF page 39, Table 4 | institutional location statement; no undocumented distances |
+| description | تقع إكتابا في الضفة الغربية من فلسطين، وتتبع محافظة طولكرم. | [Palestinian Central Bureau of Statistics](https://www.pcbs.gov.ps/Downloads/book2498.pdf); PDF page 39, Table 4; [PCBS](https://www.pcbs.gov.ps/Downloads/book2498.pdf); Physical PDF page 39, PCBS 2017 locality table | Current concise Arabic wording; source attribution retained here |
 | name_origin | NULL | No origin value approved | All 23 proposed narratives were excluded; no verified etymology asserted |
 | elevation | NULL | No accepted unambiguous locality-specific evidence | Withheld rather than inferred |
 | historical / alternative names | No rows | No sufficiently corroborated locality-scoped name approved | Transliterations and garden/region candidates withheld |
@@ -288,7 +294,7 @@ Existing ID 1; PCBS 151090; نابلس / Nablus; governorate ID 1; PCBS 2017 Urb
 |---|---|---|---|
 
 | latitude, longitude | 32.179144, 35.334947 | [OpenStreetMap contributors / Geofabrik; 2026](http://download.geofabrik.de/asia/israel-and-palestine-261024.osm.pbf); [node 332778921](https://www.openstreetmap.org/node/332778921); modified 2026-10-05 11:54:58+00:00; version 12 | approximate OSM locality label node; not surveyed center; place/town; WGS84, no official-center/boundary claim |
-| description | قرية فلسطينية تقع شرق مدينة نابلس | Preserved existing value; differing ARIJ proposal not applied | Existing non-null text wins; difference remains in dry-run |
+| description | تقع بيت فوريك جنوب شرق مدينة نابلس، وتتبع محافظة نابلس في الضفة الغربية. | [Applied Research Institute – Jerusalem (ARIJ)](http://vprofile.arij.org/nablus/pdfs/vprofile/Beit%20Furik_vp_en.pdf); PDF page 5, location paragraph; [PCBS](https://www.pcbs.gov.ps/Downloads/book2498.pdf); Physical PDF page 42, PCBS 2017 locality table | Current concise Arabic wording; source attribution retained here |
 | name_origin | NULL | No origin value approved | All 23 proposed narratives were excluded; no verified etymology asserted |
 | elevation | 520 m | [Applied Research Institute – Jerusalem (ARIJ); 2014](http://vprofile.arij.org/nablus/pdfs/vprofile/Beit%20Furik_vp_en.pdf); PDF page 5, altitude paragraph | reported locality altitude in meters relative to sea level; not elevation of the chosen point; physical PDF altitude paragraph visually checked on 2026-10-26 |
 | historical / alternative names | No rows | No sufficiently corroborated locality-scoped name approved | Transliterations and garden/region candidates withheld |
@@ -298,7 +304,7 @@ Existing ID 1; PCBS 151090; نابلس / Nablus; governorate ID 1; PCBS 2017 Urb
 
 **Excluded research account — not applied:** «ينقل ملف أريج روايتين للتسمية: ارتباطها بجماعة فينيقية، أو اشتقاق كنعاني بمعنى بيت العبادة؛ ولا يحسم أصلًا لغويًا واحدًا.» Source: [Applied Research Institute – Jerusalem (ARIJ); 2014](http://vprofile.arij.org/nablus/pdfs/vprofile/Beit%20Furik_vp_en.pdf); PDF page 6, History. **Reason:** Competing Phoenician and Canaanite accounts; neither is established by the cited council narrative.
 
-**Applied relationships:** الجفتلك (ID 23). All distances NULL.
+**Applied relationships:** الجفتلك (ID 22). All distances NULL.
 **Other profile neighbors, research only:** الجفتلك؛ عورتا؛ يانون؛ روجيب؛ بيت دجن؛ سالم؛ دير الحطب. No additional villages or targets created.
 **Limitations:** Historical observations and approximate point accuracy; no verified alternative names or unit-approved area.
 
@@ -308,7 +314,7 @@ Existing ID 2; PCBS 151245; نابلس / Nablus; governorate ID 1; PCBS 2017 Urb
 |---|---|---|---|
 
 | latitude, longitude | 32.131742, 35.202159 | [OpenStreetMap contributors / Geofabrik; 2026](http://download.geofabrik.de/asia/israel-and-palestine-261024.osm.pbf); [node 332780429](https://www.openstreetmap.org/node/332780429); modified 2026-09-30 12:58:47+00:00; version 14 | approximate OSM locality label node; not surveyed center; place/town; WGS84, no official-center/boundary claim |
-| description | تقع جماعين جنوب مدينة نابلس، ويذكر ملف أريج حوارة وعينابوس شرقها ومردا ضمن حدودها الجنوبية. | [Applied Research Institute – Jerusalem (ARIJ); 2014](http://vprofile.arij.org/nablus/pdfs/vprofile/Jamma%27in_vp_en.pdf); PDF page 5, location paragraph | institutional profile; Arabic paraphrase; historical boundaries |
+| description | تقع جماعين جنوب مدينة نابلس، وتتبع محافظة نابلس في الضفة الغربية. | [Applied Research Institute – Jerusalem (ARIJ)](http://vprofile.arij.org/nablus/pdfs/vprofile/Jamma%27in_vp_en.pdf); PDF page 5, location paragraph; [PCBS](https://www.pcbs.gov.ps/Downloads/book2498.pdf); Physical PDF page 42, PCBS 2017 locality table | Current concise Arabic wording; source attribution retained here |
 | name_origin | NULL | No origin value approved | All 23 proposed narratives were excluded; no verified etymology asserted |
 | elevation | 542 m | [Applied Research Institute – Jerusalem (ARIJ); 2014](http://vprofile.arij.org/nablus/pdfs/vprofile/Jamma%27in_vp_en.pdf); PDF page 5, altitude paragraph | reported locality altitude in meters relative to sea level; not elevation of the chosen point; physical PDF altitude paragraph visually checked on 2026-10-26 |
 | historical / alternative names | No rows | No sufficiently corroborated locality-scoped name approved | Transliterations and garden/region candidates withheld |
@@ -318,7 +324,7 @@ Existing ID 2; PCBS 151245; نابلس / Nablus; governorate ID 1; PCBS 2017 Urb
 
 **Excluded research account — not applied:** «ينقل أريج روايتين محليتين تربطان الاسم باجتماع العلماء أو تجمع الجيوش؛ وهما روايتان منقولتان لا إثبات لغوي قاطع.» Source: [Applied Research Institute – Jerusalem (ARIJ); 2014](http://vprofile.arij.org/nablus/pdfs/vprofile/Jamma%27in_vp_en.pdf); PDF page 6, History. **Reason:** Two gathering-place stories; no evidence resolves the alternatives.
 
-**Applied relationships:** حوارة (ID 3)؛ مردا (ID 18). All distances NULL.
+**Applied relationships:** حوارة (ID 3)؛ مردا (ID 17). All distances NULL.
 **Other profile neighbors, research only:** عينابوس؛ حوارة؛ ياسوف؛ إسكاكا؛ مردا؛ زيتا جماعين؛ عوريف. No additional villages or targets created.
 **Limitations:** Historical observations and approximate point accuracy; no verified alternative names or unit-approved area.
 
@@ -328,7 +334,7 @@ Existing ID 3; PCBS 151185; نابلس / Nablus; governorate ID 1; PCBS 2017 Urb
 |---|---|---|---|
 
 | latitude, longitude | 32.152136, 35.257133 | [OpenStreetMap contributors / Geofabrik; 2026](http://download.geofabrik.de/asia/israel-and-palestine-261024.osm.pbf); [node 332780054](https://www.openstreetmap.org/node/332780054); modified 2026-08-25 18:17:25+00:00; version 11 | approximate OSM locality label node; not surveyed center; place/village; WGS84, no official-center/boundary claim |
-| description | تقع حوارة جنوب مدينة نابلس، ويذكر أريج جماعين وعينابوس غربها. | [Applied Research Institute – Jerusalem (ARIJ); 2014](http://vprofile.arij.org/nablus/pdfs/vprofile/Huwwara_tp_en.pdf); PDF page 5, location paragraph | institutional profile; Arabic paraphrase; historical boundaries |
+| description | تقع حوارة جنوب مدينة نابلس، وتتبع محافظة نابلس في الضفة الغربية. | [Applied Research Institute – Jerusalem (ARIJ)](http://vprofile.arij.org/nablus/pdfs/vprofile/Huwwara_tp_en.pdf); PDF page 5, location paragraph; [PCBS](https://www.pcbs.gov.ps/Downloads/book2498.pdf); Physical PDF page 42, PCBS 2017 locality table | Current concise Arabic wording; source attribution retained here |
 | name_origin | NULL | No origin value approved | All 23 proposed narratives were excluded; no verified etymology asserted |
 | elevation | 503 m | [Applied Research Institute – Jerusalem (ARIJ); 2014](http://vprofile.arij.org/nablus/pdfs/vprofile/Huwwara_tp_en.pdf); PDF page 5, altitude paragraph | reported locality altitude in meters relative to sea level; not elevation of the chosen point; physical PDF altitude paragraph visually checked on 2026-10-26 |
 | historical / alternative names | No rows | No sufficiently corroborated locality-scoped name approved | Transliterations and garden/region candidates withheld |
@@ -348,7 +354,7 @@ Existing ID 4; PCBS 201020; قلقيلية / Qalqiliya; governorate ID 2; PCBS 2
 |---|---|---|---|
 
 | latitude, longitude | 32.191640, 35.158360 | [GeoNames; date unknown](https://download.geonames.org/export/dump/PS.zip); PS.txt geonameid=283609; modified 2023-11-13 | approximate gazetteer locality reference point; not surveyed center; P/PPL; WGS84, no official-center/boundary claim |
-| description | إماتين تجمع في محافظة قلقيلية؛ يتناوله ملف أريج مع تجمع فرعتا، ويذكر جيت وكفر قدوم ضمن الحدود الشمالية. | [Applied Research Institute – Jerusalem (ARIJ); 2013](http://vprofile.arij.org/qalqiliya/pdfs/vprofile/immatin_vp_en.pdf); PDF page 5, location paragraph | institutional profile; Arabic paraphrase; historical boundaries |
+| description | تقع إماتين في الضفة الغربية من فلسطين، وتتبع محافظة قلقيلية. | [Applied Research Institute – Jerusalem (ARIJ)](http://vprofile.arij.org/qalqiliya/pdfs/vprofile/immatin_vp_en.pdf); PDF page 5, location paragraph; [PCBS](https://www.pcbs.gov.ps/Downloads/book2498.pdf); Physical PDF page 44, PCBS 2017 locality table | Current concise Arabic wording; source attribution retained here |
 | name_origin | NULL | No origin value approved | All 23 proposed narratives were excluded; no verified etymology asserted |
 | elevation | NULL | No accepted unambiguous locality-specific evidence | Withheld rather than inferred |
 | historical / alternative names | No rows | No sufficiently corroborated locality-scoped name approved | Transliterations and garden/region candidates withheld |
@@ -358,17 +364,17 @@ Existing ID 4; PCBS 201020; قلقيلية / Qalqiliya; governorate ID 2; PCBS 2
 
 **Excluded research account — not applied:** «يعرض أريج روايتين مختلفتين: اشتقاقًا لاتينيًا بمعنى المكان المرتفع، واشتقاقًا من أمتين؛ لا ترجح الدفعة إحداهما.» Source: [Applied Research Institute – Jerusalem (ARIJ); 2013](http://vprofile.arij.org/qalqiliya/pdfs/vprofile/immatin_vp_en.pdf); PDF page 6, History. **Reason:** The profile explicitly disputes Latin high-place versus Arabic two-nations derivations.
 
-**Applied relationships:** جيت (ID 15)؛ كفر قدوم (ID 16)؛ دير إستيا (ID 17). All distances NULL.
+**Applied relationships:** جيت (ID 5)؛ كفر قدوم (ID 6)؛ دير إستيا (ID 16). All distances NULL.
 **Other profile neighbors, research only:** فرعتا؛ تل؛ دير إستيا؛ جينصافوط؛ الفندق؛ حجة؛ كفر قدوم؛ جيت. No additional villages or targets created.
 **Limitations:** Profile combines Immatin and Farata; range 432–518m is not a single locality altitude. Profile says west of Qalqiliya; directional phrase is withheld as unresolved.
 
-### 15. جيت — Jit
-Existing ID 15; PCBS 200945; قلقيلية / Qalqiliya; governorate ID 2; PCBS 2017 Rural. Stored English name **Jit** is preserved.
+### 5. جيت — Jit
+Existing ID 5; PCBS 200945; قلقيلية / Qalqiliya; governorate ID 2; PCBS 2017 Rural. Stored English name **Jit** is preserved.
 | Field | Actual value | Source / locator | Reliability or exclusion |
 |---|---|---|---|
 
 | latitude, longitude | 32.211520, 35.171758 | [OpenStreetMap contributors / Geofabrik; 2026](http://download.geofabrik.de/asia/israel-and-palestine-261024.osm.pbf); [node 432313306](https://www.openstreetmap.org/node/432313306); modified 2026-09-30 12:58:47+00:00; version 6 | approximate OSM locality label node; not surveyed center; place/village; WGS84, no official-center/boundary claim |
-| description | تقع جيت شمال شرق مدينة قلقيلية، وتجاورها كفر قدوم غربًا وإماتين وفرعتا جنوبًا بحسب أريج. | [Applied Research Institute – Jerusalem (ARIJ); 2013](http://vprofile.arij.org/qalqiliya/pdfs/vprofile/jit_vp_en.pdf); PDF page 5, location paragraph | institutional profile; Arabic paraphrase; historical boundaries |
+| description | تقع جيت شمال شرق مدينة قلقيلية، وتتبع محافظة قلقيلية في الضفة الغربية. | [Applied Research Institute – Jerusalem (ARIJ)](http://vprofile.arij.org/qalqiliya/pdfs/vprofile/jit_vp_en.pdf); PDF page 5, location paragraph; [PCBS](https://www.pcbs.gov.ps/Downloads/book2498.pdf); Physical PDF page 44, PCBS 2017 locality table | Current concise Arabic wording; source attribution retained here |
 | name_origin | NULL | No origin value approved | All 23 proposed narratives were excluded; no verified etymology asserted |
 | elevation | 501 m | [Applied Research Institute – Jerusalem (ARIJ); 2013](http://vprofile.arij.org/qalqiliya/pdfs/vprofile/jit_vp_en.pdf); PDF page 5, altitude paragraph | reported locality altitude in meters relative to sea level; not elevation of the chosen point; physical PDF altitude paragraph visually checked on 2026-10-26 |
 | historical / alternative names | No rows | No sufficiently corroborated locality-scoped name approved | Transliterations and garden/region candidates withheld |
@@ -378,17 +384,17 @@ Existing ID 15; PCBS 200945; قلقيلية / Qalqiliya; governorate ID 2; PCBS 
 
 **Excluded research account — not applied:** «ينقل ملف أريج أن الاسم مرتبط بلفظة Jeet وبمعنى بلدة الزيت؛ تُسجل هذه كرواية منقولة عن المجلس القروي.» Source: [Applied Research Institute – Jerusalem (ARIJ); 2013](http://vprofile.arij.org/qalqiliya/pdfs/vprofile/jit_vp_en.pdf); PDF page 6, History. **Reason:** Latin Jeet/town-of-oil derivation is not substantiated by independent linguistic evidence.
 
-**Applied relationships:** إماتين (ID 4)؛ كفر قدوم (ID 16). All distances NULL.
+**Applied relationships:** إماتين (ID 4)؛ كفر قدوم (ID 6). All distances NULL.
 **Other profile neighbors, research only:** صرة؛ بيت إيبا؛ فرعتا؛ إماتين؛ كفر قدوم؛ قوصين. No additional villages or targets created.
 **Limitations:** Historical observations and approximate point accuracy; no verified alternative names or unit-approved area.
 
-### 16. كفر قدوم — Kafr Qaddum
-Existing ID 16; PCBS 200925; قلقيلية / Qalqiliya; governorate ID 2; PCBS 2017 Rural. Stored English name **Kafr Qaddum** is preserved.
+### 6. كفر قدوم — Kafr Qaddum
+Existing ID 6; PCBS 200925; قلقيلية / Qalqiliya; governorate ID 2; PCBS 2017 Rural. Stored English name **Kafr Qaddum** is preserved.
 | Field | Actual value | Source / locator | Reliability or exclusion |
 |---|---|---|---|
 
 | latitude, longitude | 32.220615, 35.142905 | [OpenStreetMap contributors / Geofabrik; 2026](http://download.geofabrik.de/asia/israel-and-palestine-261024.osm.pbf); [node 332960158](https://www.openstreetmap.org/node/332960158); modified 2024-04-14 14:01:09+00:00; version 11 | approximate OSM locality label node; not surveyed center; place/village; WGS84, no official-center/boundary claim |
-| description | تقع كفر قدوم شمال شرق مدينة قلقيلية، ويذكر ملف أريج جيت شرقها وإماتين جنوبها. | [Applied Research Institute – Jerusalem (ARIJ); 2013](http://vprofile.arij.org/qalqiliya/pdfs/vprofile/kafqaddum-vp-en.pdf); PDF page 5, location paragraph | institutional profile; Arabic paraphrase; historical boundaries |
+| description | تقع كفر قدوم شمال شرق مدينة قلقيلية، وتتبع محافظة قلقيلية في الضفة الغربية. | [Applied Research Institute – Jerusalem (ARIJ)](http://vprofile.arij.org/qalqiliya/pdfs/vprofile/kafqaddum-vp-en.pdf); PDF page 5, location paragraph; [PCBS](https://www.pcbs.gov.ps/Downloads/book2498.pdf); Physical PDF page 44, PCBS 2017 locality table | Current concise Arabic wording; source attribution retained here |
 | name_origin | NULL | No origin value approved | All 23 proposed narratives were excluded; no verified etymology asserted |
 | elevation | 379 m | [Applied Research Institute – Jerusalem (ARIJ); 2013](http://vprofile.arij.org/qalqiliya/pdfs/vprofile/kafqaddum-vp-en.pdf); PDF page 5, altitude paragraph | reported locality altitude in meters relative to sea level; not elevation of the chosen point; physical PDF altitude paragraph visually checked on 2026-10-26 |
 | historical / alternative names | No rows | No sufficiently corroborated locality-scoped name approved | Transliterations and garden/region candidates withheld |
@@ -398,17 +404,17 @@ Existing ID 16; PCBS 200925; قلقيلية / Qalqiliya; governorate ID 2; PCBS 
 
 **Excluded research account — not applied:** «ينقل أريج تفسيرًا لكفر بمعنى قرية، ولقدوم بوصفها مشتقة محتملة من لفظة سريانية بمعنى التقدم؛ يظل تفسيرًا منقولًا.» Source: [Applied Research Institute – Jerusalem (ARIJ); 2013](http://vprofile.arij.org/qalqiliya/pdfs/vprofile/kafqaddum-vp-en.pdf); PDF page 6, History. **Reason:** The source itself says the Syriac derivation is believed; not an established fact.
 
-**Applied relationships:** إماتين (ID 4)؛ جيت (ID 15). All distances NULL.
+**Applied relationships:** إماتين (ID 4)؛ جيت (ID 5). All distances NULL.
 **Other profile neighbors, research only:** جيت؛ إماتين؛ كور؛ حجة؛ بيت ليد؛ قوصين؛ دير شرف. No additional villages or targets created.
 **Limitations:** Historical observations and approximate point accuracy; no verified alternative names or unit-approved area.
 
-### 17. دير إستيا — Deir Istiya
-Existing ID 17; PCBS 251250; سلفيت / Salfit; governorate ID 6; PCBS 2017 Urban. Stored English name **Deir Istiya** is preserved.
+### 16. دير إستيا — Deir Istiya
+Existing ID 16; PCBS 251250; سلفيت / Salfit; governorate ID 6; PCBS 2017 Urban. Stored English name **Deir Istiya** is preserved.
 | Field | Actual value | Source / locator | Reliability or exclusion |
 |---|---|---|---|
 
 | latitude, longitude | 32.129125, 35.140875 | [OpenStreetMap contributors / Geofabrik; 2026](http://download.geofabrik.de/asia/israel-and-palestine-261024.osm.pbf); [node 333122688](https://www.openstreetmap.org/node/333122688); modified 2021-04-14 00:37:05+00:00; version 7 | approximate OSM locality label node; not surveyed center; place/village; WGS84, no official-center/boundary claim |
-| description | تقع دير إستيا شمال مدينة سلفيت؛ يذكر أريج إماتين وجينصافوط وكفر لاقف ضمن حدودها الشمالية. | [Applied Research Institute – Jerusalem (ARIJ); 2013](http://vprofile.arij.org/salfit/pdfs/vprofile/Deir.pdf); PDF page 5, location paragraph | institutional profile; Arabic paraphrase; historical boundaries |
+| description | تقع دير إستيا شمال مدينة سلفيت، وتتبع محافظة سلفيت في الضفة الغربية. | [Applied Research Institute – Jerusalem (ARIJ)](http://vprofile.arij.org/salfit/pdfs/vprofile/Deir.pdf); PDF page 5, location paragraph; [PCBS](https://www.pcbs.gov.ps/Downloads/book2498.pdf); Physical PDF page 46, PCBS 2017 locality table | Current concise Arabic wording; source attribution retained here |
 | name_origin | NULL | No origin value approved | All 23 proposed narratives were excluded; no verified etymology asserted |
 | elevation | 379 m | [Applied Research Institute – Jerusalem (ARIJ); 2013](http://vprofile.arij.org/salfit/pdfs/vprofile/Deir.pdf); PDF page 5, altitude paragraph | reported locality altitude in meters relative to sea level; not elevation of the chosen point; physical PDF altitude paragraph visually checked on 2026-10-26 |
 | historical / alternative names | No rows | No sufficiently corroborated locality-scoped name approved | Transliterations and garden/region candidates withheld |
@@ -422,13 +428,13 @@ Existing ID 17; PCBS 251250; سلفيت / Salfit; governorate ID 6; PCBS 2017 Ur
 **Other profile neighbors, research only:** زيتا جماعين؛ كفل حارس؛ حارس؛ قراوة بني حسان؛ كفر ثلث؛ عزون؛ كفر لاقف؛ جينصافوط؛ إماتين. No additional villages or targets created.
 **Limitations:** Historical observations and approximate point accuracy; no verified alternative names or unit-approved area.
 
-### 18. مردا — Marda
-Existing ID 18; PCBS 251300; سلفيت / Salfit; governorate ID 6; PCBS 2017 Rural. Stored English name **Marda** is preserved.
+### 17. مردا — Marda
+Existing ID 17; PCBS 251300; سلفيت / Salfit; governorate ID 6; PCBS 2017 Rural. Stored English name **Marda** is preserved.
 | Field | Actual value | Source / locator | Reliability or exclusion |
 |---|---|---|---|
 
 | latitude, longitude | 32.114325, 35.195635 | [OpenStreetMap contributors / Geofabrik; 2026](http://download.geofabrik.de/asia/israel-and-palestine-261024.osm.pbf); [node 257449054](https://www.openstreetmap.org/node/257449054); modified 2024-04-14 13:58:53+00:00; version 11 | approximate OSM locality label node; not surveyed center; place/village; WGS84, no official-center/boundary claim |
-| description | تقع مردا شمال مدينة سلفيت، ويذكر ملف أريج جماعين إلى شمالها وشرقها. | [Applied Research Institute – Jerusalem (ARIJ); 2013](http://vprofile.arij.org/salfit/pdfs/vprofile/Marda_vp_en.pdf); PDF page 5, location paragraph | institutional profile; Arabic paraphrase; historical boundaries |
+| description | تقع مردا شمال مدينة سلفيت، وتتبع محافظة سلفيت في الضفة الغربية. | [Applied Research Institute – Jerusalem (ARIJ)](http://vprofile.arij.org/salfit/pdfs/vprofile/Marda_vp_en.pdf); PDF page 5, location paragraph; [PCBS](https://www.pcbs.gov.ps/Downloads/book2498.pdf); Physical PDF page 46, PCBS 2017 locality table | Current concise Arabic wording; source attribution retained here |
 | name_origin | NULL | No origin value approved | All 23 proposed narratives were excluded; no verified etymology asserted |
 | elevation | 449 m | [Applied Research Institute – Jerusalem (ARIJ); 2013](http://vprofile.arij.org/salfit/pdfs/vprofile/Marda_vp_en.pdf); PDF page 5, altitude paragraph | reported locality altitude in meters relative to sea level; not elevation of the chosen point; physical PDF altitude paragraph visually checked on 2026-10-26 |
 | historical / alternative names | No rows | No sufficiently corroborated locality-scoped name approved | Transliterations and garden/region candidates withheld |
@@ -442,13 +448,13 @@ Existing ID 18; PCBS 251300; سلفيت / Salfit; governorate ID 6; PCBS 2017 Ru
 **Other profile neighbors, research only:** إسكاكا؛ جماعين؛ سلفيت؛ كفل حارس؛ قيرة. No additional villages or targets created.
 **Limitations:** Historical observations and approximate point accuracy; no verified alternative names or unit-approved area.
 
-### 19. كفر الديك — Kafr ad Dik
-Existing ID 19; PCBS 251425; سلفيت / Salfit; governorate ID 6; PCBS 2017 Urban. Stored English name **Kafr ad Dik** is preserved.
+### 18. كفر الديك — Kafr ad Dik
+Existing ID 18; PCBS 251425; سلفيت / Salfit; governorate ID 6; PCBS 2017 Urban. Stored English name **Kafr ad Dik** is preserved.
 | Field | Actual value | Source / locator | Reliability or exclusion |
 |---|---|---|---|
 
 | latitude, longitude | 32.066284, 35.083506 | [OpenStreetMap contributors / Geofabrik; 2026](http://download.geofabrik.de/asia/israel-and-palestine-261024.osm.pbf); [node 332789559](https://www.openstreetmap.org/node/332789559); modified 2026-09-30 12:58:47+00:00; version 11 | approximate OSM locality label node; not surveyed center; place/village; WGS84, no official-center/boundary claim |
-| description | تقع كفر الديك غرب مدينة سلفيت؛ يذكر أريج بروقين شرقها ورافات ودير بلوط غربها. | [Applied Research Institute – Jerusalem (ARIJ); 2013](http://vprofile.arij.org/salfit/pdfs/vprofile/Kafr%20ad%20Dik_tp_en.pdf); PDF page 5, location paragraph | institutional profile; Arabic paraphrase; historical boundaries |
+| description | تقع كفر الديك غرب مدينة سلفيت، وتتبع محافظة سلفيت في الضفة الغربية. | [Applied Research Institute – Jerusalem (ARIJ)](http://vprofile.arij.org/salfit/pdfs/vprofile/Kafr%20ad%20Dik_tp_en.pdf); PDF page 5, location paragraph; [PCBS](https://www.pcbs.gov.ps/Downloads/book2498.pdf); Physical PDF page 46, PCBS 2017 locality table | Current concise Arabic wording; source attribution retained here |
 | name_origin | NULL | No origin value approved | All 23 proposed narratives were excluded; no verified etymology asserted |
 | elevation | 375 m | [Applied Research Institute – Jerusalem (ARIJ); 2013](http://vprofile.arij.org/salfit/pdfs/vprofile/Kafr%20ad%20Dik_tp_en.pdf); PDF page 5, altitude paragraph | reported locality altitude in meters relative to sea level; not elevation of the chosen point; physical PDF altitude paragraph visually checked on 2026-10-26 |
 | historical / alternative names | No rows | No sufficiently corroborated locality-scoped name approved | Transliterations and garden/region candidates withheld |
@@ -462,13 +468,13 @@ Existing ID 19; PCBS 251425; سلفيت / Salfit; governorate ID 6; PCBS 2017 Ur
 **Other profile neighbors, research only:** بروقين؛ بني زيد؛ رافات؛ دير بلوط؛ بديا؛ سرطة. No additional villages or targets created.
 **Limitations:** A possible old name in the profile has garden/region scope (Hortus Conclusus / Kafir Ben Muhanna); withheld as a VillageName pending corroboration.
 
-### 20. بلعين — Bil'in
-Existing ID 20; PCBS 301760; رام الله والبيرة / Ramallah & Al Bireh; governorate ID 7; PCBS 2017 Rural. Stored English name **Bil'in** is preserved.
+### 19. بلعين — Bil'in
+Existing ID 19; PCBS 301760; رام الله والبيرة / Ramallah & Al Bireh; governorate ID 7; PCBS 2017 Rural. Stored English name **Bil'in** is preserved.
 | Field | Actual value | Source / locator | Reliability or exclusion |
 |---|---|---|---|
 
 | latitude, longitude | 31.928564, 35.072006 | [OpenStreetMap contributors / Geofabrik; 2026](http://download.geofabrik.de/asia/israel-and-palestine-261024.osm.pbf); [node 332787949](https://www.openstreetmap.org/node/332787949); modified 2021-04-14 00:37:05+00:00; version 7 | approximate OSM locality label node; not surveyed center; place/village; WGS84, no official-center/boundary claim |
-| description | تقع بلعين غرب مدينة رام الله، ويذكر أريج كفر نعمة شرقها وصفا جنوبها. | [Applied Research Institute – Jerusalem (ARIJ); 2012](http://vprofile.arij.org/ramallah/pdfs/vprofile/Bi%27lin.pdf); PDF page 5, location paragraph | institutional profile; Arabic paraphrase; historical boundaries |
+| description | تقع بلعين غرب مدينة رام الله، وتتبع محافظة رام الله والبيرة في الضفة الغربية. | [Applied Research Institute – Jerusalem (ARIJ)](http://vprofile.arij.org/ramallah/pdfs/vprofile/Bi%27lin.pdf); PDF page 5, location paragraph; [PCBS](https://www.pcbs.gov.ps/Downloads/book2498.pdf); Physical PDF page 49, PCBS 2017 locality table | Current concise Arabic wording; source attribution retained here |
 | name_origin | NULL | No origin value approved | All 23 proposed narratives were excluded; no verified etymology asserted |
 | elevation | 350 m | [Applied Research Institute – Jerusalem (ARIJ); 2012](http://vprofile.arij.org/ramallah/pdfs/vprofile/Bi%27lin.pdf); PDF page 5, altitude paragraph | reported locality altitude in meters relative to sea level; not elevation of the chosen point; physical PDF altitude paragraph visually checked on 2026-10-26 |
 | historical / alternative names | No rows | No sufficiently corroborated locality-scoped name approved | Transliterations and garden/region candidates withheld |
@@ -478,17 +484,17 @@ Existing ID 20; PCBS 301760; رام الله والبيرة / Ramallah & Al Bire
 
 **Excluded research account — not applied:** «ينقل ملف أريج عن المجلس القروي رواية تربط اسم بلعين بقائد روماني يدعى Bil Yin.» Source: [Applied Research Institute – Jerusalem (ARIJ); 2012](http://vprofile.arij.org/ramallah/pdfs/vprofile/Bi%27lin.pdf); PDF page 6, History. **Reason:** Bil Yin Roman-leader account is a council narrative without an independently identified historical reference.
 
-**Applied relationships:** كفر نعمة (ID 21). All distances NULL.
+**Applied relationships:** كفر نعمة (ID 20). All distances NULL.
 **Other profile neighbors, research only:** كفر نعمة؛ خربثا بني حارث؛ دير قديس؛ نعلين؛ صفا. No additional villages or targets created.
 **Limitations:** PDF text extracts altitude as 353; the rendered original says 350m. The proposed 350m was visually verified.
 
-### 21. كفر نعمة — Kafr Ni'ma
-Existing ID 21; PCBS 301755; رام الله والبيرة / Ramallah & Al Bireh; governorate ID 7; PCBS 2017 Rural. Stored English name **Kafr Ni'ma** is preserved.
+### 20. كفر نعمة — Kafr Ni'ma
+Existing ID 20; PCBS 301755; رام الله والبيرة / Ramallah & Al Bireh; governorate ID 7; PCBS 2017 Rural. Stored English name **Kafr Ni'ma** is preserved.
 | Field | Actual value | Source / locator | Reliability or exclusion |
 |---|---|---|---|
 
 | latitude, longitude | 31.927124, 35.094051 | [OpenStreetMap contributors / Geofabrik; 2026](http://download.geofabrik.de/asia/israel-and-palestine-261024.osm.pbf); [node 334240317](https://www.openstreetmap.org/node/334240317); modified 2026-09-29 23:42:45+00:00; version 6 | approximate OSM locality label node; not surveyed center; place/village; WGS84, no official-center/boundary claim |
-| description | تقع كفر نعمة غرب مدينة رام الله، ويذكر أريج بلعين وأراضي صفا إلى غربها. | [Applied Research Institute – Jerusalem (ARIJ); 2012](http://vprofile.arij.org/ramallah/pdfs/vprofile/Kafr%20Ni%27ma_vp_en.pdf); PDF page 5, location paragraph | institutional profile; Arabic paraphrase; historical boundaries |
+| description | تقع كفر نعمة غرب مدينة رام الله، وتتبع محافظة رام الله والبيرة في الضفة الغربية. | [Applied Research Institute – Jerusalem (ARIJ)](http://vprofile.arij.org/ramallah/pdfs/vprofile/Kafr%20Ni%27ma_vp_en.pdf); PDF page 5, location paragraph; [PCBS](https://www.pcbs.gov.ps/Downloads/book2498.pdf); Physical PDF page 49, PCBS 2017 locality table | Current concise Arabic wording; source attribution retained here |
 | name_origin | NULL | No origin value approved | All 23 proposed narratives were excluded; no verified etymology asserted |
 | elevation | 494 m | [Applied Research Institute – Jerusalem (ARIJ); 2012](http://vprofile.arij.org/ramallah/pdfs/vprofile/Kafr%20Ni%27ma_vp_en.pdf); PDF page 5, altitude paragraph | reported locality altitude in meters relative to sea level; not elevation of the chosen point; physical PDF altitude paragraph visually checked on 2026-10-26 |
 | historical / alternative names | No rows | No sufficiently corroborated locality-scoped name approved | Transliterations and garden/region candidates withheld |
@@ -498,17 +504,17 @@ Existing ID 21; PCBS 301755; رام الله والبيرة / Ramallah & Al Bire
 
 **Excluded research account — not applied:** «ينقل أريج رواية تنسب الاسم إلى قصر أو بيت نعمة، الذي كان مقرًا لقائد أول جماعة سكنت القرية.» Source: [Applied Research Institute – Jerusalem (ARIJ); 2012](http://vprofile.arij.org/ramallah/pdfs/vprofile/Kafr%20Ni%27ma_vp_en.pdf); PDF page 6, History. **Reason:** First-chief palace/house story lacks independent evidence for the proposed naming history.
 
-**Applied relationships:** بلعين (ID 20). All distances NULL.
+**Applied relationships:** بلعين (ID 19). All distances NULL.
 **Other profile neighbors, research only:** دير إبزيع؛ الجانية؛ رأس كركر؛ خربثا بني حارث؛ صفا؛ بلعين. No additional villages or targets created.
 **Limitations:** Historical observations and approximate point accuracy; no verified alternative names or unit-approved area.
 
-### 22. بيت سيرا — Beit Sira
-Existing ID 22; PCBS 301850; رام الله والبيرة / Ramallah & Al Bireh; governorate ID 7; PCBS 2017 Rural. Stored English name **Beit Sira** is preserved.
+### 21. بيت سيرا — Beit Sira
+Existing ID 21; PCBS 301850; رام الله والبيرة / Ramallah & Al Bireh; governorate ID 7; PCBS 2017 Rural. Stored English name **Beit Sira** is preserved.
 | Field | Actual value | Source / locator | Reliability or exclusion |
 |---|---|---|---|
 
 | latitude, longitude | 31.887747, 35.044369 | [OpenStreetMap contributors / Geofabrik; 2026](http://download.geofabrik.de/asia/israel-and-palestine-261024.osm.pbf); [node 432296071](https://www.openstreetmap.org/node/432296071); modified 2021-04-14 00:37:05+00:00; version 6 | approximate OSM locality label node; not surveyed center; place/village; WGS84, no official-center/boundary claim |
-| description | تقع بيت سيرا غرب مدينة رام الله، ويذكر أريج أراضي صفا شمالها وبيت نوبا جنوبها. | [Applied Research Institute – Jerusalem (ARIJ); 2012](http://vprofile.arij.org/ramallah/pdfs/vprofile/Beit_Sira_vp_en.pdf); PDF page 5, location paragraph | institutional profile; Arabic paraphrase; historical boundaries |
+| description | تقع بيت سيرا غرب مدينة رام الله، وتتبع محافظة رام الله والبيرة في الضفة الغربية. | [Applied Research Institute – Jerusalem (ARIJ)](http://vprofile.arij.org/ramallah/pdfs/vprofile/Beit_Sira_vp_en.pdf); PDF page 5, location paragraph; [PCBS](https://www.pcbs.gov.ps/Downloads/book2498.pdf); Physical PDF page 49, PCBS 2017 locality table | Current concise Arabic wording; source attribution retained here |
 | name_origin | NULL | No origin value approved | All 23 proposed narratives were excluded; no verified etymology asserted |
 | elevation | 285 m | [Applied Research Institute – Jerusalem (ARIJ); 2012](http://vprofile.arij.org/ramallah/pdfs/vprofile/Beit_Sira_vp_en.pdf); PDF page 5, altitude paragraph | reported locality altitude in meters relative to sea level; not elevation of the chosen point; physical PDF altitude paragraph visually checked on 2026-10-26 |
 | historical / alternative names | No rows | No sufficiently corroborated locality-scoped name approved | Transliterations and garden/region candidates withheld |
@@ -522,13 +528,13 @@ Existing ID 22; PCBS 301850; رام الله والبيرة / Ramallah & Al Bire
 **Other profile neighbors, research only:** خربثا المصباح؛ بيت لقيا؛ بيت عور التحتا؛ صفا؛ بيت نوبا. No additional villages or targets created.
 **Limitations:** PDF text extraction corrupts numeric glyphs: altitude extracts as 282 but the rendered original says 285m. The proposed 285m was visually verified. Unselected distance/area/rainfall strings are not imported.
 
-### 23. الجفتلك — Al Jiftlik
-Existing ID 23; PCBS 351140; أريحا والأغوار / Jericho & Al Aghwar; governorate ID 8; PCBS 2017 Rural. Stored English name **Al Jiftlik** is preserved.
+### 22. الجفتلك — Al Jiftlik
+Existing ID 22; PCBS 351140; أريحا والأغوار / Jericho & Al Aghwar; governorate ID 8; PCBS 2017 Rural. Stored English name **Al Jiftlik** is preserved.
 | Field | Actual value | Source / locator | Reliability or exclusion |
 |---|---|---|---|
 
 | latitude, longitude | 32.143865, 35.497059 | [OpenStreetMap contributors / Geofabrik; 2026](http://download.geofabrik.de/asia/israel-and-palestine-261024.osm.pbf); [node 8253581921](https://www.openstreetmap.org/node/8253581921); modified 2022-04-05 09:29:59+00:00; version 3 | approximate OSM locality label node; not surveyed center; place/village; WGS84, no official-center/boundary claim |
-| description | تقع الجفتلك شمال مدينة أريحا في الأغوار؛ يذكر أريج نهر الأردن شرقها وفصايل جنوبها. | [Applied Research Institute – Jerusalem (ARIJ); 2012](http://vprofile.arij.org/jericho/pdfs/vprofile/Al%20Jiftlik_en_FINAL.pdf); PDF page 5, location paragraph | institutional profile; Arabic paraphrase; historical boundaries |
+| description | تقع الجفتلك شمال مدينة أريحا، وتتبع محافظة أريحا والأغوار في الضفة الغربية. | [Applied Research Institute – Jerusalem (ARIJ)](http://vprofile.arij.org/jericho/pdfs/vprofile/Al%20Jiftlik_en_FINAL.pdf); PDF page 5, location paragraph; [PCBS](https://www.pcbs.gov.ps/Downloads/book2498.pdf); Physical PDF page 50, PCBS 2017 locality table | Current concise Arabic wording; source attribution retained here |
 | name_origin | NULL | No origin value approved | All 23 proposed narratives were excluded; no verified etymology asserted |
 | elevation | -189 m | [Applied Research Institute – Jerusalem (ARIJ); 2012](http://vprofile.arij.org/jericho/pdfs/vprofile/Al%20Jiftlik_en_FINAL.pdf); PDF page 5, altitude paragraph | reported locality altitude in meters relative to sea level; not elevation of the chosen point; physical PDF altitude paragraph visually checked on 2026-10-26 |
 | historical / alternative names | No rows | No sufficiently corroborated locality-scoped name approved | Transliterations and garden/region candidates withheld |
@@ -538,17 +544,17 @@ Existing ID 23; PCBS 351140; أريحا والأغوار / Jericho & Al Aghwar; 
 
 **Excluded research account — not applied:** «ينسب ملف أريج الاسم إلى لفظة تركية بمعنى المزرعة، نقلًا عن المجلس القروي.» Source: [Applied Research Institute – Jerusalem (ARIJ); 2012](http://vprofile.arij.org/jericho/pdfs/vprofile/Al%20Jiftlik_en_FINAL.pdf); PDF page 6, History. **Reason:** Turkish lexical meaning alone does not independently verify the historical naming of this locality.
 
-**Applied relationships:** بيت فوريك (ID 1)؛ فصايل (ID 24). All distances NULL.
+**Applied relationships:** بيت فوريك (ID 1)؛ فصايل (ID 23). All distances NULL.
 **Other profile neighbors, research only:** مرج الغزال؛ دوما؛ مجدل بني فاضل؛ عقربا؛ فصايل. No additional villages or targets created.
 **Limitations:** Historical observations and approximate point accuracy; no verified alternative names or unit-approved area.
 
-### 24. فصايل — Fasayil
-Existing ID 24; PCBS 351510; أريحا والأغوار / Jericho & Al Aghwar; governorate ID 8; PCBS 2017 Rural. Stored English name **Fasayil** is preserved.
+### 23. فصايل — Fasayil
+Existing ID 23; PCBS 351510; أريحا والأغوار / Jericho & Al Aghwar; governorate ID 8; PCBS 2017 Rural. Stored English name **Fasayil** is preserved.
 | Field | Actual value | Source / locator | Reliability or exclusion |
 |---|---|---|---|
 
 | latitude, longitude | 32.025974, 35.444737 | [OpenStreetMap contributors / Geofabrik; 2026](http://download.geofabrik.de/asia/israel-and-palestine-261024.osm.pbf); [node 432335658](https://www.openstreetmap.org/node/432335658); modified 2021-04-14 22:38:41+00:00; version 7 | approximate OSM locality label node; not surveyed center; place/village; WGS84, no official-center/boundary claim |
-| description | تقع فصايل شمال مدينة أريحا، ويذكر أريج الجفتلك شمالها والعوجا جنوبها. | [Applied Research Institute – Jerusalem (ARIJ); 2012](http://vprofile.arij.org/jericho/pdfs/vprofile/Fasayil_vp_Final.pdf); PDF page 5, location paragraph | institutional profile; Arabic paraphrase; historical boundaries |
+| description | تقع فصايل شمال مدينة أريحا، وتتبع محافظة أريحا والأغوار في الضفة الغربية. | [Applied Research Institute – Jerusalem (ARIJ)](http://vprofile.arij.org/jericho/pdfs/vprofile/Fasayil_vp_Final.pdf); PDF page 5, location paragraph; [PCBS](https://www.pcbs.gov.ps/Downloads/book2498.pdf); Physical PDF page 50, PCBS 2017 locality table | Current concise Arabic wording; source attribution retained here |
 | name_origin | NULL | No origin value approved | All 23 proposed narratives were excluded; no verified etymology asserted |
 | elevation | -281 m | [Applied Research Institute – Jerusalem (ARIJ); 2012](http://vprofile.arij.org/jericho/pdfs/vprofile/Fasayil_vp_Final.pdf); PDF page 5, altitude paragraph | reported locality altitude in meters relative to sea level; not elevation of the chosen point; physical PDF altitude paragraph visually checked on 2026-10-26 |
 | historical / alternative names | No rows | No sufficiently corroborated locality-scoped name approved | Transliterations and garden/region candidates withheld |
@@ -558,17 +564,17 @@ Existing ID 24; PCBS 351510; أريحا والأغوار / Jericho & Al Aghwar; 
 
 **Excluded research account — not applied:** «ينقل أريج رواية تربط الاسم بفصائل الخيل الأصيلة التي كانت تربى في المنطقة؛ ليست هذه الدفعة تحقيقًا تاريخيًا للرواية.» Source: [Applied Research Institute – Jerusalem (ARIJ); 2012](http://vprofile.arij.org/jericho/pdfs/vprofile/Fasayil_vp_Final.pdf); PDF page 6, History. **Reason:** Horse-factions narrative is not independently substantiated by a historical naming reference.
 
-**Applied relationships:** الجفتلك (ID 23). All distances NULL.
+**Applied relationships:** الجفتلك (ID 22). All distances NULL.
 **Other profile neighbors, research only:** الجفتلك؛ المغير؛ العوجا. No additional villages or targets created.
 **Limitations:** Historical observations and approximate point accuracy; no verified alternative names or unit-approved area.
 
-### 25. الزبيدات — Az Zubeidat
-Existing ID 25; PCBS 351110; أريحا والأغوار / Jericho & Al Aghwar; governorate ID 8; PCBS 2017 Rural. Stored English name **Az Zubeidat** is preserved.
+### 24. الزبيدات — Az Zubeidat
+Existing ID 24; PCBS 351110; أريحا والأغوار / Jericho & Al Aghwar; governorate ID 8; PCBS 2017 Rural. Stored English name **Az Zubeidat** is preserved.
 | Field | Actual value | Source / locator | Reliability or exclusion |
 |---|---|---|---|
 
 | latitude, longitude | 32.172488, 35.529986 | [OpenStreetMap contributors / Geofabrik; 2026](http://download.geofabrik.de/asia/israel-and-palestine-261024.osm.pbf); [node 8253581919](https://www.openstreetmap.org/node/8253581919); modified 2024-04-14 13:58:53+00:00; version 3 | approximate OSM locality label node; not surveyed center; place/village; WGS84, no official-center/boundary claim |
-| description | تقع الزبيدات شمال مدينة أريحا في الأغوار؛ يذكر أريج مرج نعجة شمالها ومرج الغزال جنوبها. | [Applied Research Institute – Jerusalem (ARIJ); 2012](http://vprofile.arij.org/jericho/pdfs/vprofile/Az%20Zubeidat_en_Final.pdf); PDF page 5, location paragraph | institutional profile; Arabic paraphrase; historical boundaries |
+| description | تقع الزبيدات شمال مدينة أريحا، وتتبع محافظة أريحا والأغوار في الضفة الغربية. | [Applied Research Institute – Jerusalem (ARIJ)](http://vprofile.arij.org/jericho/pdfs/vprofile/Az%20Zubeidat_en_Final.pdf); PDF page 5, location paragraph; [PCBS](https://www.pcbs.gov.ps/Downloads/book2498.pdf); Physical PDF page 50, PCBS 2017 locality table | Current concise Arabic wording; source attribution retained here |
 | name_origin | NULL | No origin value approved | All 23 proposed narratives were excluded; no verified etymology asserted |
 | elevation | -275 m | [Applied Research Institute – Jerusalem (ARIJ); 2012](http://vprofile.arij.org/jericho/pdfs/vprofile/Az%20Zubeidat_en_Final.pdf); PDF page 5, altitude paragraph | reported locality altitude in meters relative to sea level; not elevation of the chosen point; physical PDF altitude paragraph visually checked on 2026-10-26 |
 | historical / alternative names | No rows | No sufficiently corroborated locality-scoped name approved | Transliterations and garden/region candidates withheld |
@@ -582,13 +588,13 @@ Existing ID 25; PCBS 351110; أريحا والأغوار / Jericho & Al Aghwar; 
 **Other profile neighbors, research only:** مرج نعجة؛ مرج الغزال؛ طوباس. No additional villages or targets created.
 **Limitations:** Historical observations and approximate point accuracy; no verified alternative names or unit-approved area.
 
-### 26. بيت دقو — Beit Duqqu
-Existing ID 26; PCBS 401930; القدس / Jerusalem; governorate ID 9; PCBS 2017 Rural. Stored English name **Beit Duqqu** is preserved.
+### 25. بيت دقو — Beit Duqqu
+Existing ID 25; PCBS 401930; القدس / Jerusalem; governorate ID 9; PCBS 2017 Rural. Stored English name **Beit Duqqu** is preserved.
 | Field | Actual value | Source / locator | Reliability or exclusion |
 |---|---|---|---|
 
 | latitude, longitude | 31.858232, 35.132501 | [OpenStreetMap contributors / Geofabrik; 2026](http://download.geofabrik.de/asia/israel-and-palestine-261024.osm.pbf); [node 332795433](https://www.openstreetmap.org/node/332795433); modified 2026-10-13 04:05:59+00:00; version 7 | approximate OSM locality label node; not surveyed center; place/village; WGS84, no official-center/boundary claim |
-| description | تقع بيت دقو شمال غرب مدينة القدس، ويذكر أريج القبيبة جنوبها والطيرة شمالها. | [Applied Research Institute – Jerusalem (ARIJ); 2012](http://vprofile.arij.org/jerusalem/pdfs/vprofile/Beit%20Duqqu_EN.pdf); PDF page 5, location paragraph | institutional profile; Arabic paraphrase; historical boundaries |
+| description | تقع بيت دقو شمال غرب مدينة القدس، وتتبع محافظة القدس في الضفة الغربية. | [Applied Research Institute – Jerusalem (ARIJ)](http://vprofile.arij.org/jerusalem/pdfs/vprofile/Beit%20Duqqu_EN.pdf); PDF page 5, location paragraph; [PCBS](https://www.pcbs.gov.ps/Downloads/book2498.pdf); Physical PDF page 51, PCBS 2017 locality table | Current concise Arabic wording; source attribution retained here |
 | name_origin | NULL | No origin value approved | All 23 proposed narratives were excluded; no verified etymology asserted |
 | elevation | 664 m | [Applied Research Institute – Jerusalem (ARIJ); 2012](http://vprofile.arij.org/jerusalem/pdfs/vprofile/Beit%20Duqqu_EN.pdf); PDF page 5, altitude paragraph | reported locality altitude in meters relative to sea level; not elevation of the chosen point; physical PDF altitude paragraph visually checked on 2026-10-26 |
 | historical / alternative names | No rows | No sufficiently corroborated locality-scoped name approved | Transliterations and garden/region candidates withheld |
@@ -598,17 +604,17 @@ Existing ID 26; PCBS 401930; القدس / Jerusalem; governorate ID 9; PCBS 2017
 
 **Excluded research account — not applied:** «ينقل أريج عن المجلس القروي أن الاسم مرتبط بمؤسس القرية الشيخ عمر الدقاق.» Source: [Applied Research Institute – Jerusalem (ARIJ); 2012](http://vprofile.arij.org/jerusalem/pdfs/vprofile/Beit%20Duqqu_EN.pdf); PDF page 6, History. **Reason:** Founder Ad Daqqaq account is attributed to the council, without corroborating founding/naming documentation.
 
-**Applied relationships:** القبيبة (ID 27). All distances NULL.
+**Applied relationships:** القبيبة (ID 26). All distances NULL.
 **Other profile neighbors, research only:** بيت عنان؛ الطيرة؛ بيت إجزا؛ الجيب؛ القبيبة. No additional villages or targets created.
 **Limitations:** Historical observations and approximate point accuracy; no verified alternative names or unit-approved area.
 
-### 27. القبيبة — Al Qubeiba
-Existing ID 27; PCBS 401980; القدس / Jerusalem; governorate ID 9; PCBS 2017 Rural. Stored English name **Al Qubeiba** is preserved.
+### 26. القبيبة — Al Qubeiba
+Existing ID 26; PCBS 401980; القدس / Jerusalem; governorate ID 9; PCBS 2017 Rural. Stored English name **Al Qubeiba** is preserved.
 | Field | Actual value | Source / locator | Reliability or exclusion |
 |---|---|---|---|
 
 | latitude, longitude | 31.840301, 35.137149 | [OpenStreetMap contributors / Geofabrik; 2026](http://download.geofabrik.de/asia/israel-and-palestine-261024.osm.pbf); [node 332794419](https://www.openstreetmap.org/node/332794419); modified 2021-04-14 00:37:05+00:00; version 6 | approximate OSM locality label node; not surveyed center; place/village; WGS84, no official-center/boundary claim |
-| description | تقع القبيبة شمال غرب مدينة القدس، ويذكر أريج بيت دقو شمالها وبدو غربها وجنوبها. | [Applied Research Institute – Jerusalem (ARIJ); 2012](http://vprofile.arij.org/jerusalem/pdfs/vprofile/Al%20Qubeiba_EN.pdf); PDF page 5, location paragraph | institutional profile; Arabic paraphrase; historical boundaries |
+| description | تقع القبيبة شمال غرب مدينة القدس، وتتبع محافظة القدس في الضفة الغربية. | [Applied Research Institute – Jerusalem (ARIJ)](http://vprofile.arij.org/jerusalem/pdfs/vprofile/Al%20Qubeiba_EN.pdf); PDF page 5, location paragraph; [PCBS](https://www.pcbs.gov.ps/Downloads/book2498.pdf); Physical PDF page 51, PCBS 2017 locality table | Current concise Arabic wording; source attribution retained here |
 | name_origin | NULL | No origin value approved | All 23 proposed narratives were excluded; no verified etymology asserted |
 | elevation | 751 m | [Applied Research Institute – Jerusalem (ARIJ); 2012](http://vprofile.arij.org/jerusalem/pdfs/vprofile/Al%20Qubeiba_EN.pdf); PDF page 5, altitude paragraph | reported locality altitude in meters relative to sea level; not elevation of the chosen point; physical PDF altitude paragraph visually checked on 2026-10-26 |
 | historical / alternative names | No rows | No sufficiently corroborated locality-scoped name approved | Transliterations and garden/region candidates withheld |
@@ -618,17 +624,17 @@ Existing ID 27; PCBS 401980; القدس / Jerusalem; governorate ID 9; PCBS 2017
 
 **Excluded research account — not applied:** «يعرض أريج اشتقاقًا محتملًا من القباب في أبنية القرية؛ يورده كرواية عن المجلس القروي.» Source: [Applied Research Institute – Jerusalem (ARIJ); 2012](http://vprofile.arij.org/jerusalem/pdfs/vprofile/Al%20Qubeiba_EN.pdf); PDF page 6, History. **Reason:** The source itself uses thought for the domes derivation; it remains conjectural.
 
-**Applied relationships:** بيت دقو (ID 26). All distances NULL.
+**Applied relationships:** بيت دقو (ID 25). All distances NULL.
 **Other profile neighbors, research only:** بيت عنان؛ قطنة؛ بيت دقو؛ بدو. No additional villages or targets created.
 **Limitations:** Historical observations and approximate point accuracy; no verified alternative names or unit-approved area.
 
-### 28. بيت سوريك — Beit Surik
-Existing ID 28; PCBS 402020; القدس / Jerusalem; governorate ID 9; PCBS 2017 Urban. Stored English name **Beit Surik** is preserved.
+### 27. بيت سوريك — Beit Surik
+Existing ID 27; PCBS 402020; القدس / Jerusalem; governorate ID 9; PCBS 2017 Urban. Stored English name **Beit Surik** is preserved.
 | Field | Actual value | Source / locator | Reliability or exclusion |
 |---|---|---|---|
 
 | latitude, longitude | 31.823018, 35.149594 | [OpenStreetMap contributors / Geofabrik; 2026](http://download.geofabrik.de/asia/israel-and-palestine-261024.osm.pbf); [node 334462582](https://www.openstreetmap.org/node/334462582); modified 2022-05-04 21:12:22+00:00; version 8 | approximate OSM locality label node; not surveyed center; place/village; WGS84, no official-center/boundary claim |
-| description | تقع بيت سوريك شمال غرب مدينة القدس، ويذكر أريج بيت إكسا شرقها وبدو شمالها وقطنة غربها. | [Applied Research Institute – Jerusalem (ARIJ); 2012](http://vprofile.arij.org/jerusalem/pdfs/vprofile/Beit%20Surik_Tp_En.pdf); PDF page 5, location paragraph | institutional profile; Arabic paraphrase; historical boundaries |
+| description | تقع بيت سوريك شمال غرب مدينة القدس، وتتبع محافظة القدس في الضفة الغربية. | [Applied Research Institute – Jerusalem (ARIJ)](http://vprofile.arij.org/jerusalem/pdfs/vprofile/Beit%20Surik_Tp_En.pdf); PDF page 5, location paragraph; [PCBS](https://www.pcbs.gov.ps/Downloads/book2498.pdf); Physical PDF page 51, PCBS 2017 locality table | Current concise Arabic wording; source attribution retained here |
 | name_origin | NULL | No origin value approved | All 23 proposed narratives were excluded; no verified etymology asserted |
 | elevation | NULL | No accepted unambiguous locality-specific evidence | Withheld rather than inferred |
 | historical / alternative names | No rows | No sufficiently corroborated locality-scoped name approved | Transliterations and garden/region candidates withheld |
@@ -640,13 +646,13 @@ Existing ID 28; PCBS 402020; القدس / Jerusalem; governorate ID 9; PCBS 2017
 **Other profile neighbors, research only:** بيت إكسا؛ بدو؛ قطنة؛ قالونيا. No additional villages or targets created.
 **Limitations:** English profile says 829m below sea level. Sign/wording unresolved; do not silently correct to +829.
 
-### 29. بتير — Battir
-Existing ID 29; PCBS 452175; بيت لحم / Bethlehem; governorate ID 10; PCBS 2017 Urban. Stored English name **Battir** is preserved.
+### 28. بتير — Battir
+Existing ID 28; PCBS 452175; بيت لحم / Bethlehem; governorate ID 10; PCBS 2017 Urban. Stored English name **Battir** is preserved.
 | Field | Actual value | Source / locator | Reliability or exclusion |
 |---|---|---|---|
 
 | latitude, longitude | 31.725431, 35.135404 | [OpenStreetMap contributors / Geofabrik; 2026](http://download.geofabrik.de/asia/israel-and-palestine-261024.osm.pbf); [node 431635457](https://www.openstreetmap.org/node/431635457); modified 2024-07-15 07:23:13+00:00; version 8 | approximate OSM locality label node; not surveyed center; place/village; WGS84, no official-center/boundary claim |
-| description | تقع بتير شمال غرب مدينة بيت لحم، ويذكر أريج بيت جالا والولجة شرقها وحوسان غربها. | [Applied Research Institute – Jerusalem (ARIJ); 2010](http://vprofile.arij.org/bethlehem/pdfs/VP/Battir_vp_en.pdf); PDF page 5, location paragraph | institutional profile; Arabic paraphrase; historical boundaries |
+| description | تقع بتير شمال غرب مدينة بيت لحم، وتتبع محافظة بيت لحم في الضفة الغربية. | [Applied Research Institute – Jerusalem (ARIJ)](http://vprofile.arij.org/bethlehem/pdfs/VP/Battir_vp_en.pdf); PDF page 5, location paragraph; [PCBS](https://www.pcbs.gov.ps/Downloads/book2498.pdf); Physical PDF page 53, PCBS 2017 locality table | Current concise Arabic wording; source attribution retained here |
 | name_origin | NULL | No origin value approved | All 23 proposed narratives were excluded; no verified etymology asserted |
 | elevation | 761 m | [Applied Research Institute – Jerusalem (ARIJ); 2010](http://vprofile.arij.org/bethlehem/pdfs/VP/Battir_vp_en.pdf); PDF page 5, altitude paragraph | reported locality altitude in meters relative to sea level; not elevation of the chosen point; physical PDF altitude paragraph visually checked on 2026-10-26 |
 | historical / alternative names | No rows | No sufficiently corroborated locality-scoped name approved | Transliterations and garden/region candidates withheld |
@@ -660,13 +666,13 @@ Existing ID 29; PCBS 452175; بيت لحم / Bethlehem; governorate ID 10; PCBS 
 **Other profile neighbors, research only:** بيت جالا؛ الولجة؛ حوسان؛ الخضر. No additional villages or targets created.
 **Limitations:** Historical observations and approximate point accuracy; no verified alternative names or unit-approved area.
 
-### 30. إرطاس — Artas
-Existing ID 30; PCBS 452300; بيت لحم / Bethlehem; governorate ID 10; PCBS 2017 Rural. Stored English name **Artas** is preserved.
+### 29. إرطاس — Artas
+Existing ID 29; PCBS 452300; بيت لحم / Bethlehem; governorate ID 10; PCBS 2017 Rural. Stored English name **Artas** is preserved.
 | Field | Actual value | Source / locator | Reliability or exclusion |
 |---|---|---|---|
 
 | latitude, longitude | 31.690545, 35.187471 | [OpenStreetMap contributors / Geofabrik; 2026](http://download.geofabrik.de/asia/israel-and-palestine-261024.osm.pbf); [node 431626325](https://www.openstreetmap.org/node/431626325); modified 2025-10-25 21:08:11+00:00; version 10 | approximate OSM locality label node; not surveyed center; place/village; WGS84, no official-center/boundary claim |
-| description | تقع إرطاس جنوب غرب مدينة بيت لحم، ويذكر أريج هندازة شرقها والخضر غربها ووادي رحال جنوبها. | [Applied Research Institute – Jerusalem (ARIJ); 2010](http://vprofile.arij.org/bethlehem/pdfs/VP/Artas_vp_en.pdf); PDF page 5, location paragraph | institutional profile; Arabic paraphrase; historical boundaries |
+| description | تقع إرطاس جنوب غرب مدينة بيت لحم، وتتبع محافظة بيت لحم في الضفة الغربية. | [Applied Research Institute – Jerusalem (ARIJ)](http://vprofile.arij.org/bethlehem/pdfs/VP/Artas_vp_en.pdf); PDF page 5, location paragraph; [PCBS](https://www.pcbs.gov.ps/Downloads/book2498.pdf); Physical PDF page 53, PCBS 2017 locality table | Current concise Arabic wording; source attribution retained here |
 | name_origin | NULL | No origin value approved | All 23 proposed narratives were excluded; no verified etymology asserted |
 | elevation | 732 m | [Applied Research Institute – Jerusalem (ARIJ); 2010](http://vprofile.arij.org/bethlehem/pdfs/VP/Artas_vp_en.pdf); PDF page 5, altitude paragraph | reported locality altitude in meters relative to sea level; not elevation of the chosen point; physical PDF altitude paragraph visually checked on 2026-10-26 |
 | historical / alternative names | No rows | No sufficiently corroborated locality-scoped name approved | Transliterations and garden/region candidates withheld |
@@ -680,13 +686,13 @@ Existing ID 30; PCBS 452300; بيت لحم / Bethlehem; governorate ID 10; PCBS 
 **Other profile neighbors, research only:** هندازة؛ مخيم الدهيشة؛ الخضر؛ وادي رحال. No additional villages or targets created.
 **Limitations:** A possible old name in the profile has garden/region scope (Hortus Conclusus / Kafir Ben Muhanna); withheld as a VillageName pending corroboration.
 
-### 31. وادي فوكين — Wadi Fukin
-Existing ID 31; PCBS 452235; بيت لحم / Bethlehem; governorate ID 10; PCBS 2017 Rural. Stored English name **Wadi Fukin** is preserved.
+### 30. وادي فوكين — Wadi Fukin
+Existing ID 30; PCBS 452235; بيت لحم / Bethlehem; governorate ID 10; PCBS 2017 Rural. Stored English name **Wadi Fukin** is preserved.
 | Field | Actual value | Source / locator | Reliability or exclusion |
 |---|---|---|---|
 
 | latitude, longitude | 31.707398, 35.103465 | [OpenStreetMap contributors / Geofabrik; 2026](http://download.geofabrik.de/asia/israel-and-palestine-261024.osm.pbf); [node 431633191](https://www.openstreetmap.org/node/431633191); modified 2023-05-03 09:55:03+00:00; version 8 | approximate OSM locality label node; not surveyed center; place/village; WGS84, no official-center/boundary claim |
-| description | يقع وادي فوكين جنوب غرب مدينة بيت لحم، ويذكر أريج نحالين شرقًا وحوسان شمالًا والجبعة جنوبًا. | [Applied Research Institute – Jerusalem (ARIJ); 2010](http://vprofile.arij.org/bethlehem/pdfs/VP/Wadi%20Fukin_vp_en.pdf); PDF page 5, location paragraph | institutional profile; Arabic paraphrase; historical boundaries |
+| description | يقع وادي فوكين جنوب غرب مدينة بيت لحم، ويتبع محافظة بيت لحم في الضفة الغربية. | [Applied Research Institute – Jerusalem (ARIJ)](http://vprofile.arij.org/bethlehem/pdfs/VP/Wadi%20Fukin_vp_en.pdf); PDF page 5, location paragraph; [PCBS](https://www.pcbs.gov.ps/Downloads/book2498.pdf); Physical PDF page 53, PCBS 2017 locality table | Current concise Arabic wording; source attribution retained here |
 | name_origin | NULL | No origin value approved | All 23 proposed narratives were excluded; no verified etymology asserted |
 | elevation | 643 m | [Applied Research Institute – Jerusalem (ARIJ); 2010](http://vprofile.arij.org/bethlehem/pdfs/VP/Wadi%20Fukin_vp_en.pdf); PDF page 5, altitude paragraph | reported locality altitude in meters relative to sea level; not elevation of the chosen point; physical PDF altitude paragraph visually checked on 2026-10-26 |
 | historical / alternative names | No rows | No sufficiently corroborated locality-scoped name approved | Transliterations and garden/region candidates withheld |
@@ -700,13 +706,13 @@ Existing ID 31; PCBS 452235; بيت لحم / Bethlehem; governorate ID 10; PCBS 
 **Other profile neighbors, research only:** نحالين؛ حوسان؛ الجبعة. No additional villages or targets created.
 **Limitations:** Historical observations and approximate point accuracy; no verified alternative names or unit-approved area.
 
-### 32. بيت عينون — Beit E’inun
-Existing ID 32; PCBS 502680; الخليل / Hebron; governorate ID 11; PCBS 2017 Rural. Stored English name **Beit E’inun** is preserved.
+### 31. بيت عينون — Beit E’inun
+Existing ID 31; PCBS 502680; الخليل / Hebron; governorate ID 11; PCBS 2017 Rural. Stored English name **Beit E’inun** is preserved.
 | Field | Actual value | Source / locator | Reliability or exclusion |
 |---|---|---|---|
 
 | latitude, longitude | 31.558700, 35.124400 | [GeoNames; date unknown](https://download.geonames.org/export/dump/PS.zip); PS.txt geonameid=7890813; modified 2023-11-13 | approximate gazetteer locality reference point; not surveyed center; P/PPL; WGS84, no official-center/boundary claim |
-| description | تقع بيت عينون في الجهة الشرقية لمدينة الخليل بحسب جدول المداخل المنشور لدى مركز أبحاث الأراضي. | [Land Research Center (LRC), published by POICA; 2023](https://poica.org/2023/11/%D8%A7%D9%84%D8%AD%D8%B1%D8%A8-%D8%B9%D9%84%D9%89-%D9%82%D8%B7%D8%A7%D8%B9-%D8%BA%D8%B2%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D8%B5%D8%B1-%D8%AA%D9%84%D9%82%D9%8A-%D8%A8%D8%B8%D9%84%D8%A7%D9%84%D9%87/); locality/location paragraph or eastern-entry table | institutional location statement; no undocumented distances |
+| description | تقع بيت عينون في الضفة الغربية من فلسطين، وتتبع محافظة الخليل. | [Land Research Center (LRC), published by POICA](https://poica.org/2023/11/%D8%A7%D9%84%D8%AD%D8%B1%D8%A8-%D8%B9%D9%84%D9%89-%D9%82%D8%B7%D8%A7%D8%B9-%D8%BA%D8%B2%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D8%B5%D8%B1-%D8%AA%D9%84%D9%82%D9%8A-%D8%A8%D8%B8%D9%84%D8%A7%D9%84%D9%87/); locality/location paragraph or eastern-entry table; [PCBS](https://www.pcbs.gov.ps/Downloads/book2498.pdf); Physical PDF page 55, PCBS 2017 locality table | Current concise Arabic wording; source attribution retained here |
 | name_origin | NULL | No origin value approved | All 23 proposed narratives were excluded; no verified etymology asserted |
 | elevation | NULL | No accepted unambiguous locality-specific evidence | Withheld rather than inferred |
 | historical / alternative names | No rows | No sufficiently corroborated locality-scoped name approved | Transliterations and garden/region candidates withheld |
@@ -718,13 +724,13 @@ Existing ID 32; PCBS 502680; الخليل / Hebron; governorate ID 11; PCBS 2017
 **Other profile neighbors, research only:** none selected. No additional villages or targets created.
 **Limitations:** No independently verified name origin, historical name or locality elevation selected from the inspected institutional material.
 
-### 33. بيت مقدوم — Beit Maqdum
-Existing ID 33; PCBS 502765; الخليل / Hebron; governorate ID 11; PCBS 2017 Rural. Stored English name **Beit Maqdum** is preserved.
+### 32. بيت مقدوم — Beit Maqdum
+Existing ID 32; PCBS 502765; الخليل / Hebron; governorate ID 11; PCBS 2017 Rural. Stored English name **Beit Maqdum** is preserved.
 | Field | Actual value | Source / locator | Reliability or exclusion |
 |---|---|---|---|
 
 | latitude, longitude | 31.535370, 34.971920 | [GeoNames; date unknown](https://download.geonames.org/export/dump/PS.zip); PS.txt geonameid=7890843; modified 2016-12-10 | approximate gazetteer locality reference point; not surveyed center; P/PPL; WGS84, no official-center/boundary claim |
-| description | تقع بيت مقدوم ضمن مجموعة الكوم والمورق وبيت مقدوم وحمصا غرب مدينة الخليل كما يتناولها ملف أريج المشترك. | [Applied Research Institute – Jerusalem (ARIJ); 2009](http://vprofile.arij.org/hebron/pdfs/Al%20Kum-Al%20Muwaraq-Beit%20Maqdum-humsa_pr_en.pdf); PDF page 5, location paragraph | institutional profile; Arabic paraphrase; historical boundaries |
+| description | تقع بيت مقدوم في الضفة الغربية من فلسطين، وتتبع محافظة الخليل. | [Applied Research Institute – Jerusalem (ARIJ)](http://vprofile.arij.org/hebron/pdfs/Al%20Kum-Al%20Muwaraq-Beit%20Maqdum-humsa_pr_en.pdf); PDF page 5, location paragraph; [PCBS](https://www.pcbs.gov.ps/Downloads/book2498.pdf); Physical PDF page 56, PCBS 2017 locality table | Current concise Arabic wording; source attribution retained here |
 | name_origin | NULL | No origin value approved | All 23 proposed narratives were excluded; no verified etymology asserted |
 | elevation | NULL | No accepted unambiguous locality-specific evidence | Withheld rather than inferred |
 | historical / alternative names | No rows | No sufficiently corroborated locality-scoped name approved | Transliterations and garden/region candidates withheld |
@@ -736,13 +742,13 @@ Existing ID 33; PCBS 502765; الخليل / Hebron; governorate ID 11; PCBS 2017
 **Other profile neighbors, research only:** none selected. No additional villages or targets created.
 **Limitations:** Profile area 7,000 dunums and approximate 400m altitude apply to four incorporated villages together; not attributed to Beit Maqdum alone.
 
-### 34. قلقس — Qalqas
-Existing ID 34; PCBS 502855; الخليل / Hebron; governorate ID 11; PCBS 2017 Rural. Stored English name **Qalqas** is preserved.
+### 33. قلقس — Qalqas
+Existing ID 33; PCBS 502855; الخليل / Hebron; governorate ID 11; PCBS 2017 Rural. Stored English name **Qalqas** is preserved.
 | Field | Actual value | Source / locator | Reliability or exclusion |
 |---|---|---|---|
 
 | latitude, longitude | 31.493244, 35.095795 | [OpenStreetMap contributors / Geofabrik; 2026](http://download.geofabrik.de/asia/israel-and-palestine-261024.osm.pbf); [node 4244262771](https://www.openstreetmap.org/node/4244262771); modified 2021-04-16 00:32:07+00:00; version 6 | approximate OSM locality label node; not surveyed center; place/village; WGS84, no official-center/boundary claim |
-| description | تقع قلقس جنوب مدينة الخليل، ويذكر أريج خلة الدار شرقها والخليل شمالها ويطا جنوبها ودورا غربها. | [Applied Research Institute – Jerusalem (ARIJ); 2009](http://vprofile.arij.org/hebron/pdfs/Qalqas.pdf); PDF page 5, location paragraph | institutional profile; Arabic paraphrase; historical boundaries |
+| description | تقع قلقس جنوب مدينة الخليل، وتتبع محافظة الخليل في الضفة الغربية. | [Applied Research Institute – Jerusalem (ARIJ)](http://vprofile.arij.org/hebron/pdfs/Qalqas.pdf); PDF page 5, location paragraph; [PCBS](https://www.pcbs.gov.ps/Downloads/book2498.pdf); Physical PDF page 56, PCBS 2017 locality table | Current concise Arabic wording; source attribution retained here |
 | name_origin | NULL | No origin value approved | All 23 proposed narratives were excluded; no verified etymology asserted |
 | elevation | 850 m | [Applied Research Institute – Jerusalem (ARIJ); 2009](http://vprofile.arij.org/hebron/pdfs/Qalqas.pdf); PDF page 5, altitude paragraph | reported locality altitude in meters relative to sea level; not elevation of the chosen point; physical PDF altitude paragraph visually checked on 2026-10-26 |
 | historical / alternative names | No rows | No sufficiently corroborated locality-scoped name approved | Transliterations and garden/region candidates withheld |
@@ -759,17 +765,17 @@ These are reported land/boundary adjacency relationships, not measured distances
 | Existing pair | Evidence | Locator | Actual model values |
 |---|---|---|---|
 
-| بيت فوريك (1) ↔ الجفتلك (23) | [Applied Research Institute – Jerusalem (ARIJ); 2014](http://vprofile.arij.org/nablus/pdfs/vprofile/Beit%20Furik_vp_en.pdf) | PDF page 5, location/borders paragraph | neighbor; distance_km=NULL |
+| بيت فوريك (1) ↔ الجفتلك (22) | [Applied Research Institute – Jerusalem (ARIJ); 2014](http://vprofile.arij.org/nablus/pdfs/vprofile/Beit%20Furik_vp_en.pdf) | PDF page 5, location/borders paragraph | neighbor; distance_km=NULL |
 | جماعين (2) ↔ حوارة (3) | [Applied Research Institute – Jerusalem (ARIJ); 2014](http://vprofile.arij.org/nablus/pdfs/vprofile/Jamma%27in_vp_en.pdf); [Applied Research Institute – Jerusalem (ARIJ); 2014](http://vprofile.arij.org/nablus/pdfs/vprofile/Huwwara_tp_en.pdf) | PDF page 5, location/borders paragraph | neighbor; distance_km=NULL |
-| جماعين (2) ↔ مردا (18) | [Applied Research Institute – Jerusalem (ARIJ); 2014](http://vprofile.arij.org/nablus/pdfs/vprofile/Jamma%27in_vp_en.pdf); [Applied Research Institute – Jerusalem (ARIJ); 2013](http://vprofile.arij.org/salfit/pdfs/vprofile/Marda_vp_en.pdf) | PDF page 5, location/borders paragraph | neighbor; distance_km=NULL |
-| إماتين (4) ↔ جيت (15) | [Applied Research Institute – Jerusalem (ARIJ); 2013](http://vprofile.arij.org/qalqiliya/pdfs/vprofile/jit_vp_en.pdf) | PDF page 5, location/borders paragraph | neighbor; distance_km=NULL |
-| إماتين (4) ↔ كفر قدوم (16) | [Applied Research Institute – Jerusalem (ARIJ); 2013](http://vprofile.arij.org/qalqiliya/pdfs/vprofile/kafqaddum-vp-en.pdf) | PDF page 5, location/borders paragraph | neighbor; distance_km=NULL |
-| إماتين (4) ↔ دير إستيا (17) | [Applied Research Institute – Jerusalem (ARIJ); 2013](http://vprofile.arij.org/salfit/pdfs/vprofile/Deir.pdf) | PDF page 5, location/borders paragraph | neighbor; distance_km=NULL |
-| جيت (15) ↔ كفر قدوم (16) | [Applied Research Institute – Jerusalem (ARIJ); 2013](http://vprofile.arij.org/qalqiliya/pdfs/vprofile/jit_vp_en.pdf); [Applied Research Institute – Jerusalem (ARIJ); 2013](http://vprofile.arij.org/qalqiliya/pdfs/vprofile/kafqaddum-vp-en.pdf) | PDF page 5, location/borders paragraph | neighbor; distance_km=NULL |
-| بردلة (9) ↔ عين البيضا (10) | [Applied Research Institute – Jerusalem (ARIJ); 2006](http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=97); [Applied Research Institute – Jerusalem (ARIJ); 2006](http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=98) | PDF page 3, location/borders paragraph | neighbor; distance_km=NULL |
-| بلعين (20) ↔ كفر نعمة (21) | [Applied Research Institute – Jerusalem (ARIJ); 2012](http://vprofile.arij.org/ramallah/pdfs/vprofile/Bi%27lin.pdf); [Applied Research Institute – Jerusalem (ARIJ); 2012](http://vprofile.arij.org/ramallah/pdfs/vprofile/Kafr%20Ni%27ma_vp_en.pdf) | PDF page 5, location/borders paragraph | neighbor; distance_km=NULL |
-| الجفتلك (23) ↔ فصايل (24) | [Applied Research Institute – Jerusalem (ARIJ); 2012](http://vprofile.arij.org/jericho/pdfs/vprofile/Al%20Jiftlik_en_FINAL.pdf); [Applied Research Institute – Jerusalem (ARIJ); 2012](http://vprofile.arij.org/jericho/pdfs/vprofile/Fasayil_vp_Final.pdf) | PDF page 5, location/borders paragraph | neighbor; distance_km=NULL |
-| بيت دقو (26) ↔ القبيبة (27) | [Applied Research Institute – Jerusalem (ARIJ); 2012](http://vprofile.arij.org/jerusalem/pdfs/vprofile/Beit%20Duqqu_EN.pdf); [Applied Research Institute – Jerusalem (ARIJ); 2012](http://vprofile.arij.org/jerusalem/pdfs/vprofile/Al%20Qubeiba_EN.pdf) | PDF page 5, location/borders paragraph | neighbor; distance_km=NULL |
+| جماعين (2) ↔ مردا (17) | [Applied Research Institute – Jerusalem (ARIJ); 2014](http://vprofile.arij.org/nablus/pdfs/vprofile/Jamma%27in_vp_en.pdf); [Applied Research Institute – Jerusalem (ARIJ); 2013](http://vprofile.arij.org/salfit/pdfs/vprofile/Marda_vp_en.pdf) | PDF page 5, location/borders paragraph | neighbor; distance_km=NULL |
+| إماتين (4) ↔ جيت (14) | [Applied Research Institute – Jerusalem (ARIJ); 2013](http://vprofile.arij.org/qalqiliya/pdfs/vprofile/jit_vp_en.pdf) | PDF page 5, location/borders paragraph | neighbor; distance_km=NULL |
+| إماتين (4) ↔ كفر قدوم (15) | [Applied Research Institute – Jerusalem (ARIJ); 2013](http://vprofile.arij.org/qalqiliya/pdfs/vprofile/kafqaddum-vp-en.pdf) | PDF page 5, location/borders paragraph | neighbor; distance_km=NULL |
+| إماتين (4) ↔ دير إستيا (16) | [Applied Research Institute – Jerusalem (ARIJ); 2013](http://vprofile.arij.org/salfit/pdfs/vprofile/Deir.pdf) | PDF page 5, location/borders paragraph | neighbor; distance_km=NULL |
+| جيت (14) ↔ كفر قدوم (15) | [Applied Research Institute – Jerusalem (ARIJ); 2013](http://vprofile.arij.org/qalqiliya/pdfs/vprofile/jit_vp_en.pdf); [Applied Research Institute – Jerusalem (ARIJ); 2013](http://vprofile.arij.org/qalqiliya/pdfs/vprofile/kafqaddum-vp-en.pdf) | PDF page 5, location/borders paragraph | neighbor; distance_km=NULL |
+| بردلة (8) ↔ عين البيضا (9) | [Applied Research Institute – Jerusalem (ARIJ); 2006](http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=97); [Applied Research Institute – Jerusalem (ARIJ); 2006](http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=98) | PDF page 3, location/borders paragraph | neighbor; distance_km=NULL |
+| بلعين (19) ↔ كفر نعمة (20) | [Applied Research Institute – Jerusalem (ARIJ); 2012](http://vprofile.arij.org/ramallah/pdfs/vprofile/Bi%27lin.pdf); [Applied Research Institute – Jerusalem (ARIJ); 2012](http://vprofile.arij.org/ramallah/pdfs/vprofile/Kafr%20Ni%27ma_vp_en.pdf) | PDF page 5, location/borders paragraph | neighbor; distance_km=NULL |
+| الجفتلك (22) ↔ فصايل (23) | [Applied Research Institute – Jerusalem (ARIJ); 2012](http://vprofile.arij.org/jericho/pdfs/vprofile/Al%20Jiftlik_en_FINAL.pdf); [Applied Research Institute – Jerusalem (ARIJ); 2012](http://vprofile.arij.org/jericho/pdfs/vprofile/Fasayil_vp_Final.pdf) | PDF page 5, location/borders paragraph | neighbor; distance_km=NULL |
+| بيت دقو (25) ↔ القبيبة (26) | [Applied Research Institute – Jerusalem (ARIJ); 2012](http://vprofile.arij.org/jerusalem/pdfs/vprofile/Beit%20Duqqu_EN.pdf); [Applied Research Institute – Jerusalem (ARIJ); 2012](http://vprofile.arij.org/jerusalem/pdfs/vprofile/Al%20Qubeiba_EN.pdf) | PDF page 5, location/borders paragraph | neighbor; distance_km=NULL |
 
 
 ## Unresolved evidence and exclusions

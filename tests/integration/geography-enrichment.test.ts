@@ -28,7 +28,8 @@ test('enrichment transactions on a runner-owned, disposable PostgreSQL database'
     const spec = enrichment.sources['arij-151090'];
     const source = await db.source.create({ data: { title: 'Preserve pre-existing source metadata', publisher: 'Synthetic fixture', source_url: spec.url.replace('http:', 'https:'), notes: 'Do not overwrite', publication_date: new Date('2001-02-03') } });
     const alias = await db.villageName.create({ data: { village_id: 1, name: 'Synthetic existing alias', language: 'en', name_type: 'Alternative', source_id: source.id } });
-    const reverse = await db.villageRelation.create({ data: { village_id: 23, related_village_id: 1, relation_type: 'neighbor', distance_km: 12.34, notes: 'Preserve synthetic distance and orientation' } });
+    const jiftlikId = enrichment.localities.find(l => l.pcbsCode === '351140')!.villageId;
+    const reverse = await db.villageRelation.create({ data: { village_id: jiftlikId, related_village_id: 1, relation_type: 'neighbor', distance_km: 12.34, notes: 'Preserve synthetic distance and orientation' } });
     await db.facility.create({ data: { village_id: 1, name: 'Unrelated fixture facility', facility_type: 'test' } });
     const original = await db.village.findMany({ orderBy: { id: 'asc' } });
     const before = await transaction(snapshot);

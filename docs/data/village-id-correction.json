@@ -1,0 +1,436 @@
+{
+  "correctedAt": "2026-10-26T17:40:24.671Z",
+  "target": "127.0.0.1:5433/qaryati_db",
+  "backup": {
+    "createdAt": "2026-10-26T17:37:35.967Z",
+    "target": "127.0.0.1:5433/qaryati_db",
+    "path": "backups/village-id-correction-20261026/qaryati_db-before-id-correction.dump",
+    "bytes": 60117,
+    "sha256": "bbfc7813b736638001e438a9f8491996013fa74560ff0e266f9ac7a10284d05b",
+    "fullDatabaseDump": true,
+    "allTablesAndDataListed": true,
+    "fullArchiveDecoded": true,
+    "tableCount": 15,
+    "databaseUnchanged": true,
+    "algorithmSha256": "fbd451db12fd49e01ecdedbbfba4b07da82bbb3c0a2a957e2bc76ac4f2af8d38",
+    "verified": true
+  },
+  "changedVillageIds": 29,
+  "mapping": [
+    {
+      "oldId": 1,
+      "newId": 1,
+      "name_ar": "بيت فوريك",
+      "name_en": "Beit Furik"
+    },
+    {
+      "oldId": 2,
+      "newId": 2,
+      "name_ar": "جماعين",
+      "name_en": "Jamma'in"
+    },
+    {
+      "oldId": 3,
+      "newId": 3,
+      "name_ar": "حوارة",
+      "name_en": "Huwara"
+    },
+    {
+      "oldId": 4,
+      "newId": 4,
+      "name_ar": "إماتين",
+      "name_en": "Immatin"
+    },
+    {
+      "oldId": 6,
+      "newId": 5,
+      "name_ar": "رمانة",
+      "name_en": "Rummana"
+    },
+    {
+      "oldId": 7,
+      "newId": 6,
+      "name_ar": "زبوبا",
+      "name_en": "Zububa"
+    },
+    {
+      "oldId": 8,
+      "newId": 7,
+      "name_ar": "الجلمة",
+      "name_en": "Al Jalama"
+    },
+    {
+      "oldId": 9,
+      "newId": 8,
+      "name_ar": "بردلة",
+      "name_en": "Bardala"
+    },
+    {
+      "oldId": 10,
+      "newId": 9,
+      "name_ar": "عين البيضا",
+      "name_en": "'Ein el Beida"
+    },
+    {
+      "oldId": 11,
+      "newId": 10,
+      "name_ar": "تياسير",
+      "name_en": "Tayasir"
+    },
+    {
+      "oldId": 12,
+      "newId": 11,
+      "name_ar": "كفر اللبد",
+      "name_en": "Kafr al Labad"
+    },
+    {
+      "oldId": 13,
+      "newId": 12,
+      "name_ar": "كفا",
+      "name_en": "Kafa"
+    },
+    {
+      "oldId": 14,
+      "newId": 13,
+      "name_ar": "إكتابا",
+      "name_en": "Iktaba"
+    },
+    {
+      "oldId": 15,
+      "newId": 14,
+      "name_ar": "جيت",
+      "name_en": "Jit"
+    },
+    {
+      "oldId": 16,
+      "newId": 15,
+      "name_ar": "كفر قدوم",
+      "name_en": "Kafr Qaddum"
+    },
+    {
+      "oldId": 17,
+      "newId": 16,
+      "name_ar": "دير إستيا",
+      "name_en": "Deir Istiya"
+    },
+    {
+      "oldId": 18,
+      "newId": 17,
+      "name_ar": "مردا",
+      "name_en": "Marda"
+    },
+    {
+      "oldId": 19,
+      "newId": 18,
+      "name_ar": "كفر الديك",
+      "name_en": "Kafr ad Dik"
+    },
+    {
+      "oldId": 20,
+      "newId": 19,
+      "name_ar": "بلعين",
+      "name_en": "Bil'in"
+    },
+    {
+      "oldId": 21,
+      "newId": 20,
+      "name_ar": "كفر نعمة",
+      "name_en": "Kafr Ni'ma"
+    },
+    {
+      "oldId": 22,
+      "newId": 21,
+      "name_ar": "بيت سيرا",
+      "name_en": "Beit Sira"
+    },
+    {
+      "oldId": 23,
+      "newId": 22,
+      "name_ar": "الجفتلك",
+      "name_en": "Al Jiftlik"
+    },
+    {
+      "oldId": 24,
+      "newId": 23,
+      "name_ar": "فصايل",
+      "name_en": "Fasayil"
+    },
+    {
+      "oldId": 25,
+      "newId": 24,
+      "name_ar": "الزبيدات",
+      "name_en": "Az Zubeidat"
+    },
+    {
+      "oldId": 26,
+      "newId": 25,
+      "name_ar": "بيت دقو",
+      "name_en": "Beit Duqqu"
+    },
+    {
+      "oldId": 27,
+      "newId": 26,
+      "name_ar": "القبيبة",
+      "name_en": "Al Qubeiba"
+    },
+    {
+      "oldId": 28,
+      "newId": 27,
+      "name_ar": "بيت سوريك",
+      "name_en": "Beit Surik"
+    },
+    {
+      "oldId": 29,
+      "newId": 28,
+      "name_ar": "بتير",
+      "name_en": "Battir"
+    },
+    {
+      "oldId": 30,
+      "newId": 29,
+      "name_ar": "إرطاس",
+      "name_en": "Artas"
+    },
+    {
+      "oldId": 31,
+      "newId": 30,
+      "name_ar": "وادي فوكين",
+      "name_en": "Wadi Fukin"
+    },
+    {
+      "oldId": 32,
+      "newId": 31,
+      "name_ar": "بيت عينون",
+      "name_en": "Beit E’inun"
+    },
+    {
+      "oldId": 33,
+      "newId": 32,
+      "name_ar": "بيت مقدوم",
+      "name_en": "Beit Maqdum"
+    },
+    {
+      "oldId": 34,
+      "newId": 33,
+      "name_ar": "قلقس",
+      "name_en": "Qalqas"
+    }
+  ],
+  "finalIds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33
+  ],
+  "foreignKeys": [
+    {
+      "name": "Agriculture_village_id_fkey",
+      "schema": "public",
+      "table": "Agriculture",
+      "columns": [
+        "village_id"
+      ],
+      "target_columns": [
+        "id"
+      ],
+      "update_action": "c",
+      "validated": true,
+      "definition": "FOREIGN KEY (village_id) REFERENCES \"Villages\"(id) ON UPDATE CASCADE ON DELETE RESTRICT"
+    },
+    {
+      "name": "Facilities_village_id_fkey",
+      "schema": "public",
+      "table": "Facilities",
+      "columns": [
+        "village_id"
+      ],
+      "target_columns": [
+        "id"
+      ],
+      "update_action": "c",
+      "validated": true,
+      "definition": "FOREIGN KEY (village_id) REFERENCES \"Villages\"(id) ON UPDATE CASCADE ON DELETE RESTRICT"
+    },
+    {
+      "name": "Heritage_Items_village_id_fkey",
+      "schema": "public",
+      "table": "Heritage_Items",
+      "columns": [
+        "village_id"
+      ],
+      "target_columns": [
+        "id"
+      ],
+      "update_action": "c",
+      "validated": true,
+      "definition": "FOREIGN KEY (village_id) REFERENCES \"Villages\"(id) ON UPDATE CASCADE ON DELETE RESTRICT"
+    },
+    {
+      "name": "Historical_Events_village_id_fkey",
+      "schema": "public",
+      "table": "Historical_Events",
+      "columns": [
+        "village_id"
+      ],
+      "target_columns": [
+        "id"
+      ],
+      "update_action": "c",
+      "validated": true,
+      "definition": "FOREIGN KEY (village_id) REFERENCES \"Villages\"(id) ON UPDATE CASCADE ON DELETE RESTRICT"
+    },
+    {
+      "name": "Landmarks_village_id_fkey",
+      "schema": "public",
+      "table": "Landmarks",
+      "columns": [
+        "village_id"
+      ],
+      "target_columns": [
+        "id"
+      ],
+      "update_action": "c",
+      "validated": true,
+      "definition": "FOREIGN KEY (village_id) REFERENCES \"Villages\"(id) ON UPDATE CASCADE ON DELETE RESTRICT"
+    },
+    {
+      "name": "Population_Records_village_id_fkey",
+      "schema": "public",
+      "table": "Population_Records",
+      "columns": [
+        "village_id"
+      ],
+      "target_columns": [
+        "id"
+      ],
+      "update_action": "c",
+      "validated": true,
+      "definition": "FOREIGN KEY (village_id) REFERENCES \"Villages\"(id) ON UPDATE CASCADE ON DELETE RESTRICT"
+    },
+    {
+      "name": "Village_Names_village_id_fkey",
+      "schema": "public",
+      "table": "Village_Names",
+      "columns": [
+        "village_id"
+      ],
+      "target_columns": [
+        "id"
+      ],
+      "update_action": "c",
+      "validated": true,
+      "definition": "FOREIGN KEY (village_id) REFERENCES \"Villages\"(id) ON UPDATE CASCADE ON DELETE RESTRICT"
+    },
+    {
+      "name": "Village_Relations_related_village_id_fkey",
+      "schema": "public",
+      "table": "Village_Relations",
+      "columns": [
+        "related_village_id"
+      ],
+      "target_columns": [
+        "id"
+      ],
+      "update_action": "c",
+      "validated": true,
+      "definition": "FOREIGN KEY (related_village_id) REFERENCES \"Villages\"(id) ON UPDATE CASCADE ON DELETE RESTRICT"
+    },
+    {
+      "name": "Village_Relations_village_id_fkey",
+      "schema": "public",
+      "table": "Village_Relations",
+      "columns": [
+        "village_id"
+      ],
+      "target_columns": [
+        "id"
+      ],
+      "update_action": "c",
+      "validated": true,
+      "definition": "FOREIGN KEY (village_id) REFERENCES \"Villages\"(id) ON UPDATE CASCADE ON DELETE RESTRICT"
+    }
+  ],
+  "counts": {
+    "governorates": 11,
+    "villages": 33,
+    "relationships": 11,
+    "sources": 34
+  },
+  "sequence": {
+    "last_value": "34",
+    "is_called": false
+  },
+  "nextVillageId": 34,
+  "allRowsAndValuesPreservedExceptMappedKeys": true,
+  "allOtherSequencesUnchanged": true,
+  "constraintDefinitionsUnchanged": true,
+  "transactionCommitted": true,
+  "apiVerification": {
+    "passed": true,
+    "verifiedAt": "2026-10-26T17:45:09.465Z",
+    "target": "127.0.0.1:5433/qaryati_db",
+    "server": "Real Express app on an ephemeral loopback port; GET requests only; PostgreSQL sessions default READ ONLY",
+    "requests": 119,
+    "listTotal": 33,
+    "contiguousIds": true,
+    "removedId34Returns404": true,
+    "coordinateAndDescriptionChecks": 33,
+    "nameOriginAbsentChecks": 33,
+    "elevationCoverage": 23,
+    "individualVillageEndpoints": 33,
+    "geographyEndpoints": 33,
+    "arabicSearchChecks": 33,
+    "governorateFilters": 11,
+    "paginationPassed": true,
+    "neighborCollectionsVerified": true
+  },
+  "enrichmentSeedDryRun": {
+    "passed": true,
+    "proposed": {
+      "villageUpdates": 0,
+      "coordinatePairs": 0,
+      "descriptions": 0,
+      "nameOrigins": 0,
+      "elevations": 0,
+      "sourcesToInsert": 0,
+      "sourcesToReuse": 34,
+      "relationshipsToInsert": 0,
+      "alternativeNamesToInsert": 0,
+      "villagesToCreate": 0
+    }
+  },
+  "finalReadOnlyPreservationCheck": {
+    "passed": true,
+    "tables": 15,
+    "sequencesUnchanged": true
+  }
+}

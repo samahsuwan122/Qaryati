@@ -313,7 +313,7 @@
   "localities": [
     {
       "pcbsCode": "010010",
-      "villageId": 6,
+      "villageId": 7,
       "governorateId": 3,
       "name_ar": "رمانة",
       "name_en": "Rummana",
@@ -331,7 +331,7 @@
       },
       "fields": {
         "description": {
-          "value": "تقع رمانة شمال غرب مدينة جنين على منحدر تل وفق مسار التراث الفلسطيني.",
+          "value": "تقع رمانة شمال غرب مدينة جنين، وتتبع محافظة جنين في الضفة الغربية.",
           "source": "rummana",
           "locator": "locality/location paragraph or eastern-entry table",
           "reliability": "institutional location statement; no undocumented distances"
@@ -352,7 +352,7 @@
     },
     {
       "pcbsCode": "010005",
-      "villageId": 7,
+      "villageId": 8,
       "governorateId": 3,
       "name_ar": "زبوبا",
       "name_en": "Zububa",
@@ -370,7 +370,7 @@
       },
       "fields": {
         "description": {
-          "value": "تقع زبوبا شمال غرب جنين بمحاذاة الخط الأخضر وفق دراسة معهد ماس.",
+          "value": "تقع زبوبا شمال غرب مدينة جنين، وتتبع محافظة جنين في الضفة الغربية.",
           "source": "zububa",
           "locator": "printed page 16, Zububa locality paragraph",
           "reliability": "institutional location statement; no undocumented distances"
@@ -390,7 +390,7 @@
     },
     {
       "pcbsCode": "010030",
-      "villageId": 8,
+      "villageId": 9,
       "governorateId": 3,
       "name_ar": "الجلمة",
       "name_en": "Al Jalama",
@@ -408,7 +408,7 @@
       },
       "fields": {
         "description": {
-          "value": "تقع قرية الجلمة شمال مدينة جنين بحسب وصف منشور في مركز معلومات وفا.",
+          "value": "تقع الجلمة شمال مدينة جنين، وتتبع محافظة جنين في الضفة الغربية.",
           "source": "jalama",
           "locator": "locality/location paragraph or eastern-entry table",
           "reliability": "institutional location statement; no undocumented distances"
@@ -428,7 +428,7 @@
     },
     {
       "pcbsCode": "050420",
-      "villageId": 9,
+      "villageId": 10,
       "governorateId": 4,
       "name_ar": "بردلة",
       "name_en": "Bardala",
@@ -446,7 +446,7 @@
       },
       "fields": {
         "description": {
-          "value": "تقع بردلة شمال شرق مدينة طوباس في شمال الأغوار؛ يذكر أريج عين البيضا وكردلة شرقها وجنوب شرقها.",
+          "value": "تقع بردلة شمال شرق مدينة طوباس، وتتبع محافظة طوباس والأغوار الشمالية في الضفة الغربية.",
           "source": "arij-050420",
           "locator": "PDF page 3, location paragraph",
           "reliability": "institutional profile; Arabic paraphrase; historical boundaries"
@@ -484,7 +484,7 @@
     },
     {
       "pcbsCode": "050450",
-      "villageId": 10,
+      "villageId": 11,
       "governorateId": 4,
       "name_ar": "عين البيضا",
       "name_en": "'Ein el Beida",
@@ -502,7 +502,7 @@
       },
       "fields": {
         "description": {
-          "value": "تقع عين البيضا شمال مدينة طوباس في الأغوار الشمالية؛ يذكر أريج نهر الأردن شرقها وبردلة وكردلة غربها.",
+          "value": "تقع عين البيضا شمال مدينة طوباس، وتتبع محافظة طوباس والأغوار الشمالية في الضفة الغربية.",
           "source": "arij-050450",
           "locator": "PDF page 3, location paragraph",
           "reliability": "institutional profile; Arabic paraphrase; historical boundaries"
@@ -540,7 +540,7 @@
     },
     {
       "pcbsCode": "050550",
-      "villageId": 11,
+      "villageId": 12,
       "governorateId": 4,
       "name_ar": "تياسير",
       "name_en": "Tayasir",
@@ -558,7 +558,7 @@
       },
       "fields": {
         "description": {
-          "value": "تقع تياسير شمال مدينة طوباس، ويذكر أريج العقبة شرقها وعقابا غربها وطوباس والثغرة جنوبها.",
+          "value": "تقع تياسير شمال مدينة طوباس، وتتبع محافظة طوباس والأغوار الشمالية في الضفة الغربية.",
           "source": "arij-050550",
           "locator": "PDF page 3, location paragraph",
           "reliability": "institutional profile; Arabic paraphrase; historical boundaries"
@@ -600,7 +600,7 @@
     },
     {
       "pcbsCode": "100690",
-      "villageId": 12,
+      "villageId": 13,
       "governorateId": 5,
       "name_ar": "كفر اللبد",
       "name_en": "Kafr al Labad",
@@ -618,7 +618,7 @@
       },
       "fields": {
         "description": {
-          "value": "تقع كفر اللبد شرق مدينة طولكرم وإلى الجنوب من عنبتا وفق مركز أبحاث الأراضي.",
+          "value": "تقع كفر اللبد شرق مدينة طولكرم، وتتبع محافظة طولكرم في الضفة الغربية.",
           "source": "labad",
           "locator": "locality/location paragraph or eastern-entry table",
           "reliability": "institutional location statement; no undocumented distances"
@@ -638,7 +638,7 @@
     },
     {
       "pcbsCode": "100710",
-      "villageId": 13,
+      "villageId": 14,
       "governorateId": 5,
       "name_ar": "كفا",
       "name_en": "Kafa",
@@ -656,7 +656,7 @@
       },
       "fields": {
         "description": {
-          "value": "كفا تجمع فلسطيني ضمن محافظة طولكرم بحسب جداول PCBS لعام 2017.",
+          "value": "تقع كفا في الضفة الغربية من فلسطين، وتتبع محافظة طولكرم.",
           "source": "pcbs",
           "locator": "PDF page 39, Table 4",
           "reliability": "institutional location statement; no undocumented distances"
@@ -676,7 +676,7 @@
     },
     {
       "pcbsCode": "100595",
-      "villageId": 14,
+      "villageId": 15,
       "governorateId": 5,
       "name_ar": "إكتابا",
       "name_en": "Iktaba",
@@ -694,7 +694,7 @@
       },
       "fields": {
         "description": {
-          "value": "إكتابا تجمع فلسطيني ضمن محافظة طولكرم بحسب جداول PCBS لعام 2017.",
+          "value": "تقع إكتابا في الضفة الغربية من فلسطين، وتتبع محافظة طولكرم.",
           "source": "pcbs",
           "locator": "PDF page 39, Table 4",
           "reliability": "institutional location statement; no undocumented distances"
@@ -732,7 +732,7 @@
       },
       "fields": {
         "description": {
-          "value": "تقع بيت فوريك في محافظة نابلس إلى الجنوب الشرقي من مدينة نابلس بحسب ملف أريج.",
+          "value": "تقع بيت فوريك جنوب شرق مدينة نابلس، وتتبع محافظة نابلس في الضفة الغربية.",
           "source": "arij-151090",
           "locator": "PDF page 5, location paragraph",
           "reliability": "institutional profile; Arabic paraphrase; historical boundaries"
@@ -793,7 +793,7 @@
       },
       "fields": {
         "description": {
-          "value": "تقع جماعين جنوب مدينة نابلس، ويذكر ملف أريج حوارة وعينابوس شرقها ومردا ضمن حدودها الجنوبية.",
+          "value": "تقع جماعين جنوب مدينة نابلس، وتتبع محافظة نابلس في الضفة الغربية.",
           "source": "arij-151245",
           "locator": "PDF page 5, location paragraph",
           "reliability": "institutional profile; Arabic paraphrase; historical boundaries"
@@ -854,7 +854,7 @@
       },
       "fields": {
         "description": {
-          "value": "تقع حوارة جنوب مدينة نابلس، ويذكر أريج جماعين وعينابوس غربها.",
+          "value": "تقع حوارة جنوب مدينة نابلس، وتتبع محافظة نابلس في الضفة الغربية.",
           "source": "arij-151185",
           "locator": "PDF page 5, location paragraph",
           "reliability": "institutional profile; Arabic paraphrase; historical boundaries"
@@ -915,7 +915,7 @@
       },
       "fields": {
         "description": {
-          "value": "إماتين تجمع في محافظة قلقيلية؛ يتناوله ملف أريج مع تجمع فرعتا، ويذكر جيت وكفر قدوم ضمن الحدود الشمالية.",
+          "value": "تقع إماتين في الضفة الغربية من فلسطين، وتتبع محافظة قلقيلية.",
           "source": "arij-201020",
           "locator": "PDF page 5, location paragraph",
           "reliability": "institutional profile; Arabic paraphrase; historical boundaries"
@@ -955,7 +955,7 @@
     },
     {
       "pcbsCode": "200945",
-      "villageId": 15,
+      "villageId": 5,
       "governorateId": 2,
       "name_ar": "جيت",
       "name_en": "Jit",
@@ -973,7 +973,7 @@
       },
       "fields": {
         "description": {
-          "value": "تقع جيت شمال شرق مدينة قلقيلية، وتجاورها كفر قدوم غربًا وإماتين وفرعتا جنوبًا بحسب أريج.",
+          "value": "تقع جيت شمال شرق مدينة قلقيلية، وتتبع محافظة قلقيلية في الضفة الغربية.",
           "source": "arij-200945",
           "locator": "PDF page 5, location paragraph",
           "reliability": "institutional profile; Arabic paraphrase; historical boundaries"
@@ -1015,7 +1015,7 @@
     },
     {
       "pcbsCode": "200925",
-      "villageId": 16,
+      "villageId": 6,
       "governorateId": 2,
       "name_ar": "كفر قدوم",
       "name_en": "Kafr Qaddum",
@@ -1033,7 +1033,7 @@
       },
       "fields": {
         "description": {
-          "value": "تقع كفر قدوم شمال شرق مدينة قلقيلية، ويذكر ملف أريج جيت شرقها وإماتين جنوبها.",
+          "value": "تقع كفر قدوم شمال شرق مدينة قلقيلية، وتتبع محافظة قلقيلية في الضفة الغربية.",
           "source": "arij-200925",
           "locator": "PDF page 5, location paragraph",
           "reliability": "institutional profile; Arabic paraphrase; historical boundaries"
@@ -1076,7 +1076,7 @@
     },
     {
       "pcbsCode": "251250",
-      "villageId": 17,
+      "villageId": 16,
       "governorateId": 6,
       "name_ar": "دير إستيا",
       "name_en": "Deir Istiya",
@@ -1094,7 +1094,7 @@
       },
       "fields": {
         "description": {
-          "value": "تقع دير إستيا شمال مدينة سلفيت؛ يذكر أريج إماتين وجينصافوط وكفر لاقف ضمن حدودها الشمالية.",
+          "value": "تقع دير إستيا شمال مدينة سلفيت، وتتبع محافظة سلفيت في الضفة الغربية.",
           "source": "arij-251250",
           "locator": "PDF page 5, location paragraph",
           "reliability": "institutional profile; Arabic paraphrase; historical boundaries"
@@ -1139,7 +1139,7 @@
     },
     {
       "pcbsCode": "251300",
-      "villageId": 18,
+      "villageId": 17,
       "governorateId": 6,
       "name_ar": "مردا",
       "name_en": "Marda",
@@ -1157,7 +1157,7 @@
       },
       "fields": {
         "description": {
-          "value": "تقع مردا شمال مدينة سلفيت، ويذكر ملف أريج جماعين إلى شمالها وشرقها.",
+          "value": "تقع مردا شمال مدينة سلفيت، وتتبع محافظة سلفيت في الضفة الغربية.",
           "source": "arij-251300",
           "locator": "PDF page 5, location paragraph",
           "reliability": "institutional profile; Arabic paraphrase; historical boundaries"
@@ -1198,7 +1198,7 @@
     },
     {
       "pcbsCode": "251425",
-      "villageId": 19,
+      "villageId": 18,
       "governorateId": 6,
       "name_ar": "كفر الديك",
       "name_en": "Kafr ad Dik",
@@ -1216,7 +1216,7 @@
       },
       "fields": {
         "description": {
-          "value": "تقع كفر الديك غرب مدينة سلفيت؛ يذكر أريج بروقين شرقها ورافات ودير بلوط غربها.",
+          "value": "تقع كفر الديك غرب مدينة سلفيت، وتتبع محافظة سلفيت في الضفة الغربية.",
           "source": "arij-251425",
           "locator": "PDF page 5, location paragraph",
           "reliability": "institutional profile; Arabic paraphrase; historical boundaries"
@@ -1260,7 +1260,7 @@
     },
     {
       "pcbsCode": "301760",
-      "villageId": 20,
+      "villageId": 19,
       "governorateId": 7,
       "name_ar": "بلعين",
       "name_en": "Bil'in",
@@ -1278,7 +1278,7 @@
       },
       "fields": {
         "description": {
-          "value": "تقع بلعين غرب مدينة رام الله، ويذكر أريج كفر نعمة شرقها وصفا جنوبها.",
+          "value": "تقع بلعين غرب مدينة رام الله، وتتبع محافظة رام الله والبيرة في الضفة الغربية.",
           "source": "arij-301760",
           "locator": "PDF page 5, location paragraph",
           "reliability": "institutional profile; Arabic paraphrase; historical boundaries"
@@ -1321,7 +1321,7 @@
     },
     {
       "pcbsCode": "301755",
-      "villageId": 21,
+      "villageId": 20,
       "governorateId": 7,
       "name_ar": "كفر نعمة",
       "name_en": "Kafr Ni'ma",
@@ -1339,7 +1339,7 @@
       },
       "fields": {
         "description": {
-          "value": "تقع كفر نعمة غرب مدينة رام الله، ويذكر أريج بلعين وأراضي صفا إلى غربها.",
+          "value": "تقع كفر نعمة غرب مدينة رام الله، وتتبع محافظة رام الله والبيرة في الضفة الغربية.",
           "source": "arij-301755",
           "locator": "PDF page 5, location paragraph",
           "reliability": "institutional profile; Arabic paraphrase; historical boundaries"
@@ -1381,7 +1381,7 @@
     },
     {
       "pcbsCode": "301850",
-      "villageId": 22,
+      "villageId": 21,
       "governorateId": 7,
       "name_ar": "بيت سيرا",
       "name_en": "Beit Sira",
@@ -1399,7 +1399,7 @@
       },
       "fields": {
         "description": {
-          "value": "تقع بيت سيرا غرب مدينة رام الله، ويذكر أريج أراضي صفا شمالها وبيت نوبا جنوبها.",
+          "value": "تقع بيت سيرا غرب مدينة رام الله، وتتبع محافظة رام الله والبيرة في الضفة الغربية.",
           "source": "arij-301850",
           "locator": "PDF page 5, location paragraph",
           "reliability": "institutional profile; Arabic paraphrase; historical boundaries"
@@ -1442,7 +1442,7 @@
     },
     {
       "pcbsCode": "351140",
-      "villageId": 23,
+      "villageId": 22,
       "governorateId": 8,
       "name_ar": "الجفتلك",
       "name_en": "Al Jiftlik",
@@ -1460,7 +1460,7 @@
       },
       "fields": {
         "description": {
-          "value": "تقع الجفتلك شمال مدينة أريحا في الأغوار؛ يذكر أريج نهر الأردن شرقها وفصايل جنوبها.",
+          "value": "تقع الجفتلك شمال مدينة أريحا، وتتبع محافظة أريحا والأغوار في الضفة الغربية.",
           "source": "arij-351140",
           "locator": "PDF page 5, location paragraph",
           "reliability": "institutional profile; Arabic paraphrase; historical boundaries"
@@ -1501,7 +1501,7 @@
     },
     {
       "pcbsCode": "351510",
-      "villageId": 24,
+      "villageId": 23,
       "governorateId": 8,
       "name_ar": "فصايل",
       "name_en": "Fasayil",
@@ -1519,7 +1519,7 @@
       },
       "fields": {
         "description": {
-          "value": "تقع فصايل شمال مدينة أريحا، ويذكر أريج الجفتلك شمالها والعوجا جنوبها.",
+          "value": "تقع فصايل شمال مدينة أريحا، وتتبع محافظة أريحا والأغوار في الضفة الغربية.",
           "source": "arij-351510",
           "locator": "PDF page 5, location paragraph",
           "reliability": "institutional profile; Arabic paraphrase; historical boundaries"
@@ -1558,7 +1558,7 @@
     },
     {
       "pcbsCode": "351110",
-      "villageId": 25,
+      "villageId": 24,
       "governorateId": 8,
       "name_ar": "الزبيدات",
       "name_en": "Az Zubeidat",
@@ -1576,7 +1576,7 @@
       },
       "fields": {
         "description": {
-          "value": "تقع الزبيدات شمال مدينة أريحا في الأغوار؛ يذكر أريج مرج نعجة شمالها ومرج الغزال جنوبها.",
+          "value": "تقع الزبيدات شمال مدينة أريحا، وتتبع محافظة أريحا والأغوار في الضفة الغربية.",
           "source": "arij-351110",
           "locator": "PDF page 5, location paragraph",
           "reliability": "institutional profile; Arabic paraphrase; historical boundaries"
@@ -1615,7 +1615,7 @@
     },
     {
       "pcbsCode": "401930",
-      "villageId": 26,
+      "villageId": 25,
       "governorateId": 9,
       "name_ar": "بيت دقو",
       "name_en": "Beit Duqqu",
@@ -1633,7 +1633,7 @@
       },
       "fields": {
         "description": {
-          "value": "تقع بيت دقو شمال غرب مدينة القدس، ويذكر أريج القبيبة جنوبها والطيرة شمالها.",
+          "value": "تقع بيت دقو شمال غرب مدينة القدس، وتتبع محافظة القدس في الضفة الغربية.",
           "source": "arij-401930",
           "locator": "PDF page 5, location paragraph",
           "reliability": "institutional profile; Arabic paraphrase; historical boundaries"
@@ -1674,7 +1674,7 @@
     },
     {
       "pcbsCode": "401980",
-      "villageId": 27,
+      "villageId": 26,
       "governorateId": 9,
       "name_ar": "القبيبة",
       "name_en": "Al Qubeiba",
@@ -1692,7 +1692,7 @@
       },
       "fields": {
         "description": {
-          "value": "تقع القبيبة شمال غرب مدينة القدس، ويذكر أريج بيت دقو شمالها وبدو غربها وجنوبها.",
+          "value": "تقع القبيبة شمال غرب مدينة القدس، وتتبع محافظة القدس في الضفة الغربية.",
           "source": "arij-401980",
           "locator": "PDF page 5, location paragraph",
           "reliability": "institutional profile; Arabic paraphrase; historical boundaries"
@@ -1732,7 +1732,7 @@
     },
     {
       "pcbsCode": "402020",
-      "villageId": 28,
+      "villageId": 27,
       "governorateId": 9,
       "name_ar": "بيت سوريك",
       "name_en": "Beit Surik",
@@ -1750,7 +1750,7 @@
       },
       "fields": {
         "description": {
-          "value": "تقع بيت سوريك شمال غرب مدينة القدس، ويذكر أريج بيت إكسا شرقها وبدو شمالها وقطنة غربها.",
+          "value": "تقع بيت سوريك شمال غرب مدينة القدس، وتتبع محافظة القدس في الضفة الغربية.",
           "source": "arij-402020",
           "locator": "PDF page 5, location paragraph",
           "reliability": "institutional profile; Arabic paraphrase; historical boundaries"
@@ -1775,7 +1775,7 @@
     },
     {
       "pcbsCode": "452175",
-      "villageId": 29,
+      "villageId": 28,
       "governorateId": 10,
       "name_ar": "بتير",
       "name_en": "Battir",
@@ -1793,7 +1793,7 @@
       },
       "fields": {
         "description": {
-          "value": "تقع بتير شمال غرب مدينة بيت لحم، ويذكر أريج بيت جالا والولجة شرقها وحوسان غربها.",
+          "value": "تقع بتير شمال غرب مدينة بيت لحم، وتتبع محافظة بيت لحم في الضفة الغربية.",
           "source": "arij-452175",
           "locator": "PDF page 5, location paragraph",
           "reliability": "institutional profile; Arabic paraphrase; historical boundaries"
@@ -1833,7 +1833,7 @@
     },
     {
       "pcbsCode": "452300",
-      "villageId": 30,
+      "villageId": 29,
       "governorateId": 10,
       "name_ar": "إرطاس",
       "name_en": "Artas",
@@ -1851,7 +1851,7 @@
       },
       "fields": {
         "description": {
-          "value": "تقع إرطاس جنوب غرب مدينة بيت لحم، ويذكر أريج هندازة شرقها والخضر غربها ووادي رحال جنوبها.",
+          "value": "تقع إرطاس جنوب غرب مدينة بيت لحم، وتتبع محافظة بيت لحم في الضفة الغربية.",
           "source": "arij-452300",
           "locator": "PDF page 5, location paragraph",
           "reliability": "institutional profile; Arabic paraphrase; historical boundaries"
@@ -1893,7 +1893,7 @@
     },
     {
       "pcbsCode": "452235",
-      "villageId": 31,
+      "villageId": 30,
       "governorateId": 10,
       "name_ar": "وادي فوكين",
       "name_en": "Wadi Fukin",
@@ -1911,7 +1911,7 @@
       },
       "fields": {
         "description": {
-          "value": "يقع وادي فوكين جنوب غرب مدينة بيت لحم، ويذكر أريج نحالين شرقًا وحوسان شمالًا والجبعة جنوبًا.",
+          "value": "يقع وادي فوكين جنوب غرب مدينة بيت لحم، ويتبع محافظة بيت لحم في الضفة الغربية.",
           "source": "arij-452235",
           "locator": "PDF page 5, location paragraph",
           "reliability": "institutional profile; Arabic paraphrase; historical boundaries"
@@ -1950,7 +1950,7 @@
     },
     {
       "pcbsCode": "502680",
-      "villageId": 32,
+      "villageId": 31,
       "governorateId": 11,
       "name_ar": "بيت عينون",
       "name_en": "Beit E’inun",
@@ -1967,7 +1967,7 @@
       },
       "fields": {
         "description": {
-          "value": "تقع بيت عينون في الجهة الشرقية لمدينة الخليل بحسب جدول المداخل المنشور لدى مركز أبحاث الأراضي.",
+          "value": "تقع بيت عينون في الضفة الغربية من فلسطين، وتتبع محافظة الخليل.",
           "source": "einun",
           "locator": "locality/location paragraph or eastern-entry table",
           "reliability": "institutional location statement; no undocumented distances"
@@ -1987,7 +1987,7 @@
     },
     {
       "pcbsCode": "502765",
-      "villageId": 33,
+      "villageId": 32,
       "governorateId": 11,
       "name_ar": "بيت مقدوم",
       "name_en": "Beit Maqdum",
@@ -2004,7 +2004,7 @@
       },
       "fields": {
         "description": {
-          "value": "تقع بيت مقدوم ضمن مجموعة الكوم والمورق وبيت مقدوم وحمصا غرب مدينة الخليل كما يتناولها ملف أريج المشترك.",
+          "value": "تقع بيت مقدوم في الضفة الغربية من فلسطين، وتتبع محافظة الخليل.",
           "source": "arij-502765",
           "locator": "PDF page 5, location paragraph",
           "reliability": "institutional profile; Arabic paraphrase; historical boundaries"
@@ -2024,7 +2024,7 @@
     },
     {
       "pcbsCode": "502855",
-      "villageId": 34,
+      "villageId": 33,
       "governorateId": 11,
       "name_ar": "قلقس",
       "name_en": "Qalqas",
@@ -2042,7 +2042,7 @@
       },
       "fields": {
         "description": {
-          "value": "تقع قلقس جنوب مدينة الخليل، ويذكر أريج خلة الدار شرقها والخليل شمالها ويطا جنوبها ودورا غربها.",
+          "value": "تقع قلقس جنوب مدينة الخليل، وتتبع محافظة الخليل في الضفة الغربية.",
           "source": "arij-502855",
           "locator": "PDF page 5, location paragraph",
           "reliability": "institutional profile; Arabic paraphrase; historical boundaries"
@@ -2223,5 +2223,6 @@
       "relationships": 11,
       "sources": 34
     }
-  }
+  },
+  "villageIdNamespace": "Current village IDs after 2026-10-26 correction: old 1-4 unchanged, old 6-34 mapped to 5-33. Original event artifacts are retained in ignored backups/village-id-correction-20261026/pre-correction-files/."
 }
