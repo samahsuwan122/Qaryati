@@ -1,0 +1,2227 @@
+{
+  "version": 1,
+  "reviewedOn": "2026-10-26",
+  "coordinateSystem": "EPSG:4326",
+  "coordinateOrder": "latitude, longitude; decimal degrees",
+  "elevationUnit": "meters relative to sea level, reported by locality profile; not sampled at coordinate point",
+  "landAreaPolicy": "No proposed land_area writes until shared units and scope are agreed.",
+  "sourcePolicy": "Sources are bibliographic records. Village scalars and VillageRelation have no source FK. Evidence remains in this manifest and companion document. No VillageName inserts are justified in this batch.",
+  "sources": {
+    "osm": {
+      "title": "OpenStreetMap selected locality place nodes, Geofabrik 2026-10-24 extract",
+      "publisher": "OpenStreetMap contributors / Geofabrik",
+      "url": "http://download.geofabrik.de/asia/israel-and-palestine-261024.osm.pbf",
+      "year": 2026,
+      "accessedOn": "2026-10-26",
+      "notes": "© OpenStreetMap contributors, ODbL 1.0: https://www.openstreetmap.org/copyright . Approximate locality label points, not surveyed centers. Dataset timestamp 2026-10-24T20:20:51Z. HTTP download used; HTTPS certificate failed in this environment.",
+      "sha256": "62eac87387b85b55fb4e4ea8aac4bd7d3d1ed2d60c0c936f755c534c78bf1fbb"
+    },
+    "geonames": {
+      "title": "GeoNames Palestine country gazetteer: selected populated places",
+      "publisher": "GeoNames",
+      "url": "https://download.geonames.org/export/dump/PS.zip",
+      "year": null,
+      "accessedOn": "2026-10-26",
+      "notes": "CC BY 4.0. WGS84 latitude then longitude; feature class P / PPL. Approximate gazetteer reference point, not surveyed center. Row modification dates are recorded separately; publication date unknown. https://download.geonames.org/export/dump/readme.txt",
+      "sha256": "cf8c714e2a54a61e418ef34bd5cd088efd6fd533c62db415bb89072444e2fb68"
+    },
+    "pcbs": {
+      "title": "PCBS PHC 2017 Main Indicators by Locality Type",
+      "publisher": "Palestinian Central Bureau of Statistics",
+      "url": "https://www.pcbs.gov.ps/Downloads/book2498.pdf",
+      "year": 2019,
+      "accessedOn": "2026-10-26",
+      "notes": "2017 membership only; basic governorate description does not assert an exact position within the governorate.",
+      "sha256": "0785a086c589a8f7c6d548812d508c00b59ce13f69032e9dba2f394990c54a57"
+    },
+    "rummana": {
+      "title": "Rummana to Burqin",
+      "publisher": "Palestinian Heritage Trail",
+      "url": "https://www.paltrails.ps/content/hike-trail/rummana-to-burqin.html",
+      "year": null,
+      "accessedOn": "2026-10-26",
+      "notes": "Location northwest of Jenin. Date not stated; numeric distance omitted. Lexical pomegranate gloss is not treated as established etymology; another institutional narrative links the name to Roman olives."
+    },
+    "zububa": {
+      "title": "Separation wall impact study: Zububa locality paragraph",
+      "publisher": "Palestine Economic Policy Research Institute (MAS)",
+      "url": "https://mas.ps/cached_uploads/download/migrated_files/20142210142134-1640016321.pdf",
+      "year": null,
+      "accessedOn": "2026-10-26",
+      "notes": "PDF printed page 16: northwest of Jenin, Green Line. Publication date not established in this review."
+    },
+    "jalama": {
+      "title": "Electricity transformation stations under construction in Palestine",
+      "publisher": "WAFA information center / Palestinian Electricity Transmission Company",
+      "url": "https://info.wafa.ps/pages/details/30667",
+      "year": null,
+      "accessedOn": "2026-10-26",
+      "notes": "The text explicitly places Al Jalama village north of Jenin. No power-station coordinates or land area are assigned to the village."
+    },
+    "labad": {
+      "title": "Expansion on Kafr al Labad land",
+      "publisher": "Land Research Center (LRC), published by POICA",
+      "url": "https://poica.org/2009/08/%D8%A3%D8%B9%D9%85%D8%A7%D9%84-%D8%AA%D9%88%D8%B3%D9%8A%D8%B9-%D9%81%D9%8A-%D9%85%D8%B3%D8%AA%D8%B9%D9%85%D8%B1%D8%A9-%D8%A3%D9%81%D9%86%D9%8A-%D8%AD%D9%8A%D9%81%D8%AA%D8%B3-%D8%B9%D9%84%D9%89/",
+      "year": 2009,
+      "publicationDate": "2009-08-04",
+      "accessedOn": "2026-10-26",
+      "notes": "Published 2009-08-04; east of Tulkarm, south of Anabta; land area in dunums is evidence only, pending application-wide unit policy."
+    },
+    "einun": {
+      "title": "Gaza war effects on Hebron governorate: eastern entry table",
+      "publisher": "Land Research Center (LRC), published by POICA",
+      "url": "https://poica.org/2023/11/%D8%A7%D9%84%D8%AD%D8%B1%D8%A8-%D8%B9%D9%84%D9%89-%D9%82%D8%B7%D8%A7%D8%B9-%D8%BA%D8%B2%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D8%B5%D8%B1-%D8%AA%D9%84%D9%82%D9%8A-%D8%A8%D8%B8%D9%84%D8%A7%D9%84%D9%87/",
+      "year": 2023,
+      "accessedOn": "2026-10-26",
+      "notes": "Hebron eastern entry table names Beit Einun. Not Khirbet Einun east of Tubas; those are different places."
+    },
+    "arij-050420": {
+      "title": "ARIJ Bardala locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=97",
+      "year": 2006,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "18ed716992d3f8236b592adf75c62f8343a28b5802a1747ea4dd1edf5f4f8d69"
+    },
+    "arij-050450": {
+      "title": "ARIJ 'Ein el Beida locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=98",
+      "year": 2006,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "54f0fc19e15574ac955aff7b76074759629168e0c653b18c67674e4143a27cea"
+    },
+    "arij-050550": {
+      "title": "ARIJ Tayasir locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=104",
+      "year": 2006,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "0e4024063b30a20bdd2919c6df5bac2d4061e7f72ad9b89367ee5d6363960d4c"
+    },
+    "arij-151090": {
+      "title": "ARIJ Beit Furik locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Beit%20Furik_vp_en.pdf",
+      "year": 2014,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "13d3def92da37163b8202311454c1a63d060665d8fc65915526df0d6910ab86d"
+    },
+    "arij-151245": {
+      "title": "ARIJ Jamma'in locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Jamma%27in_vp_en.pdf",
+      "year": 2014,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "2bcf904dc6a42a982a574a451bdc57b5cb7a5c1c3eb1a7df8fffbc319f12a8a2"
+    },
+    "arij-151185": {
+      "title": "ARIJ Huwwara locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Huwwara_tp_en.pdf",
+      "year": 2014,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "bce6c156808eaa8e1d9469355cdc140e30226eb95b02c99be7449dc8b4acea39"
+    },
+    "arij-201020": {
+      "title": "ARIJ Immatin locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/qalqiliya/pdfs/vprofile/immatin_vp_en.pdf",
+      "year": 2013,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "2ebf17e08a29aa99f5f9a217078e5021e4fa156619ee3f19af8c8b61d39538c7"
+    },
+    "arij-200945": {
+      "title": "ARIJ Jit locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/qalqiliya/pdfs/vprofile/jit_vp_en.pdf",
+      "year": 2013,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "1f8ec164d50285876b9e3cb59843a21f3ef7434a66aca869788f7ded8fc55c43"
+    },
+    "arij-200925": {
+      "title": "ARIJ Kafr Qaddum locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/qalqiliya/pdfs/vprofile/kafqaddum-vp-en.pdf",
+      "year": 2013,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "6d508eab565f870fec2042fb5cea2e715d34885d9e868407447e82e366b0d16c"
+    },
+    "arij-251250": {
+      "title": "ARIJ Deir Istiya locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/salfit/pdfs/vprofile/Deir.pdf",
+      "year": 2013,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "751cf578ed99af77cdb49c228a3f26ef28af4976ea9a88d27270fd5557764f87"
+    },
+    "arij-251300": {
+      "title": "ARIJ Marda locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/salfit/pdfs/vprofile/Marda_vp_en.pdf",
+      "year": 2013,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "9033beb17fdc08d2b08da984de6d0da82d6a4fd4385000eb6eb14a9afaad886b"
+    },
+    "arij-251425": {
+      "title": "ARIJ Kafr ad Dik locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/salfit/pdfs/vprofile/Kafr%20ad%20Dik_tp_en.pdf",
+      "year": 2013,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "26e9f1f2e2b1f04dfdf2ceb85706426d8aaaf3f93119952980046b4c91c4ce6c"
+    },
+    "arij-301760": {
+      "title": "ARIJ Bil'in locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/ramallah/pdfs/vprofile/Bi%27lin.pdf",
+      "year": 2012,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "9030d436e8b010c2c3962e5fa9cb82080004af75e7cff27257992f3fc4a37826"
+    },
+    "arij-301755": {
+      "title": "ARIJ Kafr Ni'ma locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/ramallah/pdfs/vprofile/Kafr%20Ni%27ma_vp_en.pdf",
+      "year": 2012,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "4f647472060e85248cea52c5333a0e20501f5da78219fe6c5b18ae528849188a"
+    },
+    "arij-301850": {
+      "title": "ARIJ Beit Sira locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/ramallah/pdfs/vprofile/Beit_Sira_vp_en.pdf",
+      "year": 2012,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "794c6b8bfe6e6ea3492f4d9a0461824dd0150ec360c87369b43aba2583eaa0c3"
+    },
+    "arij-351140": {
+      "title": "ARIJ Al Jiftlik locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/jericho/pdfs/vprofile/Al%20Jiftlik_en_FINAL.pdf",
+      "year": 2012,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "3df6f4e3149229d61fd623d6d794ebcde8c479f865746c967251b563d238e515"
+    },
+    "arij-351510": {
+      "title": "ARIJ Fasayil locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/jericho/pdfs/vprofile/Fasayil_vp_Final.pdf",
+      "year": 2012,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "9af67799a6ac1f4ffa4a01eb3bf78cebafc15829c7a2ec8e0c20afdf134b4554"
+    },
+    "arij-351110": {
+      "title": "ARIJ Az Zubeidat locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/jericho/pdfs/vprofile/Az%20Zubeidat_en_Final.pdf",
+      "year": 2012,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "e08a41f1add9983ec1abaa82cf3c8c356feea25634ab777728ad1f428f0d640e"
+    },
+    "arij-401930": {
+      "title": "ARIJ Beit Duqqu locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/jerusalem/pdfs/vprofile/Beit%20Duqqu_EN.pdf",
+      "year": 2012,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "63d66fdfe2210ed35f20251493a390767c440b333e06359df57e5f7bdbf7539f"
+    },
+    "arij-401980": {
+      "title": "ARIJ Al Qubeiba locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/jerusalem/pdfs/vprofile/Al%20Qubeiba_EN.pdf",
+      "year": 2012,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "bce1d5c688c7db76c6cf3e4369f5cefbceba68bb1ceaf822d5f8dde7e73e16e6"
+    },
+    "arij-402020": {
+      "title": "ARIJ Beit Surik locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/jerusalem/pdfs/vprofile/Beit%20Surik_Tp_En.pdf",
+      "year": 2012,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "a41c66aabe5549bc1ae8dcac092e07c89247d4ae7f1ed557ec7996caef773d40"
+    },
+    "arij-452175": {
+      "title": "ARIJ Battir locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/bethlehem/pdfs/VP/Battir_vp_en.pdf",
+      "year": 2010,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "438c656fa385d57d8d72779c333ecb8d853c77b5f0bb438e044425f889f195fd"
+    },
+    "arij-452300": {
+      "title": "ARIJ Artas locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/bethlehem/pdfs/VP/Artas_vp_en.pdf",
+      "year": 2010,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "8429be8d2aa3ab2f0e15ad8f79de3c894299a71e479c2cfdad5101ad59151bda"
+    },
+    "arij-452235": {
+      "title": "ARIJ Wadi Fukin locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/bethlehem/pdfs/VP/Wadi%20Fukin_vp_en.pdf",
+      "year": 2010,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "d6de44d39cd8a687d01c3c79ef90798851043abe655f76106e0edabd5da99fac"
+    },
+    "arij-502765": {
+      "title": "ARIJ Beit Maqdum locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/hebron/pdfs/Al%20Kum-Al%20Muwaraq-Beit%20Maqdum-humsa_pr_en.pdf",
+      "year": 2009,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "cfd6a586ebb93eaa347a6043728f8977e0dcfa5d584123f75e2f0ac4540f402c"
+    },
+    "arij-502855": {
+      "title": "ARIJ Qalqas locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/hebron/pdfs/Qalqas.pdf",
+      "year": 2009,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "5d146fb0d47d6ecc8d28816f52f6b7e45ed522ef7a2bd3c4975bd9a26f1c7c89"
+    }
+  },
+  "localities": [
+    {
+      "pcbsCode": "010010",
+      "villageId": 6,
+      "governorateId": 3,
+      "name_ar": "رمانة",
+      "name_en": "Rummana",
+      "coordinates": {
+        "latitude": 32.523948,
+        "longitude": 35.2059,
+        "crs": "EPSG:4326",
+        "pointKind": "approximate OSM locality label node; not surveyed center",
+        "source": "osm",
+        "locator": "https://www.openstreetmap.org/node/332787202",
+        "featureType": "place/village",
+        "referenceId": "332787202",
+        "modified": "2026-09-30 12:58:47+00:00",
+        "version": 8
+      },
+      "fields": {
+        "description": {
+          "value": "تقع رمانة شمال غرب مدينة جنين على منحدر تل وفق مسار التراث الفلسطيني.",
+          "source": "rummana",
+          "locator": "locality/location paragraph or eastern-entry table",
+          "reliability": "institutional location statement; no undocumented distances"
+        }
+      },
+      "alternativeNames": [],
+      "nearbyResearchOnly": [],
+      "landAreaResearchOnly": {
+        "proposedDatabaseValue": null,
+        "reason": "No agreed application-wide land_area unit or unambiguous locality-only scope. Do not confuse total land with built-up area.",
+        "sourceStatementForReview": "No reliable, unambiguous, current locality-only area selected.",
+        "source": "rummana"
+      },
+      "limitations": [
+        "Institutional narratives differ on the name: pomegranate lexical gloss versus Roman-olive association. Etymology remains NULL; no land total chosen across different historical boundaries.",
+        "No independently verified name origin, historical name or locality elevation selected from the inspected institutional material."
+      ]
+    },
+    {
+      "pcbsCode": "010005",
+      "villageId": 7,
+      "governorateId": 3,
+      "name_ar": "زبوبا",
+      "name_en": "Zububa",
+      "coordinates": {
+        "latitude": 32.544129,
+        "longitude": 35.223358,
+        "crs": "EPSG:4326",
+        "pointKind": "approximate OSM locality label node; not surveyed center",
+        "source": "osm",
+        "locator": "https://www.openstreetmap.org/node/332787149",
+        "featureType": "place/village",
+        "referenceId": "332787149",
+        "modified": "2026-10-02 22:15:22+00:00",
+        "version": 8
+      },
+      "fields": {
+        "description": {
+          "value": "تقع زبوبا شمال غرب جنين بمحاذاة الخط الأخضر وفق دراسة معهد ماس.",
+          "source": "zububa",
+          "locator": "printed page 16, Zububa locality paragraph",
+          "reliability": "institutional location statement; no undocumented distances"
+        }
+      },
+      "alternativeNames": [],
+      "nearbyResearchOnly": [],
+      "landAreaResearchOnly": {
+        "proposedDatabaseValue": null,
+        "reason": "No agreed application-wide land_area unit or unambiguous locality-only scope. Do not confuse total land with built-up area.",
+        "sourceStatementForReview": "No reliable, unambiguous, current locality-only area selected.",
+        "source": "zububa"
+      },
+      "limitations": [
+        "No independently verified name origin, historical name or locality elevation selected from the inspected institutional material."
+      ]
+    },
+    {
+      "pcbsCode": "010030",
+      "villageId": 8,
+      "governorateId": 3,
+      "name_ar": "الجلمة",
+      "name_en": "Al Jalama",
+      "coordinates": {
+        "latitude": 32.508513,
+        "longitude": 35.313256,
+        "crs": "EPSG:4326",
+        "pointKind": "approximate OSM locality label node; not surveyed center",
+        "source": "osm",
+        "locator": "https://www.openstreetmap.org/node/332785255",
+        "featureType": "place/village",
+        "referenceId": "332785255",
+        "modified": "2026-09-30 12:58:47+00:00",
+        "version": 8
+      },
+      "fields": {
+        "description": {
+          "value": "تقع قرية الجلمة شمال مدينة جنين بحسب وصف منشور في مركز معلومات وفا.",
+          "source": "jalama",
+          "locator": "locality/location paragraph or eastern-entry table",
+          "reliability": "institutional location statement; no undocumented distances"
+        }
+      },
+      "alternativeNames": [],
+      "nearbyResearchOnly": [],
+      "landAreaResearchOnly": {
+        "proposedDatabaseValue": null,
+        "reason": "No agreed application-wide land_area unit or unambiguous locality-only scope. Do not confuse total land with built-up area.",
+        "sourceStatementForReview": "No reliable, unambiguous, current locality-only area selected.",
+        "source": "jalama"
+      },
+      "limitations": [
+        "No independently verified name origin, historical name or locality elevation selected from the inspected institutional material."
+      ]
+    },
+    {
+      "pcbsCode": "050420",
+      "villageId": 9,
+      "governorateId": 4,
+      "name_ar": "بردلة",
+      "name_en": "Bardala",
+      "coordinates": {
+        "latitude": 32.386215,
+        "longitude": 35.480699,
+        "crs": "EPSG:4326",
+        "pointKind": "approximate OSM locality label node; not surveyed center",
+        "source": "osm",
+        "locator": "https://www.openstreetmap.org/node/333786211",
+        "featureType": "place/village",
+        "referenceId": "333786211",
+        "modified": "2026-10-05 11:54:58+00:00",
+        "version": 9
+      },
+      "fields": {
+        "description": {
+          "value": "تقع بردلة شمال شرق مدينة طوباس في شمال الأغوار؛ يذكر أريج عين البيضا وكردلة شرقها وجنوب شرقها.",
+          "source": "arij-050420",
+          "locator": "PDF page 3, location paragraph",
+          "reliability": "institutional profile; Arabic paraphrase; historical boundaries"
+        },
+        "elevation": {
+          "value": -71,
+          "source": "arij-050420",
+          "locator": "PDF page 3, altitude paragraph",
+          "reliability": "reported locality altitude in meters relative to sea level; not elevation of the chosen point; physical PDF altitude paragraph visually checked on 2026-10-26"
+        }
+      },
+      "alternativeNames": [],
+      "nearbyResearchOnly": [
+        "عين البيضا",
+        "كردلة"
+      ],
+      "landAreaResearchOnly": {
+        "proposedDatabaseValue": null,
+        "reason": "No agreed application-wide land_area unit or unambiguous locality-only scope. Do not confuse total land with built-up area.",
+        "sourceStatementForReview": "outhwest. Map 1: Bardala location and borders The total area of Bardala village is 20,000 dunums, this covers approximately 4 % of the Tubas Governorate's land area. 480 dunums are classified as 'built up' area; whilst 1",
+        "source": "arij-050420"
+      },
+      "limitations": [],
+      "withheldFacts": [
+        {
+          "field": "name_origin",
+          "value": "ينقل أريج رواية اشتقاق الاسم من بردويل، وهو اسم أمير ارتبط بالمنطقة قديمًا.",
+          "source": "arij-050420",
+          "locator": "PDF page 4, History",
+          "reliability": "documented attributed account; uncertainty preserved",
+          "decision": "excluded",
+          "reason": "Ancient-prince/Bardaweel narrative lacks an independently identified naming record."
+        }
+      ]
+    },
+    {
+      "pcbsCode": "050450",
+      "villageId": 10,
+      "governorateId": 4,
+      "name_ar": "عين البيضا",
+      "name_en": "'Ein el Beida",
+      "coordinates": {
+        "latitude": 32.380681,
+        "longitude": 35.510344,
+        "crs": "EPSG:4326",
+        "pointKind": "approximate OSM locality label node; not surveyed center",
+        "source": "osm",
+        "locator": "https://www.openstreetmap.org/node/333786286",
+        "featureType": "place/village",
+        "referenceId": "333786286",
+        "modified": "2026-10-05 11:54:58+00:00",
+        "version": 7
+      },
+      "fields": {
+        "description": {
+          "value": "تقع عين البيضا شمال مدينة طوباس في الأغوار الشمالية؛ يذكر أريج نهر الأردن شرقها وبردلة وكردلة غربها.",
+          "source": "arij-050450",
+          "locator": "PDF page 3, location paragraph",
+          "reliability": "institutional profile; Arabic paraphrase; historical boundaries"
+        },
+        "elevation": {
+          "value": -166,
+          "source": "arij-050450",
+          "locator": "PDF page 3, altitude paragraph",
+          "reliability": "reported locality altitude in meters relative to sea level; not elevation of the chosen point; physical PDF altitude paragraph visually checked on 2026-10-26"
+        }
+      },
+      "alternativeNames": [],
+      "nearbyResearchOnly": [
+        "بردلة",
+        "كردلة"
+      ],
+      "landAreaResearchOnly": {
+        "proposedDatabaseValue": null,
+        "reason": "No agreed application-wide land_area unit or unambiguous locality-only scope. Do not confuse total land with built-up area.",
+        "sourceStatementForReview": " 1: Ein el Beida village location and borders The total area of Ein el Beida village is 15,000 dunums, which represents approximately 3 % of the Tubas Governorate's land area. 480 dunums are classified as 'built up' area",
+        "source": "arij-050450"
+      },
+      "limitations": [],
+      "withheldFacts": [
+        {
+          "field": "name_origin",
+          "value": "يربط أريج اسم التجمع بعين ماء كانت تجري في القرية؛ لا تُستنتج حالة العين الحالية من ملف 2006.",
+          "source": "arij-050450",
+          "locator": "PDF page 4, History",
+          "reliability": "documented attributed account; uncertainty preserved",
+          "decision": "excluded",
+          "reason": "A spring association is plausible but the profile alone does not independently establish the naming event."
+        }
+      ]
+    },
+    {
+      "pcbsCode": "050550",
+      "villageId": 11,
+      "governorateId": 4,
+      "name_ar": "تياسير",
+      "name_en": "Tayasir",
+      "coordinates": {
+        "latitude": 32.339211,
+        "longitude": 35.396533,
+        "crs": "EPSG:4326",
+        "pointKind": "approximate OSM locality label node; not surveyed center",
+        "source": "osm",
+        "locator": "https://www.openstreetmap.org/node/333786588",
+        "featureType": "place/village",
+        "referenceId": "333786588",
+        "modified": "2021-04-14 00:37:05+00:00",
+        "version": 5
+      },
+      "fields": {
+        "description": {
+          "value": "تقع تياسير شمال مدينة طوباس، ويذكر أريج العقبة شرقها وعقابا غربها وطوباس والثغرة جنوبها.",
+          "source": "arij-050550",
+          "locator": "PDF page 3, location paragraph",
+          "reliability": "institutional profile; Arabic paraphrase; historical boundaries"
+        },
+        "elevation": {
+          "value": 300,
+          "source": "arij-050550",
+          "locator": "PDF page 3, altitude paragraph",
+          "reliability": "reported locality altitude in meters relative to sea level; not elevation of the chosen point; physical PDF altitude paragraph visually checked on 2026-10-26"
+        }
+      },
+      "alternativeNames": [],
+      "nearbyResearchOnly": [
+        "العقبة",
+        "عقابا",
+        "إبزيق",
+        "سلحب",
+        "طوباس",
+        "الثغرة"
+      ],
+      "landAreaResearchOnly": {
+        "proposedDatabaseValue": null,
+        "reason": "No agreed application-wide land_area unit or unambiguous locality-only scope. Do not confuse total land with built-up area.",
+        "sourceStatementForReview": ". Map 1: Tayasir village location and borders The total area of Tayasir village is 26,000 dunums, this covers approximately 5 % of the Tubas Governorate's land area. 500 dunums are classified as 'built up' area, whilst 5",
+        "source": "arij-050550"
+      },
+      "limitations": [],
+      "withheldFacts": [
+        {
+          "field": "name_origin",
+          "value": "ينقل ملف أريج تفسيرًا يربط الاسم بلفظة كنعانية Asheer بمعنى السرور والسعادة.",
+          "source": "arij-050550",
+          "locator": "PDF page 4, History",
+          "reliability": "documented attributed account; uncertainty preserved",
+          "decision": "excluded",
+          "reason": "Canaanite Asheer derivation is asserted without supporting linguistic evidence."
+        }
+      ]
+    },
+    {
+      "pcbsCode": "100690",
+      "villageId": 12,
+      "governorateId": 5,
+      "name_ar": "كفر اللبد",
+      "name_en": "Kafr al Labad",
+      "coordinates": {
+        "latitude": 32.296101,
+        "longitude": 35.107543,
+        "crs": "EPSG:4326",
+        "pointKind": "approximate OSM locality label node; not surveyed center",
+        "source": "osm",
+        "locator": "https://www.openstreetmap.org/node/332962623",
+        "featureType": "place/village",
+        "referenceId": "332962623",
+        "modified": "2026-09-30 12:58:47+00:00",
+        "version": 6
+      },
+      "fields": {
+        "description": {
+          "value": "تقع كفر اللبد شرق مدينة طولكرم وإلى الجنوب من عنبتا وفق مركز أبحاث الأراضي.",
+          "source": "labad",
+          "locator": "locality/location paragraph or eastern-entry table",
+          "reliability": "institutional location statement; no undocumented distances"
+        }
+      },
+      "alternativeNames": [],
+      "nearbyResearchOnly": [],
+      "landAreaResearchOnly": {
+        "proposedDatabaseValue": null,
+        "reason": "No agreed application-wide land_area unit or unambiguous locality-only scope. Do not confuse total land with built-up area.",
+        "sourceStatementForReview": "LRC 2009 reports 11,917 dunums (not built-up area); withheld pending a shared land_area unit policy.",
+        "source": "labad"
+      },
+      "limitations": [
+        "No independently verified name origin, historical name or locality elevation selected from the inspected institutional material."
+      ]
+    },
+    {
+      "pcbsCode": "100710",
+      "villageId": 13,
+      "governorateId": 5,
+      "name_ar": "كفا",
+      "name_en": "Kafa",
+      "coordinates": {
+        "latitude": 32.29308,
+        "longitude": 35.050448,
+        "crs": "EPSG:4326",
+        "pointKind": "approximate OSM locality label node; not surveyed center",
+        "source": "osm",
+        "locator": "https://www.openstreetmap.org/node/432413354",
+        "featureType": "place/village",
+        "referenceId": "432413354",
+        "modified": "2021-04-15 00:44:23+00:00",
+        "version": 3
+      },
+      "fields": {
+        "description": {
+          "value": "كفا تجمع فلسطيني ضمن محافظة طولكرم بحسب جداول PCBS لعام 2017.",
+          "source": "pcbs",
+          "locator": "PDF page 39, Table 4",
+          "reliability": "institutional location statement; no undocumented distances"
+        }
+      },
+      "alternativeNames": [],
+      "nearbyResearchOnly": [],
+      "landAreaResearchOnly": {
+        "proposedDatabaseValue": null,
+        "reason": "No agreed application-wide land_area unit or unambiguous locality-only scope. Do not confuse total land with built-up area.",
+        "sourceStatementForReview": "No reliable, unambiguous, current locality-only area selected.",
+        "source": "pcbs"
+      },
+      "limitations": [
+        "No independently verified name origin, historical name or locality elevation selected from the inspected institutional material."
+      ]
+    },
+    {
+      "pcbsCode": "100595",
+      "villageId": 14,
+      "governorateId": 5,
+      "name_ar": "إكتابا",
+      "name_en": "Iktaba",
+      "coordinates": {
+        "latitude": 32.323715,
+        "longitude": 35.04732,
+        "crs": "EPSG:4326",
+        "pointKind": "approximate OSM locality label node; not surveyed center",
+        "source": "osm",
+        "locator": "https://www.openstreetmap.org/node/333129376",
+        "featureType": "place/village",
+        "referenceId": "333129376",
+        "modified": "2024-04-14 13:58:53+00:00",
+        "version": 5
+      },
+      "fields": {
+        "description": {
+          "value": "إكتابا تجمع فلسطيني ضمن محافظة طولكرم بحسب جداول PCBS لعام 2017.",
+          "source": "pcbs",
+          "locator": "PDF page 39, Table 4",
+          "reliability": "institutional location statement; no undocumented distances"
+        }
+      },
+      "alternativeNames": [],
+      "nearbyResearchOnly": [],
+      "landAreaResearchOnly": {
+        "proposedDatabaseValue": null,
+        "reason": "No agreed application-wide land_area unit or unambiguous locality-only scope. Do not confuse total land with built-up area.",
+        "sourceStatementForReview": "No reliable, unambiguous, current locality-only area selected.",
+        "source": "pcbs"
+      },
+      "limitations": [
+        "No independently verified name origin, historical name or locality elevation selected from the inspected institutional material."
+      ]
+    },
+    {
+      "pcbsCode": "151090",
+      "villageId": 1,
+      "governorateId": 1,
+      "name_ar": "بيت فوريك",
+      "name_en": "Beit Furik",
+      "coordinates": {
+        "latitude": 32.179144,
+        "longitude": 35.334947,
+        "crs": "EPSG:4326",
+        "pointKind": "approximate OSM locality label node; not surveyed center",
+        "source": "osm",
+        "locator": "https://www.openstreetmap.org/node/332778921",
+        "featureType": "place/town",
+        "referenceId": "332778921",
+        "modified": "2026-10-05 11:54:58+00:00",
+        "version": 12
+      },
+      "fields": {
+        "description": {
+          "value": "تقع بيت فوريك في محافظة نابلس إلى الجنوب الشرقي من مدينة نابلس بحسب ملف أريج.",
+          "source": "arij-151090",
+          "locator": "PDF page 5, location paragraph",
+          "reliability": "institutional profile; Arabic paraphrase; historical boundaries"
+        },
+        "elevation": {
+          "value": 520,
+          "source": "arij-151090",
+          "locator": "PDF page 5, altitude paragraph",
+          "reliability": "reported locality altitude in meters relative to sea level; not elevation of the chosen point; physical PDF altitude paragraph visually checked on 2026-10-26"
+        }
+      },
+      "alternativeNames": [],
+      "nearbyResearchOnly": [
+        "الجفتلك",
+        "عورتا",
+        "يانون",
+        "روجيب",
+        "بيت دجن",
+        "سالم",
+        "دير الحطب"
+      ],
+      "landAreaResearchOnly": {
+        "proposedDatabaseValue": null,
+        "reason": "No agreed application-wide land_area unit or unambiguous locality-only scope. Do not confuse total land with built-up area.",
+        "sourceStatementForReview": "midity is approximately 58% (ARIJ-GIS, 2013). The total area of Beit Furik village consists of approximately 255882 dunums. This is according to the new borders of the local bodies which were stipulated by the Palestinia",
+        "source": "arij-151090"
+      },
+      "limitations": [],
+      "withheldFacts": [
+        {
+          "field": "name_origin",
+          "value": "ينقل ملف أريج روايتين للتسمية: ارتباطها بجماعة فينيقية، أو اشتقاق كنعاني بمعنى بيت العبادة؛ ولا يحسم أصلًا لغويًا واحدًا.",
+          "source": "arij-151090",
+          "locator": "PDF page 6, History",
+          "reliability": "documented attributed account; uncertainty preserved",
+          "decision": "excluded",
+          "reason": "Competing Phoenician and Canaanite accounts; neither is established by the cited council narrative."
+        }
+      ]
+    },
+    {
+      "pcbsCode": "151245",
+      "villageId": 2,
+      "governorateId": 1,
+      "name_ar": "جماعين",
+      "name_en": "Jamma'in",
+      "coordinates": {
+        "latitude": 32.131742,
+        "longitude": 35.202159,
+        "crs": "EPSG:4326",
+        "pointKind": "approximate OSM locality label node; not surveyed center",
+        "source": "osm",
+        "locator": "https://www.openstreetmap.org/node/332780429",
+        "featureType": "place/town",
+        "referenceId": "332780429",
+        "modified": "2026-09-30 12:58:47+00:00",
+        "version": 14
+      },
+      "fields": {
+        "description": {
+          "value": "تقع جماعين جنوب مدينة نابلس، ويذكر ملف أريج حوارة وعينابوس شرقها ومردا ضمن حدودها الجنوبية.",
+          "source": "arij-151245",
+          "locator": "PDF page 5, location paragraph",
+          "reliability": "institutional profile; Arabic paraphrase; historical boundaries"
+        },
+        "elevation": {
+          "value": 542,
+          "source": "arij-151245",
+          "locator": "PDF page 5, altitude paragraph",
+          "reliability": "reported locality altitude in meters relative to sea level; not elevation of the chosen point; physical PDF altitude paragraph visually checked on 2026-10-26"
+        }
+      },
+      "alternativeNames": [],
+      "nearbyResearchOnly": [
+        "عينابوس",
+        "حوارة",
+        "ياسوف",
+        "إسكاكا",
+        "مردا",
+        "زيتا جماعين",
+        "عوريف"
+      ],
+      "landAreaResearchOnly": {
+        "proposedDatabaseValue": null,
+        "reason": "No agreed application-wide land_area unit or unambiguous locality-only scope. Do not confuse total land with built-up area.",
+        "sourceStatementForReview": "midity is approximately 61% (ARIJ-GIS, 2014). The total area of Jamma’in town consists of approximately 19,420 dunums. This is according to the new borders of the local bodies which were stipulated by the Palestinian Min",
+        "source": "arij-151245"
+      },
+      "limitations": [],
+      "withheldFacts": [
+        {
+          "field": "name_origin",
+          "value": "ينقل أريج روايتين محليتين تربطان الاسم باجتماع العلماء أو تجمع الجيوش؛ وهما روايتان منقولتان لا إثبات لغوي قاطع.",
+          "source": "arij-151245",
+          "locator": "PDF page 6, History",
+          "reliability": "documented attributed account; uncertainty preserved",
+          "decision": "excluded",
+          "reason": "Two gathering-place stories; no evidence resolves the alternatives."
+        }
+      ]
+    },
+    {
+      "pcbsCode": "151185",
+      "villageId": 3,
+      "governorateId": 1,
+      "name_ar": "حوارة",
+      "name_en": "Huwwara",
+      "coordinates": {
+        "latitude": 32.152136,
+        "longitude": 35.257133,
+        "crs": "EPSG:4326",
+        "pointKind": "approximate OSM locality label node; not surveyed center",
+        "source": "osm",
+        "locator": "https://www.openstreetmap.org/node/332780054",
+        "featureType": "place/village",
+        "referenceId": "332780054",
+        "modified": "2026-08-25 18:17:25+00:00",
+        "version": 11
+      },
+      "fields": {
+        "description": {
+          "value": "تقع حوارة جنوب مدينة نابلس، ويذكر أريج جماعين وعينابوس غربها.",
+          "source": "arij-151185",
+          "locator": "PDF page 5, location paragraph",
+          "reliability": "institutional profile; Arabic paraphrase; historical boundaries"
+        },
+        "elevation": {
+          "value": 503,
+          "source": "arij-151185",
+          "locator": "PDF page 5, altitude paragraph",
+          "reliability": "reported locality altitude in meters relative to sea level; not elevation of the chosen point; physical PDF altitude paragraph visually checked on 2026-10-26"
+        }
+      },
+      "alternativeNames": [],
+      "nearbyResearchOnly": [
+        "عورتا",
+        "أودلا",
+        "بيتا",
+        "زعترة",
+        "ياسوف",
+        "جماعين",
+        "عينابوس",
+        "بورين"
+      ],
+      "landAreaResearchOnly": {
+        "proposedDatabaseValue": null,
+        "reason": "No agreed application-wide land_area unit or unambiguous locality-only scope. Do not confuse total land with built-up area.",
+        "sourceStatementForReview": "midity is approximately 60% (ARIJ-GIS, 2014). The total area of Huwwara town consists of approximately 893,8 dunums. This is according to the new borders of the local bodies which was stipulated by the Palestinian Minist",
+        "source": "arij-151185"
+      },
+      "limitations": [],
+      "withheldFacts": [
+        {
+          "field": "name_origin",
+          "value": "يربط ملف أريج التسمية بطبيعة التربة البيضاء وبكلمة ذات أصل سرياني، نقلًا عن المجلس البلدي.",
+          "source": "arij-151185",
+          "locator": "PDF page 6, History",
+          "reliability": "documented attributed account; uncertainty preserved",
+          "decision": "excluded",
+          "reason": "Council attribution mixes white soil, Al Hur/poplar and a Syriac derivation without corroboration."
+        }
+      ]
+    },
+    {
+      "pcbsCode": "201020",
+      "villageId": 4,
+      "governorateId": 2,
+      "name_ar": "إماتين",
+      "name_en": "Immatin",
+      "coordinates": {
+        "latitude": 32.19164,
+        "longitude": 35.15836,
+        "crs": "EPSG:4326",
+        "pointKind": "approximate gazetteer locality reference point; not surveyed center",
+        "source": "geonames",
+        "locator": "PS.txt geonameid=283609",
+        "featureType": "P/PPL",
+        "referenceId": "283609",
+        "modified": "2023-11-13"
+      },
+      "fields": {
+        "description": {
+          "value": "إماتين تجمع في محافظة قلقيلية؛ يتناوله ملف أريج مع تجمع فرعتا، ويذكر جيت وكفر قدوم ضمن الحدود الشمالية.",
+          "source": "arij-201020",
+          "locator": "PDF page 5, location paragraph",
+          "reliability": "institutional profile; Arabic paraphrase; historical boundaries"
+        }
+      },
+      "alternativeNames": [],
+      "nearbyResearchOnly": [
+        "فرعتا",
+        "تل",
+        "دير إستيا",
+        "جينصافوط",
+        "الفندق",
+        "حجة",
+        "كفر قدوم",
+        "جيت"
+      ],
+      "landAreaResearchOnly": {
+        "proposedDatabaseValue": null,
+        "reason": "No agreed application-wide land_area unit or unambiguous locality-only scope. Do not confuse total land with built-up area.",
+        "sourceStatementForReview": "iya Governorate Agricultural sector Immatin has a total area of approximately 9,003 dunums of which 7,081 are arable land and 360 dunums are registered as residential land (see table 5 and map 3). Table 5: Land use and l",
+        "source": "arij-201020"
+      },
+      "limitations": [
+        "Profile combines Immatin and Farata; range 432–518m is not a single locality altitude. Profile says west of Qalqiliya; directional phrase is withheld as unresolved."
+      ],
+      "withheldFacts": [
+        {
+          "field": "name_origin",
+          "value": "يعرض أريج روايتين مختلفتين: اشتقاقًا لاتينيًا بمعنى المكان المرتفع، واشتقاقًا من أمتين؛ لا ترجح الدفعة إحداهما.",
+          "source": "arij-201020",
+          "locator": "PDF page 6, History",
+          "reliability": "documented attributed account; uncertainty preserved",
+          "decision": "excluded",
+          "reason": "The profile explicitly disputes Latin high-place versus Arabic two-nations derivations."
+        }
+      ]
+    },
+    {
+      "pcbsCode": "200945",
+      "villageId": 15,
+      "governorateId": 2,
+      "name_ar": "جيت",
+      "name_en": "Jit",
+      "coordinates": {
+        "latitude": 32.21152,
+        "longitude": 35.171758,
+        "crs": "EPSG:4326",
+        "pointKind": "approximate OSM locality label node; not surveyed center",
+        "source": "osm",
+        "locator": "https://www.openstreetmap.org/node/432313306",
+        "featureType": "place/village",
+        "referenceId": "432313306",
+        "modified": "2026-09-30 12:58:47+00:00",
+        "version": 6
+      },
+      "fields": {
+        "description": {
+          "value": "تقع جيت شمال شرق مدينة قلقيلية، وتجاورها كفر قدوم غربًا وإماتين وفرعتا جنوبًا بحسب أريج.",
+          "source": "arij-200945",
+          "locator": "PDF page 5, location paragraph",
+          "reliability": "institutional profile; Arabic paraphrase; historical boundaries"
+        },
+        "elevation": {
+          "value": 501,
+          "source": "arij-200945",
+          "locator": "PDF page 5, altitude paragraph",
+          "reliability": "reported locality altitude in meters relative to sea level; not elevation of the chosen point; physical PDF altitude paragraph visually checked on 2026-10-26"
+        }
+      },
+      "alternativeNames": [],
+      "nearbyResearchOnly": [
+        "صرة",
+        "بيت إيبا",
+        "فرعتا",
+        "إماتين",
+        "كفر قدوم",
+        "قوصين"
+      ],
+      "landAreaResearchOnly": {
+        "proposedDatabaseValue": null,
+        "reason": "No agreed application-wide land_area unit or unambiguous locality-only scope. Do not confuse total land with built-up area.",
+        "sourceStatementForReview": "lqiliya Governorate Agricultural sector Jit has a total area of approximately 6,354 dunums of which 5,563 are arable land and 222 dunums are registered as residential land (see table 5 and map 3). Table 5: Land use and l",
+        "source": "arij-200945"
+      },
+      "limitations": [],
+      "withheldFacts": [
+        {
+          "field": "name_origin",
+          "value": "ينقل ملف أريج أن الاسم مرتبط بلفظة Jeet وبمعنى بلدة الزيت؛ تُسجل هذه كرواية منقولة عن المجلس القروي.",
+          "source": "arij-200945",
+          "locator": "PDF page 6, History",
+          "reliability": "documented attributed account; uncertainty preserved",
+          "decision": "excluded",
+          "reason": "Latin Jeet/town-of-oil derivation is not substantiated by independent linguistic evidence."
+        }
+      ]
+    },
+    {
+      "pcbsCode": "200925",
+      "villageId": 16,
+      "governorateId": 2,
+      "name_ar": "كفر قدوم",
+      "name_en": "Kafr Qaddum",
+      "coordinates": {
+        "latitude": 32.220615,
+        "longitude": 35.142905,
+        "crs": "EPSG:4326",
+        "pointKind": "approximate OSM locality label node; not surveyed center",
+        "source": "osm",
+        "locator": "https://www.openstreetmap.org/node/332960158",
+        "featureType": "place/village",
+        "referenceId": "332960158",
+        "modified": "2024-04-14 14:01:09+00:00",
+        "version": 11
+      },
+      "fields": {
+        "description": {
+          "value": "تقع كفر قدوم شمال شرق مدينة قلقيلية، ويذكر ملف أريج جيت شرقها وإماتين جنوبها.",
+          "source": "arij-200925",
+          "locator": "PDF page 5, location paragraph",
+          "reliability": "institutional profile; Arabic paraphrase; historical boundaries"
+        },
+        "elevation": {
+          "value": 379,
+          "source": "arij-200925",
+          "locator": "PDF page 5, altitude paragraph",
+          "reliability": "reported locality altitude in meters relative to sea level; not elevation of the chosen point; physical PDF altitude paragraph visually checked on 2026-10-26"
+        }
+      },
+      "alternativeNames": [],
+      "nearbyResearchOnly": [
+        "جيت",
+        "إماتين",
+        "كور",
+        "حجة",
+        "بيت ليد",
+        "قوصين",
+        "دير شرف"
+      ],
+      "landAreaResearchOnly": {
+        "proposedDatabaseValue": null,
+        "reason": "No agreed application-wide land_area unit or unambiguous locality-only scope. Do not confuse total land with built-up area.",
+        "sourceStatementForReview": "Governorate Agricultural sector Kafr Qaddum has a total area of approximately 18,783 dunums of which 12,397 are arable land and 396 dunums are registered as residential (see table 5 and map 3). Table 5: Land use and land",
+        "source": "arij-200925"
+      },
+      "limitations": [],
+      "withheldFacts": [
+        {
+          "field": "name_origin",
+          "value": "ينقل أريج تفسيرًا لكفر بمعنى قرية، ولقدوم بوصفها مشتقة محتملة من لفظة سريانية بمعنى التقدم؛ يظل تفسيرًا منقولًا.",
+          "source": "arij-200925",
+          "locator": "PDF page 6, History",
+          "reliability": "documented attributed account; uncertainty preserved",
+          "decision": "excluded",
+          "reason": "The source itself says the Syriac derivation is believed; not an established fact."
+        }
+      ]
+    },
+    {
+      "pcbsCode": "251250",
+      "villageId": 17,
+      "governorateId": 6,
+      "name_ar": "دير إستيا",
+      "name_en": "Deir Istiya",
+      "coordinates": {
+        "latitude": 32.129125,
+        "longitude": 35.140875,
+        "crs": "EPSG:4326",
+        "pointKind": "approximate OSM locality label node; not surveyed center",
+        "source": "osm",
+        "locator": "https://www.openstreetmap.org/node/333122688",
+        "featureType": "place/village",
+        "referenceId": "333122688",
+        "modified": "2021-04-14 00:37:05+00:00",
+        "version": 7
+      },
+      "fields": {
+        "description": {
+          "value": "تقع دير إستيا شمال مدينة سلفيت؛ يذكر أريج إماتين وجينصافوط وكفر لاقف ضمن حدودها الشمالية.",
+          "source": "arij-251250",
+          "locator": "PDF page 5, location paragraph",
+          "reliability": "institutional profile; Arabic paraphrase; historical boundaries"
+        },
+        "elevation": {
+          "value": 379,
+          "source": "arij-251250",
+          "locator": "PDF page 5, altitude paragraph",
+          "reliability": "reported locality altitude in meters relative to sea level; not elevation of the chosen point; physical PDF altitude paragraph visually checked on 2026-10-26"
+        }
+      },
+      "alternativeNames": [],
+      "nearbyResearchOnly": [
+        "زيتا جماعين",
+        "كفل حارس",
+        "حارس",
+        "قراوة بني حسان",
+        "كفر ثلث",
+        "عزون",
+        "كفر لاقف",
+        "جينصافوط",
+        "إماتين"
+      ],
+      "landAreaResearchOnly": {
+        "proposedDatabaseValue": null,
+        "reason": "No agreed application-wide land_area unit or unambiguous locality-only scope. Do not confuse total land with built-up area.",
+        "sourceStatementForReview": "PCBS, 2009. Agricultural Sector Deir Istiya has a total area of approximately 34,129 dunums of which 16,807 are ‘arable’ land and 492 dunums are registered as ‘residential’ (See Table 5 and Map 3). Table 5: Land use and ",
+        "source": "arij-251250"
+      },
+      "limitations": [],
+      "withheldFacts": [
+        {
+          "field": "name_origin",
+          "value": "يعرض ملف أريج تفسيرًا لغويًا محتملًا يجمع دير بمعنى منزل أو موضع سكن، وإستيا مشتقة من لفظة سريانية مرتبطة بالجدار.",
+          "source": "arij-251250",
+          "locator": "PDF page 6, History",
+          "reliability": "documented attributed account; uncertainty preserved",
+          "decision": "excluded",
+          "reason": "The source says most likely for Istiya/Ista; the derivation remains hypothetical."
+        }
+      ]
+    },
+    {
+      "pcbsCode": "251300",
+      "villageId": 18,
+      "governorateId": 6,
+      "name_ar": "مردا",
+      "name_en": "Marda",
+      "coordinates": {
+        "latitude": 32.114325,
+        "longitude": 35.195635,
+        "crs": "EPSG:4326",
+        "pointKind": "approximate OSM locality label node; not surveyed center",
+        "source": "osm",
+        "locator": "https://www.openstreetmap.org/node/257449054",
+        "featureType": "place/village",
+        "referenceId": "257449054",
+        "modified": "2024-04-14 13:58:53+00:00",
+        "version": 11
+      },
+      "fields": {
+        "description": {
+          "value": "تقع مردا شمال مدينة سلفيت، ويذكر ملف أريج جماعين إلى شمالها وشرقها.",
+          "source": "arij-251300",
+          "locator": "PDF page 5, location paragraph",
+          "reliability": "institutional profile; Arabic paraphrase; historical boundaries"
+        },
+        "elevation": {
+          "value": 449,
+          "source": "arij-251300",
+          "locator": "PDF page 5, altitude paragraph",
+          "reliability": "reported locality altitude in meters relative to sea level; not elevation of the chosen point; physical PDF altitude paragraph visually checked on 2026-10-26"
+        }
+      },
+      "alternativeNames": [],
+      "nearbyResearchOnly": [
+        "إسكاكا",
+        "جماعين",
+        "سلفيت",
+        "كفل حارس",
+        "قيرة"
+      ],
+      "landAreaResearchOnly": {
+        "proposedDatabaseValue": null,
+        "reason": "No agreed application-wide land_area unit or unambiguous locality-only scope. Do not confuse total land with built-up area.",
+        "sourceStatementForReview": "urce: PCBS, 2009. Agricultural Sector Marda has a total area of approximately 8,816 dunums of which 5,322 are „arable‟ land and 279 dunums are registered as „residential‟ (See Table 5 and Map 3). Table 5: Land use and la",
+        "source": "arij-251300"
+      },
+      "limitations": [],
+      "withheldFacts": [
+        {
+          "field": "name_origin",
+          "value": "يسرد أريج تفسيرات مختلفة للاسم، منها لفظة سريانية مرتبطة بالتحصين أو التمرد أو الأرض المنبسطة؛ ولا يحدد اشتقاقًا محسومًا.",
+          "source": "arij-251300",
+          "locator": "PDF page 6, History",
+          "reliability": "documented attributed account; uncertainty preserved",
+          "decision": "excluded",
+          "reason": "Multiple incompatible Syriac/other interpretations are presented; no resolved derivation."
+        }
+      ]
+    },
+    {
+      "pcbsCode": "251425",
+      "villageId": 19,
+      "governorateId": 6,
+      "name_ar": "كفر الديك",
+      "name_en": "Kafr ad Dik",
+      "coordinates": {
+        "latitude": 32.066284,
+        "longitude": 35.083506,
+        "crs": "EPSG:4326",
+        "pointKind": "approximate OSM locality label node; not surveyed center",
+        "source": "osm",
+        "locator": "https://www.openstreetmap.org/node/332789559",
+        "featureType": "place/village",
+        "referenceId": "332789559",
+        "modified": "2026-09-30 12:58:47+00:00",
+        "version": 11
+      },
+      "fields": {
+        "description": {
+          "value": "تقع كفر الديك غرب مدينة سلفيت؛ يذكر أريج بروقين شرقها ورافات ودير بلوط غربها.",
+          "source": "arij-251425",
+          "locator": "PDF page 5, location paragraph",
+          "reliability": "institutional profile; Arabic paraphrase; historical boundaries"
+        },
+        "elevation": {
+          "value": 375,
+          "source": "arij-251425",
+          "locator": "PDF page 5, altitude paragraph",
+          "reliability": "reported locality altitude in meters relative to sea level; not elevation of the chosen point; physical PDF altitude paragraph visually checked on 2026-10-26"
+        }
+      },
+      "alternativeNames": [],
+      "nearbyResearchOnly": [
+        "بروقين",
+        "بني زيد",
+        "رافات",
+        "دير بلوط",
+        "بديا",
+        "سرطة"
+      ],
+      "landAreaResearchOnly": {
+        "proposedDatabaseValue": null,
+        "reason": "No agreed application-wide land_area unit or unambiguous locality-only scope. Do not confuse total land with built-up area.",
+        "sourceStatementForReview": "PCBS, 2009. Agricultural Sector Kafr ad Dik has a total area of approximately 15,529 dunums of which 9,014 are „arable‟ land and 621 dunums are registered as „residential‟ (See Table 5 and Map 3). Table 5: Land use and l",
+        "source": "arij-251425"
+      },
+      "limitations": [
+        "A possible old name in the profile has garden/region scope (Hortus Conclusus / Kafir Ben Muhanna); withheld as a VillageName pending corroboration."
+      ],
+      "withheldFacts": [
+        {
+          "field": "name_origin",
+          "value": "ينقل أريج رواية تنسب التسمية إلى رجل يدعى الديك قدم إلى المنطقة واستقر فيها؛ الرواية ليست تحققًا مستقلًا لأصل الاسم.",
+          "source": "arij-251425",
+          "locator": "PDF page 6, History",
+          "reliability": "documented attributed account; uncertainty preserved",
+          "decision": "excluded",
+          "reason": "The source says said/believed for the Ad Dik personal-name story; no corroborated naming record."
+        }
+      ]
+    },
+    {
+      "pcbsCode": "301760",
+      "villageId": 20,
+      "governorateId": 7,
+      "name_ar": "بلعين",
+      "name_en": "Bil'in",
+      "coordinates": {
+        "latitude": 31.928564,
+        "longitude": 35.072006,
+        "crs": "EPSG:4326",
+        "pointKind": "approximate OSM locality label node; not surveyed center",
+        "source": "osm",
+        "locator": "https://www.openstreetmap.org/node/332787949",
+        "featureType": "place/village",
+        "referenceId": "332787949",
+        "modified": "2021-04-14 00:37:05+00:00",
+        "version": 7
+      },
+      "fields": {
+        "description": {
+          "value": "تقع بلعين غرب مدينة رام الله، ويذكر أريج كفر نعمة شرقها وصفا جنوبها.",
+          "source": "arij-301760",
+          "locator": "PDF page 5, location paragraph",
+          "reliability": "institutional profile; Arabic paraphrase; historical boundaries"
+        },
+        "elevation": {
+          "value": 350,
+          "source": "arij-301760",
+          "locator": "PDF page 5, altitude paragraph",
+          "reliability": "reported locality altitude in meters relative to sea level; not elevation of the chosen point; physical PDF altitude paragraph visually checked on 2026-10-26"
+        }
+      },
+      "alternativeNames": [],
+      "nearbyResearchOnly": [
+        "كفر نعمة",
+        "خربثا بني حارث",
+        "دير قديس",
+        "نعلين",
+        "صفا"
+      ],
+      "landAreaResearchOnly": {
+        "proposedDatabaseValue": null,
+        "reason": "No agreed application-wide land_area unit or unambiguous locality-only scope. Do not confuse total land with built-up area.",
+        "sourceStatementForReview": "-cultivated crop in this area is squash. Table 5: Total area of rain-fed and irrigated open cultivated vegetables in Bil’in village (dunum) Fruity vegetables Leafy Green Bulbs Other Total area vegetable legumes vegetable",
+        "source": "arij-301760"
+      },
+      "limitations": [
+        "PDF text extracts altitude as 353; the rendered original says 350m. The proposed 350m was visually verified."
+      ],
+      "withheldFacts": [
+        {
+          "field": "name_origin",
+          "value": "ينقل ملف أريج عن المجلس القروي رواية تربط اسم بلعين بقائد روماني يدعى Bil Yin.",
+          "source": "arij-301760",
+          "locator": "PDF page 6, History",
+          "reliability": "documented attributed account; uncertainty preserved",
+          "decision": "excluded",
+          "reason": "Bil Yin Roman-leader account is a council narrative without an independently identified historical reference."
+        }
+      ]
+    },
+    {
+      "pcbsCode": "301755",
+      "villageId": 21,
+      "governorateId": 7,
+      "name_ar": "كفر نعمة",
+      "name_en": "Kafr Ni'ma",
+      "coordinates": {
+        "latitude": 31.927124,
+        "longitude": 35.094051,
+        "crs": "EPSG:4326",
+        "pointKind": "approximate OSM locality label node; not surveyed center",
+        "source": "osm",
+        "locator": "https://www.openstreetmap.org/node/334240317",
+        "featureType": "place/village",
+        "referenceId": "334240317",
+        "modified": "2026-09-29 23:42:45+00:00",
+        "version": 6
+      },
+      "fields": {
+        "description": {
+          "value": "تقع كفر نعمة غرب مدينة رام الله، ويذكر أريج بلعين وأراضي صفا إلى غربها.",
+          "source": "arij-301755",
+          "locator": "PDF page 5, location paragraph",
+          "reliability": "institutional profile; Arabic paraphrase; historical boundaries"
+        },
+        "elevation": {
+          "value": 494,
+          "source": "arij-301755",
+          "locator": "PDF page 5, altitude paragraph",
+          "reliability": "reported locality altitude in meters relative to sea level; not elevation of the chosen point; physical PDF altitude paragraph visually checked on 2026-10-26"
+        }
+      },
+      "alternativeNames": [],
+      "nearbyResearchOnly": [
+        "دير إبزيع",
+        "الجانية",
+        "رأس كركر",
+        "خربثا بني حارث",
+        "صفا",
+        "بلعين"
+      ],
+      "landAreaResearchOnly": {
+        "proposedDatabaseValue": null,
+        "reason": "No agreed application-wide land_area unit or unambiguous locality-only scope. Do not confuse total land with built-up area.",
+        "sourceStatementForReview": "an Localities Study Ramallah Governorate Table 5: Total area of rain-fed and irrigated open cultivated vegetables in Kafr Ni’ma village (dunam) Fruity vegetables Leafy Green Bulbs Other Total area vegetable legumes veget",
+        "source": "arij-301755"
+      },
+      "limitations": [],
+      "withheldFacts": [
+        {
+          "field": "name_origin",
+          "value": "ينقل أريج رواية تنسب الاسم إلى قصر أو بيت نعمة، الذي كان مقرًا لقائد أول جماعة سكنت القرية.",
+          "source": "arij-301755",
+          "locator": "PDF page 6, History",
+          "reliability": "documented attributed account; uncertainty preserved",
+          "decision": "excluded",
+          "reason": "First-chief palace/house story lacks independent evidence for the proposed naming history."
+        }
+      ]
+    },
+    {
+      "pcbsCode": "301850",
+      "villageId": 22,
+      "governorateId": 7,
+      "name_ar": "بيت سيرا",
+      "name_en": "Beit Sira",
+      "coordinates": {
+        "latitude": 31.887747,
+        "longitude": 35.044369,
+        "crs": "EPSG:4326",
+        "pointKind": "approximate OSM locality label node; not surveyed center",
+        "source": "osm",
+        "locator": "https://www.openstreetmap.org/node/432296071",
+        "featureType": "place/village",
+        "referenceId": "432296071",
+        "modified": "2021-04-14 00:37:05+00:00",
+        "version": 6
+      },
+      "fields": {
+        "description": {
+          "value": "تقع بيت سيرا غرب مدينة رام الله، ويذكر أريج أراضي صفا شمالها وبيت نوبا جنوبها.",
+          "source": "arij-301850",
+          "locator": "PDF page 5, location paragraph",
+          "reliability": "institutional profile; Arabic paraphrase; historical boundaries"
+        },
+        "elevation": {
+          "value": 285,
+          "source": "arij-301850",
+          "locator": "PDF page 5, altitude paragraph",
+          "reliability": "reported locality altitude in meters relative to sea level; not elevation of the chosen point; physical PDF altitude paragraph visually checked on 2026-10-26"
+        }
+      },
+      "alternativeNames": [],
+      "nearbyResearchOnly": [
+        "خربثا المصباح",
+        "بيت لقيا",
+        "بيت عور التحتا",
+        "صفا",
+        "بيت نوبا"
+      ],
+      "landAreaResearchOnly": {
+        "proposedDatabaseValue": null,
+        "reason": "No agreed application-wide land_area unit or unambiguous locality-only scope. Do not confuse total land with built-up area.",
+        "sourceStatementForReview": "Final Results Agricultural Sector Beit Sira has a total area of around 21.14 dunums of which 2,271 are considered ‘arable’ land and 327 dunums are registered as ‘residential’. (See Table 4 and Map 3). Table 4: Land use a",
+        "source": "arij-301850"
+      },
+      "limitations": [
+        "PDF text extraction corrupts numeric glyphs: altitude extracts as 282 but the rendered original says 285m. The proposed 285m was visually verified. Unselected distance/area/rainfall strings are not imported."
+      ],
+      "withheldFacts": [
+        {
+          "field": "name_origin",
+          "value": "يعرض أريج تفسيرات محتملة مرتبطة بطريق القوافل أو بلفظتين آرامية ويونانية؛ تُحفظ تعددية الروايات دون الجزم بإحداها.",
+          "source": "arij-301850",
+          "locator": "PDF page 6, History",
+          "reliability": "documented attributed account; uncertainty preserved",
+          "decision": "excluded",
+          "reason": "The source uses thought/some believe and gives caravan, Aramaic and Greek alternatives."
+        }
+      ]
+    },
+    {
+      "pcbsCode": "351140",
+      "villageId": 23,
+      "governorateId": 8,
+      "name_ar": "الجفتلك",
+      "name_en": "Al Jiftlik",
+      "coordinates": {
+        "latitude": 32.143865,
+        "longitude": 35.497059,
+        "crs": "EPSG:4326",
+        "pointKind": "approximate OSM locality label node; not surveyed center",
+        "source": "osm",
+        "locator": "https://www.openstreetmap.org/node/8253581921",
+        "featureType": "place/village",
+        "referenceId": "8253581921",
+        "modified": "2022-04-05 09:29:59+00:00",
+        "version": 3
+      },
+      "fields": {
+        "description": {
+          "value": "تقع الجفتلك شمال مدينة أريحا في الأغوار؛ يذكر أريج نهر الأردن شرقها وفصايل جنوبها.",
+          "source": "arij-351140",
+          "locator": "PDF page 5, location paragraph",
+          "reliability": "institutional profile; Arabic paraphrase; historical boundaries"
+        },
+        "elevation": {
+          "value": -189,
+          "source": "arij-351140",
+          "locator": "PDF page 5, altitude paragraph",
+          "reliability": "reported locality altitude in meters relative to sea level; not elevation of the chosen point; physical PDF altitude paragraph visually checked on 2026-10-26"
+        }
+      },
+      "alternativeNames": [],
+      "nearbyResearchOnly": [
+        "مرج الغزال",
+        "دوما",
+        "مجدل بني فاضل",
+        "عقربا",
+        "فصايل"
+      ],
+      "landAreaResearchOnly": {
+        "proposedDatabaseValue": null,
+        "reason": "No agreed application-wide land_area unit or unambiguous locality-only scope. Do not confuse total land with built-up area.",
+        "sourceStatementForReview": " Results Agricultural Sector Al Jiftlik lies on a total area of approximately 185,032 dunums of which 63,402 dunums are considered „arable‟ land, and 972 dunums are classified as „residential‟ lands (See table 4 and map ",
+        "source": "arij-351140"
+      },
+      "limitations": [],
+      "withheldFacts": [
+        {
+          "field": "name_origin",
+          "value": "ينسب ملف أريج الاسم إلى لفظة تركية بمعنى المزرعة، نقلًا عن المجلس القروي.",
+          "source": "arij-351140",
+          "locator": "PDF page 6, History",
+          "reliability": "documented attributed account; uncertainty preserved",
+          "decision": "excluded",
+          "reason": "Turkish lexical meaning alone does not independently verify the historical naming of this locality."
+        }
+      ]
+    },
+    {
+      "pcbsCode": "351510",
+      "villageId": 24,
+      "governorateId": 8,
+      "name_ar": "فصايل",
+      "name_en": "Fasayil",
+      "coordinates": {
+        "latitude": 32.025974,
+        "longitude": 35.444737,
+        "crs": "EPSG:4326",
+        "pointKind": "approximate OSM locality label node; not surveyed center",
+        "source": "osm",
+        "locator": "https://www.openstreetmap.org/node/432335658",
+        "featureType": "place/village",
+        "referenceId": "432335658",
+        "modified": "2021-04-14 22:38:41+00:00",
+        "version": 7
+      },
+      "fields": {
+        "description": {
+          "value": "تقع فصايل شمال مدينة أريحا، ويذكر أريج الجفتلك شمالها والعوجا جنوبها.",
+          "source": "arij-351510",
+          "locator": "PDF page 5, location paragraph",
+          "reliability": "institutional profile; Arabic paraphrase; historical boundaries"
+        },
+        "elevation": {
+          "value": -281,
+          "source": "arij-351510",
+          "locator": "PDF page 5, altitude paragraph",
+          "reliability": "reported locality altitude in meters relative to sea level; not elevation of the chosen point; physical PDF altitude paragraph visually checked on 2026-10-26"
+        }
+      },
+      "alternativeNames": [],
+      "nearbyResearchOnly": [
+        "الجفتلك",
+        "المغير",
+        "العوجا"
+      ],
+      "landAreaResearchOnly": {
+        "proposedDatabaseValue": null,
+        "reason": "No agreed application-wide land_area unit or unambiguous locality-only scope. Do not confuse total land with built-up area.",
+        "sourceStatementForReview": "Governorate Agricultural Sector Fasayil lies on a total area of around 46,826 dunums of which 26,429 are considered ‘arable’ land, and 322 dunums are registered as ‘residential’ (See table 4 and map 3). Table 4: Land use",
+        "source": "arij-351510"
+      },
+      "limitations": [],
+      "withheldFacts": [
+        {
+          "field": "name_origin",
+          "value": "ينقل أريج رواية تربط الاسم بفصائل الخيل الأصيلة التي كانت تربى في المنطقة؛ ليست هذه الدفعة تحقيقًا تاريخيًا للرواية.",
+          "source": "arij-351510",
+          "locator": "PDF page 6, History",
+          "reliability": "documented attributed account; uncertainty preserved",
+          "decision": "excluded",
+          "reason": "Horse-factions narrative is not independently substantiated by a historical naming reference."
+        }
+      ]
+    },
+    {
+      "pcbsCode": "351110",
+      "villageId": 25,
+      "governorateId": 8,
+      "name_ar": "الزبيدات",
+      "name_en": "Az Zubeidat",
+      "coordinates": {
+        "latitude": 32.172488,
+        "longitude": 35.529986,
+        "crs": "EPSG:4326",
+        "pointKind": "approximate OSM locality label node; not surveyed center",
+        "source": "osm",
+        "locator": "https://www.openstreetmap.org/node/8253581919",
+        "featureType": "place/village",
+        "referenceId": "8253581919",
+        "modified": "2024-04-14 13:58:53+00:00",
+        "version": 3
+      },
+      "fields": {
+        "description": {
+          "value": "تقع الزبيدات شمال مدينة أريحا في الأغوار؛ يذكر أريج مرج نعجة شمالها ومرج الغزال جنوبها.",
+          "source": "arij-351110",
+          "locator": "PDF page 5, location paragraph",
+          "reliability": "institutional profile; Arabic paraphrase; historical boundaries"
+        },
+        "elevation": {
+          "value": -275,
+          "source": "arij-351110",
+          "locator": "PDF page 5, altitude paragraph",
+          "reliability": "reported locality altitude in meters relative to sea level; not elevation of the chosen point; physical PDF altitude paragraph visually checked on 2026-10-26"
+        }
+      },
+      "alternativeNames": [],
+      "nearbyResearchOnly": [
+        "مرج نعجة",
+        "مرج الغزال",
+        "طوباس"
+      ],
+      "landAreaResearchOnly": {
+        "proposedDatabaseValue": null,
+        "reason": "No agreed application-wide land_area unit or unambiguous locality-only scope. Do not confuse total land with built-up area.",
+        "sourceStatementForReview": "Results Agricultural Sector Az Zubeidat lies on a total area of about 4,123 dunums of which 3,944 dunums are considered to be ‘arable’ land, and 131dunums are registered as ‘residential’ (See table 4 and map 3). Table 4:",
+        "source": "arij-351110"
+      },
+      "limitations": [],
+      "withheldFacts": [
+        {
+          "field": "name_origin",
+          "value": "ينقل أريج أن التسمية مرتبطة بعشيرة الزبيدات المنحدرة من منطقة بئر السبع.",
+          "source": "arij-351110",
+          "locator": "PDF page 6, History",
+          "reliability": "documented attributed account; uncertainty preserved",
+          "decision": "excluded",
+          "reason": "Tribal-name account is locally attributed, but independent confirmation of the naming history is absent."
+        }
+      ]
+    },
+    {
+      "pcbsCode": "401930",
+      "villageId": 26,
+      "governorateId": 9,
+      "name_ar": "بيت دقو",
+      "name_en": "Beit Duqqu",
+      "coordinates": {
+        "latitude": 31.858232,
+        "longitude": 35.132501,
+        "crs": "EPSG:4326",
+        "pointKind": "approximate OSM locality label node; not surveyed center",
+        "source": "osm",
+        "locator": "https://www.openstreetmap.org/node/332795433",
+        "featureType": "place/village",
+        "referenceId": "332795433",
+        "modified": "2026-10-13 04:05:59+00:00",
+        "version": 7
+      },
+      "fields": {
+        "description": {
+          "value": "تقع بيت دقو شمال غرب مدينة القدس، ويذكر أريج القبيبة جنوبها والطيرة شمالها.",
+          "source": "arij-401930",
+          "locator": "PDF page 5, location paragraph",
+          "reliability": "institutional profile; Arabic paraphrase; historical boundaries"
+        },
+        "elevation": {
+          "value": 664,
+          "source": "arij-401930",
+          "locator": "PDF page 5, altitude paragraph",
+          "reliability": "reported locality altitude in meters relative to sea level; not elevation of the chosen point; physical PDF altitude paragraph visually checked on 2026-10-26"
+        }
+      },
+      "alternativeNames": [],
+      "nearbyResearchOnly": [
+        "بيت عنان",
+        "الطيرة",
+        "بيت إجزا",
+        "الجيب",
+        "القبيبة"
+      ],
+      "landAreaResearchOnly": {
+        "proposedDatabaseValue": null,
+        "reason": "No agreed application-wide land_area unit or unambiguous locality-only scope. Do not confuse total land with built-up area.",
+        "sourceStatementForReview": " PCBS, 2009. Agricultural Sector Beit Duqqu has a total area of around 5,512 dunums of which 3,606 are considered ‘arable’ land, and 206 dunums are registered as ‘residential’ (See Table 4 and Map 3). Table 4: Land use a",
+        "source": "arij-401930"
+      },
+      "limitations": [],
+      "withheldFacts": [
+        {
+          "field": "name_origin",
+          "value": "ينقل أريج عن المجلس القروي أن الاسم مرتبط بمؤسس القرية الشيخ عمر الدقاق.",
+          "source": "arij-401930",
+          "locator": "PDF page 6, History",
+          "reliability": "documented attributed account; uncertainty preserved",
+          "decision": "excluded",
+          "reason": "Founder Ad Daqqaq account is attributed to the council, without corroborating founding/naming documentation."
+        }
+      ]
+    },
+    {
+      "pcbsCode": "401980",
+      "villageId": 27,
+      "governorateId": 9,
+      "name_ar": "القبيبة",
+      "name_en": "Al Qubeiba",
+      "coordinates": {
+        "latitude": 31.840301,
+        "longitude": 35.137149,
+        "crs": "EPSG:4326",
+        "pointKind": "approximate OSM locality label node; not surveyed center",
+        "source": "osm",
+        "locator": "https://www.openstreetmap.org/node/332794419",
+        "featureType": "place/village",
+        "referenceId": "332794419",
+        "modified": "2021-04-14 00:37:05+00:00",
+        "version": 6
+      },
+      "fields": {
+        "description": {
+          "value": "تقع القبيبة شمال غرب مدينة القدس، ويذكر أريج بيت دقو شمالها وبدو غربها وجنوبها.",
+          "source": "arij-401980",
+          "locator": "PDF page 5, location paragraph",
+          "reliability": "institutional profile; Arabic paraphrase; historical boundaries"
+        },
+        "elevation": {
+          "value": 751,
+          "source": "arij-401980",
+          "locator": "PDF page 5, altitude paragraph",
+          "reliability": "reported locality altitude in meters relative to sea level; not elevation of the chosen point; physical PDF altitude paragraph visually checked on 2026-10-26"
+        }
+      },
+      "alternativeNames": [],
+      "nearbyResearchOnly": [
+        "بيت عنان",
+        "قطنة",
+        "بيت دقو",
+        "بدو"
+      ],
+      "landAreaResearchOnly": {
+        "proposedDatabaseValue": null,
+        "reason": "No agreed application-wide land_area unit or unambiguous locality-only scope. Do not confuse total land with built-up area.",
+        "sourceStatementForReview": " PCBS, 2009. Agricultural Sector Al Qubeiba has a total area of around 2,160 dunums of which 1,140 are considered ‘arable’ land and 535 dunums registered as ‘residential’ (See Table 4 and Map 3). Table 4: Land use and la",
+        "source": "arij-401980"
+      },
+      "limitations": [],
+      "withheldFacts": [
+        {
+          "field": "name_origin",
+          "value": "يعرض أريج اشتقاقًا محتملًا من القباب في أبنية القرية؛ يورده كرواية عن المجلس القروي.",
+          "source": "arij-401980",
+          "locator": "PDF page 6, History",
+          "reliability": "documented attributed account; uncertainty preserved",
+          "decision": "excluded",
+          "reason": "The source itself uses thought for the domes derivation; it remains conjectural."
+        }
+      ]
+    },
+    {
+      "pcbsCode": "402020",
+      "villageId": 28,
+      "governorateId": 9,
+      "name_ar": "بيت سوريك",
+      "name_en": "Beit Surik",
+      "coordinates": {
+        "latitude": 31.823018,
+        "longitude": 35.149594,
+        "crs": "EPSG:4326",
+        "pointKind": "approximate OSM locality label node; not surveyed center",
+        "source": "osm",
+        "locator": "https://www.openstreetmap.org/node/334462582",
+        "featureType": "place/village",
+        "referenceId": "334462582",
+        "modified": "2022-05-04 21:12:22+00:00",
+        "version": 8
+      },
+      "fields": {
+        "description": {
+          "value": "تقع بيت سوريك شمال غرب مدينة القدس، ويذكر أريج بيت إكسا شرقها وبدو شمالها وقطنة غربها.",
+          "source": "arij-402020",
+          "locator": "PDF page 5, location paragraph",
+          "reliability": "institutional profile; Arabic paraphrase; historical boundaries"
+        }
+      },
+      "alternativeNames": [],
+      "nearbyResearchOnly": [
+        "بيت إكسا",
+        "بدو",
+        "قطنة",
+        "قالونيا"
+      ],
+      "landAreaResearchOnly": {
+        "proposedDatabaseValue": null,
+        "reason": "No agreed application-wide land_area unit or unambiguous locality-only scope. Do not confuse total land with built-up area.",
+        "sourceStatementForReview": " Governorate Agricultural Sector Beit Surik has a total area of around 5,778 dunums, of which 3,731 dunums are considered 'arable' land, and 315 are registered as ‘residential’ (See table 4 and map 3). Table 4: Land use ",
+        "source": "arij-402020"
+      },
+      "limitations": [
+        "English profile says 829m below sea level. Sign/wording unresolved; do not silently correct to +829."
+      ]
+    },
+    {
+      "pcbsCode": "452175",
+      "villageId": 29,
+      "governorateId": 10,
+      "name_ar": "بتير",
+      "name_en": "Battir",
+      "coordinates": {
+        "latitude": 31.725431,
+        "longitude": 35.135404,
+        "crs": "EPSG:4326",
+        "pointKind": "approximate OSM locality label node; not surveyed center",
+        "source": "osm",
+        "locator": "https://www.openstreetmap.org/node/431635457",
+        "featureType": "place/village",
+        "referenceId": "431635457",
+        "modified": "2024-07-15 07:23:13+00:00",
+        "version": 8
+      },
+      "fields": {
+        "description": {
+          "value": "تقع بتير شمال غرب مدينة بيت لحم، ويذكر أريج بيت جالا والولجة شرقها وحوسان غربها.",
+          "source": "arij-452175",
+          "locator": "PDF page 5, location paragraph",
+          "reliability": "institutional profile; Arabic paraphrase; historical boundaries"
+        },
+        "elevation": {
+          "value": 761,
+          "source": "arij-452175",
+          "locator": "PDF page 5, altitude paragraph",
+          "reliability": "reported locality altitude in meters relative to sea level; not elevation of the chosen point; physical PDF altitude paragraph visually checked on 2026-10-26"
+        }
+      },
+      "alternativeNames": [],
+      "nearbyResearchOnly": [
+        "بيت جالا",
+        "الولجة",
+        "حوسان",
+        "الخضر"
+      ],
+      "landAreaResearchOnly": {
+        "proposedDatabaseValue": null,
+        "reason": "No agreed application-wide land_area unit or unambiguous locality-only scope. Do not confuse total land with built-up area.",
+        "sourceStatementForReview": "inal Results Agricultural Sector Battir lies on a total area of about 6,795 dunums, of which 6,435 dunums are considered arable land, and 159 dunums are residential land (See table 4 and map 3). Table 4: Land Use in Wadi",
+        "source": "arij-452175"
+      },
+      "limitations": [],
+      "withheldFacts": [
+        {
+          "field": "name_origin",
+          "value": "يسرد أريج روايتين للتسمية: لفظة فينيقية Batara، أو بيت الطير؛ لا تحسم الدفعة صحة إحداهما.",
+          "source": "arij-452175",
+          "locator": "PDF page 6, History",
+          "reliability": "documented attributed account; uncertainty preserved",
+          "decision": "excluded",
+          "reason": "Phoenician Batara and house-of-birds accounts compete; neither is established here."
+        }
+      ]
+    },
+    {
+      "pcbsCode": "452300",
+      "villageId": 30,
+      "governorateId": 10,
+      "name_ar": "إرطاس",
+      "name_en": "Artas",
+      "coordinates": {
+        "latitude": 31.690545,
+        "longitude": 35.187471,
+        "crs": "EPSG:4326",
+        "pointKind": "approximate OSM locality label node; not surveyed center",
+        "source": "osm",
+        "locator": "https://www.openstreetmap.org/node/431626325",
+        "featureType": "place/village",
+        "referenceId": "431626325",
+        "modified": "2025-10-25 21:08:11+00:00",
+        "version": 10
+      },
+      "fields": {
+        "description": {
+          "value": "تقع إرطاس جنوب غرب مدينة بيت لحم، ويذكر أريج هندازة شرقها والخضر غربها ووادي رحال جنوبها.",
+          "source": "arij-452300",
+          "locator": "PDF page 5, location paragraph",
+          "reliability": "institutional profile; Arabic paraphrase; historical boundaries"
+        },
+        "elevation": {
+          "value": 732,
+          "source": "arij-452300",
+          "locator": "PDF page 5, altitude paragraph",
+          "reliability": "reported locality altitude in meters relative to sea level; not elevation of the chosen point; physical PDF altitude paragraph visually checked on 2026-10-26"
+        }
+      },
+      "alternativeNames": [],
+      "nearbyResearchOnly": [
+        "هندازة",
+        "مخيم الدهيشة",
+        "الخضر",
+        "وادي رحال"
+      ],
+      "landAreaResearchOnly": {
+        "proposedDatabaseValue": null,
+        "reason": "No agreed application-wide land_area unit or unambiguous locality-only scope. Do not confuse total land with built-up area.",
+        "sourceStatementForReview": "Final Results Agricultural Sector Artas lies on a total area of about 3,514 dunums of which 2,627 dunums are considered arable land, and 180 dunums are residential land (See table 4 and map 3). Table 4: Land Use in Artas",
+        "source": "arij-452300"
+      },
+      "limitations": [
+        "A possible old name in the profile has garden/region scope (Hortus Conclusus / Kafir Ben Muhanna); withheld as a VillageName pending corroboration."
+      ],
+      "withheldFacts": [
+        {
+          "field": "name_origin",
+          "value": "يربط أريج الاسم بلفظة Artasium بمعنى الحديقة أو الفردوس؛ صياغة المصدر حول اللغة الأصلية ملتبسة، لذلك لا نجزم بأنها لاتينية أو يونانية.",
+          "source": "arij-452300",
+          "locator": "PDF page 6, History",
+          "reliability": "documented attributed account; uncertainty preserved",
+          "decision": "excluded",
+          "reason": "The source says Latin (Greek), an unresolved linguistic contradiction; Artasium interpretation is not established."
+        }
+      ]
+    },
+    {
+      "pcbsCode": "452235",
+      "villageId": 31,
+      "governorateId": 10,
+      "name_ar": "وادي فوكين",
+      "name_en": "Wadi Fukin",
+      "coordinates": {
+        "latitude": 31.707398,
+        "longitude": 35.103465,
+        "crs": "EPSG:4326",
+        "pointKind": "approximate OSM locality label node; not surveyed center",
+        "source": "osm",
+        "locator": "https://www.openstreetmap.org/node/431633191",
+        "featureType": "place/village",
+        "referenceId": "431633191",
+        "modified": "2023-05-03 09:55:03+00:00",
+        "version": 8
+      },
+      "fields": {
+        "description": {
+          "value": "يقع وادي فوكين جنوب غرب مدينة بيت لحم، ويذكر أريج نحالين شرقًا وحوسان شمالًا والجبعة جنوبًا.",
+          "source": "arij-452235",
+          "locator": "PDF page 5, location paragraph",
+          "reliability": "institutional profile; Arabic paraphrase; historical boundaries"
+        },
+        "elevation": {
+          "value": 643,
+          "source": "arij-452235",
+          "locator": "PDF page 5, altitude paragraph",
+          "reliability": "reported locality altitude in meters relative to sea level; not elevation of the chosen point; physical PDF altitude paragraph visually checked on 2026-10-26"
+        }
+      },
+      "alternativeNames": [],
+      "nearbyResearchOnly": [
+        "نحالين",
+        "حوسان",
+        "الجبعة"
+      ],
+      "landAreaResearchOnly": {
+        "proposedDatabaseValue": null,
+        "reason": "No agreed application-wide land_area unit or unambiguous locality-only scope. Do not confuse total land with built-up area.",
+        "sourceStatementForReview": " Results Agricultural Sector Wadi Fukin lies on a total area of about 3,262 dunums of which 2,744 dunums are considered arable land, and 51 dunums are residential land (See table 4 and map 3). Table 4: Land Use in Wadi F",
+        "source": "arij-452235"
+      },
+      "limitations": [],
+      "withheldFacts": [
+        {
+          "field": "name_origin",
+          "value": "ينقل أريج تفسيرًا يربط الاسم بلفظة آرامية تعني الشوك، ومنه معنى وادي الشوك؛ يُسجل كتفسير منقول.",
+          "source": "arij-452235",
+          "locator": "PDF page 6, History",
+          "reliability": "documented attributed account; uncertainty preserved",
+          "decision": "excluded",
+          "reason": "Unspecified history books and a proposed Aramaic sound-change chain are not adequate linguistic verification."
+        }
+      ]
+    },
+    {
+      "pcbsCode": "502680",
+      "villageId": 32,
+      "governorateId": 11,
+      "name_ar": "بيت عينون",
+      "name_en": "Beit E’inun",
+      "coordinates": {
+        "latitude": 31.5587,
+        "longitude": 35.1244,
+        "crs": "EPSG:4326",
+        "pointKind": "approximate gazetteer locality reference point; not surveyed center",
+        "source": "geonames",
+        "locator": "PS.txt geonameid=7890813",
+        "featureType": "P/PPL",
+        "referenceId": "7890813",
+        "modified": "2023-11-13"
+      },
+      "fields": {
+        "description": {
+          "value": "تقع بيت عينون في الجهة الشرقية لمدينة الخليل بحسب جدول المداخل المنشور لدى مركز أبحاث الأراضي.",
+          "source": "einun",
+          "locator": "locality/location paragraph or eastern-entry table",
+          "reliability": "institutional location statement; no undocumented distances"
+        }
+      },
+      "alternativeNames": [],
+      "nearbyResearchOnly": [],
+      "landAreaResearchOnly": {
+        "proposedDatabaseValue": null,
+        "reason": "No agreed application-wide land_area unit or unambiguous locality-only scope. Do not confuse total land with built-up area.",
+        "sourceStatementForReview": "No reliable, unambiguous, current locality-only area selected.",
+        "source": "einun"
+      },
+      "limitations": [
+        "No independently verified name origin, historical name or locality elevation selected from the inspected institutional material."
+      ]
+    },
+    {
+      "pcbsCode": "502765",
+      "villageId": 33,
+      "governorateId": 11,
+      "name_ar": "بيت مقدوم",
+      "name_en": "Beit Maqdum",
+      "coordinates": {
+        "latitude": 31.53537,
+        "longitude": 34.97192,
+        "crs": "EPSG:4326",
+        "pointKind": "approximate gazetteer locality reference point; not surveyed center",
+        "source": "geonames",
+        "locator": "PS.txt geonameid=7890843",
+        "featureType": "P/PPL",
+        "referenceId": "7890843",
+        "modified": "2016-12-10"
+      },
+      "fields": {
+        "description": {
+          "value": "تقع بيت مقدوم ضمن مجموعة الكوم والمورق وبيت مقدوم وحمصا غرب مدينة الخليل كما يتناولها ملف أريج المشترك.",
+          "source": "arij-502765",
+          "locator": "PDF page 5, location paragraph",
+          "reliability": "institutional profile; Arabic paraphrase; historical boundaries"
+        }
+      },
+      "alternativeNames": [],
+      "nearbyResearchOnly": [],
+      "landAreaResearchOnly": {
+        "proposedDatabaseValue": null,
+        "reason": "No agreed application-wide land_area unit or unambiguous locality-only scope. Do not confuse total land with built-up area.",
+        "sourceStatementForReview": "rraq, Beit Maqdum, Humsa location and borders The total area of the villages is about 7,000 dunums, of which there are 400 dunums of Palestinian built-up areas, 5,600 dunums of agricultural land, and 1,000 dunums of fore",
+        "source": "arij-502765"
+      },
+      "limitations": [
+        "Profile area 7,000 dunums and approximate 400m altitude apply to four incorporated villages together; not attributed to Beit Maqdum alone."
+      ]
+    },
+    {
+      "pcbsCode": "502855",
+      "villageId": 34,
+      "governorateId": 11,
+      "name_ar": "قلقس",
+      "name_en": "Qalqas",
+      "coordinates": {
+        "latitude": 31.493244,
+        "longitude": 35.095795,
+        "crs": "EPSG:4326",
+        "pointKind": "approximate OSM locality label node; not surveyed center",
+        "source": "osm",
+        "locator": "https://www.openstreetmap.org/node/4244262771",
+        "featureType": "place/village",
+        "referenceId": "4244262771",
+        "modified": "2021-04-16 00:32:07+00:00",
+        "version": 6
+      },
+      "fields": {
+        "description": {
+          "value": "تقع قلقس جنوب مدينة الخليل، ويذكر أريج خلة الدار شرقها والخليل شمالها ويطا جنوبها ودورا غربها.",
+          "source": "arij-502855",
+          "locator": "PDF page 5, location paragraph",
+          "reliability": "institutional profile; Arabic paraphrase; historical boundaries"
+        },
+        "elevation": {
+          "value": 850,
+          "source": "arij-502855",
+          "locator": "PDF page 5, altitude paragraph",
+          "reliability": "reported locality altitude in meters relative to sea level; not elevation of the chosen point; physical PDF altitude paragraph visually checked on 2026-10-26"
+        }
+      },
+      "alternativeNames": [],
+      "nearbyResearchOnly": [
+        "خلة الدار",
+        "الخليل",
+        "يطا",
+        "دورا"
+      ],
+      "landAreaResearchOnly": {
+        "proposedDatabaseValue": null,
+        "reason": "No agreed application-wide land_area unit or unambiguous locality-only scope. Do not confuse total land with built-up area.",
+        "sourceStatementForReview": "ee map 1). Map 1: Qalqas location and borders The total area of Qalqas village is 7,000 dunums; 300 dunums are classified as 'Palestinian built up' area; whilst 5,500 dunums are for agricultural use, 100 dunums are class",
+        "source": "arij-502855"
+      },
+      "limitations": []
+    }
+  ],
+  "relations": [
+    {
+      "from": "151090",
+      "to": "351140",
+      "relation_type": "neighbor",
+      "distance_km": null,
+      "sources": [
+        "arij-151090"
+      ],
+      "locator": "PDF page 5, location/borders paragraph",
+      "notes": "جوار أراضٍ/حدود كما يورده المصدر؛ ليس قياس مسافة بين المركزين ولا إثباتًا لحدود قانونية حالية."
+    },
+    {
+      "from": "151245",
+      "to": "151185",
+      "relation_type": "neighbor",
+      "distance_km": null,
+      "sources": [
+        "arij-151245",
+        "arij-151185"
+      ],
+      "locator": "PDF page 5, location/borders paragraph",
+      "notes": "جوار أراضٍ/حدود كما يورده المصدر؛ ليس قياس مسافة بين المركزين ولا إثباتًا لحدود قانونية حالية."
+    },
+    {
+      "from": "151245",
+      "to": "251300",
+      "relation_type": "neighbor",
+      "distance_km": null,
+      "sources": [
+        "arij-151245",
+        "arij-251300"
+      ],
+      "locator": "PDF page 5, location/borders paragraph",
+      "notes": "جوار أراضٍ/حدود كما يورده المصدر؛ ليس قياس مسافة بين المركزين ولا إثباتًا لحدود قانونية حالية."
+    },
+    {
+      "from": "201020",
+      "to": "200945",
+      "relation_type": "neighbor",
+      "distance_km": null,
+      "sources": [
+        "arij-200945"
+      ],
+      "locator": "PDF page 5, location/borders paragraph",
+      "notes": "جوار أراضٍ/حدود كما يورده المصدر؛ ليس قياس مسافة بين المركزين ولا إثباتًا لحدود قانونية حالية."
+    },
+    {
+      "from": "201020",
+      "to": "200925",
+      "relation_type": "neighbor",
+      "distance_km": null,
+      "sources": [
+        "arij-200925"
+      ],
+      "locator": "PDF page 5, location/borders paragraph",
+      "notes": "جوار أراضٍ/حدود كما يورده المصدر؛ ليس قياس مسافة بين المركزين ولا إثباتًا لحدود قانونية حالية."
+    },
+    {
+      "from": "201020",
+      "to": "251250",
+      "relation_type": "neighbor",
+      "distance_km": null,
+      "sources": [
+        "arij-251250"
+      ],
+      "locator": "PDF page 5, location/borders paragraph",
+      "notes": "جوار أراضٍ/حدود كما يورده المصدر؛ ليس قياس مسافة بين المركزين ولا إثباتًا لحدود قانونية حالية."
+    },
+    {
+      "from": "200945",
+      "to": "200925",
+      "relation_type": "neighbor",
+      "distance_km": null,
+      "sources": [
+        "arij-200945",
+        "arij-200925"
+      ],
+      "locator": "PDF page 5, location/borders paragraph",
+      "notes": "جوار أراضٍ/حدود كما يورده المصدر؛ ليس قياس مسافة بين المركزين ولا إثباتًا لحدود قانونية حالية."
+    },
+    {
+      "from": "050420",
+      "to": "050450",
+      "relation_type": "neighbor",
+      "distance_km": null,
+      "sources": [
+        "arij-050420",
+        "arij-050450"
+      ],
+      "locator": "PDF page 3, location/borders paragraph",
+      "notes": "جوار أراضٍ/حدود كما يورده المصدر؛ ليس قياس مسافة بين المركزين ولا إثباتًا لحدود قانونية حالية."
+    },
+    {
+      "from": "301760",
+      "to": "301755",
+      "relation_type": "neighbor",
+      "distance_km": null,
+      "sources": [
+        "arij-301760",
+        "arij-301755"
+      ],
+      "locator": "PDF page 5, location/borders paragraph",
+      "notes": "جوار أراضٍ/حدود كما يورده المصدر؛ ليس قياس مسافة بين المركزين ولا إثباتًا لحدود قانونية حالية."
+    },
+    {
+      "from": "351140",
+      "to": "351510",
+      "relation_type": "neighbor",
+      "distance_km": null,
+      "sources": [
+        "arij-351140",
+        "arij-351510"
+      ],
+      "locator": "PDF page 5, location/borders paragraph",
+      "notes": "جوار أراضٍ/حدود كما يورده المصدر؛ ليس قياس مسافة بين المركزين ولا إثباتًا لحدود قانونية حالية."
+    },
+    {
+      "from": "401930",
+      "to": "401980",
+      "relation_type": "neighbor",
+      "distance_km": null,
+      "sources": [
+        "arij-401930",
+        "arij-401980"
+      ],
+      "locator": "PDF page 5, location/borders paragraph",
+      "notes": "جوار أراضٍ/حدود كما يورده المصدر؛ ليس قياس مسافة بين المركزين ولا إثباتًا لحدود قانونية حالية."
+    }
+  ],
+  "researchOnlyReferences": [
+    {
+      "localityCode": "010010",
+      "publisher": "Association of Palestinian Local Authorities (APLA)",
+      "title": "Al Hafira tourism rehabilitation, Rummana Village Council",
+      "url": "https://reports.apla.ps/platform/annual-report-2024/%D9%85%D8%A8%D8%A7%D8%AF%D8%B1%D8%A9-%D8%A7%D9%84%D9%85%D9%86%D8%AD-%D8%A7%D9%84%D9%81%D8%B1%D8%B9%D9%8A%D8%A9-%D9%84%D8%AA%D9%86%D9%81%D9%8A%D8%B0-%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%D8%B9-%D8%AA%D9%86%D9%85%D9%88%D9%8A%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B7%D9%82-%D8%A7%D9%84%D9%85%D8%B3%D9%85%D8%A7%D8%A9-%D8%AC/182.html",
+      "dateContext": "Annual report 2024; exact publication date unknown",
+      "accessedOn": "2026-10-26",
+      "purpose": "Comparison only, no Source insertion: associates the name with ancient Roman olive trees; not independent proof of an etymology and not necessarily a contradiction of the pomegranate narrative."
+    }
+  ],
+  "finalReview": {
+    "reviewedOn": "2026-10-26",
+    "nameOriginPolicy": "All 23 attributed accounts remain research-only. Do not treat publication of a narrative as verification of its etymology. No name_origin writes in this approved batch.",
+    "coordinatePolicy": "All 33 accepted points are approximate locality reference locations, not official centers, administrative boundaries or surveyed extents.",
+    "approvedForApplication": {
+      "coordinatePairs": 33,
+      "descriptions": 33,
+      "nameOrigins": 0,
+      "elevations": 23,
+      "relationships": 11,
+      "sources": 34
+    }
+  }
+}

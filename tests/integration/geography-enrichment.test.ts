@@ -1,0 +1,104 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { PrismaPg } from '@prisma/adapter-pg';
+import { PrismaClient, type Prisma } from '../../src/generated/prisma/client';
+import { enrichment, inspectEnrichment, applyEnrichment } from '../../prisma/pilot/geography-enrichment';
+import { enrichmentFixture } from '../helpers/enrichment-fixture';
+
+test('enrichment transactions on a runner-owned, disposable PostgreSQL database', async t => {
+  const url = process.env.TEST_DATABASE_URL;
+  assert.ok(url && /^\/qaryati_test_[a-f0-9]{16}$/.test(new URL(url).pathname), 'Use the integration runner, never development.');
+  assert.equal(process.env.DATABASE_URL, url);
+  const db = new PrismaClient({ adapter: new PrismaPg({ connectionString: url }) });
+  const transaction = <T>(fn: (tx: Prisma.TransactionClient) => Promise<T>) => db.$transaction(fn, { isolationLevel: 'ReadCommitted', timeout: 30000, maxWait: 30000 });
+  const snapshot = async (tx: Prisma.TransactionClient) => {
+    const tables = await tx.$queryRaw<{ tablename: string }[]>`SELECT tablename FROM pg_tables WHERE schemaname='public' ORDER BY tablename`;
+    const result = [];
+    for (const { tablename } of tables) {
+      const quoted = '"' + tablename.replace(/"/g, '""') + '"';
+      result.push({ table: tablename, rows: await tx.$queryRawUnsafe(`SELECT row_to_json(t)::text AS row FROM public.${quoted} t ORDER BY row_to_json(t)::text`) });
+    }
+    return result;
+  };
+  try {
+    const fixture = enrichmentFixture();
+    await db.administrativeArea.createMany({ data: fixture.areas });
+    await db.village.createMany({ data: fixture.villages });
+    const spec = enrichment.sources['arij-151090'];
+    const source = await db.source.create({ data: { title: 'Preserve pre-existing source metadata', publisher: 'Synthetic fixture', source_url: spec.url.replace('http:', 'https:'), notes: 'Do not overwrite', publication_date: new Date('2001-02-03') } });
+    const alias = await db.villageName.create({ data: { village_id: 1, name: 'Synthetic existing alias', language: 'en', name_type: 'Alternative', source_id: source.id } });
+    const reverse = await db.villageRelation.create({ data: { village_id: 23, related_village_id: 1, relation_type: 'neighbor', distance_km: 12.34, notes: 'Preserve synthetic distance and orientation' } });
+    await db.facility.create({ data: { village_id: 1, name: 'Unrelated fixture facility', facility_type: 'test' } });
+    const original = await db.village.findMany({ orderBy: { id: 'asc' } });
+    const before = await transaction(snapshot);
+
+    await t.test('dry-run uses READ ONLY, leaves every table and sequence untouched', async () => {
+      const seq = await db.$queryRaw`SELECT sequencename,last_value FROM pg_sequences WHERE schemaname='public' ORDER BY sequencename`;
+      const p = await db.$transaction(async tx => {
+        await tx.$executeRawUnsafe('SET TRANSACTION READ ONLY');
+        const flag = await tx.$queryRaw<{ transaction_read_only: string }[]>`SHOW transaction_read_only`;
+        assert.equal(flag[0].transaction_read_only, 'on');
+        return inspectEnrichment(tx);
+      }, { isolationLevel: 'RepeatableRead' });
+      assert.equal(p.report.canApply, true); assert.equal(p.report.proposed.sourcesToReuse, 1);
+      assert.equal(p.report.proposed.sourcesToInsert, 33); assert.equal(p.report.proposed.relationshipsToInsert, 10);
+      assert.deepEqual(await transaction(snapshot), before);
+      assert.deepEqual(await db.$queryRaw`SELECT sequencename,last_value FROM pg_sequences WHERE schemaname='public' ORDER BY sequencename`, seq);
+    });
+    await t.test('conflicting facts abort before insertion and preserve all data', async () => {
+      await db.village.update({ where: { id: 6 }, data: { latitude: 32.1 } });
+      const conflicting = await transaction(snapshot);
+      await assert.rejects(transaction(applyEnrichment), /conflicts/);
+      assert.deepEqual(await transaction(snapshot), conflicting);
+      await db.village.update({ where: { id: 6 }, data: { latitude: null, updated_at: original.find(v => v.id === 6)!.updated_at } });
+      assert.deepEqual(await transaction(snapshot), before);
+    });
+    await t.test('a late failure rolls back all row changes atomically', async () => {
+      await assert.rejects(transaction(async tx => { await applyEnrichment(tx); throw new Error('Synthetic late failure'); }), /Synthetic late failure/);
+      assert.deepEqual(await transaction(snapshot), before);
+      // PostgreSQL sequences are nontransactional; gaps after a rolled-back APPLY
+      // are expected. A dry-run never invokes nextval (checked above).
+    });
+    await t.test('two simultaneous apply attempts serialize and seed once without duplicate sources or edges', async () => {
+      const results = await Promise.all([transaction(applyEnrichment), transaction(applyEnrichment)]);
+      assert.deepEqual(results.map(r => r.before.proposed.villageUpdates).sort((a,b) => a-b), [0,33]);
+      assert.equal(await db.village.count(), 33); assert.equal(await db.administrativeArea.count(), 11);
+      assert.equal(await db.source.count(), 34); assert.equal(await db.villageRelation.count(), 11);
+      assert.equal(await db.villageName.count(), 1);
+      const labad = await db.source.findFirstOrThrow({ where: { source_url: enrichment.sources.labad.url } });
+      assert.equal(labad.publication_date?.toISOString().slice(0,10), '2009-08-04');
+      const unknownDate = await db.source.findFirstOrThrow({ where: { source_url: enrichment.sources.osm.url } });
+      assert.equal(unknownDate.publication_date, null, 'A publication year never invents a January 1 date');
+      assert.equal(unknownDate.accessed_at?.toISOString(), '2026-10-26T00:00:00.000Z');
+      assert.deepEqual(await db.source.findUnique({ where: { id: source.id } }), source);
+      assert.deepEqual(await db.villageName.findUnique({ where: { id: alias.id } }), alias);
+      assert.deepEqual(await db.villageRelation.findUnique({ where: { id: reverse.id } }), reverse);
+      const after = await db.village.findMany({ orderBy: { id: 'asc' } });
+      for (const old of original) {
+        const current = after.find(v => v.id === old.id)!;
+        for (const key of Object.keys(old) as (keyof typeof old)[]) if (old[key] !== null) assert.deepEqual(current[key], old[key], `Preserve non-null ${old.id}.${key}`);
+        const evidence = enrichment.localities.find(l => l.villageId === old.id)!;
+        assert.equal(Number(current.latitude), evidence.coordinates.latitude);
+        assert.equal(Number(current.longitude), evidence.coordinates.longitude);
+        assert.equal(current.name_origin, null, 'Excluded origin narratives are never written');
+        assert.equal(current.land_area, null); assert.equal(current.local_administration, null);
+      }
+      const afterAll = await transaction(snapshot);
+      for (const table of before.filter(row => !['Villages','Sources','Village_Relations'].includes(row.table))) assert.deepEqual(afterAll.find(row => row.table === table.table), table);
+      assert.deepEqual(await db.$queryRaw`SELECT v.id FROM "Villages" v LEFT JOIN "Administrative_Areas" a ON a.id=v.administrative_area_id WHERE a.id IS NULL`, []);
+      assert.deepEqual(await db.$queryRaw`SELECT 1 FROM "Village_Relations" GROUP BY LEAST(village_id,related_village_id),GREATEST(village_id,related_village_id) HAVING COUNT(*)>1`, []);
+    });
+    await t.test('repeated seed is a complete row-level no-op', async () => {
+      const stable = await transaction(snapshot);
+      const result = await transaction(applyEnrichment);
+      assert.equal(result.before.proposed.villageUpdates, 0); assert.equal(result.before.proposed.sourcesToInsert, 0); assert.equal(result.before.proposed.relationshipsToInsert, 0);
+      assert.deepEqual(await transaction(snapshot), stable);
+    });
+    await t.test('production CLI refuses even an isolated alternate database before connecting', () => {
+      const child = spawnSync(process.execPath, ['--import','tsx','prisma/seed-geography-enrichment.ts','--apply'], { encoding: 'utf8', env: { ...process.env, ENRICHMENT_DATABASE_URL: url, NODE_ENV: 'test' } });
+      assert.equal(child.status, 1); assert.match(child.stderr, /Refused target/);
+      assert.doesNotMatch(child.stdout, /Confirmed enrichment target/);
+    });
+  } finally { await db.$disconnect(); }
+});

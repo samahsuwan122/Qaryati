@@ -1,0 +1,292 @@
+{
+  "reviewedOn": "2026-10-26",
+  "method": "Visually inspected rendered altitude paragraphs from all 26 original ARIJ PDFs, rather than trusting PDF text glyph mappings. Meters relative to sea level; below is negative. Not independent survey corroboration.",
+  "records": [
+    {
+      "pcbsCode": "151090",
+      "villageId": 1,
+      "source": "arij-151090",
+      "url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Beit%20Furik_vp_en.pdf",
+      "sourceSha256": "13d3def92da37163b8202311454c1a63d060665d8fc65915526df0d6910ab86d",
+      "physicalPdfPage": 5,
+      "textExtractedSignedMeters": 520,
+      "visuallyAcceptedSignedMeters": 520,
+      "limitation": "No numeric discrepancy observed; historical locality-level measurement"
+    },
+    {
+      "pcbsCode": "151245",
+      "villageId": 2,
+      "source": "arij-151245",
+      "url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Jamma%27in_vp_en.pdf",
+      "sourceSha256": "2bcf904dc6a42a982a574a451bdc57b5cb7a5c1c3eb1a7df8fffbc319f12a8a2",
+      "physicalPdfPage": 5,
+      "textExtractedSignedMeters": 542,
+      "visuallyAcceptedSignedMeters": 542,
+      "limitation": "No numeric discrepancy observed; historical locality-level measurement"
+    },
+    {
+      "pcbsCode": "151185",
+      "villageId": 3,
+      "source": "arij-151185",
+      "url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Huwwara_tp_en.pdf",
+      "sourceSha256": "bce6c156808eaa8e1d9469355cdc140e30226eb95b02c99be7449dc8b4acea39",
+      "physicalPdfPage": 5,
+      "textExtractedSignedMeters": 503,
+      "visuallyAcceptedSignedMeters": 503,
+      "limitation": "No numeric discrepancy observed; historical locality-level measurement"
+    },
+    {
+      "pcbsCode": "201020",
+      "villageId": 4,
+      "source": "arij-201020",
+      "url": "http://vprofile.arij.org/qalqiliya/pdfs/vprofile/immatin_vp_en.pdf",
+      "sourceSha256": "2ebf17e08a29aa99f5f9a217078e5021e4fa156619ee3f19af8c8b61d39538c7",
+      "physicalPdfPage": 5,
+      "textExtractedSignedMeters": null,
+      "visuallyAcceptedSignedMeters": null,
+      "limitation": "432–518m; combined Immatin/Farata; range withheld"
+    },
+    {
+      "pcbsCode": "200945",
+      "villageId": 15,
+      "source": "arij-200945",
+      "url": "http://vprofile.arij.org/qalqiliya/pdfs/vprofile/jit_vp_en.pdf",
+      "sourceSha256": "1f8ec164d50285876b9e3cb59843a21f3ef7434a66aca869788f7ded8fc55c43",
+      "physicalPdfPage": 5,
+      "textExtractedSignedMeters": 501,
+      "visuallyAcceptedSignedMeters": 501,
+      "limitation": "No numeric discrepancy observed; historical locality-level measurement"
+    },
+    {
+      "pcbsCode": "200925",
+      "villageId": 16,
+      "source": "arij-200925",
+      "url": "http://vprofile.arij.org/qalqiliya/pdfs/vprofile/kafqaddum-vp-en.pdf",
+      "sourceSha256": "6d508eab565f870fec2042fb5cea2e715d34885d9e868407447e82e366b0d16c",
+      "physicalPdfPage": 5,
+      "textExtractedSignedMeters": 379,
+      "visuallyAcceptedSignedMeters": 379,
+      "limitation": "No numeric discrepancy observed; historical locality-level measurement"
+    },
+    {
+      "pcbsCode": "251250",
+      "villageId": 17,
+      "source": "arij-251250",
+      "url": "http://vprofile.arij.org/salfit/pdfs/vprofile/Deir.pdf",
+      "sourceSha256": "751cf578ed99af77cdb49c228a3f26ef28af4976ea9a88d27270fd5557764f87",
+      "physicalPdfPage": 5,
+      "textExtractedSignedMeters": 379,
+      "visuallyAcceptedSignedMeters": 379,
+      "limitation": "No numeric discrepancy observed; historical locality-level measurement"
+    },
+    {
+      "pcbsCode": "251300",
+      "villageId": 18,
+      "source": "arij-251300",
+      "url": "http://vprofile.arij.org/salfit/pdfs/vprofile/Marda_vp_en.pdf",
+      "sourceSha256": "9033beb17fdc08d2b08da984de6d0da82d6a4fd4385000eb6eb14a9afaad886b",
+      "physicalPdfPage": 5,
+      "textExtractedSignedMeters": 449,
+      "visuallyAcceptedSignedMeters": 449,
+      "limitation": "No numeric discrepancy observed; historical locality-level measurement"
+    },
+    {
+      "pcbsCode": "251425",
+      "villageId": 19,
+      "source": "arij-251425",
+      "url": "http://vprofile.arij.org/salfit/pdfs/vprofile/Kafr%20ad%20Dik_tp_en.pdf",
+      "sourceSha256": "26e9f1f2e2b1f04dfdf2ceb85706426d8aaaf3f93119952980046b4c91c4ce6c",
+      "physicalPdfPage": 5,
+      "textExtractedSignedMeters": 375,
+      "visuallyAcceptedSignedMeters": 375,
+      "limitation": "No numeric discrepancy observed; historical locality-level measurement"
+    },
+    {
+      "pcbsCode": "301760",
+      "villageId": 20,
+      "source": "arij-301760",
+      "url": "http://vprofile.arij.org/ramallah/pdfs/vprofile/Bi%27lin.pdf",
+      "sourceSha256": "9030d436e8b010c2c3962e5fa9cb82080004af75e7cff27257992f3fc4a37826",
+      "physicalPdfPage": 5,
+      "textExtractedSignedMeters": 353,
+      "visuallyAcceptedSignedMeters": 350,
+      "limitation": "Font encoding discrepancy; rendered page governs"
+    },
+    {
+      "pcbsCode": "301755",
+      "villageId": 21,
+      "source": "arij-301755",
+      "url": "http://vprofile.arij.org/ramallah/pdfs/vprofile/Kafr%20Ni%27ma_vp_en.pdf",
+      "sourceSha256": "4f647472060e85248cea52c5333a0e20501f5da78219fe6c5b18ae528849188a",
+      "physicalPdfPage": 5,
+      "textExtractedSignedMeters": 494,
+      "visuallyAcceptedSignedMeters": 494,
+      "limitation": "No numeric discrepancy observed; historical locality-level measurement"
+    },
+    {
+      "pcbsCode": "301850",
+      "villageId": 22,
+      "source": "arij-301850",
+      "url": "http://vprofile.arij.org/ramallah/pdfs/vprofile/Beit_Sira_vp_en.pdf",
+      "sourceSha256": "794c6b8bfe6e6ea3492f4d9a0461824dd0150ec360c87369b43aba2583eaa0c3",
+      "physicalPdfPage": 5,
+      "textExtractedSignedMeters": 282,
+      "visuallyAcceptedSignedMeters": 285,
+      "limitation": "Font encoding discrepancy; rendered page governs"
+    },
+    {
+      "pcbsCode": "351140",
+      "villageId": 23,
+      "source": "arij-351140",
+      "url": "http://vprofile.arij.org/jericho/pdfs/vprofile/Al%20Jiftlik_en_FINAL.pdf",
+      "sourceSha256": "3df6f4e3149229d61fd623d6d794ebcde8c479f865746c967251b563d238e515",
+      "physicalPdfPage": 5,
+      "textExtractedSignedMeters": -189,
+      "visuallyAcceptedSignedMeters": -189,
+      "limitation": "No numeric discrepancy observed; historical locality-level measurement"
+    },
+    {
+      "pcbsCode": "351510",
+      "villageId": 24,
+      "source": "arij-351510",
+      "url": "http://vprofile.arij.org/jericho/pdfs/vprofile/Fasayil_vp_Final.pdf",
+      "sourceSha256": "9af67799a6ac1f4ffa4a01eb3bf78cebafc15829c7a2ec8e0c20afdf134b4554",
+      "physicalPdfPage": 5,
+      "textExtractedSignedMeters": -281,
+      "visuallyAcceptedSignedMeters": -281,
+      "limitation": "No numeric discrepancy observed; historical locality-level measurement"
+    },
+    {
+      "pcbsCode": "351110",
+      "villageId": 25,
+      "source": "arij-351110",
+      "url": "http://vprofile.arij.org/jericho/pdfs/vprofile/Az%20Zubeidat_en_Final.pdf",
+      "sourceSha256": "e08a41f1add9983ec1abaa82cf3c8c356feea25634ab777728ad1f428f0d640e",
+      "physicalPdfPage": 5,
+      "textExtractedSignedMeters": -275,
+      "visuallyAcceptedSignedMeters": -275,
+      "limitation": "No numeric discrepancy observed; historical locality-level measurement"
+    },
+    {
+      "pcbsCode": "401930",
+      "villageId": 26,
+      "source": "arij-401930",
+      "url": "http://vprofile.arij.org/jerusalem/pdfs/vprofile/Beit%20Duqqu_EN.pdf",
+      "sourceSha256": "63d66fdfe2210ed35f20251493a390767c440b333e06359df57e5f7bdbf7539f",
+      "physicalPdfPage": 5,
+      "textExtractedSignedMeters": 664,
+      "visuallyAcceptedSignedMeters": 664,
+      "limitation": "No numeric discrepancy observed; historical locality-level measurement"
+    },
+    {
+      "pcbsCode": "401980",
+      "villageId": 27,
+      "source": "arij-401980",
+      "url": "http://vprofile.arij.org/jerusalem/pdfs/vprofile/Al%20Qubeiba_EN.pdf",
+      "sourceSha256": "bce1d5c688c7db76c6cf3e4369f5cefbceba68bb1ceaf822d5f8dde7e73e16e6",
+      "physicalPdfPage": 5,
+      "textExtractedSignedMeters": 751,
+      "visuallyAcceptedSignedMeters": 751,
+      "limitation": "No numeric discrepancy observed; historical locality-level measurement"
+    },
+    {
+      "pcbsCode": "402020",
+      "villageId": 28,
+      "source": "arij-402020",
+      "url": "http://vprofile.arij.org/jerusalem/pdfs/vprofile/Beit%20Surik_Tp_En.pdf",
+      "sourceSha256": "a41c66aabe5549bc1ae8dcac092e07c89247d4ae7f1ed557ec7996caef773d40",
+      "physicalPdfPage": 5,
+      "textExtractedSignedMeters": -829,
+      "visuallyAcceptedSignedMeters": null,
+      "limitation": "829m below sea level; unresolved sign/wording; no silent correction"
+    },
+    {
+      "pcbsCode": "452175",
+      "villageId": 29,
+      "source": "arij-452175",
+      "url": "http://vprofile.arij.org/bethlehem/pdfs/VP/Battir_vp_en.pdf",
+      "sourceSha256": "438c656fa385d57d8d72779c333ecb8d853c77b5f0bb438e044425f889f195fd",
+      "physicalPdfPage": 5,
+      "textExtractedSignedMeters": 761,
+      "visuallyAcceptedSignedMeters": 761,
+      "limitation": "No numeric discrepancy observed; historical locality-level measurement"
+    },
+    {
+      "pcbsCode": "452300",
+      "villageId": 30,
+      "source": "arij-452300",
+      "url": "http://vprofile.arij.org/bethlehem/pdfs/VP/Artas_vp_en.pdf",
+      "sourceSha256": "8429be8d2aa3ab2f0e15ad8f79de3c894299a71e479c2cfdad5101ad59151bda",
+      "physicalPdfPage": 5,
+      "textExtractedSignedMeters": 732,
+      "visuallyAcceptedSignedMeters": 732,
+      "limitation": "No numeric discrepancy observed; historical locality-level measurement"
+    },
+    {
+      "pcbsCode": "452235",
+      "villageId": 31,
+      "source": "arij-452235",
+      "url": "http://vprofile.arij.org/bethlehem/pdfs/VP/Wadi%20Fukin_vp_en.pdf",
+      "sourceSha256": "d6de44d39cd8a687d01c3c79ef90798851043abe655f76106e0edabd5da99fac",
+      "physicalPdfPage": 5,
+      "textExtractedSignedMeters": 643,
+      "visuallyAcceptedSignedMeters": 643,
+      "limitation": "No numeric discrepancy observed; historical locality-level measurement"
+    },
+    {
+      "pcbsCode": "502765",
+      "villageId": 33,
+      "source": "arij-502765",
+      "url": "http://vprofile.arij.org/hebron/pdfs/Al%20Kum-Al%20Muwaraq-Beit%20Maqdum-humsa_pr_en.pdf",
+      "sourceSha256": "cfd6a586ebb93eaa347a6043728f8977e0dcfa5d584123f75e2f0ac4540f402c",
+      "physicalPdfPage": 5,
+      "textExtractedSignedMeters": 400,
+      "visuallyAcceptedSignedMeters": null,
+      "limitation": "Approximate 400m applies to four-village group; withheld"
+    },
+    {
+      "pcbsCode": "502855",
+      "villageId": 34,
+      "source": "arij-502855",
+      "url": "http://vprofile.arij.org/hebron/pdfs/Qalqas.pdf",
+      "sourceSha256": "5d146fb0d47d6ecc8d28816f52f6b7e45ed522ef7a2bd3c4975bd9a26f1c7c89",
+      "physicalPdfPage": 5,
+      "textExtractedSignedMeters": 850,
+      "visuallyAcceptedSignedMeters": 850,
+      "limitation": "No numeric discrepancy observed; historical locality-level measurement"
+    },
+    {
+      "pcbsCode": "050420",
+      "villageId": 9,
+      "source": "arij-050420",
+      "url": "http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=97",
+      "sourceSha256": "18ed716992d3f8236b592adf75c62f8343a28b5802a1747ea4dd1edf5f4f8d69",
+      "physicalPdfPage": 3,
+      "textExtractedSignedMeters": -71,
+      "visuallyAcceptedSignedMeters": -71,
+      "limitation": "No numeric discrepancy observed; historical locality-level measurement"
+    },
+    {
+      "pcbsCode": "050450",
+      "villageId": 10,
+      "source": "arij-050450",
+      "url": "http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=98",
+      "sourceSha256": "54f0fc19e15574ac955aff7b76074759629168e0c653b18c67674e4143a27cea",
+      "physicalPdfPage": 3,
+      "textExtractedSignedMeters": -166,
+      "visuallyAcceptedSignedMeters": -166,
+      "limitation": "No numeric discrepancy observed; historical locality-level measurement"
+    },
+    {
+      "pcbsCode": "050550",
+      "villageId": 11,
+      "source": "arij-050550",
+      "url": "http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=104",
+      "sourceSha256": "0e4024063b30a20bdd2919c6df5bac2d4061e7f72ad9b89367ee5d6363960d4c",
+      "physicalPdfPage": 3,
+      "textExtractedSignedMeters": 300,
+      "visuallyAcceptedSignedMeters": 300,
+      "limitation": "No numeric discrepancy observed; historical locality-level measurement"
+    }
+  ]
+}

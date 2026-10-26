@@ -11,6 +11,7 @@
     "typecheck": "tsc --noEmit",
     "test:integration": "node tests/run-integration.cjs",
     "seed:pilot": "tsx prisma/seed-pilot.ts",
+    "seed:geography": "tsx prisma/seed-geography-enrichment.ts",
     "test:typecheck": "tsc -p tests/tsconfig.json",
     "docs:validate": "node tests/validate-openapi.cjs",
     "perf:validate": "node --test tests/performance/foundation.test.cjs",

@@ -1,0 +1,2600 @@
+{
+  "reviewedOn": "2026-10-26",
+  "target": "127.0.0.1:5433/qaryati_db",
+  "coordinateArchiveChecks": "Original Geofabrik PBF and GeoNames ZIP SHA-256 match manifest. All 30 OSM node coordinates/tags and three PS/P/PPL GeoNames rows rechecked against cached original data. No road/landmark substitution.",
+  "transportLimitation": "ARIJ PDFs and Geofabrik snapshot were originally retrieved using HTTP; their recorded hashes identify cached bytes, not authenticated publisher signatures. No TLS validation bypass.",
+  "licensing": {
+    "OSM": "https://www.openstreetmap.org/copyright",
+    "GeoNames": "https://download.geonames.org/export/dump/readme.txt"
+  },
+  "localities": [
+    {
+      "villageId": 6,
+      "pcbsCode": "010010",
+      "name_ar": "رمانة",
+      "name_en": "Rummana",
+      "coordinates": {
+        "latitude": 32.523948,
+        "longitude": 35.2059,
+        "crs": "EPSG:4326",
+        "pointKind": "approximate OSM locality label node; not surveyed center",
+        "source": "osm",
+        "locator": "https://www.openstreetmap.org/node/332787202",
+        "featureType": "place/village",
+        "referenceId": "332787202",
+        "modified": "2026-09-30 12:58:47+00:00",
+        "version": 8,
+        "decision": "accept as approximate reference only",
+        "rawIdentity": {
+          "pcbsCode": "010010",
+          "provider": "OSM",
+          "id": 332787202,
+          "latitude": 32.5239484,
+          "longitude": 35.2059004,
+          "feature": "place/village",
+          "version": 8,
+          "modified": "2026-09-30 12:58:47+00:00",
+          "tags": {
+            "name": "رمانة",
+            "name:ar": "رمانة",
+            "name:en": "Rumanah",
+            "place": "village",
+            "wikidata": "Q7379315"
+          }
+        }
+      },
+      "description": {
+        "value": "تقع رمانة شمال غرب مدينة جنين على منحدر تل وفق مسار التراث الفلسطيني.",
+        "source": "rummana",
+        "locator": "locality/location paragraph or eastern-entry table",
+        "reliability": "institutional location statement; no undocumented distances",
+        "url": "https://www.paltrails.ps/content/hike-trail/rummana-to-burqin.html",
+        "decision": "accept institutional paraphrase"
+      },
+      "elevation": {
+        "decision": "withheld; no adequate locality-specific elevation evidence"
+      },
+      "nameOrigins": []
+    },
+    {
+      "villageId": 7,
+      "pcbsCode": "010005",
+      "name_ar": "زبوبا",
+      "name_en": "Zububa",
+      "coordinates": {
+        "latitude": 32.544129,
+        "longitude": 35.223358,
+        "crs": "EPSG:4326",
+        "pointKind": "approximate OSM locality label node; not surveyed center",
+        "source": "osm",
+        "locator": "https://www.openstreetmap.org/node/332787149",
+        "featureType": "place/village",
+        "referenceId": "332787149",
+        "modified": "2026-10-02 22:15:22+00:00",
+        "version": 8,
+        "decision": "accept as approximate reference only",
+        "rawIdentity": {
+          "pcbsCode": "010005",
+          "provider": "OSM",
+          "id": 332787149,
+          "latitude": 32.5441293,
+          "longitude": 35.2233579,
+          "feature": "place/village",
+          "version": 8,
+          "modified": "2026-10-02 22:15:22+00:00",
+          "tags": {
+            "name": "زبوبا",
+            "name:ar": "زبوبا",
+            "name:en": "Zububa",
+            "place": "village",
+            "wikidata": "Q2911499"
+          }
+        }
+      },
+      "description": {
+        "value": "تقع زبوبا شمال غرب جنين بمحاذاة الخط الأخضر وفق دراسة معهد ماس.",
+        "source": "zububa",
+        "locator": "printed page 16, Zububa locality paragraph",
+        "reliability": "institutional location statement; no undocumented distances",
+        "url": "https://mas.ps/cached_uploads/download/migrated_files/20142210142134-1640016321.pdf",
+        "decision": "accept institutional paraphrase"
+      },
+      "elevation": {
+        "decision": "withheld; no adequate locality-specific elevation evidence"
+      },
+      "nameOrigins": []
+    },
+    {
+      "villageId": 8,
+      "pcbsCode": "010030",
+      "name_ar": "الجلمة",
+      "name_en": "Al Jalama",
+      "coordinates": {
+        "latitude": 32.508513,
+        "longitude": 35.313256,
+        "crs": "EPSG:4326",
+        "pointKind": "approximate OSM locality label node; not surveyed center",
+        "source": "osm",
+        "locator": "https://www.openstreetmap.org/node/332785255",
+        "featureType": "place/village",
+        "referenceId": "332785255",
+        "modified": "2026-09-30 12:58:47+00:00",
+        "version": 8,
+        "decision": "accept as approximate reference only",
+        "rawIdentity": {
+          "pcbsCode": "010030",
+          "provider": "OSM",
+          "id": 332785255,
+          "latitude": 32.5085131,
+          "longitude": 35.3132558,
+          "feature": "place/village",
+          "version": 8,
+          "modified": "2026-09-30 12:58:47+00:00",
+          "tags": {
+            "name": "الجلمة",
+            "name:ar": "الجلمة",
+            "name:en": "Jalameh",
+            "place": "village",
+            "wikidata": "Q2777877"
+          }
+        }
+      },
+      "description": {
+        "value": "تقع قرية الجلمة شمال مدينة جنين بحسب وصف منشور في مركز معلومات وفا.",
+        "source": "jalama",
+        "locator": "locality/location paragraph or eastern-entry table",
+        "reliability": "institutional location statement; no undocumented distances",
+        "url": "https://info.wafa.ps/pages/details/30667",
+        "decision": "accept institutional paraphrase"
+      },
+      "elevation": {
+        "decision": "withheld; no adequate locality-specific elevation evidence"
+      },
+      "nameOrigins": []
+    },
+    {
+      "villageId": 9,
+      "pcbsCode": "050420",
+      "name_ar": "بردلة",
+      "name_en": "Bardala",
+      "coordinates": {
+        "latitude": 32.386215,
+        "longitude": 35.480699,
+        "crs": "EPSG:4326",
+        "pointKind": "approximate OSM locality label node; not surveyed center",
+        "source": "osm",
+        "locator": "https://www.openstreetmap.org/node/333786211",
+        "featureType": "place/village",
+        "referenceId": "333786211",
+        "modified": "2026-10-05 11:54:58+00:00",
+        "version": 9,
+        "decision": "accept as approximate reference only",
+        "rawIdentity": {
+          "pcbsCode": "050420",
+          "provider": "OSM",
+          "id": 333786211,
+          "latitude": 32.3862146,
+          "longitude": 35.4806987,
+          "feature": "place/village",
+          "version": 9,
+          "modified": "2026-10-05 11:54:58+00:00",
+          "tags": {
+            "name": "بردلة‎",
+            "name:ar": "بردلة‎",
+            "name:en": "Bardala",
+            "place": "village",
+            "wikidata": "Q2920541"
+          }
+        }
+      },
+      "description": {
+        "value": "تقع بردلة شمال شرق مدينة طوباس في شمال الأغوار؛ يذكر أريج عين البيضا وكردلة شرقها وجنوب شرقها.",
+        "source": "arij-050420",
+        "locator": "PDF page 3, location paragraph",
+        "reliability": "institutional profile; Arabic paraphrase; historical boundaries",
+        "url": "http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=97",
+        "decision": "accept institutional paraphrase"
+      },
+      "elevation": {
+        "pcbsCode": "050420",
+        "villageId": 9,
+        "source": "arij-050420",
+        "url": "http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=97",
+        "sourceSha256": "18ed716992d3f8236b592adf75c62f8343a28b5802a1747ea4dd1edf5f4f8d69",
+        "physicalPdfPage": 3,
+        "textExtractedSignedMeters": -71,
+        "visuallyAcceptedSignedMeters": -71,
+        "limitation": "No numeric discrepancy observed; historical locality-level measurement"
+      },
+      "nameOrigins": [
+        {
+          "field": "name_origin",
+          "value": "ينقل أريج رواية اشتقاق الاسم من بردويل، وهو اسم أمير ارتبط بالمنطقة قديمًا.",
+          "source": "arij-050420",
+          "locator": "PDF page 4, History",
+          "reliability": "documented attributed account; uncertainty preserved",
+          "decision": "excluded",
+          "reason": "Ancient-prince/Bardaweel narrative lacks an independently identified naming record.",
+          "url": "http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=97",
+          "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+          "year": 2006
+        }
+      ]
+    },
+    {
+      "villageId": 10,
+      "pcbsCode": "050450",
+      "name_ar": "عين البيضا",
+      "name_en": "'Ein el Beida",
+      "coordinates": {
+        "latitude": 32.380681,
+        "longitude": 35.510344,
+        "crs": "EPSG:4326",
+        "pointKind": "approximate OSM locality label node; not surveyed center",
+        "source": "osm",
+        "locator": "https://www.openstreetmap.org/node/333786286",
+        "featureType": "place/village",
+        "referenceId": "333786286",
+        "modified": "2026-10-05 11:54:58+00:00",
+        "version": 7,
+        "decision": "accept as approximate reference only",
+        "rawIdentity": {
+          "pcbsCode": "050450",
+          "provider": "OSM",
+          "id": 333786286,
+          "latitude": 32.3806814,
+          "longitude": 35.5103444,
+          "feature": "place/village",
+          "version": 7,
+          "modified": "2026-10-05 11:54:58+00:00",
+          "tags": {
+            "name": "عين البيضاء",
+            "name:ar": "عين البيضاء",
+            "name:en": "Ein al-Beida",
+            "place": "village",
+            "wikidata": "Q12228972"
+          }
+        }
+      },
+      "description": {
+        "value": "تقع عين البيضا شمال مدينة طوباس في الأغوار الشمالية؛ يذكر أريج نهر الأردن شرقها وبردلة وكردلة غربها.",
+        "source": "arij-050450",
+        "locator": "PDF page 3, location paragraph",
+        "reliability": "institutional profile; Arabic paraphrase; historical boundaries",
+        "url": "http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=98",
+        "decision": "accept institutional paraphrase"
+      },
+      "elevation": {
+        "pcbsCode": "050450",
+        "villageId": 10,
+        "source": "arij-050450",
+        "url": "http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=98",
+        "sourceSha256": "54f0fc19e15574ac955aff7b76074759629168e0c653b18c67674e4143a27cea",
+        "physicalPdfPage": 3,
+        "textExtractedSignedMeters": -166,
+        "visuallyAcceptedSignedMeters": -166,
+        "limitation": "No numeric discrepancy observed; historical locality-level measurement"
+      },
+      "nameOrigins": [
+        {
+          "field": "name_origin",
+          "value": "يربط أريج اسم التجمع بعين ماء كانت تجري في القرية؛ لا تُستنتج حالة العين الحالية من ملف 2006.",
+          "source": "arij-050450",
+          "locator": "PDF page 4, History",
+          "reliability": "documented attributed account; uncertainty preserved",
+          "decision": "excluded",
+          "reason": "A spring association is plausible but the profile alone does not independently establish the naming event.",
+          "url": "http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=98",
+          "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+          "year": 2006
+        }
+      ]
+    },
+    {
+      "villageId": 11,
+      "pcbsCode": "050550",
+      "name_ar": "تياسير",
+      "name_en": "Tayasir",
+      "coordinates": {
+        "latitude": 32.339211,
+        "longitude": 35.396533,
+        "crs": "EPSG:4326",
+        "pointKind": "approximate OSM locality label node; not surveyed center",
+        "source": "osm",
+        "locator": "https://www.openstreetmap.org/node/333786588",
+        "featureType": "place/village",
+        "referenceId": "333786588",
+        "modified": "2021-04-14 00:37:05+00:00",
+        "version": 5,
+        "decision": "accept as approximate reference only",
+        "rawIdentity": {
+          "pcbsCode": "050550",
+          "provider": "OSM",
+          "id": 333786588,
+          "latitude": 32.3392107,
+          "longitude": 35.3965329,
+          "feature": "place/village",
+          "version": 5,
+          "modified": "2021-04-14 00:37:05+00:00",
+          "tags": {
+            "name": "تياسير‎",
+            "name:en": "Tayasir",
+            "place": "village",
+            "wikidata": "Q4120042"
+          }
+        }
+      },
+      "description": {
+        "value": "تقع تياسير شمال مدينة طوباس، ويذكر أريج العقبة شرقها وعقابا غربها وطوباس والثغرة جنوبها.",
+        "source": "arij-050550",
+        "locator": "PDF page 3, location paragraph",
+        "reliability": "institutional profile; Arabic paraphrase; historical boundaries",
+        "url": "http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=104",
+        "decision": "accept institutional paraphrase"
+      },
+      "elevation": {
+        "pcbsCode": "050550",
+        "villageId": 11,
+        "source": "arij-050550",
+        "url": "http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=104",
+        "sourceSha256": "0e4024063b30a20bdd2919c6df5bac2d4061e7f72ad9b89367ee5d6363960d4c",
+        "physicalPdfPage": 3,
+        "textExtractedSignedMeters": 300,
+        "visuallyAcceptedSignedMeters": 300,
+        "limitation": "No numeric discrepancy observed; historical locality-level measurement"
+      },
+      "nameOrigins": [
+        {
+          "field": "name_origin",
+          "value": "ينقل ملف أريج تفسيرًا يربط الاسم بلفظة كنعانية Asheer بمعنى السرور والسعادة.",
+          "source": "arij-050550",
+          "locator": "PDF page 4, History",
+          "reliability": "documented attributed account; uncertainty preserved",
+          "decision": "excluded",
+          "reason": "Canaanite Asheer derivation is asserted without supporting linguistic evidence.",
+          "url": "http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=104",
+          "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+          "year": 2006
+        }
+      ]
+    },
+    {
+      "villageId": 12,
+      "pcbsCode": "100690",
+      "name_ar": "كفر اللبد",
+      "name_en": "Kafr al Labad",
+      "coordinates": {
+        "latitude": 32.296101,
+        "longitude": 35.107543,
+        "crs": "EPSG:4326",
+        "pointKind": "approximate OSM locality label node; not surveyed center",
+        "source": "osm",
+        "locator": "https://www.openstreetmap.org/node/332962623",
+        "featureType": "place/village",
+        "referenceId": "332962623",
+        "modified": "2026-09-30 12:58:47+00:00",
+        "version": 6,
+        "decision": "accept as approximate reference only",
+        "rawIdentity": {
+          "pcbsCode": "100690",
+          "provider": "OSM",
+          "id": 332962623,
+          "latitude": 32.2961007,
+          "longitude": 35.1075429,
+          "feature": "place/village",
+          "version": 6,
+          "modified": "2026-09-30 12:58:47+00:00",
+          "tags": {
+            "name": "كفراللبد",
+            "name:ar": "كفراللبد",
+            "name:en": "Kafr al Labad",
+            "place": "village",
+            "wikidata": "Q6346227"
+          }
+        }
+      },
+      "description": {
+        "value": "تقع كفر اللبد شرق مدينة طولكرم وإلى الجنوب من عنبتا وفق مركز أبحاث الأراضي.",
+        "source": "labad",
+        "locator": "locality/location paragraph or eastern-entry table",
+        "reliability": "institutional location statement; no undocumented distances",
+        "url": "https://poica.org/2009/08/%D8%A3%D8%B9%D9%85%D8%A7%D9%84-%D8%AA%D9%88%D8%B3%D9%8A%D8%B9-%D9%81%D9%8A-%D9%85%D8%B3%D8%AA%D8%B9%D9%85%D8%B1%D8%A9-%D8%A3%D9%81%D9%86%D9%8A-%D8%AD%D9%8A%D9%81%D8%AA%D8%B3-%D8%B9%D9%84%D9%89/",
+        "decision": "accept institutional paraphrase"
+      },
+      "elevation": {
+        "decision": "withheld; no adequate locality-specific elevation evidence"
+      },
+      "nameOrigins": []
+    },
+    {
+      "villageId": 13,
+      "pcbsCode": "100710",
+      "name_ar": "كفا",
+      "name_en": "Kafa",
+      "coordinates": {
+        "latitude": 32.29308,
+        "longitude": 35.050448,
+        "crs": "EPSG:4326",
+        "pointKind": "approximate OSM locality label node; not surveyed center",
+        "source": "osm",
+        "locator": "https://www.openstreetmap.org/node/432413354",
+        "featureType": "place/village",
+        "referenceId": "432413354",
+        "modified": "2021-04-15 00:44:23+00:00",
+        "version": 3,
+        "decision": "accept as approximate reference only",
+        "rawIdentity": {
+          "pcbsCode": "100710",
+          "provider": "OSM",
+          "id": 432413354,
+          "latitude": 32.2930796,
+          "longitude": 35.0504484,
+          "feature": "place/village",
+          "version": 3,
+          "modified": "2021-04-15 00:44:23+00:00",
+          "tags": {
+            "name": "كفا",
+            "name:ar": "كفا",
+            "name:en": "Kafa",
+            "place": "village"
+          }
+        }
+      },
+      "description": {
+        "value": "كفا تجمع فلسطيني ضمن محافظة طولكرم بحسب جداول PCBS لعام 2017.",
+        "source": "pcbs",
+        "locator": "PDF page 39, Table 4",
+        "reliability": "institutional location statement; no undocumented distances",
+        "url": "https://www.pcbs.gov.ps/Downloads/book2498.pdf",
+        "decision": "accept institutional paraphrase"
+      },
+      "elevation": {
+        "decision": "withheld; no adequate locality-specific elevation evidence"
+      },
+      "nameOrigins": []
+    },
+    {
+      "villageId": 14,
+      "pcbsCode": "100595",
+      "name_ar": "إكتابا",
+      "name_en": "Iktaba",
+      "coordinates": {
+        "latitude": 32.323715,
+        "longitude": 35.04732,
+        "crs": "EPSG:4326",
+        "pointKind": "approximate OSM locality label node; not surveyed center",
+        "source": "osm",
+        "locator": "https://www.openstreetmap.org/node/333129376",
+        "featureType": "place/village",
+        "referenceId": "333129376",
+        "modified": "2024-04-14 13:58:53+00:00",
+        "version": 5,
+        "decision": "accept as approximate reference only",
+        "rawIdentity": {
+          "pcbsCode": "100595",
+          "provider": "OSM",
+          "id": 333129376,
+          "latitude": 32.3237147,
+          "longitude": 35.04732,
+          "feature": "place/village",
+          "version": 5,
+          "modified": "2024-04-14 13:58:53+00:00",
+          "tags": {
+            "name": "إكتابا‎",
+            "name:ar": "إكتابا‎",
+            "name:en": "Iktaba",
+            "place": "village",
+            "wikidata": "Q5996268"
+          }
+        }
+      },
+      "description": {
+        "value": "إكتابا تجمع فلسطيني ضمن محافظة طولكرم بحسب جداول PCBS لعام 2017.",
+        "source": "pcbs",
+        "locator": "PDF page 39, Table 4",
+        "reliability": "institutional location statement; no undocumented distances",
+        "url": "https://www.pcbs.gov.ps/Downloads/book2498.pdf",
+        "decision": "accept institutional paraphrase"
+      },
+      "elevation": {
+        "decision": "withheld; no adequate locality-specific elevation evidence"
+      },
+      "nameOrigins": []
+    },
+    {
+      "villageId": 1,
+      "pcbsCode": "151090",
+      "name_ar": "بيت فوريك",
+      "name_en": "Beit Furik",
+      "coordinates": {
+        "latitude": 32.179144,
+        "longitude": 35.334947,
+        "crs": "EPSG:4326",
+        "pointKind": "approximate OSM locality label node; not surveyed center",
+        "source": "osm",
+        "locator": "https://www.openstreetmap.org/node/332778921",
+        "featureType": "place/town",
+        "referenceId": "332778921",
+        "modified": "2026-10-05 11:54:58+00:00",
+        "version": 12,
+        "decision": "accept as approximate reference only",
+        "rawIdentity": {
+          "pcbsCode": "151090",
+          "provider": "OSM",
+          "id": 332778921,
+          "latitude": 32.1791437,
+          "longitude": 35.3349466,
+          "feature": "place/town",
+          "version": 12,
+          "modified": "2026-10-05 11:54:58+00:00",
+          "tags": {
+            "name": "بيت فوريك",
+            "name:ar": "بيت فوريك",
+            "name:en": "Beit Furik",
+            "place": "town",
+            "wikidata": "Q246369"
+          }
+        }
+      },
+      "description": {
+        "value": "تقع بيت فوريك في محافظة نابلس إلى الجنوب الشرقي من مدينة نابلس بحسب ملف أريج.",
+        "source": "arij-151090",
+        "locator": "PDF page 5, location paragraph",
+        "reliability": "institutional profile; Arabic paraphrase; historical boundaries",
+        "url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Beit%20Furik_vp_en.pdf",
+        "decision": "preserve existing non-null description"
+      },
+      "elevation": {
+        "pcbsCode": "151090",
+        "villageId": 1,
+        "source": "arij-151090",
+        "url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Beit%20Furik_vp_en.pdf",
+        "sourceSha256": "13d3def92da37163b8202311454c1a63d060665d8fc65915526df0d6910ab86d",
+        "physicalPdfPage": 5,
+        "textExtractedSignedMeters": 520,
+        "visuallyAcceptedSignedMeters": 520,
+        "limitation": "No numeric discrepancy observed; historical locality-level measurement"
+      },
+      "nameOrigins": [
+        {
+          "field": "name_origin",
+          "value": "ينقل ملف أريج روايتين للتسمية: ارتباطها بجماعة فينيقية، أو اشتقاق كنعاني بمعنى بيت العبادة؛ ولا يحسم أصلًا لغويًا واحدًا.",
+          "source": "arij-151090",
+          "locator": "PDF page 6, History",
+          "reliability": "documented attributed account; uncertainty preserved",
+          "decision": "excluded",
+          "reason": "Competing Phoenician and Canaanite accounts; neither is established by the cited council narrative.",
+          "url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Beit%20Furik_vp_en.pdf",
+          "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+          "year": 2014
+        }
+      ]
+    },
+    {
+      "villageId": 2,
+      "pcbsCode": "151245",
+      "name_ar": "جماعين",
+      "name_en": "Jamma'in",
+      "coordinates": {
+        "latitude": 32.131742,
+        "longitude": 35.202159,
+        "crs": "EPSG:4326",
+        "pointKind": "approximate OSM locality label node; not surveyed center",
+        "source": "osm",
+        "locator": "https://www.openstreetmap.org/node/332780429",
+        "featureType": "place/town",
+        "referenceId": "332780429",
+        "modified": "2026-09-30 12:58:47+00:00",
+        "version": 14,
+        "decision": "accept as approximate reference only",
+        "rawIdentity": {
+          "pcbsCode": "151245",
+          "provider": "OSM",
+          "id": 332780429,
+          "latitude": 32.1317415,
+          "longitude": 35.2021585,
+          "feature": "place/town",
+          "version": 14,
+          "modified": "2026-09-30 12:58:47+00:00",
+          "tags": {
+            "name": "جمّاعين‎",
+            "name:ar": "جمّاعين‎",
+            "name:en": "Jamma'in",
+            "place": "town",
+            "wikidata": "Q2896581"
+          }
+        }
+      },
+      "description": {
+        "value": "تقع جماعين جنوب مدينة نابلس، ويذكر ملف أريج حوارة وعينابوس شرقها ومردا ضمن حدودها الجنوبية.",
+        "source": "arij-151245",
+        "locator": "PDF page 5, location paragraph",
+        "reliability": "institutional profile; Arabic paraphrase; historical boundaries",
+        "url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Jamma%27in_vp_en.pdf",
+        "decision": "accept institutional paraphrase"
+      },
+      "elevation": {
+        "pcbsCode": "151245",
+        "villageId": 2,
+        "source": "arij-151245",
+        "url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Jamma%27in_vp_en.pdf",
+        "sourceSha256": "2bcf904dc6a42a982a574a451bdc57b5cb7a5c1c3eb1a7df8fffbc319f12a8a2",
+        "physicalPdfPage": 5,
+        "textExtractedSignedMeters": 542,
+        "visuallyAcceptedSignedMeters": 542,
+        "limitation": "No numeric discrepancy observed; historical locality-level measurement"
+      },
+      "nameOrigins": [
+        {
+          "field": "name_origin",
+          "value": "ينقل أريج روايتين محليتين تربطان الاسم باجتماع العلماء أو تجمع الجيوش؛ وهما روايتان منقولتان لا إثبات لغوي قاطع.",
+          "source": "arij-151245",
+          "locator": "PDF page 6, History",
+          "reliability": "documented attributed account; uncertainty preserved",
+          "decision": "excluded",
+          "reason": "Two gathering-place stories; no evidence resolves the alternatives.",
+          "url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Jamma%27in_vp_en.pdf",
+          "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+          "year": 2014
+        }
+      ]
+    },
+    {
+      "villageId": 3,
+      "pcbsCode": "151185",
+      "name_ar": "حوارة",
+      "name_en": "Huwwara",
+      "coordinates": {
+        "latitude": 32.152136,
+        "longitude": 35.257133,
+        "crs": "EPSG:4326",
+        "pointKind": "approximate OSM locality label node; not surveyed center",
+        "source": "osm",
+        "locator": "https://www.openstreetmap.org/node/332780054",
+        "featureType": "place/village",
+        "referenceId": "332780054",
+        "modified": "2026-08-25 18:17:25+00:00",
+        "version": 11,
+        "decision": "accept as approximate reference only",
+        "rawIdentity": {
+          "pcbsCode": "151185",
+          "provider": "OSM",
+          "id": 332780054,
+          "latitude": 32.1521357,
+          "longitude": 35.2571332,
+          "feature": "place/village",
+          "version": 11,
+          "modified": "2026-08-25 18:17:25+00:00",
+          "tags": {
+            "name": "حُوّاره‎",
+            "name:ar": "حُوّاره‎",
+            "name:en": "Huwara",
+            "place": "village",
+            "wikidata": "Q2898928"
+          }
+        }
+      },
+      "description": {
+        "value": "تقع حوارة جنوب مدينة نابلس، ويذكر أريج جماعين وعينابوس غربها.",
+        "source": "arij-151185",
+        "locator": "PDF page 5, location paragraph",
+        "reliability": "institutional profile; Arabic paraphrase; historical boundaries",
+        "url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Huwwara_tp_en.pdf",
+        "decision": "accept institutional paraphrase"
+      },
+      "elevation": {
+        "pcbsCode": "151185",
+        "villageId": 3,
+        "source": "arij-151185",
+        "url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Huwwara_tp_en.pdf",
+        "sourceSha256": "bce6c156808eaa8e1d9469355cdc140e30226eb95b02c99be7449dc8b4acea39",
+        "physicalPdfPage": 5,
+        "textExtractedSignedMeters": 503,
+        "visuallyAcceptedSignedMeters": 503,
+        "limitation": "No numeric discrepancy observed; historical locality-level measurement"
+      },
+      "nameOrigins": [
+        {
+          "field": "name_origin",
+          "value": "يربط ملف أريج التسمية بطبيعة التربة البيضاء وبكلمة ذات أصل سرياني، نقلًا عن المجلس البلدي.",
+          "source": "arij-151185",
+          "locator": "PDF page 6, History",
+          "reliability": "documented attributed account; uncertainty preserved",
+          "decision": "excluded",
+          "reason": "Council attribution mixes white soil, Al Hur/poplar and a Syriac derivation without corroboration.",
+          "url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Huwwara_tp_en.pdf",
+          "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+          "year": 2014
+        }
+      ]
+    },
+    {
+      "villageId": 4,
+      "pcbsCode": "201020",
+      "name_ar": "إماتين",
+      "name_en": "Immatin",
+      "coordinates": {
+        "latitude": 32.19164,
+        "longitude": 35.15836,
+        "crs": "EPSG:4326",
+        "pointKind": "approximate gazetteer locality reference point; not surveyed center",
+        "source": "geonames",
+        "locator": "PS.txt geonameid=283609",
+        "featureType": "P/PPL",
+        "referenceId": "283609",
+        "modified": "2023-11-13",
+        "decision": "accept as approximate reference only",
+        "rawIdentity": {
+          "pcbsCode": "201020",
+          "provider": "GeoNames",
+          "id": "283609",
+          "name": "Immātīn",
+          "namesForIdentityOnly": [
+            "Immatin",
+            "Immātīn",
+            "Um et Tin",
+            "Um et Tīn",
+            "Umm at Tin",
+            "Umm at Tīn",
+            "amatyn",
+            "إماتين"
+          ],
+          "latitude": 32.19164,
+          "longitude": 35.15836,
+          "feature": "P/PPL",
+          "country": "PS",
+          "modified": "2023-11-13"
+        }
+      },
+      "description": {
+        "value": "إماتين تجمع في محافظة قلقيلية؛ يتناوله ملف أريج مع تجمع فرعتا، ويذكر جيت وكفر قدوم ضمن الحدود الشمالية.",
+        "source": "arij-201020",
+        "locator": "PDF page 5, location paragraph",
+        "reliability": "institutional profile; Arabic paraphrase; historical boundaries",
+        "url": "http://vprofile.arij.org/qalqiliya/pdfs/vprofile/immatin_vp_en.pdf",
+        "decision": "accept institutional paraphrase"
+      },
+      "elevation": {
+        "pcbsCode": "201020",
+        "villageId": 4,
+        "source": "arij-201020",
+        "url": "http://vprofile.arij.org/qalqiliya/pdfs/vprofile/immatin_vp_en.pdf",
+        "sourceSha256": "2ebf17e08a29aa99f5f9a217078e5021e4fa156619ee3f19af8c8b61d39538c7",
+        "physicalPdfPage": 5,
+        "textExtractedSignedMeters": null,
+        "visuallyAcceptedSignedMeters": null,
+        "limitation": "432–518m; combined Immatin/Farata; range withheld"
+      },
+      "nameOrigins": [
+        {
+          "field": "name_origin",
+          "value": "يعرض أريج روايتين مختلفتين: اشتقاقًا لاتينيًا بمعنى المكان المرتفع، واشتقاقًا من أمتين؛ لا ترجح الدفعة إحداهما.",
+          "source": "arij-201020",
+          "locator": "PDF page 6, History",
+          "reliability": "documented attributed account; uncertainty preserved",
+          "decision": "excluded",
+          "reason": "The profile explicitly disputes Latin high-place versus Arabic two-nations derivations.",
+          "url": "http://vprofile.arij.org/qalqiliya/pdfs/vprofile/immatin_vp_en.pdf",
+          "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+          "year": 2013
+        }
+      ]
+    },
+    {
+      "villageId": 15,
+      "pcbsCode": "200945",
+      "name_ar": "جيت",
+      "name_en": "Jit",
+      "coordinates": {
+        "latitude": 32.21152,
+        "longitude": 35.171758,
+        "crs": "EPSG:4326",
+        "pointKind": "approximate OSM locality label node; not surveyed center",
+        "source": "osm",
+        "locator": "https://www.openstreetmap.org/node/432313306",
+        "featureType": "place/village",
+        "referenceId": "432313306",
+        "modified": "2026-09-30 12:58:47+00:00",
+        "version": 6,
+        "decision": "accept as approximate reference only",
+        "rawIdentity": {
+          "pcbsCode": "200945",
+          "provider": "OSM",
+          "id": 432313306,
+          "latitude": 32.2115204,
+          "longitude": 35.1717581,
+          "feature": "place/village",
+          "version": 6,
+          "modified": "2026-09-30 12:58:47+00:00",
+          "tags": {
+            "name": "جت",
+            "name:en": "Jit",
+            "place": "village",
+            "wikidata": "Q6203219"
+          }
+        }
+      },
+      "description": {
+        "value": "تقع جيت شمال شرق مدينة قلقيلية، وتجاورها كفر قدوم غربًا وإماتين وفرعتا جنوبًا بحسب أريج.",
+        "source": "arij-200945",
+        "locator": "PDF page 5, location paragraph",
+        "reliability": "institutional profile; Arabic paraphrase; historical boundaries",
+        "url": "http://vprofile.arij.org/qalqiliya/pdfs/vprofile/jit_vp_en.pdf",
+        "decision": "accept institutional paraphrase"
+      },
+      "elevation": {
+        "pcbsCode": "200945",
+        "villageId": 15,
+        "source": "arij-200945",
+        "url": "http://vprofile.arij.org/qalqiliya/pdfs/vprofile/jit_vp_en.pdf",
+        "sourceSha256": "1f8ec164d50285876b9e3cb59843a21f3ef7434a66aca869788f7ded8fc55c43",
+        "physicalPdfPage": 5,
+        "textExtractedSignedMeters": 501,
+        "visuallyAcceptedSignedMeters": 501,
+        "limitation": "No numeric discrepancy observed; historical locality-level measurement"
+      },
+      "nameOrigins": [
+        {
+          "field": "name_origin",
+          "value": "ينقل ملف أريج أن الاسم مرتبط بلفظة Jeet وبمعنى بلدة الزيت؛ تُسجل هذه كرواية منقولة عن المجلس القروي.",
+          "source": "arij-200945",
+          "locator": "PDF page 6, History",
+          "reliability": "documented attributed account; uncertainty preserved",
+          "decision": "excluded",
+          "reason": "Latin Jeet/town-of-oil derivation is not substantiated by independent linguistic evidence.",
+          "url": "http://vprofile.arij.org/qalqiliya/pdfs/vprofile/jit_vp_en.pdf",
+          "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+          "year": 2013
+        }
+      ]
+    },
+    {
+      "villageId": 16,
+      "pcbsCode": "200925",
+      "name_ar": "كفر قدوم",
+      "name_en": "Kafr Qaddum",
+      "coordinates": {
+        "latitude": 32.220615,
+        "longitude": 35.142905,
+        "crs": "EPSG:4326",
+        "pointKind": "approximate OSM locality label node; not surveyed center",
+        "source": "osm",
+        "locator": "https://www.openstreetmap.org/node/332960158",
+        "featureType": "place/village",
+        "referenceId": "332960158",
+        "modified": "2024-04-14 14:01:09+00:00",
+        "version": 11,
+        "decision": "accept as approximate reference only",
+        "rawIdentity": {
+          "pcbsCode": "200925",
+          "provider": "OSM",
+          "id": 332960158,
+          "latitude": 32.2206146,
+          "longitude": 35.142905,
+          "feature": "place/village",
+          "version": 11,
+          "modified": "2024-04-14 14:01:09+00:00",
+          "tags": {
+            "name": "كفر قدوم",
+            "name:ar": "كفر قدوم",
+            "name:en": "Kafr Qaddum",
+            "place": "village",
+            "wikidata": "Q2896936"
+          }
+        }
+      },
+      "description": {
+        "value": "تقع كفر قدوم شمال شرق مدينة قلقيلية، ويذكر ملف أريج جيت شرقها وإماتين جنوبها.",
+        "source": "arij-200925",
+        "locator": "PDF page 5, location paragraph",
+        "reliability": "institutional profile; Arabic paraphrase; historical boundaries",
+        "url": "http://vprofile.arij.org/qalqiliya/pdfs/vprofile/kafqaddum-vp-en.pdf",
+        "decision": "accept institutional paraphrase"
+      },
+      "elevation": {
+        "pcbsCode": "200925",
+        "villageId": 16,
+        "source": "arij-200925",
+        "url": "http://vprofile.arij.org/qalqiliya/pdfs/vprofile/kafqaddum-vp-en.pdf",
+        "sourceSha256": "6d508eab565f870fec2042fb5cea2e715d34885d9e868407447e82e366b0d16c",
+        "physicalPdfPage": 5,
+        "textExtractedSignedMeters": 379,
+        "visuallyAcceptedSignedMeters": 379,
+        "limitation": "No numeric discrepancy observed; historical locality-level measurement"
+      },
+      "nameOrigins": [
+        {
+          "field": "name_origin",
+          "value": "ينقل أريج تفسيرًا لكفر بمعنى قرية، ولقدوم بوصفها مشتقة محتملة من لفظة سريانية بمعنى التقدم؛ يظل تفسيرًا منقولًا.",
+          "source": "arij-200925",
+          "locator": "PDF page 6, History",
+          "reliability": "documented attributed account; uncertainty preserved",
+          "decision": "excluded",
+          "reason": "The source itself says the Syriac derivation is believed; not an established fact.",
+          "url": "http://vprofile.arij.org/qalqiliya/pdfs/vprofile/kafqaddum-vp-en.pdf",
+          "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+          "year": 2013
+        }
+      ]
+    },
+    {
+      "villageId": 17,
+      "pcbsCode": "251250",
+      "name_ar": "دير إستيا",
+      "name_en": "Deir Istiya",
+      "coordinates": {
+        "latitude": 32.129125,
+        "longitude": 35.140875,
+        "crs": "EPSG:4326",
+        "pointKind": "approximate OSM locality label node; not surveyed center",
+        "source": "osm",
+        "locator": "https://www.openstreetmap.org/node/333122688",
+        "featureType": "place/village",
+        "referenceId": "333122688",
+        "modified": "2021-04-14 00:37:05+00:00",
+        "version": 7,
+        "decision": "accept as approximate reference only",
+        "rawIdentity": {
+          "pcbsCode": "251250",
+          "provider": "OSM",
+          "id": 333122688,
+          "latitude": 32.1291248,
+          "longitude": 35.1408754,
+          "feature": "place/village",
+          "version": 7,
+          "modified": "2021-04-14 00:37:05+00:00",
+          "tags": {
+            "name": "دير إسيتا",
+            "name:en": "Deir Istiya",
+            "place": "village",
+            "wikidata": "Q5252508"
+          }
+        }
+      },
+      "description": {
+        "value": "تقع دير إستيا شمال مدينة سلفيت؛ يذكر أريج إماتين وجينصافوط وكفر لاقف ضمن حدودها الشمالية.",
+        "source": "arij-251250",
+        "locator": "PDF page 5, location paragraph",
+        "reliability": "institutional profile; Arabic paraphrase; historical boundaries",
+        "url": "http://vprofile.arij.org/salfit/pdfs/vprofile/Deir.pdf",
+        "decision": "accept institutional paraphrase"
+      },
+      "elevation": {
+        "pcbsCode": "251250",
+        "villageId": 17,
+        "source": "arij-251250",
+        "url": "http://vprofile.arij.org/salfit/pdfs/vprofile/Deir.pdf",
+        "sourceSha256": "751cf578ed99af77cdb49c228a3f26ef28af4976ea9a88d27270fd5557764f87",
+        "physicalPdfPage": 5,
+        "textExtractedSignedMeters": 379,
+        "visuallyAcceptedSignedMeters": 379,
+        "limitation": "No numeric discrepancy observed; historical locality-level measurement"
+      },
+      "nameOrigins": [
+        {
+          "field": "name_origin",
+          "value": "يعرض ملف أريج تفسيرًا لغويًا محتملًا يجمع دير بمعنى منزل أو موضع سكن، وإستيا مشتقة من لفظة سريانية مرتبطة بالجدار.",
+          "source": "arij-251250",
+          "locator": "PDF page 6, History",
+          "reliability": "documented attributed account; uncertainty preserved",
+          "decision": "excluded",
+          "reason": "The source says most likely for Istiya/Ista; the derivation remains hypothetical.",
+          "url": "http://vprofile.arij.org/salfit/pdfs/vprofile/Deir.pdf",
+          "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+          "year": 2013
+        }
+      ]
+    },
+    {
+      "villageId": 18,
+      "pcbsCode": "251300",
+      "name_ar": "مردا",
+      "name_en": "Marda",
+      "coordinates": {
+        "latitude": 32.114325,
+        "longitude": 35.195635,
+        "crs": "EPSG:4326",
+        "pointKind": "approximate OSM locality label node; not surveyed center",
+        "source": "osm",
+        "locator": "https://www.openstreetmap.org/node/257449054",
+        "featureType": "place/village",
+        "referenceId": "257449054",
+        "modified": "2024-04-14 13:58:53+00:00",
+        "version": 11,
+        "decision": "accept as approximate reference only",
+        "rawIdentity": {
+          "pcbsCode": "251300",
+          "provider": "OSM",
+          "id": 257449054,
+          "latitude": 32.1143248,
+          "longitude": 35.1956354,
+          "feature": "place/village",
+          "version": 11,
+          "modified": "2024-04-14 13:58:53+00:00",
+          "tags": {
+            "name": "مردة",
+            "name:ar": "مردة",
+            "name:en": "Marda",
+            "place": "village",
+            "wikidata": "Q6758606"
+          }
+        }
+      },
+      "description": {
+        "value": "تقع مردا شمال مدينة سلفيت، ويذكر ملف أريج جماعين إلى شمالها وشرقها.",
+        "source": "arij-251300",
+        "locator": "PDF page 5, location paragraph",
+        "reliability": "institutional profile; Arabic paraphrase; historical boundaries",
+        "url": "http://vprofile.arij.org/salfit/pdfs/vprofile/Marda_vp_en.pdf",
+        "decision": "accept institutional paraphrase"
+      },
+      "elevation": {
+        "pcbsCode": "251300",
+        "villageId": 18,
+        "source": "arij-251300",
+        "url": "http://vprofile.arij.org/salfit/pdfs/vprofile/Marda_vp_en.pdf",
+        "sourceSha256": "9033beb17fdc08d2b08da984de6d0da82d6a4fd4385000eb6eb14a9afaad886b",
+        "physicalPdfPage": 5,
+        "textExtractedSignedMeters": 449,
+        "visuallyAcceptedSignedMeters": 449,
+        "limitation": "No numeric discrepancy observed; historical locality-level measurement"
+      },
+      "nameOrigins": [
+        {
+          "field": "name_origin",
+          "value": "يسرد أريج تفسيرات مختلفة للاسم، منها لفظة سريانية مرتبطة بالتحصين أو التمرد أو الأرض المنبسطة؛ ولا يحدد اشتقاقًا محسومًا.",
+          "source": "arij-251300",
+          "locator": "PDF page 6, History",
+          "reliability": "documented attributed account; uncertainty preserved",
+          "decision": "excluded",
+          "reason": "Multiple incompatible Syriac/other interpretations are presented; no resolved derivation.",
+          "url": "http://vprofile.arij.org/salfit/pdfs/vprofile/Marda_vp_en.pdf",
+          "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+          "year": 2013
+        }
+      ]
+    },
+    {
+      "villageId": 19,
+      "pcbsCode": "251425",
+      "name_ar": "كفر الديك",
+      "name_en": "Kafr ad Dik",
+      "coordinates": {
+        "latitude": 32.066284,
+        "longitude": 35.083506,
+        "crs": "EPSG:4326",
+        "pointKind": "approximate OSM locality label node; not surveyed center",
+        "source": "osm",
+        "locator": "https://www.openstreetmap.org/node/332789559",
+        "featureType": "place/village",
+        "referenceId": "332789559",
+        "modified": "2026-09-30 12:58:47+00:00",
+        "version": 11,
+        "decision": "accept as approximate reference only",
+        "rawIdentity": {
+          "pcbsCode": "251425",
+          "provider": "OSM",
+          "id": 332789559,
+          "latitude": 32.0662843,
+          "longitude": 35.0835058,
+          "feature": "place/village",
+          "version": 11,
+          "modified": "2026-09-30 12:58:47+00:00",
+          "tags": {
+            "name": "كفر الديك",
+            "name:ar": "كفر الديك",
+            "name:en": "Kafr ad Dik",
+            "place": "village",
+            "wikidata": "Q12060929"
+          }
+        }
+      },
+      "description": {
+        "value": "تقع كفر الديك غرب مدينة سلفيت؛ يذكر أريج بروقين شرقها ورافات ودير بلوط غربها.",
+        "source": "arij-251425",
+        "locator": "PDF page 5, location paragraph",
+        "reliability": "institutional profile; Arabic paraphrase; historical boundaries",
+        "url": "http://vprofile.arij.org/salfit/pdfs/vprofile/Kafr%20ad%20Dik_tp_en.pdf",
+        "decision": "accept institutional paraphrase"
+      },
+      "elevation": {
+        "pcbsCode": "251425",
+        "villageId": 19,
+        "source": "arij-251425",
+        "url": "http://vprofile.arij.org/salfit/pdfs/vprofile/Kafr%20ad%20Dik_tp_en.pdf",
+        "sourceSha256": "26e9f1f2e2b1f04dfdf2ceb85706426d8aaaf3f93119952980046b4c91c4ce6c",
+        "physicalPdfPage": 5,
+        "textExtractedSignedMeters": 375,
+        "visuallyAcceptedSignedMeters": 375,
+        "limitation": "No numeric discrepancy observed; historical locality-level measurement"
+      },
+      "nameOrigins": [
+        {
+          "field": "name_origin",
+          "value": "ينقل أريج رواية تنسب التسمية إلى رجل يدعى الديك قدم إلى المنطقة واستقر فيها؛ الرواية ليست تحققًا مستقلًا لأصل الاسم.",
+          "source": "arij-251425",
+          "locator": "PDF page 6, History",
+          "reliability": "documented attributed account; uncertainty preserved",
+          "decision": "excluded",
+          "reason": "The source says said/believed for the Ad Dik personal-name story; no corroborated naming record.",
+          "url": "http://vprofile.arij.org/salfit/pdfs/vprofile/Kafr%20ad%20Dik_tp_en.pdf",
+          "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+          "year": 2013
+        }
+      ]
+    },
+    {
+      "villageId": 20,
+      "pcbsCode": "301760",
+      "name_ar": "بلعين",
+      "name_en": "Bil'in",
+      "coordinates": {
+        "latitude": 31.928564,
+        "longitude": 35.072006,
+        "crs": "EPSG:4326",
+        "pointKind": "approximate OSM locality label node; not surveyed center",
+        "source": "osm",
+        "locator": "https://www.openstreetmap.org/node/332787949",
+        "featureType": "place/village",
+        "referenceId": "332787949",
+        "modified": "2021-04-14 00:37:05+00:00",
+        "version": 7,
+        "decision": "accept as approximate reference only",
+        "rawIdentity": {
+          "pcbsCode": "301760",
+          "provider": "OSM",
+          "id": 332787949,
+          "latitude": 31.9285641,
+          "longitude": 35.0720062,
+          "feature": "place/village",
+          "version": 7,
+          "modified": "2021-04-14 00:37:05+00:00",
+          "tags": {
+            "name": "بلعين‎",
+            "name:ar": "بلعين‎",
+            "name:en": "Bil'in",
+            "place": "village",
+            "wikidata": "Q860197"
+          }
+        }
+      },
+      "description": {
+        "value": "تقع بلعين غرب مدينة رام الله، ويذكر أريج كفر نعمة شرقها وصفا جنوبها.",
+        "source": "arij-301760",
+        "locator": "PDF page 5, location paragraph",
+        "reliability": "institutional profile; Arabic paraphrase; historical boundaries",
+        "url": "http://vprofile.arij.org/ramallah/pdfs/vprofile/Bi%27lin.pdf",
+        "decision": "accept institutional paraphrase"
+      },
+      "elevation": {
+        "pcbsCode": "301760",
+        "villageId": 20,
+        "source": "arij-301760",
+        "url": "http://vprofile.arij.org/ramallah/pdfs/vprofile/Bi%27lin.pdf",
+        "sourceSha256": "9030d436e8b010c2c3962e5fa9cb82080004af75e7cff27257992f3fc4a37826",
+        "physicalPdfPage": 5,
+        "textExtractedSignedMeters": 353,
+        "visuallyAcceptedSignedMeters": 350,
+        "limitation": "Font encoding discrepancy; rendered page governs"
+      },
+      "nameOrigins": [
+        {
+          "field": "name_origin",
+          "value": "ينقل ملف أريج عن المجلس القروي رواية تربط اسم بلعين بقائد روماني يدعى Bil Yin.",
+          "source": "arij-301760",
+          "locator": "PDF page 6, History",
+          "reliability": "documented attributed account; uncertainty preserved",
+          "decision": "excluded",
+          "reason": "Bil Yin Roman-leader account is a council narrative without an independently identified historical reference.",
+          "url": "http://vprofile.arij.org/ramallah/pdfs/vprofile/Bi%27lin.pdf",
+          "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+          "year": 2012
+        }
+      ]
+    },
+    {
+      "villageId": 21,
+      "pcbsCode": "301755",
+      "name_ar": "كفر نعمة",
+      "name_en": "Kafr Ni'ma",
+      "coordinates": {
+        "latitude": 31.927124,
+        "longitude": 35.094051,
+        "crs": "EPSG:4326",
+        "pointKind": "approximate OSM locality label node; not surveyed center",
+        "source": "osm",
+        "locator": "https://www.openstreetmap.org/node/334240317",
+        "featureType": "place/village",
+        "referenceId": "334240317",
+        "modified": "2026-09-29 23:42:45+00:00",
+        "version": 6,
+        "decision": "accept as approximate reference only",
+        "rawIdentity": {
+          "pcbsCode": "301755",
+          "provider": "OSM",
+          "id": 334240317,
+          "latitude": 31.9271239,
+          "longitude": 35.0940508,
+          "feature": "place/village",
+          "version": 6,
+          "modified": "2026-09-29 23:42:45+00:00",
+          "tags": {
+            "name": "كفر نعمة",
+            "name:ar": "كفر نعمة",
+            "name:en": "Kafr Ni'ma",
+            "place": "village",
+            "wikidata": "Q6346196"
+          }
+        }
+      },
+      "description": {
+        "value": "تقع كفر نعمة غرب مدينة رام الله، ويذكر أريج بلعين وأراضي صفا إلى غربها.",
+        "source": "arij-301755",
+        "locator": "PDF page 5, location paragraph",
+        "reliability": "institutional profile; Arabic paraphrase; historical boundaries",
+        "url": "http://vprofile.arij.org/ramallah/pdfs/vprofile/Kafr%20Ni%27ma_vp_en.pdf",
+        "decision": "accept institutional paraphrase"
+      },
+      "elevation": {
+        "pcbsCode": "301755",
+        "villageId": 21,
+        "source": "arij-301755",
+        "url": "http://vprofile.arij.org/ramallah/pdfs/vprofile/Kafr%20Ni%27ma_vp_en.pdf",
+        "sourceSha256": "4f647472060e85248cea52c5333a0e20501f5da78219fe6c5b18ae528849188a",
+        "physicalPdfPage": 5,
+        "textExtractedSignedMeters": 494,
+        "visuallyAcceptedSignedMeters": 494,
+        "limitation": "No numeric discrepancy observed; historical locality-level measurement"
+      },
+      "nameOrigins": [
+        {
+          "field": "name_origin",
+          "value": "ينقل أريج رواية تنسب الاسم إلى قصر أو بيت نعمة، الذي كان مقرًا لقائد أول جماعة سكنت القرية.",
+          "source": "arij-301755",
+          "locator": "PDF page 6, History",
+          "reliability": "documented attributed account; uncertainty preserved",
+          "decision": "excluded",
+          "reason": "First-chief palace/house story lacks independent evidence for the proposed naming history.",
+          "url": "http://vprofile.arij.org/ramallah/pdfs/vprofile/Kafr%20Ni%27ma_vp_en.pdf",
+          "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+          "year": 2012
+        }
+      ]
+    },
+    {
+      "villageId": 22,
+      "pcbsCode": "301850",
+      "name_ar": "بيت سيرا",
+      "name_en": "Beit Sira",
+      "coordinates": {
+        "latitude": 31.887747,
+        "longitude": 35.044369,
+        "crs": "EPSG:4326",
+        "pointKind": "approximate OSM locality label node; not surveyed center",
+        "source": "osm",
+        "locator": "https://www.openstreetmap.org/node/432296071",
+        "featureType": "place/village",
+        "referenceId": "432296071",
+        "modified": "2021-04-14 00:37:05+00:00",
+        "version": 6,
+        "decision": "accept as approximate reference only",
+        "rawIdentity": {
+          "pcbsCode": "301850",
+          "provider": "OSM",
+          "id": 432296071,
+          "latitude": 31.887747,
+          "longitude": 35.0443687,
+          "feature": "place/village",
+          "version": 6,
+          "modified": "2021-04-14 00:37:05+00:00",
+          "tags": {
+            "name": "بيت سيرا",
+            "name:ar": "بيت سيرا",
+            "name:en": "Bait Siera",
+            "place": "village",
+            "wikidata": "Q2777855"
+          }
+        }
+      },
+      "description": {
+        "value": "تقع بيت سيرا غرب مدينة رام الله، ويذكر أريج أراضي صفا شمالها وبيت نوبا جنوبها.",
+        "source": "arij-301850",
+        "locator": "PDF page 5, location paragraph",
+        "reliability": "institutional profile; Arabic paraphrase; historical boundaries",
+        "url": "http://vprofile.arij.org/ramallah/pdfs/vprofile/Beit_Sira_vp_en.pdf",
+        "decision": "accept institutional paraphrase"
+      },
+      "elevation": {
+        "pcbsCode": "301850",
+        "villageId": 22,
+        "source": "arij-301850",
+        "url": "http://vprofile.arij.org/ramallah/pdfs/vprofile/Beit_Sira_vp_en.pdf",
+        "sourceSha256": "794c6b8bfe6e6ea3492f4d9a0461824dd0150ec360c87369b43aba2583eaa0c3",
+        "physicalPdfPage": 5,
+        "textExtractedSignedMeters": 282,
+        "visuallyAcceptedSignedMeters": 285,
+        "limitation": "Font encoding discrepancy; rendered page governs"
+      },
+      "nameOrigins": [
+        {
+          "field": "name_origin",
+          "value": "يعرض أريج تفسيرات محتملة مرتبطة بطريق القوافل أو بلفظتين آرامية ويونانية؛ تُحفظ تعددية الروايات دون الجزم بإحداها.",
+          "source": "arij-301850",
+          "locator": "PDF page 6, History",
+          "reliability": "documented attributed account; uncertainty preserved",
+          "decision": "excluded",
+          "reason": "The source uses thought/some believe and gives caravan, Aramaic and Greek alternatives.",
+          "url": "http://vprofile.arij.org/ramallah/pdfs/vprofile/Beit_Sira_vp_en.pdf",
+          "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+          "year": 2012
+        }
+      ]
+    },
+    {
+      "villageId": 23,
+      "pcbsCode": "351140",
+      "name_ar": "الجفتلك",
+      "name_en": "Al Jiftlik",
+      "coordinates": {
+        "latitude": 32.143865,
+        "longitude": 35.497059,
+        "crs": "EPSG:4326",
+        "pointKind": "approximate OSM locality label node; not surveyed center",
+        "source": "osm",
+        "locator": "https://www.openstreetmap.org/node/8253581921",
+        "featureType": "place/village",
+        "referenceId": "8253581921",
+        "modified": "2022-04-05 09:29:59+00:00",
+        "version": 3,
+        "decision": "accept as approximate reference only",
+        "rawIdentity": {
+          "pcbsCode": "351140",
+          "provider": "OSM",
+          "id": 8253581921,
+          "latitude": 32.1438648,
+          "longitude": 35.4970585,
+          "feature": "place/village",
+          "version": 3,
+          "modified": "2022-04-05 09:29:59+00:00",
+          "tags": {
+            "name": "الجفتلك",
+            "name:ar": "الجفتلك",
+            "name:en": "Al-Jiftlik",
+            "place": "village"
+          }
+        }
+      },
+      "description": {
+        "value": "تقع الجفتلك شمال مدينة أريحا في الأغوار؛ يذكر أريج نهر الأردن شرقها وفصايل جنوبها.",
+        "source": "arij-351140",
+        "locator": "PDF page 5, location paragraph",
+        "reliability": "institutional profile; Arabic paraphrase; historical boundaries",
+        "url": "http://vprofile.arij.org/jericho/pdfs/vprofile/Al%20Jiftlik_en_FINAL.pdf",
+        "decision": "accept institutional paraphrase"
+      },
+      "elevation": {
+        "pcbsCode": "351140",
+        "villageId": 23,
+        "source": "arij-351140",
+        "url": "http://vprofile.arij.org/jericho/pdfs/vprofile/Al%20Jiftlik_en_FINAL.pdf",
+        "sourceSha256": "3df6f4e3149229d61fd623d6d794ebcde8c479f865746c967251b563d238e515",
+        "physicalPdfPage": 5,
+        "textExtractedSignedMeters": -189,
+        "visuallyAcceptedSignedMeters": -189,
+        "limitation": "No numeric discrepancy observed; historical locality-level measurement"
+      },
+      "nameOrigins": [
+        {
+          "field": "name_origin",
+          "value": "ينسب ملف أريج الاسم إلى لفظة تركية بمعنى المزرعة، نقلًا عن المجلس القروي.",
+          "source": "arij-351140",
+          "locator": "PDF page 6, History",
+          "reliability": "documented attributed account; uncertainty preserved",
+          "decision": "excluded",
+          "reason": "Turkish lexical meaning alone does not independently verify the historical naming of this locality.",
+          "url": "http://vprofile.arij.org/jericho/pdfs/vprofile/Al%20Jiftlik_en_FINAL.pdf",
+          "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+          "year": 2012
+        }
+      ]
+    },
+    {
+      "villageId": 24,
+      "pcbsCode": "351510",
+      "name_ar": "فصايل",
+      "name_en": "Fasayil",
+      "coordinates": {
+        "latitude": 32.025974,
+        "longitude": 35.444737,
+        "crs": "EPSG:4326",
+        "pointKind": "approximate OSM locality label node; not surveyed center",
+        "source": "osm",
+        "locator": "https://www.openstreetmap.org/node/432335658",
+        "featureType": "place/village",
+        "referenceId": "432335658",
+        "modified": "2021-04-14 22:38:41+00:00",
+        "version": 7,
+        "decision": "accept as approximate reference only",
+        "rawIdentity": {
+          "pcbsCode": "351510",
+          "provider": "OSM",
+          "id": 432335658,
+          "latitude": 32.0259736,
+          "longitude": 35.4447369,
+          "feature": "place/village",
+          "version": 7,
+          "modified": "2021-04-14 22:38:41+00:00",
+          "tags": {
+            "name": "فصايل",
+            "name:ar": "فصايل",
+            "name:en": "Fasayel",
+            "place": "village",
+            "wikidata": "Q2540208"
+          }
+        }
+      },
+      "description": {
+        "value": "تقع فصايل شمال مدينة أريحا، ويذكر أريج الجفتلك شمالها والعوجا جنوبها.",
+        "source": "arij-351510",
+        "locator": "PDF page 5, location paragraph",
+        "reliability": "institutional profile; Arabic paraphrase; historical boundaries",
+        "url": "http://vprofile.arij.org/jericho/pdfs/vprofile/Fasayil_vp_Final.pdf",
+        "decision": "accept institutional paraphrase"
+      },
+      "elevation": {
+        "pcbsCode": "351510",
+        "villageId": 24,
+        "source": "arij-351510",
+        "url": "http://vprofile.arij.org/jericho/pdfs/vprofile/Fasayil_vp_Final.pdf",
+        "sourceSha256": "9af67799a6ac1f4ffa4a01eb3bf78cebafc15829c7a2ec8e0c20afdf134b4554",
+        "physicalPdfPage": 5,
+        "textExtractedSignedMeters": -281,
+        "visuallyAcceptedSignedMeters": -281,
+        "limitation": "No numeric discrepancy observed; historical locality-level measurement"
+      },
+      "nameOrigins": [
+        {
+          "field": "name_origin",
+          "value": "ينقل أريج رواية تربط الاسم بفصائل الخيل الأصيلة التي كانت تربى في المنطقة؛ ليست هذه الدفعة تحقيقًا تاريخيًا للرواية.",
+          "source": "arij-351510",
+          "locator": "PDF page 6, History",
+          "reliability": "documented attributed account; uncertainty preserved",
+          "decision": "excluded",
+          "reason": "Horse-factions narrative is not independently substantiated by a historical naming reference.",
+          "url": "http://vprofile.arij.org/jericho/pdfs/vprofile/Fasayil_vp_Final.pdf",
+          "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+          "year": 2012
+        }
+      ]
+    },
+    {
+      "villageId": 25,
+      "pcbsCode": "351110",
+      "name_ar": "الزبيدات",
+      "name_en": "Az Zubeidat",
+      "coordinates": {
+        "latitude": 32.172488,
+        "longitude": 35.529986,
+        "crs": "EPSG:4326",
+        "pointKind": "approximate OSM locality label node; not surveyed center",
+        "source": "osm",
+        "locator": "https://www.openstreetmap.org/node/8253581919",
+        "featureType": "place/village",
+        "referenceId": "8253581919",
+        "modified": "2024-04-14 13:58:53+00:00",
+        "version": 3,
+        "decision": "accept as approximate reference only",
+        "rawIdentity": {
+          "pcbsCode": "351110",
+          "provider": "OSM",
+          "id": 8253581919,
+          "latitude": 32.1724884,
+          "longitude": 35.5299857,
+          "feature": "place/village",
+          "version": 3,
+          "modified": "2024-04-14 13:58:53+00:00",
+          "tags": {
+            "name": "الزبيدات",
+            "name:ar": "الزبيدات",
+            "name:en": "Az-Zubaidat",
+            "place": "village",
+            "wikidata": "Q4831966"
+          }
+        }
+      },
+      "description": {
+        "value": "تقع الزبيدات شمال مدينة أريحا في الأغوار؛ يذكر أريج مرج نعجة شمالها ومرج الغزال جنوبها.",
+        "source": "arij-351110",
+        "locator": "PDF page 5, location paragraph",
+        "reliability": "institutional profile; Arabic paraphrase; historical boundaries",
+        "url": "http://vprofile.arij.org/jericho/pdfs/vprofile/Az%20Zubeidat_en_Final.pdf",
+        "decision": "accept institutional paraphrase"
+      },
+      "elevation": {
+        "pcbsCode": "351110",
+        "villageId": 25,
+        "source": "arij-351110",
+        "url": "http://vprofile.arij.org/jericho/pdfs/vprofile/Az%20Zubeidat_en_Final.pdf",
+        "sourceSha256": "e08a41f1add9983ec1abaa82cf3c8c356feea25634ab777728ad1f428f0d640e",
+        "physicalPdfPage": 5,
+        "textExtractedSignedMeters": -275,
+        "visuallyAcceptedSignedMeters": -275,
+        "limitation": "No numeric discrepancy observed; historical locality-level measurement"
+      },
+      "nameOrigins": [
+        {
+          "field": "name_origin",
+          "value": "ينقل أريج أن التسمية مرتبطة بعشيرة الزبيدات المنحدرة من منطقة بئر السبع.",
+          "source": "arij-351110",
+          "locator": "PDF page 6, History",
+          "reliability": "documented attributed account; uncertainty preserved",
+          "decision": "excluded",
+          "reason": "Tribal-name account is locally attributed, but independent confirmation of the naming history is absent.",
+          "url": "http://vprofile.arij.org/jericho/pdfs/vprofile/Az%20Zubeidat_en_Final.pdf",
+          "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+          "year": 2012
+        }
+      ]
+    },
+    {
+      "villageId": 26,
+      "pcbsCode": "401930",
+      "name_ar": "بيت دقو",
+      "name_en": "Beit Duqqu",
+      "coordinates": {
+        "latitude": 31.858232,
+        "longitude": 35.132501,
+        "crs": "EPSG:4326",
+        "pointKind": "approximate OSM locality label node; not surveyed center",
+        "source": "osm",
+        "locator": "https://www.openstreetmap.org/node/332795433",
+        "featureType": "place/village",
+        "referenceId": "332795433",
+        "modified": "2026-10-13 04:05:59+00:00",
+        "version": 7,
+        "decision": "accept as approximate reference only",
+        "rawIdentity": {
+          "pcbsCode": "401930",
+          "provider": "OSM",
+          "id": 332795433,
+          "latitude": 31.8582318,
+          "longitude": 35.1325012,
+          "feature": "place/village",
+          "version": 7,
+          "modified": "2026-10-13 04:05:59+00:00",
+          "tags": {
+            "name": "بيت دقّو",
+            "name:ar": "بيت دقّو",
+            "name:en": "Beit Doqqu",
+            "place": "village",
+            "wikidata": "Q4881426"
+          }
+        }
+      },
+      "description": {
+        "value": "تقع بيت دقو شمال غرب مدينة القدس، ويذكر أريج القبيبة جنوبها والطيرة شمالها.",
+        "source": "arij-401930",
+        "locator": "PDF page 5, location paragraph",
+        "reliability": "institutional profile; Arabic paraphrase; historical boundaries",
+        "url": "http://vprofile.arij.org/jerusalem/pdfs/vprofile/Beit%20Duqqu_EN.pdf",
+        "decision": "accept institutional paraphrase"
+      },
+      "elevation": {
+        "pcbsCode": "401930",
+        "villageId": 26,
+        "source": "arij-401930",
+        "url": "http://vprofile.arij.org/jerusalem/pdfs/vprofile/Beit%20Duqqu_EN.pdf",
+        "sourceSha256": "63d66fdfe2210ed35f20251493a390767c440b333e06359df57e5f7bdbf7539f",
+        "physicalPdfPage": 5,
+        "textExtractedSignedMeters": 664,
+        "visuallyAcceptedSignedMeters": 664,
+        "limitation": "No numeric discrepancy observed; historical locality-level measurement"
+      },
+      "nameOrigins": [
+        {
+          "field": "name_origin",
+          "value": "ينقل أريج عن المجلس القروي أن الاسم مرتبط بمؤسس القرية الشيخ عمر الدقاق.",
+          "source": "arij-401930",
+          "locator": "PDF page 6, History",
+          "reliability": "documented attributed account; uncertainty preserved",
+          "decision": "excluded",
+          "reason": "Founder Ad Daqqaq account is attributed to the council, without corroborating founding/naming documentation.",
+          "url": "http://vprofile.arij.org/jerusalem/pdfs/vprofile/Beit%20Duqqu_EN.pdf",
+          "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+          "year": 2012
+        }
+      ]
+    },
+    {
+      "villageId": 27,
+      "pcbsCode": "401980",
+      "name_ar": "القبيبة",
+      "name_en": "Al Qubeiba",
+      "coordinates": {
+        "latitude": 31.840301,
+        "longitude": 35.137149,
+        "crs": "EPSG:4326",
+        "pointKind": "approximate OSM locality label node; not surveyed center",
+        "source": "osm",
+        "locator": "https://www.openstreetmap.org/node/332794419",
+        "featureType": "place/village",
+        "referenceId": "332794419",
+        "modified": "2021-04-14 00:37:05+00:00",
+        "version": 6,
+        "decision": "accept as approximate reference only",
+        "rawIdentity": {
+          "pcbsCode": "401980",
+          "provider": "OSM",
+          "id": 332794419,
+          "latitude": 31.8403005,
+          "longitude": 35.1371489,
+          "feature": "place/village",
+          "version": 6,
+          "modified": "2021-04-14 00:37:05+00:00",
+          "tags": {
+            "name": "القبيبة",
+            "name:ar": "القبيبة",
+            "name:en": "Al Qubeiba",
+            "place": "village",
+            "wikidata": "Q6041947"
+          }
+        }
+      },
+      "description": {
+        "value": "تقع القبيبة شمال غرب مدينة القدس، ويذكر أريج بيت دقو شمالها وبدو غربها وجنوبها.",
+        "source": "arij-401980",
+        "locator": "PDF page 5, location paragraph",
+        "reliability": "institutional profile; Arabic paraphrase; historical boundaries",
+        "url": "http://vprofile.arij.org/jerusalem/pdfs/vprofile/Al%20Qubeiba_EN.pdf",
+        "decision": "accept institutional paraphrase"
+      },
+      "elevation": {
+        "pcbsCode": "401980",
+        "villageId": 27,
+        "source": "arij-401980",
+        "url": "http://vprofile.arij.org/jerusalem/pdfs/vprofile/Al%20Qubeiba_EN.pdf",
+        "sourceSha256": "bce1d5c688c7db76c6cf3e4369f5cefbceba68bb1ceaf822d5f8dde7e73e16e6",
+        "physicalPdfPage": 5,
+        "textExtractedSignedMeters": 751,
+        "visuallyAcceptedSignedMeters": 751,
+        "limitation": "No numeric discrepancy observed; historical locality-level measurement"
+      },
+      "nameOrigins": [
+        {
+          "field": "name_origin",
+          "value": "يعرض أريج اشتقاقًا محتملًا من القباب في أبنية القرية؛ يورده كرواية عن المجلس القروي.",
+          "source": "arij-401980",
+          "locator": "PDF page 6, History",
+          "reliability": "documented attributed account; uncertainty preserved",
+          "decision": "excluded",
+          "reason": "The source itself uses thought for the domes derivation; it remains conjectural.",
+          "url": "http://vprofile.arij.org/jerusalem/pdfs/vprofile/Al%20Qubeiba_EN.pdf",
+          "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+          "year": 2012
+        }
+      ]
+    },
+    {
+      "villageId": 28,
+      "pcbsCode": "402020",
+      "name_ar": "بيت سوريك",
+      "name_en": "Beit Surik",
+      "coordinates": {
+        "latitude": 31.823018,
+        "longitude": 35.149594,
+        "crs": "EPSG:4326",
+        "pointKind": "approximate OSM locality label node; not surveyed center",
+        "source": "osm",
+        "locator": "https://www.openstreetmap.org/node/334462582",
+        "featureType": "place/village",
+        "referenceId": "334462582",
+        "modified": "2022-05-04 21:12:22+00:00",
+        "version": 8,
+        "decision": "accept as approximate reference only",
+        "rawIdentity": {
+          "pcbsCode": "402020",
+          "provider": "OSM",
+          "id": 334462582,
+          "latitude": 31.823018,
+          "longitude": 35.1495944,
+          "feature": "place/village",
+          "version": 8,
+          "modified": "2022-05-04 21:12:22+00:00",
+          "tags": {
+            "name": "بيت سوريك",
+            "name:ar": "بيت سوريك",
+            "name:en": "Beit Surik",
+            "place": "village",
+            "wikidata": "Q2918328"
+          }
+        }
+      },
+      "description": {
+        "value": "تقع بيت سوريك شمال غرب مدينة القدس، ويذكر أريج بيت إكسا شرقها وبدو شمالها وقطنة غربها.",
+        "source": "arij-402020",
+        "locator": "PDF page 5, location paragraph",
+        "reliability": "institutional profile; Arabic paraphrase; historical boundaries",
+        "url": "http://vprofile.arij.org/jerusalem/pdfs/vprofile/Beit%20Surik_Tp_En.pdf",
+        "decision": "accept institutional paraphrase"
+      },
+      "elevation": {
+        "pcbsCode": "402020",
+        "villageId": 28,
+        "source": "arij-402020",
+        "url": "http://vprofile.arij.org/jerusalem/pdfs/vprofile/Beit%20Surik_Tp_En.pdf",
+        "sourceSha256": "a41c66aabe5549bc1ae8dcac092e07c89247d4ae7f1ed557ec7996caef773d40",
+        "physicalPdfPage": 5,
+        "textExtractedSignedMeters": -829,
+        "visuallyAcceptedSignedMeters": null,
+        "limitation": "829m below sea level; unresolved sign/wording; no silent correction"
+      },
+      "nameOrigins": []
+    },
+    {
+      "villageId": 29,
+      "pcbsCode": "452175",
+      "name_ar": "بتير",
+      "name_en": "Battir",
+      "coordinates": {
+        "latitude": 31.725431,
+        "longitude": 35.135404,
+        "crs": "EPSG:4326",
+        "pointKind": "approximate OSM locality label node; not surveyed center",
+        "source": "osm",
+        "locator": "https://www.openstreetmap.org/node/431635457",
+        "featureType": "place/village",
+        "referenceId": "431635457",
+        "modified": "2024-07-15 07:23:13+00:00",
+        "version": 8,
+        "decision": "accept as approximate reference only",
+        "rawIdentity": {
+          "pcbsCode": "452175",
+          "provider": "OSM",
+          "id": 431635457,
+          "latitude": 31.7254314,
+          "longitude": 35.1354044,
+          "feature": "place/village",
+          "version": 8,
+          "modified": "2024-07-15 07:23:13+00:00",
+          "tags": {
+            "name": "بتير",
+            "name:ar": "بتير",
+            "name:en": "Battir",
+            "place": "village",
+            "wikidata": "Q2915285"
+          }
+        }
+      },
+      "description": {
+        "value": "تقع بتير شمال غرب مدينة بيت لحم، ويذكر أريج بيت جالا والولجة شرقها وحوسان غربها.",
+        "source": "arij-452175",
+        "locator": "PDF page 5, location paragraph",
+        "reliability": "institutional profile; Arabic paraphrase; historical boundaries",
+        "url": "http://vprofile.arij.org/bethlehem/pdfs/VP/Battir_vp_en.pdf",
+        "decision": "accept institutional paraphrase"
+      },
+      "elevation": {
+        "pcbsCode": "452175",
+        "villageId": 29,
+        "source": "arij-452175",
+        "url": "http://vprofile.arij.org/bethlehem/pdfs/VP/Battir_vp_en.pdf",
+        "sourceSha256": "438c656fa385d57d8d72779c333ecb8d853c77b5f0bb438e044425f889f195fd",
+        "physicalPdfPage": 5,
+        "textExtractedSignedMeters": 761,
+        "visuallyAcceptedSignedMeters": 761,
+        "limitation": "No numeric discrepancy observed; historical locality-level measurement"
+      },
+      "nameOrigins": [
+        {
+          "field": "name_origin",
+          "value": "يسرد أريج روايتين للتسمية: لفظة فينيقية Batara، أو بيت الطير؛ لا تحسم الدفعة صحة إحداهما.",
+          "source": "arij-452175",
+          "locator": "PDF page 6, History",
+          "reliability": "documented attributed account; uncertainty preserved",
+          "decision": "excluded",
+          "reason": "Phoenician Batara and house-of-birds accounts compete; neither is established here.",
+          "url": "http://vprofile.arij.org/bethlehem/pdfs/VP/Battir_vp_en.pdf",
+          "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+          "year": 2010
+        }
+      ]
+    },
+    {
+      "villageId": 30,
+      "pcbsCode": "452300",
+      "name_ar": "إرطاس",
+      "name_en": "Artas",
+      "coordinates": {
+        "latitude": 31.690545,
+        "longitude": 35.187471,
+        "crs": "EPSG:4326",
+        "pointKind": "approximate OSM locality label node; not surveyed center",
+        "source": "osm",
+        "locator": "https://www.openstreetmap.org/node/431626325",
+        "featureType": "place/village",
+        "referenceId": "431626325",
+        "modified": "2025-10-25 21:08:11+00:00",
+        "version": 10,
+        "decision": "accept as approximate reference only",
+        "rawIdentity": {
+          "pcbsCode": "452300",
+          "provider": "OSM",
+          "id": 431626325,
+          "latitude": 31.6905453,
+          "longitude": 35.1874714,
+          "feature": "place/village",
+          "version": 10,
+          "modified": "2025-10-25 21:08:11+00:00",
+          "tags": {
+            "name": "ارطاس",
+            "name:en": "Artas",
+            "place": "village",
+            "wikidata": "Q3624069"
+          }
+        }
+      },
+      "description": {
+        "value": "تقع إرطاس جنوب غرب مدينة بيت لحم، ويذكر أريج هندازة شرقها والخضر غربها ووادي رحال جنوبها.",
+        "source": "arij-452300",
+        "locator": "PDF page 5, location paragraph",
+        "reliability": "institutional profile; Arabic paraphrase; historical boundaries",
+        "url": "http://vprofile.arij.org/bethlehem/pdfs/VP/Artas_vp_en.pdf",
+        "decision": "accept institutional paraphrase"
+      },
+      "elevation": {
+        "pcbsCode": "452300",
+        "villageId": 30,
+        "source": "arij-452300",
+        "url": "http://vprofile.arij.org/bethlehem/pdfs/VP/Artas_vp_en.pdf",
+        "sourceSha256": "8429be8d2aa3ab2f0e15ad8f79de3c894299a71e479c2cfdad5101ad59151bda",
+        "physicalPdfPage": 5,
+        "textExtractedSignedMeters": 732,
+        "visuallyAcceptedSignedMeters": 732,
+        "limitation": "No numeric discrepancy observed; historical locality-level measurement"
+      },
+      "nameOrigins": [
+        {
+          "field": "name_origin",
+          "value": "يربط أريج الاسم بلفظة Artasium بمعنى الحديقة أو الفردوس؛ صياغة المصدر حول اللغة الأصلية ملتبسة، لذلك لا نجزم بأنها لاتينية أو يونانية.",
+          "source": "arij-452300",
+          "locator": "PDF page 6, History",
+          "reliability": "documented attributed account; uncertainty preserved",
+          "decision": "excluded",
+          "reason": "The source says Latin (Greek), an unresolved linguistic contradiction; Artasium interpretation is not established.",
+          "url": "http://vprofile.arij.org/bethlehem/pdfs/VP/Artas_vp_en.pdf",
+          "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+          "year": 2010
+        }
+      ]
+    },
+    {
+      "villageId": 31,
+      "pcbsCode": "452235",
+      "name_ar": "وادي فوكين",
+      "name_en": "Wadi Fukin",
+      "coordinates": {
+        "latitude": 31.707398,
+        "longitude": 35.103465,
+        "crs": "EPSG:4326",
+        "pointKind": "approximate OSM locality label node; not surveyed center",
+        "source": "osm",
+        "locator": "https://www.openstreetmap.org/node/431633191",
+        "featureType": "place/village",
+        "referenceId": "431633191",
+        "modified": "2023-05-03 09:55:03+00:00",
+        "version": 8,
+        "decision": "accept as approximate reference only",
+        "rawIdentity": {
+          "pcbsCode": "452235",
+          "provider": "OSM",
+          "id": 431633191,
+          "latitude": 31.7073978,
+          "longitude": 35.1034654,
+          "feature": "place/village",
+          "version": 8,
+          "modified": "2023-05-03 09:55:03+00:00",
+          "tags": {
+            "name": "وادي فوكين",
+            "name:ar": "وادي فوكين",
+            "name:en": "Wadi Fukin",
+            "place": "village",
+            "wikidata": "Q2896954"
+          }
+        }
+      },
+      "description": {
+        "value": "يقع وادي فوكين جنوب غرب مدينة بيت لحم، ويذكر أريج نحالين شرقًا وحوسان شمالًا والجبعة جنوبًا.",
+        "source": "arij-452235",
+        "locator": "PDF page 5, location paragraph",
+        "reliability": "institutional profile; Arabic paraphrase; historical boundaries",
+        "url": "http://vprofile.arij.org/bethlehem/pdfs/VP/Wadi%20Fukin_vp_en.pdf",
+        "decision": "accept institutional paraphrase"
+      },
+      "elevation": {
+        "pcbsCode": "452235",
+        "villageId": 31,
+        "source": "arij-452235",
+        "url": "http://vprofile.arij.org/bethlehem/pdfs/VP/Wadi%20Fukin_vp_en.pdf",
+        "sourceSha256": "d6de44d39cd8a687d01c3c79ef90798851043abe655f76106e0edabd5da99fac",
+        "physicalPdfPage": 5,
+        "textExtractedSignedMeters": 643,
+        "visuallyAcceptedSignedMeters": 643,
+        "limitation": "No numeric discrepancy observed; historical locality-level measurement"
+      },
+      "nameOrigins": [
+        {
+          "field": "name_origin",
+          "value": "ينقل أريج تفسيرًا يربط الاسم بلفظة آرامية تعني الشوك، ومنه معنى وادي الشوك؛ يُسجل كتفسير منقول.",
+          "source": "arij-452235",
+          "locator": "PDF page 6, History",
+          "reliability": "documented attributed account; uncertainty preserved",
+          "decision": "excluded",
+          "reason": "Unspecified history books and a proposed Aramaic sound-change chain are not adequate linguistic verification.",
+          "url": "http://vprofile.arij.org/bethlehem/pdfs/VP/Wadi%20Fukin_vp_en.pdf",
+          "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+          "year": 2010
+        }
+      ]
+    },
+    {
+      "villageId": 32,
+      "pcbsCode": "502680",
+      "name_ar": "بيت عينون",
+      "name_en": "Beit E’inun",
+      "coordinates": {
+        "latitude": 31.5587,
+        "longitude": 35.1244,
+        "crs": "EPSG:4326",
+        "pointKind": "approximate gazetteer locality reference point; not surveyed center",
+        "source": "geonames",
+        "locator": "PS.txt geonameid=7890813",
+        "featureType": "P/PPL",
+        "referenceId": "7890813",
+        "modified": "2023-11-13",
+        "decision": "accept as approximate reference only",
+        "rawIdentity": {
+          "pcbsCode": "502680",
+          "provider": "GeoNames",
+          "id": "7890813",
+          "name": "Bayt ‘Īnūn",
+          "namesForIdentityOnly": [
+            "Bayt `Inun",
+            "Bayt ‘Īnūn",
+            "Khirbat Bayt `Anun",
+            "Khirbat Bayt `Aynun",
+            "Khirbat Bayt ‘Aynūn",
+            "Khirbat Bayt ‘Ānūn",
+            "Khirbat Beit `Anun",
+            "Khirbat Beit ‘Anun",
+            "بيت عينون"
+          ],
+          "latitude": 31.5587,
+          "longitude": 35.1244,
+          "feature": "P/PPL",
+          "country": "PS",
+          "modified": "2023-11-13"
+        }
+      },
+      "description": {
+        "value": "تقع بيت عينون في الجهة الشرقية لمدينة الخليل بحسب جدول المداخل المنشور لدى مركز أبحاث الأراضي.",
+        "source": "einun",
+        "locator": "locality/location paragraph or eastern-entry table",
+        "reliability": "institutional location statement; no undocumented distances",
+        "url": "https://poica.org/2023/11/%D8%A7%D9%84%D8%AD%D8%B1%D8%A8-%D8%B9%D9%84%D9%89-%D9%82%D8%B7%D8%A7%D8%B9-%D8%BA%D8%B2%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D8%B5%D8%B1-%D8%AA%D9%84%D9%82%D9%8A-%D8%A8%D8%B8%D9%84%D8%A7%D9%84%D9%87/",
+        "decision": "accept institutional paraphrase"
+      },
+      "elevation": {
+        "decision": "withheld; no adequate locality-specific elevation evidence"
+      },
+      "nameOrigins": []
+    },
+    {
+      "villageId": 33,
+      "pcbsCode": "502765",
+      "name_ar": "بيت مقدوم",
+      "name_en": "Beit Maqdum",
+      "coordinates": {
+        "latitude": 31.53537,
+        "longitude": 34.97192,
+        "crs": "EPSG:4326",
+        "pointKind": "approximate gazetteer locality reference point; not surveyed center",
+        "source": "geonames",
+        "locator": "PS.txt geonameid=7890843",
+        "featureType": "P/PPL",
+        "referenceId": "7890843",
+        "modified": "2016-12-10",
+        "decision": "accept as approximate reference only",
+        "rawIdentity": {
+          "pcbsCode": "502765",
+          "provider": "GeoNames",
+          "id": "7890843",
+          "name": "Bayt Maqdum",
+          "namesForIdentityOnly": [
+            "Bayt Maqdum",
+            "Bayt Maqdūm",
+            "Khirbat Bayt Maqdum",
+            "Khirbat Bayt Maqdūm",
+            "Khirbat Beit Maqdum",
+            "byt mqdwm",
+            "بيت مقدوم"
+          ],
+          "latitude": 31.53537,
+          "longitude": 34.97192,
+          "feature": "P/PPL",
+          "country": "PS",
+          "modified": "2016-12-10"
+        }
+      },
+      "description": {
+        "value": "تقع بيت مقدوم ضمن مجموعة الكوم والمورق وبيت مقدوم وحمصا غرب مدينة الخليل كما يتناولها ملف أريج المشترك.",
+        "source": "arij-502765",
+        "locator": "PDF page 5, location paragraph",
+        "reliability": "institutional profile; Arabic paraphrase; historical boundaries",
+        "url": "http://vprofile.arij.org/hebron/pdfs/Al%20Kum-Al%20Muwaraq-Beit%20Maqdum-humsa_pr_en.pdf",
+        "decision": "accept institutional paraphrase"
+      },
+      "elevation": {
+        "pcbsCode": "502765",
+        "villageId": 33,
+        "source": "arij-502765",
+        "url": "http://vprofile.arij.org/hebron/pdfs/Al%20Kum-Al%20Muwaraq-Beit%20Maqdum-humsa_pr_en.pdf",
+        "sourceSha256": "cfd6a586ebb93eaa347a6043728f8977e0dcfa5d584123f75e2f0ac4540f402c",
+        "physicalPdfPage": 5,
+        "textExtractedSignedMeters": 400,
+        "visuallyAcceptedSignedMeters": null,
+        "limitation": "Approximate 400m applies to four-village group; withheld"
+      },
+      "nameOrigins": []
+    },
+    {
+      "villageId": 34,
+      "pcbsCode": "502855",
+      "name_ar": "قلقس",
+      "name_en": "Qalqas",
+      "coordinates": {
+        "latitude": 31.493244,
+        "longitude": 35.095795,
+        "crs": "EPSG:4326",
+        "pointKind": "approximate OSM locality label node; not surveyed center",
+        "source": "osm",
+        "locator": "https://www.openstreetmap.org/node/4244262771",
+        "featureType": "place/village",
+        "referenceId": "4244262771",
+        "modified": "2021-04-16 00:32:07+00:00",
+        "version": 6,
+        "decision": "accept as approximate reference only",
+        "rawIdentity": {
+          "pcbsCode": "502855",
+          "provider": "OSM",
+          "id": 4244262771,
+          "latitude": 31.4932438,
+          "longitude": 35.0957946,
+          "feature": "place/village",
+          "version": 6,
+          "modified": "2021-04-16 00:32:07+00:00",
+          "tags": {
+            "name": "قلقاس",
+            "name:ar": "قلقاس",
+            "name:en": "Qalqas",
+            "place": "village",
+            "wikidata": "Q7266389"
+          }
+        }
+      },
+      "description": {
+        "value": "تقع قلقس جنوب مدينة الخليل، ويذكر أريج خلة الدار شرقها والخليل شمالها ويطا جنوبها ودورا غربها.",
+        "source": "arij-502855",
+        "locator": "PDF page 5, location paragraph",
+        "reliability": "institutional profile; Arabic paraphrase; historical boundaries",
+        "url": "http://vprofile.arij.org/hebron/pdfs/Qalqas.pdf",
+        "decision": "accept institutional paraphrase"
+      },
+      "elevation": {
+        "pcbsCode": "502855",
+        "villageId": 34,
+        "source": "arij-502855",
+        "url": "http://vprofile.arij.org/hebron/pdfs/Qalqas.pdf",
+        "sourceSha256": "5d146fb0d47d6ecc8d28816f52f6b7e45ed522ef7a2bd3c4975bd9a26f1c7c89",
+        "physicalPdfPage": 5,
+        "textExtractedSignedMeters": 850,
+        "visuallyAcceptedSignedMeters": 850,
+        "limitation": "No numeric discrepancy observed; historical locality-level measurement"
+      },
+      "nameOrigins": []
+    }
+  ],
+  "relationships": [
+    {
+      "from": "151090",
+      "to": "351140",
+      "relation_type": "neighbor",
+      "distance_km": null,
+      "sources": [
+        "arij-151090"
+      ],
+      "locator": "PDF page 5, location/borders paragraph",
+      "notes": "جوار أراضٍ/حدود كما يورده المصدر؛ ليس قياس مسافة بين المركزين ولا إثباتًا لحدود قانونية حالية.",
+      "decision": "accept reported land adjacency, not measured distance or current legal boundary",
+      "urls": [
+        "http://vprofile.arij.org/nablus/pdfs/vprofile/Beit%20Furik_vp_en.pdf"
+      ]
+    },
+    {
+      "from": "151245",
+      "to": "151185",
+      "relation_type": "neighbor",
+      "distance_km": null,
+      "sources": [
+        "arij-151245",
+        "arij-151185"
+      ],
+      "locator": "PDF page 5, location/borders paragraph",
+      "notes": "جوار أراضٍ/حدود كما يورده المصدر؛ ليس قياس مسافة بين المركزين ولا إثباتًا لحدود قانونية حالية.",
+      "decision": "accept reported land adjacency, not measured distance or current legal boundary",
+      "urls": [
+        "http://vprofile.arij.org/nablus/pdfs/vprofile/Jamma%27in_vp_en.pdf",
+        "http://vprofile.arij.org/nablus/pdfs/vprofile/Huwwara_tp_en.pdf"
+      ]
+    },
+    {
+      "from": "151245",
+      "to": "251300",
+      "relation_type": "neighbor",
+      "distance_km": null,
+      "sources": [
+        "arij-151245",
+        "arij-251300"
+      ],
+      "locator": "PDF page 5, location/borders paragraph",
+      "notes": "جوار أراضٍ/حدود كما يورده المصدر؛ ليس قياس مسافة بين المركزين ولا إثباتًا لحدود قانونية حالية.",
+      "decision": "accept reported land adjacency, not measured distance or current legal boundary",
+      "urls": [
+        "http://vprofile.arij.org/nablus/pdfs/vprofile/Jamma%27in_vp_en.pdf",
+        "http://vprofile.arij.org/salfit/pdfs/vprofile/Marda_vp_en.pdf"
+      ]
+    },
+    {
+      "from": "201020",
+      "to": "200945",
+      "relation_type": "neighbor",
+      "distance_km": null,
+      "sources": [
+        "arij-200945"
+      ],
+      "locator": "PDF page 5, location/borders paragraph",
+      "notes": "جوار أراضٍ/حدود كما يورده المصدر؛ ليس قياس مسافة بين المركزين ولا إثباتًا لحدود قانونية حالية.",
+      "decision": "accept reported land adjacency, not measured distance or current legal boundary",
+      "urls": [
+        "http://vprofile.arij.org/qalqiliya/pdfs/vprofile/jit_vp_en.pdf"
+      ]
+    },
+    {
+      "from": "201020",
+      "to": "200925",
+      "relation_type": "neighbor",
+      "distance_km": null,
+      "sources": [
+        "arij-200925"
+      ],
+      "locator": "PDF page 5, location/borders paragraph",
+      "notes": "جوار أراضٍ/حدود كما يورده المصدر؛ ليس قياس مسافة بين المركزين ولا إثباتًا لحدود قانونية حالية.",
+      "decision": "accept reported land adjacency, not measured distance or current legal boundary",
+      "urls": [
+        "http://vprofile.arij.org/qalqiliya/pdfs/vprofile/kafqaddum-vp-en.pdf"
+      ]
+    },
+    {
+      "from": "201020",
+      "to": "251250",
+      "relation_type": "neighbor",
+      "distance_km": null,
+      "sources": [
+        "arij-251250"
+      ],
+      "locator": "PDF page 5, location/borders paragraph",
+      "notes": "جوار أراضٍ/حدود كما يورده المصدر؛ ليس قياس مسافة بين المركزين ولا إثباتًا لحدود قانونية حالية.",
+      "decision": "accept reported land adjacency, not measured distance or current legal boundary",
+      "urls": [
+        "http://vprofile.arij.org/salfit/pdfs/vprofile/Deir.pdf"
+      ]
+    },
+    {
+      "from": "200945",
+      "to": "200925",
+      "relation_type": "neighbor",
+      "distance_km": null,
+      "sources": [
+        "arij-200945",
+        "arij-200925"
+      ],
+      "locator": "PDF page 5, location/borders paragraph",
+      "notes": "جوار أراضٍ/حدود كما يورده المصدر؛ ليس قياس مسافة بين المركزين ولا إثباتًا لحدود قانونية حالية.",
+      "decision": "accept reported land adjacency, not measured distance or current legal boundary",
+      "urls": [
+        "http://vprofile.arij.org/qalqiliya/pdfs/vprofile/jit_vp_en.pdf",
+        "http://vprofile.arij.org/qalqiliya/pdfs/vprofile/kafqaddum-vp-en.pdf"
+      ]
+    },
+    {
+      "from": "050420",
+      "to": "050450",
+      "relation_type": "neighbor",
+      "distance_km": null,
+      "sources": [
+        "arij-050420",
+        "arij-050450"
+      ],
+      "locator": "PDF page 3, location/borders paragraph",
+      "notes": "جوار أراضٍ/حدود كما يورده المصدر؛ ليس قياس مسافة بين المركزين ولا إثباتًا لحدود قانونية حالية.",
+      "decision": "accept reported land adjacency, not measured distance or current legal boundary",
+      "urls": [
+        "http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=97",
+        "http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=98"
+      ]
+    },
+    {
+      "from": "301760",
+      "to": "301755",
+      "relation_type": "neighbor",
+      "distance_km": null,
+      "sources": [
+        "arij-301760",
+        "arij-301755"
+      ],
+      "locator": "PDF page 5, location/borders paragraph",
+      "notes": "جوار أراضٍ/حدود كما يورده المصدر؛ ليس قياس مسافة بين المركزين ولا إثباتًا لحدود قانونية حالية.",
+      "decision": "accept reported land adjacency, not measured distance or current legal boundary",
+      "urls": [
+        "http://vprofile.arij.org/ramallah/pdfs/vprofile/Bi%27lin.pdf",
+        "http://vprofile.arij.org/ramallah/pdfs/vprofile/Kafr%20Ni%27ma_vp_en.pdf"
+      ]
+    },
+    {
+      "from": "351140",
+      "to": "351510",
+      "relation_type": "neighbor",
+      "distance_km": null,
+      "sources": [
+        "arij-351140",
+        "arij-351510"
+      ],
+      "locator": "PDF page 5, location/borders paragraph",
+      "notes": "جوار أراضٍ/حدود كما يورده المصدر؛ ليس قياس مسافة بين المركزين ولا إثباتًا لحدود قانونية حالية.",
+      "decision": "accept reported land adjacency, not measured distance or current legal boundary",
+      "urls": [
+        "http://vprofile.arij.org/jericho/pdfs/vprofile/Al%20Jiftlik_en_FINAL.pdf",
+        "http://vprofile.arij.org/jericho/pdfs/vprofile/Fasayil_vp_Final.pdf"
+      ]
+    },
+    {
+      "from": "401930",
+      "to": "401980",
+      "relation_type": "neighbor",
+      "distance_km": null,
+      "sources": [
+        "arij-401930",
+        "arij-401980"
+      ],
+      "locator": "PDF page 5, location/borders paragraph",
+      "notes": "جوار أراضٍ/حدود كما يورده المصدر؛ ليس قياس مسافة بين المركزين ولا إثباتًا لحدود قانونية حالية.",
+      "decision": "accept reported land adjacency, not measured distance or current legal boundary",
+      "urls": [
+        "http://vprofile.arij.org/jerusalem/pdfs/vprofile/Beit%20Duqqu_EN.pdf",
+        "http://vprofile.arij.org/jerusalem/pdfs/vprofile/Al%20Qubeiba_EN.pdf"
+      ]
+    }
+  ],
+  "sources": {
+    "osm": {
+      "title": "OpenStreetMap selected locality place nodes, Geofabrik 2026-10-24 extract",
+      "publisher": "OpenStreetMap contributors / Geofabrik",
+      "url": "http://download.geofabrik.de/asia/israel-and-palestine-261024.osm.pbf",
+      "year": 2026,
+      "accessedOn": "2026-10-26",
+      "notes": "© OpenStreetMap contributors, ODbL 1.0: https://www.openstreetmap.org/copyright . Approximate locality label points, not surveyed centers. Dataset timestamp 2026-10-24T20:20:51Z. HTTP download used; HTTPS certificate failed in this environment.",
+      "sha256": "62eac87387b85b55fb4e4ea8aac4bd7d3d1ed2d60c0c936f755c534c78bf1fbb"
+    },
+    "geonames": {
+      "title": "GeoNames Palestine country gazetteer: selected populated places",
+      "publisher": "GeoNames",
+      "url": "https://download.geonames.org/export/dump/PS.zip",
+      "year": null,
+      "accessedOn": "2026-10-26",
+      "notes": "CC BY 4.0. WGS84 latitude then longitude; feature class P / PPL. Approximate gazetteer reference point, not surveyed center. Row modification dates are recorded separately; publication date unknown. https://download.geonames.org/export/dump/readme.txt",
+      "sha256": "cf8c714e2a54a61e418ef34bd5cd088efd6fd533c62db415bb89072444e2fb68"
+    },
+    "pcbs": {
+      "title": "PCBS PHC 2017 Main Indicators by Locality Type",
+      "publisher": "Palestinian Central Bureau of Statistics",
+      "url": "https://www.pcbs.gov.ps/Downloads/book2498.pdf",
+      "year": 2019,
+      "accessedOn": "2026-10-26",
+      "notes": "2017 membership only; basic governorate description does not assert an exact position within the governorate.",
+      "sha256": "0785a086c589a8f7c6d548812d508c00b59ce13f69032e9dba2f394990c54a57"
+    },
+    "rummana": {
+      "title": "Rummana to Burqin",
+      "publisher": "Palestinian Heritage Trail",
+      "url": "https://www.paltrails.ps/content/hike-trail/rummana-to-burqin.html",
+      "year": null,
+      "accessedOn": "2026-10-26",
+      "notes": "Location northwest of Jenin. Date not stated; numeric distance omitted. Lexical pomegranate gloss is not treated as established etymology; another institutional narrative links the name to Roman olives."
+    },
+    "zububa": {
+      "title": "Separation wall impact study: Zububa locality paragraph",
+      "publisher": "Palestine Economic Policy Research Institute (MAS)",
+      "url": "https://mas.ps/cached_uploads/download/migrated_files/20142210142134-1640016321.pdf",
+      "year": null,
+      "accessedOn": "2026-10-26",
+      "notes": "PDF printed page 16: northwest of Jenin, Green Line. Publication date not established in this review."
+    },
+    "jalama": {
+      "title": "Electricity transformation stations under construction in Palestine",
+      "publisher": "WAFA information center / Palestinian Electricity Transmission Company",
+      "url": "https://info.wafa.ps/pages/details/30667",
+      "year": null,
+      "accessedOn": "2026-10-26",
+      "notes": "The text explicitly places Al Jalama village north of Jenin. No power-station coordinates or land area are assigned to the village."
+    },
+    "labad": {
+      "title": "Expansion on Kafr al Labad land",
+      "publisher": "Land Research Center (LRC), published by POICA",
+      "url": "https://poica.org/2009/08/%D8%A3%D8%B9%D9%85%D8%A7%D9%84-%D8%AA%D9%88%D8%B3%D9%8A%D8%B9-%D9%81%D9%8A-%D9%85%D8%B3%D8%AA%D8%B9%D9%85%D8%B1%D8%A9-%D8%A3%D9%81%D9%86%D9%8A-%D8%AD%D9%8A%D9%81%D8%AA%D8%B3-%D8%B9%D9%84%D9%89/",
+      "year": 2009,
+      "publicationDate": "2009-08-04",
+      "accessedOn": "2026-10-26",
+      "notes": "Published 2009-08-04; east of Tulkarm, south of Anabta; land area in dunums is evidence only, pending application-wide unit policy."
+    },
+    "einun": {
+      "title": "Gaza war effects on Hebron governorate: eastern entry table",
+      "publisher": "Land Research Center (LRC), published by POICA",
+      "url": "https://poica.org/2023/11/%D8%A7%D9%84%D8%AD%D8%B1%D8%A8-%D8%B9%D9%84%D9%89-%D9%82%D8%B7%D8%A7%D8%B9-%D8%BA%D8%B2%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D8%B5%D8%B1-%D8%AA%D9%84%D9%82%D9%8A-%D8%A8%D8%B8%D9%84%D8%A7%D9%84%D9%87/",
+      "year": 2023,
+      "accessedOn": "2026-10-26",
+      "notes": "Hebron eastern entry table names Beit Einun. Not Khirbet Einun east of Tubas; those are different places."
+    },
+    "arij-050420": {
+      "title": "ARIJ Bardala locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=97",
+      "year": 2006,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "18ed716992d3f8236b592adf75c62f8343a28b5802a1747ea4dd1edf5f4f8d69"
+    },
+    "arij-050450": {
+      "title": "ARIJ 'Ein el Beida locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=98",
+      "year": 2006,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "54f0fc19e15574ac955aff7b76074759629168e0c653b18c67674e4143a27cea"
+    },
+    "arij-050550": {
+      "title": "ARIJ Tayasir locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=104",
+      "year": 2006,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "0e4024063b30a20bdd2919c6df5bac2d4061e7f72ad9b89367ee5d6363960d4c"
+    },
+    "arij-151090": {
+      "title": "ARIJ Beit Furik locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Beit%20Furik_vp_en.pdf",
+      "year": 2014,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "13d3def92da37163b8202311454c1a63d060665d8fc65915526df0d6910ab86d"
+    },
+    "arij-151245": {
+      "title": "ARIJ Jamma'in locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Jamma%27in_vp_en.pdf",
+      "year": 2014,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "2bcf904dc6a42a982a574a451bdc57b5cb7a5c1c3eb1a7df8fffbc319f12a8a2"
+    },
+    "arij-151185": {
+      "title": "ARIJ Huwwara locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Huwwara_tp_en.pdf",
+      "year": 2014,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "bce6c156808eaa8e1d9469355cdc140e30226eb95b02c99be7449dc8b4acea39"
+    },
+    "arij-201020": {
+      "title": "ARIJ Immatin locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/qalqiliya/pdfs/vprofile/immatin_vp_en.pdf",
+      "year": 2013,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "2ebf17e08a29aa99f5f9a217078e5021e4fa156619ee3f19af8c8b61d39538c7"
+    },
+    "arij-200945": {
+      "title": "ARIJ Jit locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/qalqiliya/pdfs/vprofile/jit_vp_en.pdf",
+      "year": 2013,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "1f8ec164d50285876b9e3cb59843a21f3ef7434a66aca869788f7ded8fc55c43"
+    },
+    "arij-200925": {
+      "title": "ARIJ Kafr Qaddum locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/qalqiliya/pdfs/vprofile/kafqaddum-vp-en.pdf",
+      "year": 2013,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "6d508eab565f870fec2042fb5cea2e715d34885d9e868407447e82e366b0d16c"
+    },
+    "arij-251250": {
+      "title": "ARIJ Deir Istiya locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/salfit/pdfs/vprofile/Deir.pdf",
+      "year": 2013,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "751cf578ed99af77cdb49c228a3f26ef28af4976ea9a88d27270fd5557764f87"
+    },
+    "arij-251300": {
+      "title": "ARIJ Marda locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/salfit/pdfs/vprofile/Marda_vp_en.pdf",
+      "year": 2013,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "9033beb17fdc08d2b08da984de6d0da82d6a4fd4385000eb6eb14a9afaad886b"
+    },
+    "arij-251425": {
+      "title": "ARIJ Kafr ad Dik locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/salfit/pdfs/vprofile/Kafr%20ad%20Dik_tp_en.pdf",
+      "year": 2013,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "26e9f1f2e2b1f04dfdf2ceb85706426d8aaaf3f93119952980046b4c91c4ce6c"
+    },
+    "arij-301760": {
+      "title": "ARIJ Bil'in locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/ramallah/pdfs/vprofile/Bi%27lin.pdf",
+      "year": 2012,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "9030d436e8b010c2c3962e5fa9cb82080004af75e7cff27257992f3fc4a37826"
+    },
+    "arij-301755": {
+      "title": "ARIJ Kafr Ni'ma locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/ramallah/pdfs/vprofile/Kafr%20Ni%27ma_vp_en.pdf",
+      "year": 2012,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "4f647472060e85248cea52c5333a0e20501f5da78219fe6c5b18ae528849188a"
+    },
+    "arij-301850": {
+      "title": "ARIJ Beit Sira locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/ramallah/pdfs/vprofile/Beit_Sira_vp_en.pdf",
+      "year": 2012,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "794c6b8bfe6e6ea3492f4d9a0461824dd0150ec360c87369b43aba2583eaa0c3"
+    },
+    "arij-351140": {
+      "title": "ARIJ Al Jiftlik locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/jericho/pdfs/vprofile/Al%20Jiftlik_en_FINAL.pdf",
+      "year": 2012,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "3df6f4e3149229d61fd623d6d794ebcde8c479f865746c967251b563d238e515"
+    },
+    "arij-351510": {
+      "title": "ARIJ Fasayil locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/jericho/pdfs/vprofile/Fasayil_vp_Final.pdf",
+      "year": 2012,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "9af67799a6ac1f4ffa4a01eb3bf78cebafc15829c7a2ec8e0c20afdf134b4554"
+    },
+    "arij-351110": {
+      "title": "ARIJ Az Zubeidat locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/jericho/pdfs/vprofile/Az%20Zubeidat_en_Final.pdf",
+      "year": 2012,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "e08a41f1add9983ec1abaa82cf3c8c356feea25634ab777728ad1f428f0d640e"
+    },
+    "arij-401930": {
+      "title": "ARIJ Beit Duqqu locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/jerusalem/pdfs/vprofile/Beit%20Duqqu_EN.pdf",
+      "year": 2012,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "63d66fdfe2210ed35f20251493a390767c440b333e06359df57e5f7bdbf7539f"
+    },
+    "arij-401980": {
+      "title": "ARIJ Al Qubeiba locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/jerusalem/pdfs/vprofile/Al%20Qubeiba_EN.pdf",
+      "year": 2012,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "bce1d5c688c7db76c6cf3e4369f5cefbceba68bb1ceaf822d5f8dde7e73e16e6"
+    },
+    "arij-402020": {
+      "title": "ARIJ Beit Surik locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/jerusalem/pdfs/vprofile/Beit%20Surik_Tp_En.pdf",
+      "year": 2012,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "a41c66aabe5549bc1ae8dcac092e07c89247d4ae7f1ed557ec7996caef773d40"
+    },
+    "arij-452175": {
+      "title": "ARIJ Battir locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/bethlehem/pdfs/VP/Battir_vp_en.pdf",
+      "year": 2010,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "438c656fa385d57d8d72779c333ecb8d853c77b5f0bb438e044425f889f195fd"
+    },
+    "arij-452300": {
+      "title": "ARIJ Artas locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/bethlehem/pdfs/VP/Artas_vp_en.pdf",
+      "year": 2010,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "8429be8d2aa3ab2f0e15ad8f79de3c894299a71e479c2cfdad5101ad59151bda"
+    },
+    "arij-452235": {
+      "title": "ARIJ Wadi Fukin locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/bethlehem/pdfs/VP/Wadi%20Fukin_vp_en.pdf",
+      "year": 2010,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "d6de44d39cd8a687d01c3c79ef90798851043abe655f76106e0edabd5da99fac"
+    },
+    "arij-502765": {
+      "title": "ARIJ Beit Maqdum locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/hebron/pdfs/Al%20Kum-Al%20Muwaraq-Beit%20Maqdum-humsa_pr_en.pdf",
+      "year": 2009,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "cfd6a586ebb93eaa347a6043728f8977e0dcfa5d584123f75e2f0ac4540f402c"
+    },
+    "arij-502855": {
+      "title": "ARIJ Qalqas locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/hebron/pdfs/Qalqas.pdf",
+      "year": 2009,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "5d146fb0d47d6ecc8d28816f52f6b7e45ed522ef7a2bd3c4975bd9a26f1c7c89"
+    }
+  },
+  "summary": {
+    "coordinatePairs": 33,
+    "descriptions": 33,
+    "nameOrigins": 0,
+    "elevations": 23,
+    "relationships": 11,
+    "sources": 34
+  },
+  "excludedOrigins": 23
+}
