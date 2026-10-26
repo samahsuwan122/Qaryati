@@ -1,23 +1,33 @@
-import { prisma } from '../src/shared/prisma';
+import { PrismaPg } from '@prisma/adapter-pg';
+import { PrismaClient } from '../src/generated/prisma/client';
+import { applySeed, inspectSeed, validateTarget } from './pilot/west-bank';
 
-async function seed() {
-  await prisma.$transaction(async tx => {
-    // Serialize concurrent runs of this optional seed without schema changes.
-    await tx.$executeRaw`SELECT pg_advisory_xact_lock(716241)`;
-    const entries = [
-      ['بيت فوريك', 'Beit Furik', 'نابلس', 'Nablus'],
-      ['جماعين', "Jamma'in", 'نابلس', 'Nablus'],
-      ['حوارة', 'Huwara', 'نابلس', 'Nablus'],
-      ['إماتين', 'Immatin', 'قلقيلية', 'Qalqilya'],
-    ];
-    for (const [name_ar, name_en, area_ar, area_en] of entries) {
-      let area = await tx.administrativeArea.findFirst({ where: { area_type: { equals: 'governorate', mode: 'insensitive' }, OR: [{ name_ar: area_ar }, { name_en: { equals: area_en, mode: 'insensitive' } }] }, orderBy: { id: 'asc' } });
-      if (!area) area = await tx.administrativeArea.create({ data: { name_ar: area_ar, name_en: area_en, area_type: 'governorate' } });
-      const village = await tx.village.findFirst({ where: { OR: [{ name_ar }, { name_en: { equals: name_en, mode: 'insensitive' } }] } });
-      if (!village) await tx.village.create({ data: { name_ar, name_en, administrative_area_id: area.id } });
-      else if (village.administrative_area_id !== area.id) throw new Error(`Existing ${name_en} has a different administrative area; review manually.`);
-    }
-  });
-  console.log('Pilot seed complete. Existing records preserved.');
+async function main() {
+  const args = process.argv.slice(2);
+  if (args.length > 1 || args.some(arg => !['--apply', '--dry-run'].includes(arg))) throw new Error('Usage: npm run seed:pilot -- [--dry-run|--apply]. Default is dry-run.');
+  const apply = args[0] === '--apply';
+  const connectionString = validateTarget(process.env.PILOT_DATABASE_URL);
+  console.log('Confirmed target: 127.0.0.1:5433/qaryati_db; mode=' + (apply ? 'apply' : 'dry-run (READ ONLY)'));
+  const db = new PrismaClient({ adapter: new PrismaPg({ connectionString, connectionTimeoutMillis: 5000 }) });
+  try {
+    const result = await db.$transaction(async tx => {
+      if (!apply) await tx.$executeRawUnsafe('SET TRANSACTION READ ONLY');
+      await tx.$executeRawUnsafe('SET LOCAL search_path = public');
+      await tx.$executeRawUnsafe("SET LOCAL lock_timeout = '3s'");
+      await tx.$executeRawUnsafe("SET LOCAL statement_timeout = '10s'");
+      const identity = await tx.$queryRaw<{ database: string }[]>`SELECT current_database() AS database`;
+      if (identity[0]?.database !== 'qaryati_db') throw new Error('Database identity mismatch.');
+      if (apply) return { mode: 'apply', writesApplied: true, target: '127.0.0.1:5433/qaryati_db', ...await applySeed(tx) };
+      const plan = await inspectSeed(tx);
+      if (plan.conflicts.length) process.exitCode = 1;
+      return { mode: 'dry-run', writesApplied: false, target: '127.0.0.1:5433/qaryati_db', ...plan.report };
+    }, { isolationLevel: apply ? 'ReadCommitted' : 'RepeatableRead', timeout: 20000 });
+    console.log(JSON.stringify(result, null, 2));
+  } finally { await db.$disconnect(); }
 }
-seed().catch(() => { console.error('Pilot seed failed; transaction rolled back. Check existing data and connection.'); process.exitCode = 1; }).finally(() => prisma.$disconnect());
+main().catch(error => {
+  // Driver messages can contain credentials; print only our own known-safe errors.
+  const safe = error instanceof Error && /^(Set PILOT_|Invalid PILOT_|Refused target:|Usage:|Database identity mismatch|Pilot conflicts|Pilot verification failed)/.test(error.message);
+  console.error(safe ? error.message : 'Pilot failed safely; no committed seed changes. Check target, evidence/conflicts and local connectivity. Credentials are not printed.');
+  process.exitCode = 1;
+});

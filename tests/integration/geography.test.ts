@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import type { AddressInfo } from 'node:net';
 import { execFileSync } from 'node:child_process';
+import { applySeed, inspectSeed, dataset } from '../../prisma/pilot/west-bank';
 
 test('PostgreSQL geography API and existing village API', async t => {
   const url = process.env.TEST_DATABASE_URL;
@@ -145,10 +146,66 @@ test('PostgreSQL geography API and existing village API', async t => {
       assert.equal(await prisma.village.count(), 2);
     });
     await t.test('pilot seed is idempotent and preserves existing villages', async () => {
-      for (let i = 0; i < 2; i++) execFileSync(process.execPath, ['--import', 'tsx', 'prisma/seed-pilot.ts'], { env: process.env, stdio: 'pipe' });
-      assert.equal(await prisma.village.count(), 6);
+      // CLI never accepts an isolated DB override; test the same transaction core
+      // only after the runner-owned database assertion at the start of this file.
+      for (const [ar, en, names] of [
+        ['نابلس', 'Nablus', [['بيت فوريك', 'Beit Furik'], ['جماعين', "Jamma'in"], ['حوارة', 'Huwara']]],
+        ['قلقيلية', 'Qalqilya', [['إماتين', 'Immatin']]]
+      ] as const) {
+        const parent = await prisma.administrativeArea.create({ data: { name_ar: ar, name_en: en, area_type: 'governorate' } });
+        for (const [name_ar, name_en] of names) await prisma.village.create({ data: { name_ar, name_en, administrative_area_id: parent.id, latitude: 0, elevation: -10, description: 'Synthetic existing value' } });
+      }
+      const prior = await prisma.village.findMany({ orderBy: { id: 'asc' } });
+      const priorNames = await prisma.villageName.findMany({ orderBy: { id: 'asc' } });
+      const priorRelations = await prisma.villageRelation.findMany({ orderBy: { id: 'asc' } });
+      const readPlan = await prisma.$transaction(async tx => { await tx.$executeRawUnsafe('SET TRANSACTION READ ONLY'); return inspectSeed(tx); });
+      assert.equal(readPlan.report.proposedAdditions.villages.length, 29);
+      assert.equal(readPlan.report.proposedAdditions.governorates.length, 9);
+      assert.deepEqual(await prisma.village.findMany({ orderBy: { id: 'asc' } }), prior);
+      const run = () => prisma.$transaction(tx => applySeed(tx), { timeout: 20000 });
+      await assert.rejects(prisma.$transaction(async tx => { await applySeed(tx); throw new Error('Synthetic interruption before commit'); }, { timeout: 20000 }), /Synthetic interruption/);
+      assert.deepEqual(await prisma.village.findMany({ orderBy: { id: 'asc' } }), prior);
       assert.equal(await prisma.administrativeArea.count({ where: { area_type: 'governorate' } }), 3);
-      assert.ok(await prisma.village.findUnique({ where: { id: a } }));
+      await run();
+      const once = await prisma.village.findMany({ orderBy: { id: 'asc' } });
+      await Promise.all([run(), run()]);
+      assert.deepEqual(await prisma.village.findMany({ orderBy: { id: 'asc' } }), once);
+      assert.equal(await prisma.village.count(), 35); // 33 selected + 2 unrelated fixtures
+      assert.equal(await prisma.administrativeArea.count({ where: { area_type: 'governorate' } }), 12);
+      assert.deepEqual(await prisma.village.findMany({ where: { id: { in: prior.map(v => v.id) } }, orderBy: { id: 'asc' } }), prior);
+      const after = await prisma.$transaction(tx => inspectSeed(tx));
+      assert.deepEqual(after.conflicts, []);
+      for (const g of after.governorates) assert.equal(after.localities.filter(l => l.item.governorate === g.item.key && l.existing?.administrative_area_id === g.existing?.id).length, 3);
+      const created = once.filter(v => !prior.some(p => p.id === v.id));
+      for (const row of created) for (const field of ['name_origin', 'description', 'local_administration', 'latitude', 'longitude', 'elevation', 'land_area'] as const) assert.equal(row[field], null);
+      assert.deepEqual(await prisma.villageName.findMany({ orderBy: { id: 'asc' } }), priorNames);
+      assert.deepEqual(await prisma.villageRelation.findMany({ orderBy: { id: 'asc' } }), priorRelations);
+      assert.equal(dataset.localities.length - 4, created.length);
+      // Explicit strict CLI rejection, even when --apply is requested.
+      assert.throws(() => execFileSync(process.execPath, ['--import', 'tsx', 'prisma/seed-pilot.ts', '--apply'], { env: { ...process.env, PILOT_DATABASE_URL: url }, stdio: 'pipe' }));
+    });
+    await t.test('pilot rejects duplicate and wrong-governorate records without partial inserts', async () => {
+      const nablus = await prisma.administrativeArea.findFirstOrThrow({ where: { name_ar: 'نابلس' } });
+      const duplicate = await prisma.village.create({ data: { name_ar: 'بيت فوريك', name_en: 'Beit Furik', administrative_area_id: nablus.id } });
+      const snapshot = await prisma.village.findMany({ orderBy: { id: 'asc' } });
+      await assert.rejects(prisma.$transaction(tx => applySeed(tx)), /Pilot conflicts/);
+      assert.deepEqual(await prisma.village.findMany({ orderBy: { id: 'asc' } }), snapshot);
+      await prisma.village.delete({ where: { id: duplicate.id } });
+      const jit = await prisma.village.findFirstOrThrow({ where: { name_en: 'Jit' } });
+      await prisma.village.update({ where: { id: jit.id }, data: { administrative_area_id: nablus.id } });
+      await assert.rejects(prisma.$transaction(tx => applySeed(tx)), /Pilot conflicts/);
+      await prisma.village.update({ where: { id: jit.id }, data: { administrative_area_id: jit.administrative_area_id } });
+    });
+    await t.test('pilot leaves real-style existing aliases, IDs and non-null fields untouched', async () => {
+      const old = await prisma.village.findFirstOrThrow({ where: { name_ar: 'حوارة' } });
+      await prisma.village.update({ where: { id: old.id }, data: { name_en: 'Huwara', latitude: 0, elevation: -10, description: 'Synthetic existing description' } });
+      const qalqilya = await prisma.administrativeArea.findFirstOrThrow({ where: { name_ar: 'قلقيلية' } });
+      await prisma.administrativeArea.update({ where: { id: qalqilya.id }, data: { name_en: 'Qalqilya' } });
+      const before = await prisma.village.findUniqueOrThrow({ where: { id: old.id } });
+      const beforeArea = await prisma.administrativeArea.findUniqueOrThrow({ where: { id: qalqilya.id } });
+      await prisma.$transaction(tx => applySeed(tx));
+      assert.deepEqual(await prisma.village.findUniqueOrThrow({ where: { id: old.id } }), before);
+      assert.deepEqual(await prisma.administrativeArea.findUniqueOrThrow({ where: { id: qalqilya.id } }), beforeArea);
     });
   } finally { await new Promise<void>(resolve => server.close(() => resolve())); await prisma.$disconnect(); }
 });

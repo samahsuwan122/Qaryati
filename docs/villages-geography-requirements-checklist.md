@@ -4,6 +4,8 @@ Review date: 2026-10-25. Scope: `feature/villages-geography`, this module only. 
 
 Latest assessment: [final review with COMPLETE/PARTIAL/MISSING/TEAM DEPENDENCY evidence](villages-geography-final-review.md) and [owner-specific integration handoff](villages-geography-integration-handoff.md). Historical QA/foundation records below describe earlier batches; their missing-k6/hosted-run statements do not override the later evidence. Unauthenticated production village POST/PATCH remains a release blocker.
 
+Pilot update (2026-10-26): [PCBS-backed West Bank dataset and safe seed](villages-geography-pilot-dataset.md) supersedes the original four-identity seed. The target is 11 governorates / 33 selected localities; seed:pilot now defaults to READ ONLY dry-run and requires an explicit guarded PILOT_DATABASE_URL. Actual dry-run found 2/4, proposes 9/29, and made no changes. Application remains deferred. Fresh checks: 36 unit/HTTP, 14 integration and seven foundation checks passed; see the dated pilot report for details.
+
 ## Fulfilled within this module
 
 | Requirement | Implementation / API evidence | Verification evidence |
@@ -18,7 +20,7 @@ Latest assessment: [final review with COMPLETE/PARTIAL/MISSING/TEAM DEPENDENCY e
 | Complete available geography read | GET `/villages/:id/geography`, nested Prisma query | Names, both relation directions, area, coordinates, elevation, area and descriptive fields tested |
 | Input quality and safe DB failures | Village validators, positiveId, geographyInput, geographyErrorHandler | Unknown fields, Int32 overflow, null/empty/malformed/oversized input, real P2002/P2003, safe structured errors |
 | Existing source support | VillageName.source_id -> Source; validated references; source ID returned by name/geography reads | Integration tests check reference persistence and ON DELETE SET NULL |
-| Optional non-destructive pilot seed | `prisma/seed-pilot.ts`, transaction + advisory lock | Seed run twice only in disposable test database; existing synthetic villages preserved |
+| Optional non-destructive pilot seed | `prisma/seed-pilot.ts`, `prisma/pilot/west-bank.ts`, PCBS dataset; default READ ONLY and explicit guarded apply, transactional table lock | Repeat/concurrent seed, rollback and conflict tests only in disposable database; actual 2/4 dry-run preserved real rows; apply deferred |
 | Reproducible isolated database tests | `tests/run-integration.cjs` | New random database + original migration + finally cleanup; no reset of development DB |
 | Importable API specification | `docs/api/villages-geography.openapi.yaml`, all 15 operations | `npm.cmd run docs:validate`: YAML syntax/duplicate keys, OpenAPI schema/references and operation IDs |
 | Engineering/provenance decisions | `docs/villages-geography-design.md`, `docs/adr/0001-village-geography-integrity-and-provenance.md` | Source/schema/route cross-check; remaining proposals explicitly labeled |
