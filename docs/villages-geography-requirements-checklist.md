@@ -1,10 +1,33 @@
 # Village & Geography requirements checklist
 
-Review date: 2026-10-25. Scope: `feature/villages-geography`, this module only. This is a traceable implementation checklist, not a claim of instructor acceptance. No complete course rubric was supplied; rubric-specific grading and project-wide requirements still need confirmation.
+Handoff documentation updated: 2026-10-27. Scope: `feature/villages-geography`, this module only. This is a traceable implementation checklist, not a claim of instructor acceptance. No complete course rubric was supplied; rubric-specific grading and project-wide requirements still need confirmation.
 
-Latest assessment: [final review with COMPLETE/PARTIAL/MISSING/TEAM DEPENDENCY evidence](villages-geography-final-review.md) and [owner-specific integration handoff](villages-geography-integration-handoff.md). Historical QA/foundation records below describe earlier batches; their missing-k6/hosted-run statements do not override the later evidence. Unauthenticated production village POST/PATCH remains a release blocker.
+Current status is recorded below and in the [implemented design](villages-geography-design.md). The earlier [final review](villages-geography-final-review.md) and [owner-specific integration handoff](villages-geography-integration-handoff.md) still describe the APIs, security limits and owner responsibilities. Their earlier open wording about governorate semantics is superseded by the decision below; their description of the permissive implementation remains accurate. Historical QA/foundation records below are dated evidence, not current dataset or test totals. Unauthenticated production village POST/PATCH remains a release blocker.
 
-Pilot update (2026-10-26): [PCBS-backed West Bank dataset and safe seed](villages-geography-pilot-dataset.md) supersedes the original four-identity seed. The target is 11 governorates / 33 selected localities; seed:pilot now defaults to READ ONLY dry-run and requires an explicit guarded PILOT_DATABASE_URL. Actual dry-run found 2/4, proposes 9/29, and made no changes. Application remains deferred. Fresh checks: 36 unit/HTTP, 14 integration and seven foundation checks passed; see the dated pilot report for details.
+## Applied pilot data and current ID mapping
+
+The [PCBS-backed selected pilot](villages-geography-pilot-dataset.md) has already been applied to the local development database. Enrichment, the description revision and the separately backed-up ID grouping are complete. The former 2-governorate/4-village dry-run is historical, not pending work. This documentation update runs no seed or database mutation.
+
+| Populated data | Completed state | Evidence |
+| --- | --- | --- |
+| Governorates and localities | 11 governorates, 33 localities, exactly three per governorate | [Pilot report](villages-geography-pilot-dataset.md), [actual grouping verification](data/village-governorate-id-order.json) |
+| Actual Village primary keys | 1–33 grouped by governorate; governorate IDs unchanged | [Current mapping and all 33 names](village-governorate-id-order.md), [reproducible mapping](../prisma/data/west-bank-village-id-order.json) |
+| Descriptions and coordinates | 33 short Arabic descriptions; 33 WGS84 latitude/longitude pairs | [Live enrichment dataset](../prisma/data/west-bank-geography-enrichment.json), [description evidence](locality-descriptions.md) |
+| Elevation | 23 documented locality elevations in meters relative to sea level; 10 NULL | [Evidence index](data/west-bank-geography-enrichment.md), [dated visual audit](data/west-bank-geography-elevation-audit.json) |
+| Neighbor relationships | 11 documented relations among 16 registered localities; all distances NULL | [Relation definitions and sources](../prisma/data/west-bank-geography-enrichment.json) |
+| Sources | 34 bibliography records, reused without duplication | [Apply and preservation verification](data/village-governorate-id-order.json) |
+
+Current ranges: Nablus 1–3; Qalqilya 4–6 (4 Immatin, 5 Jit, 6 Kafr Qaddum); Jenin 7–9; Tubas 10–12; Tulkarm 13–15; Salfit 16–18; Ramallah & Al-Bireh 19–21; Jericho & Al-Aghwar 22–24; Jerusalem 25–27; Bethlehem 28–30; Hebron 31–33. These are real primary keys, not display positions. Consumers must obtain IDs from current reads or the current mapping, not earlier report tables.
+
+The selected dataset contains 25 Rural and eight Urban localities according to PCBS 2017, not every West Bank locality. Urban is a statistical classification, not proof of municipal legal status. Historical evidence reports retain their original event IDs; use PCBS codes and the current mapping to reconcile them.
+
+## Implemented functionality versus optional data
+
+CRUD/read support for a field does not establish that its real-world value is known. `name_origin` and `local_administration` remain NULL for all 33 localities; `land_area` remains NULL for all 33, elevation for 10, and no additional-name records were invented. All 23 reviewed name-origin narratives remain excluded as insufficiently verified. NULL is the correct unknown value, not a claim that name-origin research is complete or that an instructor's content requirement has been waived.
+
+Coordinates are approximate locality reference points, not surveyed centers, legal boundaries or polygons. Relationships cover registered localities only, including a registered urban locality where supported by evidence. They are documented land/border adjacency, not a complete list of nearby cities or nearest-place rankings; no distances are inferred. Cities absent from `Villages` cannot be relation endpoints.
+
+**Administrative contract:** `governorate_id` represents the governorate and must not be supplied or reinterpreted as a municipality ID. All 33 current mappings follow this rule. The current implementation maps it directly to `administrative_area_id` and checks an existing area reference without enforcing `area_type=governorate`; this is a known enforcement gap, not permission to change the field's meaning. A separate municipality/local-council relationship requires a team-level design decision. The existing hierarchy and optional `local_administration` text do not implement such a separate relationship. No schema or validation change is included in this documentation task.
 
 ## Fulfilled within this module
 
@@ -19,8 +42,8 @@ Pilot update (2026-10-26): [PCBS-backed West Bank dataset and safe seed](village
 | Governorates from actual shared area model | GET `/governorates`, `GeographyRepository.governorates()` | Governorate/district filtering test; no parallel table |
 | Complete available geography read | GET `/villages/:id/geography`, nested Prisma query | Names, both relation directions, area, coordinates, elevation, area and descriptive fields tested |
 | Input quality and safe DB failures | Village validators, positiveId, geographyInput, geographyErrorHandler | Unknown fields, Int32 overflow, null/empty/malformed/oversized input, real P2002/P2003, safe structured errors |
-| Existing source support | VillageName.source_id -> Source; validated references; source ID returned by name/geography reads | Integration tests check reference persistence and ON DELETE SET NULL |
-| Optional non-destructive pilot seed | `prisma/seed-pilot.ts`, `prisma/pilot/west-bank.ts`, PCBS dataset; default READ ONLY and explicit guarded apply, transactional table lock | Repeat/concurrent seed, rollback and conflict tests only in disposable database; actual 2/4 dry-run preserved real rows; apply deferred |
+| Existing source support and documented pilot provenance | VillageName.source_id -> Source; validated references; pilot scalar and relation evidence in documented datasets | Integration tests check reference persistence and ON DELETE SET NULL; enrichment tests match coordinate/elevation evidence by PCBS identity |
+| Applied pilot and reproducible non-destructive seed | `prisma/seed-pilot.ts`, `prisma/pilot/west-bank.ts`; READ ONLY default, explicit guarded apply, transactional table lock; approved creation order and descriptions | Pilot applied; current mapping verified; repeat, rollback, preservation and fresh-order tests in `tests/integration/`; seeds never renumber existing data |
 | Reproducible isolated database tests | `tests/run-integration.cjs` | New random database + original migration + finally cleanup; no reset of development DB |
 | Importable API specification | `docs/api/villages-geography.openapi.yaml`, all 15 operations | `npm.cmd run docs:validate`: YAML syntax/duplicate keys, OpenAPI schema/references and operation IDs |
 | Engineering/provenance decisions | `docs/villages-geography-design.md`, `docs/adr/0001-village-geography-integrity-and-provenance.md` | Source/schema/route cross-check; remaining proposals explicitly labeled |
@@ -31,7 +54,9 @@ Pilot update (2026-10-26): [PCBS-backed West Bank dataset and safe seed](village
 
 | Area | Present | Remaining |
 | --- | --- | --- |
-| Provenance | Optional FK for additional names; Source metadata model | Direct evidence for coordinates, name origin, area, elevation and relations; shared claim model proposal only |
+| Structured provenance | Pilot names/membership, coordinates, descriptions, 23 elevations and 11 relations have documented sources; optional FK for additional names | Village scalars/relations have no direct Source FK or reviewer/status model; a richer shared claim model is a proposal, not a prerequisite for the documented pilot evidence |
+| Administrative relationships | Governorate membership correct for all 33; hierarchical AdministrativeArea and optional administration text supported | Enforce the agreed governorate-only meaning in a separately scoped change; municipality/local-council relationships require team design and reliable data |
+| Optional researched content | Name-origin/additional-name/area/admin fields supported by software; unknown values preserved | Verified content is not available for every optional field; never populate speculative origins or invent names/municipality links to make coverage appear complete |
 | Production write security | New name/neighbor writes fail closed outside development; conditional village DELETE disabled in production | Village POST/PATCH currently has no auth guard; shared role-based authorization and audit attribution required |
 | Integrity across external writers | Database pair/FK/range constraints; parent-lock name duplicate protection in this API | Database-wide normalized name uniqueness and duplicate reconciliation need team approval |
 | API error consistency | Structured new errors and DB failures; detailed village body-validation errors | Legacy message-only village path/query/missing/deletion errors preserved for compatibility; shared migration pending |
@@ -42,9 +67,9 @@ Pilot update (2026-10-26): [PCBS-backed West Bank dataset and safe seed](village
 
 ## Other team members' responsibilities
 
-- **users-auth:** authentication, roles, permission checks, caller/reviewer identity, audit logging and production write integration. Schema presence alone does not prove these are implemented.
-- **integrations:** external API clients, validation/reconciliation of imported data and source acquisition. No external integration completion is claimed.
-- **population, history-heritage, agriculture and facilities:** their feature logic and endpoint tests. Their source FKs were inspected only to understand the shared provenance model; their modules were not changed.
+- **Aya / users-auth:** authentication, roles, permission checks, server-derived caller/reviewer identity, durable audit logging and production write integration with Samah. Required evidence includes 401/403, authorized mutations and audit failure/rollback tests. Schema presence and development flags do not prove this is implemented.
+- **Alaa / population, history-heritage and landmarks:** link records to current Village.id, reject missing villages and verify dependent content blocks village deletion. Their feature logic and tests remain Alaa's work; name-origin research remains Samah's responsibility.
+- **Zakia / agriculture, facilities and external maps/geolocation:** use current Village.id and documented approximate coordinates; own provider validation, credentials, quotas, errors and fallback. External results must not silently overwrite verified pilot values. Their modules were not changed.
 - **Shared deployment/infrastructure ownership:** application deployment/CD, production configuration, database privileges/backups and operational monitoring. This module now supplies a functional CI workflow and an optional isolated benchmark database container; neither establishes a tested production deployment.
 
 ## Open integration dependencies
@@ -52,7 +77,7 @@ Pilot update (2026-10-26): [PCBS-backed West Bank dataset and safe seed](village
 1. Agree how users-auth middleware will wrap village POST/PATCH and replace the local name/neighbor write gate without changing read contracts.
 2. Agree edit/delete permissions, deletion restrictions and shared audit event ownership; do not create a second audit module.
 3. Agree Source read/lifecycle ownership and reference retention. ON DELETE SET NULL is current database behavior, not a complete evidence retention policy.
-4. Approve provenance schema changes through the shared ERD and migration process before implementation.
+4. Decide whether richer provenance or municipality relationships are needed; approve any resulting shared ERD/migration changes before implementation. Preserve the governorate-only meaning of governorate_id.
 5. Decide when to unify response errors and whether a shared OpenAPI document will reference this module specification.
 6. Complete the real users-auth/permission/audit contract before implementing the [authenticated write-load scenario](../tests/performance/AUTHENTICATED-WRITES.md). Do not use development flags or fabricated credentials as substitutes.
 7. Use the recorded repeated read baselines and agree SLOs, representative datasets and write budgets before treating provisional thresholds as course acceptance criteria. Review any proposed search indexes through the shared migration process.
@@ -62,7 +87,7 @@ Pilot update (2026-10-26): [PCBS-backed West Bank dataset and safe seed](village
 - Authoritative course rubric, evidence format, project-wide ADR requirements and acceptance criteria.
 - Geographic measurement units and distance method; relation/name/language vocabularies.
 - How to represent towns/cities outside Villages, uncertain claims, conflicting evidence and verification/reviewer status.
-- Whether governorate_id must refer exclusively to governorate areas; current API accepts any existing AdministrativeArea.
+- Design of municipality/local-council relationships without overloading governorate_id; that field's governorate meaning is decided, while its current permissive validation still needs enforcement in a separate code change.
 - Policies for homonymous villages, Unicode normalization, name uniqueness beyond this API and source deletion.
 - Production readiness criteria, load-test targets, deployment verification and auth test ownership.
 
@@ -79,9 +104,23 @@ npm.cmd run perf:validate
 git diff --check
 ```
 
-The integration role needs CREATEDB; alternatively supply a local TEST_ADMIN_DATABASE_URL. Do not commit connection strings. The tests assert the runner-created random database name before any database-changing fixture work.
+For integration testing, explicitly supply TEST_ADMIN_DATABASE_URL for an isolated test PostgreSQL service; do not allow the runner's DATABASE_URL fallback to select the development server. The test role needs CREATEDB and owns only its newly created databases. Do not commit connection strings. Fixtures assert the runner-created random database name before any database-changing work.
 
 The OpenAPI file is structurally validated locally. Import it as an OpenAPI 3.0 file in Apidog; no live Apidog workspace import or publication was performed. Authentication, external integration, authenticated write load and production Docker deployment are not marked complete. Bounded isolated read-load evidence is now recorded separately.
+
+## Handoff verification (2026-10-27)
+
+| Check run for this documentation update | Actual result |
+| --- | --- |
+| `npm.cmd run typecheck` | Passed; no emitted build files |
+| `npm.cmd run test:typecheck` | Passed, including Prisma seed and integration-test TypeScript |
+| `npm.cmd test` | 48 unit/HTTP tests passed; zero failures/skips |
+| `npm.cmd run docs:validate` | OpenAPI 3.0.3 valid, all 15 operations and local references checked |
+| `npm.cmd run perf:validate` | Seven foundation tests passed; no k6 benchmark executed |
+| Documentation consistency | Relative file links resolve; counts and current IDs match existing manifests and the completed apply report |
+| `git diff --check` | Passed |
+
+Only this checklist and the design document changed. No database connection, seed application, schema/migration change, ID change or teammate-module edit was performed. Build and PostgreSQL integration tests were not rerun for documentation-only edits; the completed implementation report records a successful build and 38 isolated integration tests. Those prior results are labeled historical rather than claimed as fresh execution. The earlier handoff's owner assignments, operations and security boundaries remain applicable, with the governorate-field decision clarified here.
 
 ## Recorded QA run (2026-10-25)
 

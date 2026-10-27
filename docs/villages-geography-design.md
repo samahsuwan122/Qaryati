@@ -1,10 +1,30 @@
 # Village & Geography: implemented API
 
+Handoff documentation updated 2026-10-27. The 33-locality pilot is applied and enriched; the populated-data snapshot below supersedes the earlier pre-apply descriptions. This update changes documentation only.
+
 This document describes the implementation, using Express 5, TypeScript, PostgreSQL 17 and Prisma 7. Routes call controllers, controllers call services, and services call repositories. Authentication remains owned by users-auth.
 
 The module owns village identity, additional names, administrative-area retrieval and registered village-to-village relations. It does not own population, heritage, agriculture, source acquisition, user identity or audit workflows. `docs/architecture.md` remains the shared initial proposal (its database stack is still labeled planned); this document describes the implemented module without asserting completion of other modules.
 
 Routes select operations and perform boundary validation; controllers translate HTTP calls and forward exceptions; services enforce business/reference/scope rules; repositories map DTOs and query Prisma. `server.ts` composes dependencies using `shared/prisma.ts`. No controller queries Prisma, and no new cross-module repository dependency was introduced.
+
+## Completed pilot and data coverage
+
+The selected West Bank pilot has **11 governorates and 33 registered localities**, three per governorate. It has **33 Arabic descriptions, 33 coordinate pairs, 23 elevations, 11 neighbor relations and 34 Source records**. IDs are the actual primary keys **1–33 grouped by governorate**, with the unchanged governorate IDs. Qalqilya is 4 Immatin, 5 Jit, 6 Kafr Qaddum. The full ranges and names are in the [current ID map](village-governorate-id-order.md) and [reproducible dataset](../prisma/data/west-bank-village-id-order.json); [actual verification](data/village-governorate-id-order.json) records preserved rows, all nine dependent foreign keys and the sequence restart to next ID 34.
+
+The [pilot report](villages-geography-pilot-dataset.md), [living geographic evidence index](data/west-bank-geography-enrichment.md), [live enrichment manifest](../prisma/data/west-bank-geography-enrichment.json) and [description revision](locality-descriptions.md) document the applied content. Original event reports remain historical and retain their event-specific IDs; resolve evidence by PCBS code and current mapping, not an older numeric ID. API examples below remain explicitly synthetic.
+
+| Capability | Actual populated data | Remaining unknowns or limits |
+| --- | --- | --- |
+| Names and governorate identity | 33 bilingual localities, correctly assigned across 11 governorates; PCBS 2017 classification documented | 25 Rural / eight Urban is statistical, not legal municipality status; this is a selected pilot, not all West Bank places |
+| Location description and coordinates | 33 short Arabic descriptions and WGS84 decimal-degree latitude/longitude pairs | Points are approximate locality references: 30 OSM locality nodes and three GeoNames populated places, not surveyed centers, boundaries or polygons |
+| Elevation and land area | 23 source-reported locality elevations in meters relative to sea level | Ten elevations and all land_area values remain NULL; elevations are not measurements at the chosen coordinate, and area units/scope need agreement |
+| Name origin and additional names | Storage, validation, reads and applicable writes implemented | All 33 name_origin values remain NULL; 23 insufficiently verified narratives excluded; zero additional-name records invented |
+| Local administration | Optional local_administration text supported | All 33 values NULL; no separate municipality/local-council link has been implemented |
+| Nearby localities | 11 source-backed land/border-neighbor relationships among 16 registered localities | All distances NULL; not a complete nearby-city list or a nearest-distance search; endpoints must already be registered |
+| Evidence | 34 bibliographic Source records plus documented field/relation evidence | Most scalar geography and relations have no direct Source FK or verification-status column; documented provenance does not imply such columns exist |
+
+Software support, populated content and shared integration readiness are separate assessments. Unknown optional data stays NULL; it is not a reason to fabricate etymologies, distances, historical names or administrative links. Authenticated production writes and audit attribution remain dependent on Aya's module.
 
 ## Database mappings
 
@@ -16,7 +36,9 @@ Routes select operations and perform boundary validation; controllers translate 
 | VillageRelation | Village_Relations | village_id, related_village_id, relation_type, distance_km, notes |
 | Source | Sources | Existing reference records; names never create sources |
 
-GET governorates selects area_type = governorate, case insensitive. Other area types are excluded. Existing village writes continue accepting an existing administrative area via governorate_id for compatibility; restricting that field to governorates requires team agreement.
+**Agreed field meaning:** governorate_id represents the governorate. Do not supply municipality IDs or reinterpret the field as a generic administrative-area selector. GET governorates selects area_type = governorate, case insensitive, and excludes other area types. All 33 pilot assignments use governorates.
+
+**Current enforcement limit:** village writes map governorate_id directly to administrative_area_id and still accept an existing non-governorate area; they do not yet enforce area_type=governorate. This documentation records the contract without claiming a validator fix. AdministrativeArea.parent_id can represent a hierarchy, but the geography read loads only the directly linked area and does not derive a governorate through a municipality. Changing the link to a municipality would therefore break the intended field meaning and filter behavior. A separate municipality/local-council relationship requires team-level design and approval; local_administration is optional text, not that relationship. No shared schema/migration change is authorized here.
 
 The existing migration already defines the ordered unique pair, the expression index village_unordered_pair_unique using LEAST/GREATEST, no-self and nonnegative-distance checks. No migration or conflicting constraint was added. VillageName has no unique database constraint: API writes lock the parent village row in a transaction and compare name + language + name_type case insensitively, excluding the updated record. Source and notes do not distinguish otherwise duplicate names. Direct database writers must follow this protocol; a database-wide normalized unique index needs team agreement.
 
@@ -43,6 +65,8 @@ All paths below start with /api/v1. Resource responses are plain JSON objects; c
 | DELETE | /villages/:villageId/neighbors/:relationId | 204 empty |
 
 nameId and relationId identify child records, not the neighboring village. Names are scoped to their parent village. Relationships can be read, updated or deleted through either endpoint village. Deleting a relationship never deletes either village.
+
+Both relationship endpoints reference registered Village records. A registered urban locality can participate, but the schema/API does not distinguish a city from a rural locality through a dedicated locality-type field. Cities outside the registered set cannot be linked; their representation requires an agreed model/data decision, not an invented record or a free-text replacement for a foreign key.
 
 Existing village search/filter/sort/pagination is preserved: search (Arabic/English), governorate_id, sort=id|name_ar|name_en, order=asc|desc, page default 1, limit default 10 and maximum 100. Name sorts use ID as a stable tie breaker.
 
@@ -106,18 +130,18 @@ Unknown village-list query keys retain their existing ignored behavior. Repeated
 | Geographic data | Current evidence support | Limitation |
 | --- | --- | --- |
 | Additional/historical/alternative names | Optional VillageName.source_id -> Sources.id, validated and returned by CRUD/list/geography | One reference per record; may be null. Presence does not assert verification. Source objects are not expanded. |
-| Current Arabic/English names and name origin | No source FK on Village | Cannot currently trace these assertions to a source through this module. |
-| Area membership, description and local administration | No source FK on Village or AdministrativeArea | A valid administrative FK does not mean the classification is verified. |
-| Latitude, longitude, elevation and land area | No source FK, observation date, unit/method or verification column | Validated shape/ranges do not establish geographic truth. |
-| Relations, relation_type and distance_km | No source FK or measurement-method field on VillageRelation | Real-world relationship and distance accuracy are not independently verified. |
+| Current Arabic/English names and name origin | Pilot names and transliteration differences traced to PCBS in the pilot manifest; no source FK on Village | All name origins remain NULL; unsupported narratives are excluded, not verified facts. |
+| Area membership, description and local administration | PCBS membership and institutional location evidence documented per locality and description; no direct source FK | Administrative FK alone is not evidence; municipality/local-administration content remains unknown. |
+| Latitude, longitude, elevation and land area | All 33 point matches and 23 altitude values have source locators, methods and limitations in the enrichment evidence | No direct source FK/status/unit column; point locations are approximate, elevations are historical locality reports and land_area remains NULL. |
+| Relations, relation_type and distance_km | All 11 pilot relations have source URLs/locators in the manifest and source attribution in stored notes | No direct source FK or measurement-method field; adjacency is source-reported and all distances remain NULL. |
 | Landmark/facility coordinates in the shared schema | Landmark and Facility have source_id | These features belong to other modules and are not managed by this API. |
 
-Source stores title, optional publisher/source_url/publication_date/accessed_at/notes and timestamps. This module validates an existing Source ID; it does not create reference material, invent URLs or fetch/endorse source contents. Other shared models with source_id include population records, historical events, heritage items and agriculture; their endpoints were not changed.
+Source stores title, optional publisher/source_url/publication_date/accessed_at/notes and timestamps. Runtime name APIs validate existing Source IDs and expose no Source CRUD. The separate enrichment seed reuses matching records or inserts documented bibliography; the completed pilot has 34 Sources. It does not invent publications or create missing provenance foreign keys. Other shared models with source_id include population records, historical events, heritage items and agriculture; their endpoints were not changed.
 
 Policy for data entry and review:
 
 - **Unknown values:** omit unknown optional village attributes. Never use zero, an empty string, a guessed coordinate or a fabricated origin as an unknown-value placeholder. Zero is a real value. Nullable name source_id/notes and relation distance_km/notes can be cleared with null. Village PATCH cannot currently clear columns with null; that API extension needs an agreed contract.
-- **Missing evidence:** leave source_id null/omitted and record uncertainty in an existing notes field when appropriate. Do not create a fictitious Source. Attributes without a source FK remain explicitly unprovenanced; notes are not a structured evidence relationship.
+- **Missing evidence:** preserve NULL for unverified optional facts, including name_origin. Do not create a fictitious Source. Where a scalar/relation has no source FK, retain source URLs, field locators, units/method and uncertainty in the documented dataset/evidence index; distinguish this documented provenance from a structured database association. Absence of a source FK does not erase the pilot's documented evidence, and notes alone are not a structured association.
 - **Conflicting claims:** do not silently replace one claim or duplicate a name solely to hold another source ID. Keep existing data until reviewed; collect competing references and rationale in the team's agreed review record. This module cannot store multiple evidence links or dated competing values for one attribute.
 - **Corrections:** apply a scoped PATCH after review and preserve rationale/reference in available notes or the agreed team review record. Reviewer identity, prior values and complete audit history require shared users-auth/audit integration. No automatic audit entry or approval workflow is claimed.
 - **Verification:** there is no verification-status column or API filter. A saved record, non-null source_id, FK, timestamp, seed or successful validation must not be described as independently verified. Labels need an agreed schema and reviewer ownership first.
@@ -134,7 +158,8 @@ Richer provenance needs a team-reviewed claim/evidence association with attribut
 | Relationship update/delete | Service verifies either endpoint matches the path village. Concurrent removal becomes P2025/404; villages are never deleted by a relation mutation. |
 | Village list | Existing Prisma transaction reads page/count. Default Read Committed can observe different committed snapshots under concurrent writes. Snapshot consistency and keyset pagination remain future decisions. |
 | Geography | One nested Prisma operation; potentially several batched SQL queries, without a per-neighbor request loop. |
-| Seed | One transaction and advisory transaction lock serialize seed invocations. Identity conflict aborts all inserts. No reset, deletes or updates. |
+| Pilot seed | One transaction and SHARE ROW EXCLUSIVE table locks on Administrative_Areas and Villages serialize inserts. Rechecked identity conflicts abort the transaction. No reset, deletion, renumbering or update of existing rows. |
+| Geography enrichment seed | One transaction locks its affected tables, checks identities/conflicts and fills approved missing values while preserving existing non-null values and timestamps; reuses bibliography and existing unordered relations. |
 
 Existing indexes, in addition to primary-key B-trees:
 
@@ -145,7 +170,7 @@ Existing indexes, in addition to primary-key B-trees:
 | Village_Names | village_id and source_id |
 | Village_Relations | Unique ordered (village_id, related_village_id), related_village_id, expression unique unordered LEAST/GREATEST pair |
 
-No new index was added. There is no dedicated substring/trigram search index or case-insensitive name-tuple unique index. Query-plan benchmarking and load tests were not performed; indexes alone do not establish production throughput. Unpaginated name/neighbor collections preserve the current contract; large-collection behavior needs review.
+No new index was added. There is no dedicated substring/trigram search index or case-insensitive name-tuple unique index. The [performance investigation](villages-geography-performance.md) records the original k6 baseline, three equivalent 2-VU/30-second repeats and actual captured Prisma SQL / EXPLAIN ANALYZE. No capacity-limiting bottleneck or justified optimization was demonstrated under that bounded synthetic workload; there is no before/after improvement claim. These measurements are not a benchmark of the 33-locality development database or proof of production throughput. Unpaginated name/neighbor collections preserve the current contract; large-collection behavior needs review.
 
 Foreign keys restrict deleting villages/areas with dependencies. Database checks enforce coordinate bounds, nonnegative area/distance and no-self relations. API validation improves feedback; database constraints remain the final authority for concurrent/external writers. Neither proves factual accuracy.
 
@@ -161,7 +186,7 @@ This checks YAML syntax/duplicate keys, OpenAPI schema/references, unique operat
 
 The [requirements checklist](villages-geography-requirements-checklist.md) maps features to files/tests, partial requirements and shared responsibilities. This module and its ADR do not claim project-wide authentication, external integrations, load testing or Docker deployment are complete.
 
-The module now also has a [GitHub Actions CI foundation](villages-geography-ci.md) and an [isolated k6 read-testing harness](../tests/performance/README.md). Actual availability, estimated query-plan observations and unmeasured baseline fields are recorded in the [performance analysis](villages-geography-performance.md). Functional CI does not imply a completed load test or production deployment; authenticated write testing remains dependent on users-auth. No repository query, index or public API contract was changed for these foundations.
+The module also has a [GitHub Actions CI foundation](villages-geography-ci.md) and an [isolated k6 read-testing harness](../tests/performance/README.md), with completed bounded read measurements in the [performance analysis](villages-geography-performance.md). Authenticated write-load testing remains unexecuted and depends on Aya's real authentication, permissions and audit integration. Functional CI and read benchmarks do not establish a completed production deployment or project-wide acceptance. No benchmark was rerun for this documentation update.
 
 ## Local execution and write restrictions
 
@@ -202,7 +227,11 @@ Use the isolated automated suite for write testing, including complete HTTP CRUD
 npm.cmd run test:integration
 ```
 
-The test runner creates a fresh qaryati_test_<random> database, applies the existing migration there, runs HTTP tests with synthetic villages/sources, and drops only that database in finally. It never resets or deletes records in DATABASE_URL. The connection role needs CREATEDB and ownership of its new database. TEST_ADMIN_DATABASE_URL optionally supplies a separate database-creation connection; do not commit it. TEST_DATABASE_URL is set internally to the newly created database. Direct execution of the integration test refuses databases without the runner's random test-name format. An interrupted process may leave its randomly named database for manual administrator cleanup. Tests cover original village CRUD reads/writes, filtering, validation, child CRUD, source checks, scope, reverse pairs, the actual unordered index, concurrent duplicate names, geography, governorates and repeated seed execution. Unit/HTTP tests use no database.
+The test runner creates a fresh qaryati_test_<random> database for each of five suites, applies the existing migration there, and drops only its owned database in finally. Supply TEST_ADMIN_DATABASE_URL explicitly for an isolated test PostgreSQL service before integration runs; the runner otherwise falls back to DATABASE_URL, so do not leave the test connection implicit. It never resets the development database. The test role needs CREATEDB and ownership of its disposable databases. TEST_DATABASE_URL is set internally to each newly created database; direct fixture execution rejects other database names. Do not commit connection credentials. An interrupted process may leave its randomly named database for ownership-checked cleanup.
+
+Coverage includes village/name/neighbor APIs, source references, Arabic search/filtering/pagination, conflict and concurrency behavior, safe pilot/enrichment seeding, approved descriptions, the actual grouped ID mapping, full-row preservation and rollback of ID/sequence changes. The recorded completed implementation run passed 48 unit/HTTP, 38 isolated integration and seven foundation tests; see [the dated verification](data/village-governorate-id-order.json). These are not invented test results for this documentation update. Unit/HTTP tests use no database.
+
+For this 2026-10-27 documentation update, typecheck, test:typecheck, 48 unit/HTTP tests, OpenAPI validation, seven performance foundation tests and git diff --check passed. Documentation links and reported counts/current mappings were checked against existing evidence files. Build, integration tests and k6 were not rerun, and no database was accessed. See the [current handoff verification](villages-geography-requirements-checklist.md#handoff-verification-2026-10-27), which distinguishes these checks from the earlier successful build/integration run.
 
 ## Optional pilot seed
 
@@ -210,9 +239,20 @@ The test runner creates a fresh qaryati_test_<random> database, applies the exis
 npm.cmd run seed:pilot
 ```
 
-Updated 2026-10-26: this command now defaults to a READ ONLY dry-run and requires an explicitly set PILOT_DATABASE_URL targeting only 127.0.0.1:5433/qaryati_db. It does not read .env or fall back to DATABASE_URL. The [PCBS-backed pilot dataset and operating instructions](villages-geography-pilot-dataset.md) supersede the original four-identity seed: 11 West Bank governorates, three selected localities each, 33 total. The actual dry-run found the original 2 governorates / 4 villages and proposes 9 / 29 additions; no application to that database was performed.
+This command defaults to a READ ONLY dry-run and requires an explicitly set PILOT_DATABASE_URL targeting only 127.0.0.1:5433/qaryati_db. It does not read .env or fall back to DATABASE_URL. The [PCBS-backed pilot](villages-geography-pilot-dataset.md) has already been applied: 11 governorates and 33 selected localities. The original 2/4 dry-run is historical; additions are no longer pending. Running a preview is not a request to repeat the approved application or ID-reordering operations.
 
-Only explicit `npm.cmd run seed:pilot -- --apply` enables writes. One transaction locks the two affected tables, rechecks ambiguous/duplicate/bilingual/area conflicts, inserts only missing identities and verifies the final selected set. Existing IDs and all field values are preserved. New optional geography values remain null; no historical names, neighbors, distances or source rows are invented. Isolated tests exercise the same transaction core, including concurrent repeat runs and rollback, without adding a CLI target-check bypass. See the pilot report for evidence URLs, classification/code metadata (kept outside the unchanged schema), tests, SQL and the exact deferred apply command.
+Only explicit `npm.cmd run seed:pilot -- --apply` enables writes. One transaction locks the two affected tables, rechecks ambiguous/duplicate/bilingual/area conflicts, inserts only missing identities and verifies the final selected set. Existing IDs and all field values are preserved. New identities receive the reviewed Arabic description by PCBS code; other optional geography fields remain NULL until supported enrichment. On an empty database with initial sequences, governorates and localities are created in the approved order. Existing databases are never renumbered by this seed, and consumed sequence values are not reset to force a mapping.
+
+The separate `seed:geography` command also defaults to READ ONLY and requires explicit ENRICHMENT_DATABASE_URL with the same local-only target guard. Its approved dataset and all current description/ID mappings are already applied; the recorded post-grouping preview proposed zero updates and no conflicts. Repeated enrichment preserves non-null values and reuses existing sources and relations. Identity seeding alone does not reproduce all geographic content; the separate supported enrichment batch does so where its guarded identity mapping matches. Tests exercise fresh identity/description ordering and enrichment conflict/idempotency behavior in disposable databases without bypassing CLI target checks. Evidence URLs, PCBS codes and classification stay in documented datasets because the shared schema has no dedicated columns for them.
+
+## Integration handoff boundaries
+
+The [existing handoff](villages-geography-integration-handoff.md) remains the operation-by-operation contract for ownership, FK/delete behavior and auth/audit acceptance. Its earlier suggestion that governorate-only semantics were undecided is superseded by the explicit governorate meaning above. Its note that validation still accepts other existing area types describes an unresolved enforcement gap, not an alternative supported meaning. No change to that older document, code or shared schema is included here.
+
+- **Aya and Samah:** integrate real authentication/active-user checks, per-operation permissions, trusted actor context and durable audit behavior for village, name and neighbor mutations. Village POST/PATCH remain unprotected; development gates are not auth. Verify 401/403, authorized success and mutation/audit rollback before reachable shared or production exposure.
+- **Alaa:** consume current Village.id and the agreed reads for population/history/heritage/landmarks; verify missing references and FK-restricted deletion. Those feature implementations remain outside this module.
+- **Zakia:** consume current IDs and approximate WGS84 reference points for maps/geolocation and agriculture/facility links; own provider credentials, quotas, timeouts, error handling and validation. No external result may silently overwrite documented facts.
+- **Team:** decide municipality/local-council representation separately from governorate_id, ownership/lifecycle of Sources, richer provenance if needed, units/distance methods and integrated API/security tests. Existing field support or stored Source rows do not establish these integrations are complete.
 
 ## Decisions awaiting team approval
 
@@ -220,7 +260,7 @@ Only explicit `npm.cmd run seed:pilot -- --apply` enables writes. One transactio
 - Controlled vocabulary and normalization for additional names and languages; database-wide name uniqueness for writers outside this API.
 - Representation of towns/cities not registered in Villages.
 - Meaning of nearby/relation_type, distance measurement (road vs straight line), evidence requirements and units of elevation/land_area.
-- Whether governorate_id should be restricted to governorate-type administrative areas.
+- Municipality/local-council relationship design; governorate_id must remain the governorate. Implementing the missing area_type enforcement is a separately scoped code task, not a decision to overload the existing field.
 - Final cross-module response conventions and pagination policy for child collections.
 
 Undirected pairs are already enforced by the existing migration and are no longer an unresolved storage decision.
