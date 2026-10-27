@@ -1,4 +1,6 @@
-> Current locality ID mapping: governorate groups after the separately backed-up [grouping operation](../village-governorate-id-order.md). This living evidence index uses the new IDs; earlier dated event reports retain their historical IDs. PCBS, governorate and external feature IDs are unchanged.
+> Latest applied coverage, 2026-10-27: 33 local administrations, Artas origin only, 30 elevations, four spelling/transliteration variants, 12 neighbor pairs and 41 Sources. See the [new application and evidence report](west-bank-missing-geography-apply.md) and [actual verification](west-bank-missing-geography-apply.json). All descriptions, coordinates, existing non-null values and IDs were preserved. All land_area values remain NULL. The record tables and event results below document the earlier 2026-10-26 batch; their older NULL/coverage statements are historical and are superseded by the linked latest report. In the live manifest, finalReview dated 2026-10-26 remains that historical review; missingInformationApproval dated 2026-10-27 records the subsequent approval.
+
+> Current locality ID mapping: governorate groups after the separately backed-up [grouping operation](../village-governorate-id-order.md). Earlier dated event reports retain their historical IDs. PCBS, governorate and external feature IDs are unchanged.
 
 # West Bank pilot: final geography evidence review and applied enrichment
 

@@ -6,16 +6,18 @@ Current status is recorded below and in the [implemented design](villages-geogra
 
 ## Applied pilot data and current ID mapping
 
-The [PCBS-backed selected pilot](villages-geography-pilot-dataset.md) has already been applied to the local development database. Enrichment, the description revision and the separately backed-up ID grouping are complete. The former 2-governorate/4-village dry-run is historical, not pending work. This documentation update runs no seed or database mutation.
+The [PCBS-backed selected pilot](villages-geography-pilot-dataset.md) has already been applied to the local development database. Enrichment, the description revision and the separately backed-up ID grouping are complete. The [approved missing-information batch](data/west-bank-missing-geography-apply.md) was backed up and applied on 2026-10-27. The former 2-governorate/4-village dry-run and earlier enrichment coverage are historical.
 
 | Populated data | Completed state | Evidence |
 | --- | --- | --- |
 | Governorates and localities | 11 governorates, 33 localities, exactly three per governorate | [Pilot report](villages-geography-pilot-dataset.md), [actual grouping verification](data/village-governorate-id-order.json) |
 | Actual Village primary keys | 1–33 grouped by governorate; governorate IDs unchanged | [Current mapping and all 33 names](village-governorate-id-order.md), [reproducible mapping](../prisma/data/west-bank-village-id-order.json) |
 | Descriptions and coordinates | 33 short Arabic descriptions; 33 WGS84 latitude/longitude pairs | [Live enrichment dataset](../prisma/data/west-bank-geography-enrichment.json), [description evidence](locality-descriptions.md) |
-| Elevation | 23 documented locality elevations in meters relative to sea level; 10 NULL | [Evidence index](data/west-bank-geography-enrichment.md), [dated visual audit](data/west-bank-geography-elevation-audit.json) |
-| Neighbor relationships | 11 documented relations among 16 registered localities; all distances NULL | [Relation definitions and sources](../prisma/data/west-bank-geography-enrichment.json) |
-| Sources | 34 bibliography records, reused without duplication | [Apply and preservation verification](data/village-governorate-id-order.json) |
+| Elevation | 30 reported locality elevations in meters relative to sea level; IDs 4, 7, 27 NULL | [Latest evidence and limitations](data/west-bank-missing-geography-apply.md), [historical visual audit](data/west-bank-geography-elevation-audit.json) |
+| Local administration | 33 short official authority names from the 2025 directory | [Source mappings, including shared municipalities](data/west-bank-missing-geography-research.json) |
+| Name origin and variants | One academic origin (Artas 29); four sourced spelling/transliteration records | [Actual application](data/west-bank-missing-geography-apply.json); no historical-name assertion |
+| Neighbor relationships | 12 documented relations among 18 registered localities; all distances NULL | [Relation definitions and sources](../prisma/data/west-bank-geography-enrichment.json) |
+| Sources | 41 bibliography records; all 34 earlier records preserved, seven added without duplication | [Latest apply and preservation verification](data/west-bank-missing-geography-apply.json) |
 
 Current ranges: Nablus 1–3; Qalqilya 4–6 (4 Immatin, 5 Jit, 6 Kafr Qaddum); Jenin 7–9; Tubas 10–12; Tulkarm 13–15; Salfit 16–18; Ramallah & Al-Bireh 19–21; Jericho & Al-Aghwar 22–24; Jerusalem 25–27; Bethlehem 28–30; Hebron 31–33. These are real primary keys, not display positions. Consumers must obtain IDs from current reads or the current mapping, not earlier report tables.
 
@@ -23,11 +25,11 @@ The selected dataset contains 25 Rural and eight Urban localities according to P
 
 ## Implemented functionality versus optional data
 
-CRUD/read support for a field does not establish that its real-world value is known. `name_origin` and `local_administration` remain NULL for all 33 localities; `land_area` remains NULL for all 33, elevation for 10, and no additional-name records were invented. All 23 reviewed name-origin narratives remain excluded as insufficiently verified. NULL is the correct unknown value, not a claim that name-origin research is complete or that an instructor's content requirement has been waived.
+CRUD/read support does not establish every real-world value. After the approved batch, 32 name origins remain NULL; Artas alone has independently supported academic evidence. All 33 local administrations are populated from the official 2025 directory; four additional names are classified as spelling/transliteration variants. All 33 land_area values and three unresolved elevations remain NULL. The original 23 attributed etymology narratives remain historical rejected evidence; Artas uses different academic references. NULL is the correct unknown value, not a waiver of a course content requirement.
 
 Coordinates are approximate locality reference points, not surveyed centers, legal boundaries or polygons. Relationships cover registered localities only, including a registered urban locality where supported by evidence. They are documented land/border adjacency, not a complete list of nearby cities or nearest-place rankings; no distances are inferred. Cities absent from `Villages` cannot be relation endpoints.
 
-**Administrative contract:** `governorate_id` represents the governorate and must not be supplied or reinterpreted as a municipality ID. All 33 current mappings follow this rule. The current implementation maps it directly to `administrative_area_id` and checks an existing area reference without enforcing `area_type=governorate`; this is a known enforcement gap, not permission to change the field's meaning. A separate municipality/local-council relationship requires a team-level design decision. The existing hierarchy and optional `local_administration` text do not implement such a separate relationship. No schema or validation change is included in this documentation task.
+**Administrative contract:** `governorate_id` represents the governorate and must not be supplied or reinterpreted as a municipality ID. All 33 current mappings follow this rule. The current implementation maps it directly to `administrative_area_id` and checks an existing area reference without enforcing `area_type=governorate`; this is a known enforcement gap, not permission to change the field's meaning. A separate municipality/local-council relationship requires a team-level design decision. The populated `local_administration` text is not that relationship. No schema, migration or runtime API change is included in the enrichment batch.
 
 ## Fulfilled within this module
 
@@ -54,7 +56,7 @@ Coordinates are approximate locality reference points, not surveyed centers, leg
 
 | Area | Present | Remaining |
 | --- | --- | --- |
-| Structured provenance | Pilot names/membership, coordinates, descriptions, 23 elevations and 11 relations have documented sources; optional FK for additional names | Village scalars/relations have no direct Source FK or reviewer/status model; a richer shared claim model is a proposal, not a prerequisite for the documented pilot evidence |
+| Structured provenance | Pilot names/membership, coordinates, descriptions, 30 reported elevations, 33 local administrations, Artas origin and 12 relations have documented sources; all four additional names have real Source FKs | Village scalars/relations have no direct Source FK or reviewer/status model; richer shared claim modeling remains a team decision |
 | Administrative relationships | Governorate membership correct for all 33; hierarchical AdministrativeArea and optional administration text supported | Enforce the agreed governorate-only meaning in a separately scoped change; municipality/local-council relationships require team design and reliable data |
 | Optional researched content | Name-origin/additional-name/area/admin fields supported by software; unknown values preserved | Verified content is not available for every optional field; never populate speculative origins or invent names/municipality links to make coverage appear complete |
 | Production write security | New name/neighbor writes fail closed outside development; conditional village DELETE disabled in production | Village POST/PATCH currently has no auth guard; shared role-based authorization and audit attribution required |
@@ -108,7 +110,11 @@ For integration testing, explicitly supply TEST_ADMIN_DATABASE_URL for an isolat
 
 The OpenAPI file is structurally validated locally. Import it as an OpenAPI 3.0 file in Apidog; no live Apidog workspace import or publication was performed. Authentication, external integration, authenticated write load and production Docker deployment are not marked complete. Bounded isolated read-load evidence is now recorded separately.
 
-## Handoff verification (2026-10-27)
+## Latest enrichment verification (2026-10-27)
+
+The [backed-up apply report](data/west-bank-missing-geography-apply.md) records 50 passing unit/HTTP tests, 39 passing PostgreSQL integration tests in disposable runner-created databases, seven passing performance foundation checks, and successful typecheck/build/test:typecheck/OpenAPI validation. Live API verification made 216 GET requests with database sessions default READ ONLY. All 33 IDs, governorates, descriptions, coordinates, existing non-null values, original sources and original neighbor rows survived. Post-apply dry-run proposes zero changes. All 33 land_area fields remain NULL; metric dunums and a clearly dated locality total-land scope are recommendations pending team approval, not an adopted API unit change.
+
+## Earlier documentation-only handoff verification (2026-10-27, before this enrichment)
 
 | Check run for this documentation update | Actual result |
 | --- | --- |

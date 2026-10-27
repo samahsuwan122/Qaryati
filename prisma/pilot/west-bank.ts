@@ -28,6 +28,10 @@ export function validateDataset(): void {
   for (const row of data.localities) {
     if (!governors.has(row.governorate) || !/^\d{6}$/.test(row.pcbsCode) || !row.pcbsCode.startsWith(row.governorate) || ![1, 2].includes(row.type) || !row.name_ar.trim() || !row.name_en.trim() || !Number.isInteger(row.sourcePage) || !Number.isInteger(row.directoryPage)) throw new Error('Invalid locality evidence/membership.');
   }
+  for (const row of villageOrder.localities) {
+    const item = data.localities.find(l => l.pcbsCode === row.pcbsCode)!;
+    if (row.storedNameEn !== null && ![item.name_en,...item.englishAliases].some(n => key(n) === key(row.storedNameEn))) throw new Error('Invalid stored pilot name spelling.');
+  }
 }
 
 export function validateTarget(raw: string | undefined): string {
@@ -111,7 +115,10 @@ export async function applySeed(tx: Prisma.TransactionClient) {
   for (const { item, existing } of plan.localities) if (!existing) {
     const description=descriptions.revisions.find(r=>r.pcbsCode===item.pcbsCode)?.after;
     if(!description) throw new Error('Pilot description evidence missing; rolling back.');
-    await tx.village.create({ data: { name_ar: item.name_ar, name_en: item.name_en, administrative_area_id: ids.get(item.governorate)!, description } });
+    // Reproduce the reviewed stored spelling (Huwara), keeping PCBS Huwwara as
+    // its sourced transliteration variant. Existing names are never rewritten.
+    const storedNameEn = villageOrder.localities.find(l => l.pcbsCode === item.pcbsCode)!.storedNameEn;
+    await tx.village.create({ data: { name_ar: item.name_ar, name_en: storedNameEn, administrative_area_id: ids.get(item.governorate)!, description } });
   }
   const after = await inspectSeed(tx);
   if (after.conflicts.length || after.report.proposedAdditions.governorates.length || after.report.proposedAdditions.villages.length) throw new Error('Pilot verification failed; rolling back.');

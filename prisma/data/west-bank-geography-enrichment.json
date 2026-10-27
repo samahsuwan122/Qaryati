@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "reviewedOn": "2026-10-26",
+  "reviewedOn": "2026-10-27",
   "coordinateSystem": "EPSG:4326",
   "coordinateOrder": "latitude, longitude; decimal degrees",
   "elevationUnit": "meters relative to sea level, reported by locality profile; not sampled at coordinate point",
   "landAreaPolicy": "No proposed land_area writes until shared units and scope are agreed.",
-  "sourcePolicy": "Sources are bibliographic records. Village scalars and VillageRelation have no source FK. Evidence remains in this manifest and companion document. No VillageName inserts are justified in this batch.",
+  "sourcePolicy": "Village scalars and relations have no source FK; retain field-level evidence in this manifest and reports. Four spelling/transliteration variants reference real reused/inserted Sources. No historical names or land_area writes.",
   "sources": {
     "osm": {
       "title": "OpenStreetMap selected locality place nodes, Geofabrik 2026-10-24 extract",
@@ -308,6 +308,66 @@
       "accessedOn": "2026-10-26",
       "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
       "sha256": "5d146fb0d47d6ecc8d28816f52f6b7e45ed522ef7a2bd3c4975bd9a26f1c7c89"
+    },
+    "cec2025": {
+      "title": "دليل الحدود الانتخابية للهيئات المحلية 2025",
+      "publisher": "لجنة الانتخابات المركزية بالتعاون مع وزارة الحكم المحلي والجهاز المركزي للإحصاء",
+      "url": "https://www.elections.ps/Portals/0/dalel2025.pdf",
+      "year": 2025,
+      "accessedOn": "2026-10-27",
+      "notes": "حالة الهيئات وفق إصدار 2025؛ لا يثبت عدم حدوث تعديل لاحق. تبعية التجمع لا تساوي تصنيفه الريفي/الحضري في تعداد 2017. Workbook: https://www.elections.ps/Portals/0/dalel2025ex.xlsx; sheet المحافظات; rows and resolved merged-cell mappings are in docs/data/west-bank-missing-geography-research.json.",
+      "sha256": "3669d7cb015a77086727a30f91f0eae3ea632b76adbc96857f7d303fa4956ea2"
+    },
+    "pcbsJenin": {
+      "title": "دليل التجمعات السكانية: محافظة جنين",
+      "publisher": "الجهاز المركزي للإحصاء الفلسطيني",
+      "url": "https://www.pcbs.gov.ps/Downloads/book608.pdf",
+      "year": 2000,
+      "accessedOn": "2026-10-27",
+      "notes": "دليل تاريخي من سلسلة مسح التجمعات/تعداد التسعينيات؛ تاريخ إصدار دليل طولكرم والخليل غير محسوم هنا. ليست أرقام مساحة أو ارتفاع مسحًا جديدًا لعام 2026.",
+      "sha256": "b82afd278576bbce1f9dc4ab0bd3d44deeb37a78a97f61b073c6c5031bb80731"
+    },
+    "pcbsTulkarm": {
+      "title": "دليل التجمعات السكانية: محافظة طولكرم",
+      "publisher": "الجهاز المركزي للإحصاء الفلسطيني",
+      "url": "https://www.pcbs.gov.ps/Downloads/book619.pdf",
+      "year": null,
+      "accessedOn": "2026-10-27",
+      "notes": "دليل تاريخي من سلسلة مسح التجمعات/تعداد التسعينيات؛ تاريخ إصدار دليل طولكرم والخليل غير محسوم هنا. ليست أرقام مساحة أو ارتفاع مسحًا جديدًا لعام 2026.",
+      "sha256": "5b804cd43af97d1222e1d751a003290dcc49ef7a502d26187feaf2faea04d758"
+    },
+    "pcbsHebron": {
+      "title": "دليل التجمعات السكانية: محافظة الخليل",
+      "publisher": "الجهاز المركزي للإحصاء الفلسطيني",
+      "url": "https://www.pcbs.gov.ps/Downloads/book627.pdf",
+      "year": null,
+      "accessedOn": "2026-10-27",
+      "notes": "دليل تاريخي من سلسلة مسح التجمعات/تعداد التسعينيات؛ تاريخ إصدار دليل طولكرم والخليل غير محسوم هنا. ليست أرقام مساحة أو ارتفاع مسحًا جديدًا لعام 2026.",
+      "sha256": "2569913e46ffb8e2744e2aae9d840a52dfba303e3645b1dc2583238a88c33fb7"
+    },
+    "nameArtas2009": {
+      "title": "Memories of Home and Stories of Displacement: The Women of Artas and the Peasant Past",
+      "publisher": "Falestin Naïli / Journal of Palestine Studies 38(4)",
+      "url": "https://ciaotest.cc.columbia.edu/journals/jps/v38i4/f_0025852_21144.pdf",
+      "year": 2009,
+      "accessedOn": "2026-10-27",
+      "notes": "PDF page 2; printed page 64; Artas and Its Émigrés يربط أصل الاسم باللاتينية hortus conclusus (الحديقة المغلقة). لم يُعتمد الربط الديني بحدائق سليمان حقيقة تاريخية."
+    },
+    "nameArtas2014": {
+      "title": "Serendipity in Artas – Portrait of a Palestinian Village",
+      "publisher": "Ali Qleibo / Finnish Institute in the Middle East, Levant Letters 1/2014",
+      "url": "https://www.fime.fi/wp-content/uploads/2017/02/Levant-Letters-1-2014.pdf",
+      "year": 2014,
+      "accessedOn": "2026-10-27",
+      "notes": "PDF page 1, paragraph beginning The name of the village يربط الاسم بالنطق العربي لكلمة Hortus اللاتينية. المسار /2017/02/ تاريخ رفع الملف، وليس سنة المقال."
+    },
+    "cec2007": {
+      "title": "قائمة مراكز تحديث السجل 2007",
+      "publisher": "لجنة الانتخابات المركزية",
+      "url": "https://www.elections.ps/tabid/828/language/ar-PS/Default.aspx",
+      "year": 2007,
+      "accessedOn": "2026-10-27",
+      "notes": "دليل تهجئة فقط؛ لا يُستخدم لإثبات الإدارة الحالية. جدول دائرة طوباس؛ عين البيضاء"
     }
   },
   "localities": [
@@ -335,6 +395,12 @@
           "source": "rummana",
           "locator": "locality/location paragraph or eastern-entry table",
           "reliability": "institutional location statement; no undocumented distances"
+        },
+        "local_administration": {
+          "value": "مجلس قروي رمانة",
+          "source": "cec2025",
+          "locator": "Physical PDF page 11; Excel sheet المحافظات row 48; locality code 010010, authority code 010010; merged authority cells resolved.",
+          "reliability": "Official local-body directory 2025; locality membership, not inferred from the locality name or PCBS rural/urban class."
         }
       },
       "alternativeNames": [],
@@ -374,9 +440,30 @@
           "source": "zububa",
           "locator": "printed page 16, Zububa locality paragraph",
           "reliability": "institutional location statement; no undocumented distances"
+        },
+        "local_administration": {
+          "value": "مجلس قروي زبوبا",
+          "source": "cec2025",
+          "locator": "Physical PDF page 11; Excel sheet المحافظات row 52; locality code 010005, authority code 010005; merged authority cells resolved.",
+          "reliability": "Official local-body directory 2025; locality membership, not inferred from the locality name or PCBS rural/urban class."
+        },
+        "elevation": {
+          "value": 100,
+          "source": "pcbsJenin",
+          "locator": "Physical PDF page 21, locality altitude paragraph",
+          "reliability": "Historical PCBS locality-reported meters relative to sea level; measurement position/vertical datum not specified; not a sampled coordinate elevation."
         }
       },
-      "alternativeNames": [],
+      "alternativeNames": [
+        {
+          "name": "زبوبة",
+          "language": "ar",
+          "name_type": "alternative_spelling",
+          "source": "pcbsJenin",
+          "locator": "عنوان التجمع; physical PDF page 21",
+          "notes": "تهجئة في دليل أقدم للتجمع نفسه؛ ليست إثباتًا لتغيير تاريخي للاسم."
+        }
+      ],
       "nearbyResearchOnly": [],
       "landAreaResearchOnly": {
         "proposedDatabaseValue": null,
@@ -412,6 +499,18 @@
           "source": "jalama",
           "locator": "locality/location paragraph or eastern-entry table",
           "reliability": "institutional location statement; no undocumented distances"
+        },
+        "local_administration": {
+          "value": "مجلس قروي الجلمة",
+          "source": "cec2025",
+          "locator": "Physical PDF page 10; Excel sheet المحافظات row 5; locality code 010030, authority code 010030; merged authority cells resolved.",
+          "reliability": "Official local-body directory 2025; locality membership, not inferred from the locality name or PCBS rural/urban class."
+        },
+        "elevation": {
+          "value": 120,
+          "source": "pcbsJenin",
+          "locator": "Physical PDF page 31, locality altitude paragraph",
+          "reliability": "Historical PCBS locality-reported meters relative to sea level; measurement position/vertical datum not specified; not a sampled coordinate elevation."
         }
       },
       "alternativeNames": [],
@@ -456,6 +555,12 @@
           "source": "arij-050420",
           "locator": "PDF page 3, altitude paragraph",
           "reliability": "reported locality altitude in meters relative to sea level; not elevation of the chosen point; physical PDF altitude paragraph visually checked on 2026-10-26"
+        },
+        "local_administration": {
+          "value": "مجلس قروي بردلة",
+          "source": "cec2025",
+          "locator": "Physical PDF page 14; Excel sheet المحافظات row 104; locality code 050420, authority code 050420; merged authority cells resolved.",
+          "reliability": "Official local-body directory 2025; locality membership, not inferred from the locality name or PCBS rural/urban class."
         }
       },
       "alternativeNames": [],
@@ -512,9 +617,24 @@
           "source": "arij-050450",
           "locator": "PDF page 3, altitude paragraph",
           "reliability": "reported locality altitude in meters relative to sea level; not elevation of the chosen point; physical PDF altitude paragraph visually checked on 2026-10-26"
+        },
+        "local_administration": {
+          "value": "مجلس قروي عين البيضا",
+          "source": "cec2025",
+          "locator": "Physical PDF page 14; Excel sheet المحافظات row 115; locality code 050450, authority code 050450; merged authority cells resolved.",
+          "reliability": "Official local-body directory 2025; locality membership, not inferred from the locality name or PCBS rural/urban class."
         }
       },
-      "alternativeNames": [],
+      "alternativeNames": [
+        {
+          "name": "عين البيضاء",
+          "language": "ar",
+          "name_type": "alternative_spelling",
+          "source": "cec2007",
+          "locator": "جدول دائرة طوباس، عين البيضاء",
+          "notes": "تهجئة عربية موثقة؛ لا تعني هيئة إدارية مختلفة."
+        }
+      ],
       "nearbyResearchOnly": [
         "بردلة",
         "كردلة"
@@ -568,6 +688,12 @@
           "source": "arij-050550",
           "locator": "PDF page 3, altitude paragraph",
           "reliability": "reported locality altitude in meters relative to sea level; not elevation of the chosen point; physical PDF altitude paragraph visually checked on 2026-10-26"
+        },
+        "local_administration": {
+          "value": "مجلس قروي تياسير",
+          "source": "cec2025",
+          "locator": "Physical PDF page 14; Excel sheet المحافظات row 105; locality code 050550, authority code 050550; merged authority cells resolved.",
+          "reliability": "Official local-body directory 2025; locality membership, not inferred from the locality name or PCBS rural/urban class."
         }
       },
       "alternativeNames": [],
@@ -622,6 +748,18 @@
           "source": "labad",
           "locator": "locality/location paragraph or eastern-entry table",
           "reliability": "institutional location statement; no undocumented distances"
+        },
+        "local_administration": {
+          "value": "بلدية كفر اللبد",
+          "source": "cec2025",
+          "locator": "Physical PDF page 17; Excel sheet المحافظات row 157; locality code 100690, authority code 100690; merged authority cells resolved.",
+          "reliability": "Official local-body directory 2025; locality membership, not inferred from the locality name or PCBS rural/urban class."
+        },
+        "elevation": {
+          "value": 320,
+          "source": "pcbsTulkarm",
+          "locator": "Physical PDF page 73, locality altitude paragraph",
+          "reliability": "Historical PCBS locality-reported meters relative to sea level; measurement position/vertical datum not specified; not a sampled coordinate elevation."
         }
       },
       "alternativeNames": [],
@@ -660,6 +798,18 @@
           "source": "pcbs",
           "locator": "PDF page 39, Table 4",
           "reliability": "institutional location statement; no undocumented distances"
+        },
+        "local_administration": {
+          "value": "بلدية طولكرم",
+          "source": "cec2025",
+          "locator": "Physical PDF page 16; Excel sheet المحافظات row 144; locality code 100710, authority code 100645; merged authority cells resolved.",
+          "reliability": "Official local-body directory 2025; locality membership, not inferred from the locality name or PCBS rural/urban class."
+        },
+        "elevation": {
+          "value": 150,
+          "source": "pcbsTulkarm",
+          "locator": "Physical PDF page 76, locality altitude paragraph",
+          "reliability": "Historical PCBS locality-reported meters relative to sea level; measurement position/vertical datum not specified; not a sampled coordinate elevation."
         }
       },
       "alternativeNames": [],
@@ -698,6 +848,18 @@
           "source": "pcbs",
           "locator": "PDF page 39, Table 4",
           "reliability": "institutional location statement; no undocumented distances"
+        },
+        "local_administration": {
+          "value": "مجلس قروي إكتابا",
+          "source": "cec2025",
+          "locator": "Physical PDF page 16; Excel sheet المحافظات row 121; locality code 100595, authority code 100595; merged authority cells resolved.",
+          "reliability": "Official local-body directory 2025; locality membership, not inferred from the locality name or PCBS rural/urban class."
+        },
+        "elevation": {
+          "value": 170,
+          "source": "pcbsTulkarm",
+          "locator": "Physical PDF page 52, locality altitude paragraph",
+          "reliability": "Historical PCBS locality-reported meters relative to sea level; measurement position/vertical datum not specified; not a sampled coordinate elevation."
         }
       },
       "alternativeNames": [],
@@ -742,6 +904,12 @@
           "source": "arij-151090",
           "locator": "PDF page 5, altitude paragraph",
           "reliability": "reported locality altitude in meters relative to sea level; not elevation of the chosen point; physical PDF altitude paragraph visually checked on 2026-10-26"
+        },
+        "local_administration": {
+          "value": "بلدية بيت فوريك",
+          "source": "cec2025",
+          "locator": "Physical PDF page 19; Excel sheet المحافظات row 183; locality code 151090, authority code 151090; merged authority cells resolved.",
+          "reliability": "Official local-body directory 2025; locality membership, not inferred from the locality name or PCBS rural/urban class."
         }
       },
       "alternativeNames": [],
@@ -757,10 +925,12 @@
       "landAreaResearchOnly": {
         "proposedDatabaseValue": null,
         "reason": "No agreed application-wide land_area unit or unambiguous locality-only scope. Do not confuse total land with built-up area.",
-        "sourceStatementForReview": "midity is approximately 58% (ARIJ-GIS, 2013). The total area of Beit Furik village consists of approximately 255882 dunums. This is according to the new borders of the local bodies which were stipulated by the Palestinia",
+        "sourceStatementForReview": "ARIJ 2014 physical page 5: 28,552 metric dunums, based on 2011 local-body electoral boundaries; not cadastral/property extent. Conflicts with municipality 36,663 and LRC 2010 34,910 totals; no land_area write. Corrupted extracted numeral 255882 is rejected.",
         "source": "arij-151090"
       },
-      "limitations": [],
+      "limitations": [
+        "Preserve existing 520m ARIJ elevation; municipal overview reports about 570m, measurement point/datum unresolved: https://beitfurik.ps/town/about . Area figures 28,552 electoral-local-body dunums (ARIJ), 36,663 reported town-land dunums (municipality), and 34,910 total dunums (LRC 2010) are not interchangeable; no area writes."
+      ],
       "withheldFacts": [
         {
           "field": "name_origin",
@@ -803,6 +973,12 @@
           "source": "arij-151245",
           "locator": "PDF page 5, altitude paragraph",
           "reliability": "reported locality altitude in meters relative to sea level; not elevation of the chosen point; physical PDF altitude paragraph visually checked on 2026-10-26"
+        },
+        "local_administration": {
+          "value": "بلدية جماعين",
+          "source": "cec2025",
+          "locator": "Physical PDF page 19; Excel sheet المحافظات row 191; locality code 151245, authority code 151245; merged authority cells resolved.",
+          "reliability": "Official local-body directory 2025; locality membership, not inferred from the locality name or PCBS rural/urban class."
         }
       },
       "alternativeNames": [],
@@ -864,9 +1040,24 @@
           "source": "arij-151185",
           "locator": "PDF page 5, altitude paragraph",
           "reliability": "reported locality altitude in meters relative to sea level; not elevation of the chosen point; physical PDF altitude paragraph visually checked on 2026-10-26"
+        },
+        "local_administration": {
+          "value": "بلدية حوارة",
+          "source": "cec2025",
+          "locator": "Physical PDF page 19; Excel sheet المحافظات row 193; locality code 151185, authority code 151185; merged authority cells resolved.",
+          "reliability": "Official local-body directory 2025; locality membership, not inferred from the locality name or PCBS rural/urban class."
         }
       },
-      "alternativeNames": [],
+      "alternativeNames": [
+        {
+          "name": "Huwwara",
+          "language": "en",
+          "name_type": "transliteration",
+          "source": "pcbs",
+          "locator": "Table 5, PCBS locality 151185; physical PDF page 42",
+          "notes": "تهجئة إنجليزية للاسم الحالي، وليست اسمًا تاريخيًا."
+        }
+      ],
       "nearbyResearchOnly": [
         "عورتا",
         "أودلا",
@@ -919,6 +1110,12 @@
           "source": "arij-201020",
           "locator": "PDF page 5, location paragraph",
           "reliability": "institutional profile; Arabic paraphrase; historical boundaries"
+        },
+        "local_administration": {
+          "value": "مجلس قروي إماتين",
+          "source": "cec2025",
+          "locator": "Physical PDF page 22; Excel sheet المحافظات row 243; locality code 201020, authority code 201020; merged authority cells resolved.",
+          "reliability": "Official local-body directory 2025; locality membership, not inferred from the locality name or PCBS rural/urban class."
         }
       },
       "alternativeNames": [],
@@ -983,6 +1180,12 @@
           "source": "arij-200945",
           "locator": "PDF page 5, altitude paragraph",
           "reliability": "reported locality altitude in meters relative to sea level; not elevation of the chosen point; physical PDF altitude paragraph visually checked on 2026-10-26"
+        },
+        "local_administration": {
+          "value": "مجلس قروي جيت",
+          "source": "cec2025",
+          "locator": "Physical PDF page 22; Excel sheet المحافظات row 247; locality code 200945, authority code 200945; merged authority cells resolved.",
+          "reliability": "Official local-body directory 2025; locality membership, not inferred from the locality name or PCBS rural/urban class."
         }
       },
       "alternativeNames": [],
@@ -1043,6 +1246,12 @@
           "source": "arij-200925",
           "locator": "PDF page 5, altitude paragraph",
           "reliability": "reported locality altitude in meters relative to sea level; not elevation of the chosen point; physical PDF altitude paragraph visually checked on 2026-10-26"
+        },
+        "local_administration": {
+          "value": "مجلس قروي كفر قدوم",
+          "source": "cec2025",
+          "locator": "Physical PDF page 23; Excel sheet المحافظات row 271; locality code 200925, authority code 200925; merged authority cells resolved.",
+          "reliability": "Official local-body directory 2025; locality membership, not inferred from the locality name or PCBS rural/urban class."
         }
       },
       "alternativeNames": [],
@@ -1104,6 +1313,12 @@
           "source": "arij-251250",
           "locator": "PDF page 5, altitude paragraph",
           "reliability": "reported locality altitude in meters relative to sea level; not elevation of the chosen point; physical PDF altitude paragraph visually checked on 2026-10-26"
+        },
+        "local_administration": {
+          "value": "بلدية دير إستيا",
+          "source": "cec2025",
+          "locator": "Physical PDF page 25; Excel sheet المحافظات row 281; locality code 251250, authority code 251250; merged authority cells resolved.",
+          "reliability": "Official local-body directory 2025; locality membership, not inferred from the locality name or PCBS rural/urban class."
         }
       },
       "alternativeNames": [],
@@ -1167,6 +1382,12 @@
           "source": "arij-251300",
           "locator": "PDF page 5, altitude paragraph",
           "reliability": "reported locality altitude in meters relative to sea level; not elevation of the chosen point; physical PDF altitude paragraph visually checked on 2026-10-26"
+        },
+        "local_administration": {
+          "value": "مجلس قروي مردا",
+          "source": "cec2025",
+          "locator": "Physical PDF page 25; Excel sheet المحافظات row 293; locality code 251300, authority code 251300; merged authority cells resolved.",
+          "reliability": "Official local-body directory 2025; locality membership, not inferred from the locality name or PCBS rural/urban class."
         }
       },
       "alternativeNames": [],
@@ -1226,6 +1447,12 @@
           "source": "arij-251425",
           "locator": "PDF page 5, altitude paragraph",
           "reliability": "reported locality altitude in meters relative to sea level; not elevation of the chosen point; physical PDF altitude paragraph visually checked on 2026-10-26"
+        },
+        "local_administration": {
+          "value": "بلدية كفر الديك",
+          "source": "cec2025",
+          "locator": "Physical PDF page 25; Excel sheet المحافظات row 291; locality code 251425, authority code 251425; merged authority cells resolved.",
+          "reliability": "Official local-body directory 2025; locality membership, not inferred from the locality name or PCBS rural/urban class."
         }
       },
       "alternativeNames": [],
@@ -1288,6 +1515,12 @@
           "source": "arij-301760",
           "locator": "PDF page 5, altitude paragraph",
           "reliability": "reported locality altitude in meters relative to sea level; not elevation of the chosen point; physical PDF altitude paragraph visually checked on 2026-10-26"
+        },
+        "local_administration": {
+          "value": "مجلس قروي بلعين",
+          "source": "cec2025",
+          "locator": "Physical PDF page 27; Excel sheet المحافظات row 315; locality code 301760, authority code 301760; merged authority cells resolved.",
+          "reliability": "Official local-body directory 2025; locality membership, not inferred from the locality name or PCBS rural/urban class."
         }
       },
       "alternativeNames": [],
@@ -1349,6 +1582,12 @@
           "source": "arij-301755",
           "locator": "PDF page 5, altitude paragraph",
           "reliability": "reported locality altitude in meters relative to sea level; not elevation of the chosen point; physical PDF altitude paragraph visually checked on 2026-10-26"
+        },
+        "local_administration": {
+          "value": "مجلس قروي كفر نعمة",
+          "source": "cec2025",
+          "locator": "Physical PDF page 29; Excel sheet المحافظات row 376; locality code 301755, authority code 301755; merged authority cells resolved.",
+          "reliability": "Official local-body directory 2025; locality membership, not inferred from the locality name or PCBS rural/urban class."
         }
       },
       "alternativeNames": [],
@@ -1409,6 +1648,12 @@
           "source": "arij-301850",
           "locator": "PDF page 5, altitude paragraph",
           "reliability": "reported locality altitude in meters relative to sea level; not elevation of the chosen point; physical PDF altitude paragraph visually checked on 2026-10-26"
+        },
+        "local_administration": {
+          "value": "مجلس قروي بيت سيرا",
+          "source": "cec2025",
+          "locator": "Physical PDF page 27; Excel sheet المحافظات row 318; locality code 301850, authority code 301850; merged authority cells resolved.",
+          "reliability": "Official local-body directory 2025; locality membership, not inferred from the locality name or PCBS rural/urban class."
         }
       },
       "alternativeNames": [],
@@ -1470,6 +1715,12 @@
           "source": "arij-351140",
           "locator": "PDF page 5, altitude paragraph",
           "reliability": "reported locality altitude in meters relative to sea level; not elevation of the chosen point; physical PDF altitude paragraph visually checked on 2026-10-26"
+        },
+        "local_administration": {
+          "value": "مجلس قروي الجفتلك",
+          "source": "cec2025",
+          "locator": "Physical PDF page 31; Excel sheet المحافظات row 389; locality code 351140, authority code 351140; merged authority cells resolved.",
+          "reliability": "Official local-body directory 2025; locality membership, not inferred from the locality name or PCBS rural/urban class."
         }
       },
       "alternativeNames": [],
@@ -1529,6 +1780,12 @@
           "source": "arij-351510",
           "locator": "PDF page 5, altitude paragraph",
           "reliability": "reported locality altitude in meters relative to sea level; not elevation of the chosen point; physical PDF altitude paragraph visually checked on 2026-10-26"
+        },
+        "local_administration": {
+          "value": "مجلس قروي فصايل",
+          "source": "cec2025",
+          "locator": "Physical PDF page 31; Excel sheet المحافظات row 394; locality code 351510, authority code 351510; merged authority cells resolved.",
+          "reliability": "Official local-body directory 2025; locality membership, not inferred from the locality name or PCBS rural/urban class."
         }
       },
       "alternativeNames": [],
@@ -1586,6 +1843,12 @@
           "source": "arij-351110",
           "locator": "PDF page 5, altitude paragraph",
           "reliability": "reported locality altitude in meters relative to sea level; not elevation of the chosen point; physical PDF altitude paragraph visually checked on 2026-10-26"
+        },
+        "local_administration": {
+          "value": "مجلس قروي الزبيدات",
+          "source": "cec2025",
+          "locator": "Physical PDF page 31; Excel sheet المحافظات row 390; locality code 351110, authority code 351110; merged authority cells resolved.",
+          "reliability": "Official local-body directory 2025; locality membership, not inferred from the locality name or PCBS rural/urban class."
         }
       },
       "alternativeNames": [],
@@ -1643,6 +1906,12 @@
           "source": "arij-401930",
           "locator": "PDF page 5, altitude paragraph",
           "reliability": "reported locality altitude in meters relative to sea level; not elevation of the chosen point; physical PDF altitude paragraph visually checked on 2026-10-26"
+        },
+        "local_administration": {
+          "value": "مجلس قروي بيت دقو",
+          "source": "cec2025",
+          "locator": "Physical PDF page 33; Excel sheet المحافظات row 416; locality code 401930, authority code 401930; merged authority cells resolved.",
+          "reliability": "Official local-body directory 2025; locality membership, not inferred from the locality name or PCBS rural/urban class."
         }
       },
       "alternativeNames": [],
@@ -1702,6 +1971,12 @@
           "source": "arij-401980",
           "locator": "PDF page 5, altitude paragraph",
           "reliability": "reported locality altitude in meters relative to sea level; not elevation of the chosen point; physical PDF altitude paragraph visually checked on 2026-10-26"
+        },
+        "local_administration": {
+          "value": "بلدية القبيبة",
+          "source": "cec2025",
+          "locator": "Physical PDF page 33; Excel sheet المحافظات row 410; locality code 401980, authority code 401980; merged authority cells resolved.",
+          "reliability": "Official local-body directory 2025; locality membership, not inferred from the locality name or PCBS rural/urban class."
         }
       },
       "alternativeNames": [],
@@ -1754,6 +2029,12 @@
           "source": "arij-402020",
           "locator": "PDF page 5, location paragraph",
           "reliability": "institutional profile; Arabic paraphrase; historical boundaries"
+        },
+        "local_administration": {
+          "value": "بلدية بيت سوريك",
+          "source": "cec2025",
+          "locator": "Physical PDF page 33; Excel sheet المحافظات row 417; locality code 402020, authority code 402020; merged authority cells resolved.",
+          "reliability": "Official local-body directory 2025; locality membership, not inferred from the locality name or PCBS rural/urban class."
         }
       },
       "alternativeNames": [],
@@ -1803,6 +2084,12 @@
           "source": "arij-452175",
           "locator": "PDF page 5, altitude paragraph",
           "reliability": "reported locality altitude in meters relative to sea level; not elevation of the chosen point; physical PDF altitude paragraph visually checked on 2026-10-26"
+        },
+        "local_administration": {
+          "value": "بلدية بتير",
+          "source": "cec2025",
+          "locator": "Physical PDF page 35; Excel sheet المحافظات row 448; locality code 452175, authority code 452175; merged authority cells resolved.",
+          "reliability": "Official local-body directory 2025; locality membership, not inferred from the locality name or PCBS rural/urban class."
         }
       },
       "alternativeNames": [],
@@ -1861,9 +2148,33 @@
           "source": "arij-452300",
           "locator": "PDF page 5, altitude paragraph",
           "reliability": "reported locality altitude in meters relative to sea level; not elevation of the chosen point; physical PDF altitude paragraph visually checked on 2026-10-26"
+        },
+        "local_administration": {
+          "value": "مجلس قروي إرطاس",
+          "source": "cec2025",
+          "locator": "Physical PDF page 35; Excel sheet المحافظات row 446; locality code 452300, authority code 452300; merged authority cells resolved.",
+          "reliability": "Official local-body directory 2025; locality membership, not inferred from the locality name or PCBS rural/urban class."
+        },
+        "name_origin": {
+          "value": "اسمها مشتق من «هورتوس» اللاتينية، ومعناها الحديقة.",
+          "source": "nameArtas2009",
+          "supportingSources": [
+            "nameArtas2014"
+          ],
+          "locator": "Naïli 2009, physical PDF page 2 / printed page 64; Qleibo 2014, physical PDF page 1.",
+          "reliability": "Independent academic accounts support the shared Latin hortus root; religious associations and the old Latin (Greek) Artasium wording are excluded."
         }
       },
-      "alternativeNames": [],
+      "alternativeNames": [
+        {
+          "name": "Ertas",
+          "language": "en",
+          "name_type": "transliteration",
+          "source": "geonames",
+          "locator": "PS.txt row geonameid 284868, alternate names column",
+          "notes": "نقل لاتيني في معجم جغرافي؛ ليس إثباتًا لاسم تاريخي. حقل الارتفاع فارغ و708 قيمة DEM، فلا تُستخدم لتعديل 732 مترًا."
+        }
+      ],
       "nearbyResearchOnly": [
         "هندازة",
         "مخيم الدهيشة",
@@ -1879,7 +2190,7 @@
       "limitations": [
         "A possible old name in the profile has garden/region scope (Hortus Conclusus / Kafir Ben Muhanna); withheld as a VillageName pending corroboration."
       ],
-      "withheldFacts": [
+      "supersededOriginResearch": [
         {
           "field": "name_origin",
           "value": "يربط أريج الاسم بلفظة Artasium بمعنى الحديقة أو الفردوس؛ صياغة المصدر حول اللغة الأصلية ملتبسة، لذلك لا نجزم بأنها لاتينية أو يونانية.",
@@ -1921,6 +2232,12 @@
           "source": "arij-452235",
           "locator": "PDF page 5, altitude paragraph",
           "reliability": "reported locality altitude in meters relative to sea level; not elevation of the chosen point; physical PDF altitude paragraph visually checked on 2026-10-26"
+        },
+        "local_administration": {
+          "value": "مجلس قروي وادي فوكين",
+          "source": "cec2025",
+          "locator": "Physical PDF page 36; Excel sheet المحافظات row 485; locality code 452235, authority code 452235; merged authority cells resolved.",
+          "reliability": "Official local-body directory 2025; locality membership, not inferred from the locality name or PCBS rural/urban class."
         }
       },
       "alternativeNames": [],
@@ -1971,6 +2288,18 @@
           "source": "einun",
           "locator": "locality/location paragraph or eastern-entry table",
           "reliability": "institutional location statement; no undocumented distances"
+        },
+        "local_administration": {
+          "value": "بلدية سعير",
+          "source": "cec2025",
+          "locator": "Physical PDF page 41; Excel sheet المحافظات row 590; locality code 502680, authority code 502620; merged authority cells resolved.",
+          "reliability": "Official local-body directory 2025; locality membership, not inferred from the locality name or PCBS rural/urban class."
+        },
+        "elevation": {
+          "value": 960,
+          "source": "pcbsHebron",
+          "locator": "Physical PDF page 82, locality altitude paragraph",
+          "reliability": "Historical PCBS locality-reported meters relative to sea level; measurement position/vertical datum not specified; not a sampled coordinate elevation."
         }
       },
       "alternativeNames": [],
@@ -2008,6 +2337,18 @@
           "source": "arij-502765",
           "locator": "PDF page 5, location paragraph",
           "reliability": "institutional profile; Arabic paraphrase; historical boundaries"
+        },
+        "local_administration": {
+          "value": "بلدية الكوم المورق",
+          "source": "cec2025",
+          "locator": "Physical PDF page 39; Excel sheet المحافظات row 534; locality code 502765, authority code 502770; merged authority cells resolved.",
+          "reliability": "Official local-body directory 2025; locality membership, not inferred from the locality name or PCBS rural/urban class."
+        },
+        "elevation": {
+          "value": 450,
+          "source": "pcbsHebron",
+          "locator": "Physical PDF page 100, locality altitude paragraph",
+          "reliability": "Historical PCBS locality-reported meters relative to sea level; measurement position/vertical datum not specified; not a sampled coordinate elevation."
         }
       },
       "alternativeNames": [],
@@ -2052,6 +2393,12 @@
           "source": "arij-502855",
           "locator": "PDF page 5, altitude paragraph",
           "reliability": "reported locality altitude in meters relative to sea level; not elevation of the chosen point; physical PDF altitude paragraph visually checked on 2026-10-26"
+        },
+        "local_administration": {
+          "value": "بلدية الخليل",
+          "source": "cec2025",
+          "locator": "Physical PDF page 38; Excel sheet المحافظات row 505; locality code 502855, authority code 502780; merged authority cells resolved.",
+          "reliability": "Official local-body directory 2025; locality membership, not inferred from the locality name or PCBS rural/urban class."
         }
       },
       "alternativeNames": [],
@@ -2198,6 +2545,17 @@
       ],
       "locator": "PDF page 5, location/borders paragraph",
       "notes": "جوار أراضٍ/حدود كما يورده المصدر؛ ليس قياس مسافة بين المركزين ولا إثباتًا لحدود قانونية حالية."
+    },
+    {
+      "from": "010010",
+      "to": "010005",
+      "relation_type": "neighbor",
+      "distance_km": null,
+      "sources": [
+        "pcbsJenin"
+      ],
+      "locator": "Physical PDF page 21, Zububa locality paragraph: surrounded by Rummana lands.",
+      "notes": "جوار أراضٍ موثق تاريخيًا؛ ليس مسافة بين المركزين أو إثباتًا لحدود قانونية حالية."
     }
   ],
   "researchOnlyReferences": [
@@ -2224,5 +2582,11 @@
       "sources": 34
     }
   },
-  "villageIdNamespace": "Current village IDs after 2026-10-26 correction: old 1-4 unchanged, old 6-34 mapped to 5-33. Original event artifacts are retained in ignored backups/village-id-correction-20261026/pre-correction-files/."
+  "villageIdNamespace": "Current village IDs after 2026-10-26 correction: old 1-4 unchanged, old 6-34 mapped to 5-33. Original event artifacts are retained in ignored backups/village-id-correction-20261026/pre-correction-files/.",
+  "missingInformationApproval": {
+    "approvedOn": "2026-10-27",
+    "scope": "33 local administrations; Artas origin only; 7 additional elevations; 4 spelling/transliteration variants; Rummana-Zububa neighbor pair; no land_area writes",
+    "researchReport": "docs/data/west-bank-missing-geography-research.json",
+    "historicalReviewPreserved": true
+  }
 }

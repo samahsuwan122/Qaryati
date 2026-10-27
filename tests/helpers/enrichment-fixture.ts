@@ -17,6 +17,6 @@ export function enrichmentFixture(): EnrichmentState {
       name_origin: null, local_administration: null, latitude: null, longitude: null,
       elevation: null, land_area: null, created_at: date, updated_at: date
     })),
-    sources: [], relations: [], nameCount: 0
+    sources: [], relations: [], names: []
   };
 }

@@ -5,6 +5,7 @@ import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient, type Prisma } from '../../src/generated/prisma/client';
 import { enrichment, inspectEnrichment, applyEnrichment } from '../../prisma/pilot/geography-enrichment';
 import { enrichmentFixture } from '../helpers/enrichment-fixture';
+import { applySeed } from '../../prisma/pilot/west-bank';
 
 test('enrichment transactions on a runner-owned, disposable PostgreSQL database', async t => {
   const url = process.env.TEST_DATABASE_URL;
@@ -22,6 +23,18 @@ test('enrichment transactions on a runner-owned, disposable PostgreSQL database'
     return result;
   };
   try {
+    await t.test('a fresh pilot plus enrichment reproduces the stored spellings and four distinct variants', async () => {
+      await assert.rejects(transaction(async tx => {
+        await applySeed(tx);
+        await applyEnrichment(tx);
+        assert.equal(await tx.village.count(),33);
+        assert.equal((await tx.village.findUniqueOrThrow({where:{id:3}})).name_en,'Huwara');
+        assert.equal(await tx.villageName.count(),4);
+        assert.equal(await tx.village.count({where:{local_administration:{not:null}}}),33);
+        throw new Error('Rollback fresh-install fixture');
+      }), /Rollback fresh-install fixture/);
+      assert.equal(await db.village.count(),0);
+    });
     const fixture = enrichmentFixture();
     await db.administrativeArea.createMany({ data: fixture.areas });
     await db.village.createMany({ data: fixture.villages });
@@ -43,7 +56,8 @@ test('enrichment transactions on a runner-owned, disposable PostgreSQL database'
         return inspectEnrichment(tx);
       }, { isolationLevel: 'RepeatableRead' });
       assert.equal(p.report.canApply, true); assert.equal(p.report.proposed.sourcesToReuse, 1);
-      assert.equal(p.report.proposed.sourcesToInsert, 33); assert.equal(p.report.proposed.relationshipsToInsert, 10);
+      assert.equal(p.report.proposed.sourcesToInsert, 40); assert.equal(p.report.proposed.relationshipsToInsert, 11);
+      assert.equal(p.report.proposed.alternativeNamesToInsert,4);
       assert.deepEqual(await transaction(snapshot), before);
       assert.deepEqual(await db.$queryRaw`SELECT sequencename,last_value FROM pg_sequences WHERE schemaname='public' ORDER BY sequencename`, seq);
     });
@@ -65,8 +79,8 @@ test('enrichment transactions on a runner-owned, disposable PostgreSQL database'
       const results = await Promise.all([transaction(applyEnrichment), transaction(applyEnrichment)]);
       assert.deepEqual(results.map(r => r.before.proposed.villageUpdates).sort((a,b) => a-b), [0,33]);
       assert.equal(await db.village.count(), 33); assert.equal(await db.administrativeArea.count(), 11);
-      assert.equal(await db.source.count(), 34); assert.equal(await db.villageRelation.count(), 11);
-      assert.equal(await db.villageName.count(), 1);
+      assert.equal(await db.source.count(), 41); assert.equal(await db.villageRelation.count(), 12);
+      assert.equal(await db.villageName.count(), 5);
       const labad = await db.source.findFirstOrThrow({ where: { source_url: enrichment.sources.labad.url } });
       assert.equal(labad.publication_date?.toISOString().slice(0,10), '2009-08-04');
       const unknownDate = await db.source.findFirstOrThrow({ where: { source_url: enrichment.sources.osm.url } });
@@ -82,11 +96,17 @@ test('enrichment transactions on a runner-owned, disposable PostgreSQL database'
         const evidence = enrichment.localities.find(l => l.villageId === old.id)!;
         assert.equal(Number(current.latitude), evidence.coordinates.latitude);
         assert.equal(Number(current.longitude), evidence.coordinates.longitude);
-        assert.equal(current.name_origin, null, 'Excluded origin narratives are never written');
-        assert.equal(current.land_area, null); assert.equal(current.local_administration, null);
+        assert.equal(current.name_origin, evidence.fields.name_origin?.value ?? null);
+        assert.equal(current.land_area, null); assert.equal(current.local_administration, evidence.fields.local_administration!.value);
+        assert.equal(current.elevation, evidence.fields.elevation?.value ?? null);
       }
       const afterAll = await transaction(snapshot);
-      for (const table of before.filter(row => !['Villages','Sources','Village_Relations'].includes(row.table))) assert.deepEqual(afterAll.find(row => row.table === table.table), table);
+      for (const table of before.filter(row => !['Villages','Sources','Village_Relations','Village_Names'].includes(row.table))) assert.deepEqual(afterAll.find(row => row.table === table.table), table);
+      const names = await db.villageName.findMany({include:{source:true}});
+      for (const name of names.filter(n=>n.id!==alias.id)) {
+        assert.ok(['alternative_spelling','transliteration'].includes(name.name_type));
+        assert.ok(name.source?.source_url); assert.equal(name.source_id,name.source!.id);
+      }
       assert.deepEqual(await db.$queryRaw`SELECT v.id FROM "Villages" v LEFT JOIN "Administrative_Areas" a ON a.id=v.administrative_area_id WHERE a.id IS NULL`, []);
       assert.deepEqual(await db.$queryRaw`SELECT 1 FROM "Village_Relations" GROUP BY LEAST(village_id,related_village_id),GREATEST(village_id,related_village_id) HAVING COUNT(*)>1`, []);
     });
@@ -94,6 +114,7 @@ test('enrichment transactions on a runner-owned, disposable PostgreSQL database'
       const stable = await transaction(snapshot);
       const result = await transaction(applyEnrichment);
       assert.equal(result.before.proposed.villageUpdates, 0); assert.equal(result.before.proposed.sourcesToInsert, 0); assert.equal(result.before.proposed.relationshipsToInsert, 0);
+      assert.equal(result.before.proposed.alternativeNamesToInsert,0);
       assert.deepEqual(await transaction(snapshot), stable);
     });
     await t.test('production CLI refuses even an isolated alternate database before connecting', () => {

@@ -7,6 +7,7 @@ import { dataset } from '../../prisma/pilot/west-bank';
 import { enrichment, planEnrichment, sourceKey, validateEnrichmentManifest, validateEnrichmentTarget } from '../../prisma/pilot/geography-enrichment';
 import { enrichmentFixture } from '../helpers/enrichment-fixture';
 import villageOrder from '../../prisma/data/west-bank-village-id-order.json';
+import approved from '../../docs/data/west-bank-missing-geography-research.json';
 
 test('enrichment maps exactly the 33 PCBS identities and three per governorate', () => {
   validateEnrichmentManifest();
@@ -57,8 +58,8 @@ test('manifest requires traceable facts and withholds unverified names, land tot
   const m = structuredClone(enrichment);
   m.localities[0].fields.description!.source = 'imaginary';
   assert.throws(() => validateEnrichmentManifest(m), /Unknown evidence/);
-  const name = structuredClone(enrichment); name.localities[0].alternativeNames.push({ name: 'unverified' });
-  assert.throws(() => validateEnrichmentManifest(name), /No name/);
+  const name = structuredClone(enrichment); name.localities[0].alternativeNames.push({ name: 'unverified', language: 'en', name_type: 'transliteration', source: 'pcbs', locator: '', notes: 'Missing evidence locator' });
+  assert.throws(() => validateEnrichmentManifest(name), /Invalid alternative name/);
   const pair = structuredClone(enrichment); pair.relations.push({ ...pair.relations[0], from: pair.relations[0].to, to: pair.relations[0].from });
   assert.throws(() => validateEnrichmentManifest(pair), /relationship/);
   const outside = structuredClone(enrichment); outside.relations[0].to = '999999';
@@ -74,7 +75,10 @@ test('reported elevations follow visually inspected PDF numerals, not corrupted 
   assert.equal(new Set(altitudeAudit.records.map(r => r.pcbsCode)).size, 26);
   for (const row of altitudeAudit.records) {
     const fact = enrichment.localities.find(l => l.pcbsCode === row.pcbsCode)!.fields.elevation;
-    assert.equal(fact?.value ?? null, row.visuallyAcceptedSignedMeters);
+    if (row.pcbsCode === '502765') {
+      assert.equal(fact?.value, 450, 'Later PCBS locality-specific evidence supersedes the withheld four-locality average');
+      assert.equal(fact?.source, 'pcbsHebron');
+    } else assert.equal(fact?.value ?? null, row.visuallyAcceptedSignedMeters);
     assert.equal(enrichment.sources[row.source].sha256, row.sourceSha256);
   }
   assert.equal(enrichment.localities.find(l => l.pcbsCode === '301760')!.fields.elevation!.value, 350);
@@ -100,23 +104,25 @@ test('dry plan is pure, preserves existing descriptions and proposes only missin
   assert.equal(plan.report.proposed.villageUpdates, 33);
   assert.equal(plan.report.proposed.coordinatePairs, 33);
   assert.equal(plan.report.proposed.descriptions, 32);
-  assert.equal(plan.report.proposed.nameOrigins, 0);
-  assert.equal(plan.report.excludedResearch.nameOrigins, 23);
-  assert.equal(plan.report.remainingNulls.name_origin.length, 33);
-  assert.equal(plan.report.proposed.elevations, 23);
-  assert.equal(plan.report.proposed.sourcesToInsert, 34);
-  assert.equal(plan.report.proposed.relationshipsToInsert, 11);
+  assert.equal(plan.report.proposed.nameOrigins, 1);
+  assert.equal(plan.report.excludedResearch.nameOrigins, 22);
+  assert.equal(plan.report.remainingNulls.name_origin.length, 32);
+  assert.equal(plan.report.proposed.elevations, 30);
+  assert.equal(plan.report.proposed.localAdministrations, 33);
+  assert.equal(plan.report.proposed.sourcesToInsert, 41);
+  assert.equal(plan.report.proposed.relationshipsToInsert, 12);
+  assert.equal(plan.report.proposed.alternativeNamesToInsert, 4);
   assert.equal(plan.report.remainingNulls.land_area.length, 33);
   assert.equal(plan.report.preservedDifferences.length, 1);
   assert.equal(plan.updates.find(u => u.villageId === 1)!.changes.description, undefined);
 });
 
-test('final evidence review excludes all 23 unverified origin narratives from every update', () => {
+test('only independently supported Artas origin is approved; other origin narratives remain excluded', () => {
   const withheld = enrichment.localities.flatMap(l => l.withheldFacts ?? []);
-  assert.equal(withheld.length, 23);
+  assert.equal(withheld.length, 22);
   assert.ok(withheld.every(f => f.field === 'name_origin' && f.decision === 'excluded' && f.reason && f.source && f.locator));
-  assert.ok(enrichment.localities.every(l => !l.fields.name_origin));
-  assert.ok(planEnrichment(enrichmentFixture()).updates.every(u => !Object.hasOwn(u.changes, 'name_origin')));
+  assert.deepEqual(enrichment.localities.filter(l => l.fields.name_origin).map(l => l.villageId), [29]);
+  assert.deepEqual(planEnrichment(enrichmentFixture()).updates.filter(u => Object.hasOwn(u.changes, 'name_origin')).map(u => u.villageId), [29]);
   const unsafe = structuredClone(enrichment), row = unsafe.localities.find(l => l.withheldFacts?.length)!;
   row.fields.name_origin = row.withheldFacts![0];
   assert.throws(() => validateEnrichmentManifest(unsafe), /Excluded research/);
@@ -150,7 +156,7 @@ test('matching non-null coordinates, names, area, administration and timestamps 
   row.latitude = new Prisma.Decimal(c.latitude); row.longitude = new Prisma.Decimal(c.longitude);
   row.name_origin = 'Keep existing narrative'; row.local_administration = 'Keep existing council'; row.land_area = new Prisma.Decimal('12.34');
   const p = planEnrichment(state), changes = p.updates.find(u => u.villageId === row.id)!.changes;
-  assert.equal(p.report.canApply, true);
+  assert.equal(p.report.canApply, false, 'Conflicting local authority is preserved and requires review');
   assert.deepEqual(Object.keys(changes), ['description']);
   assert.equal(p.updates.find(u => u.villageId === row.id)!.updatedAt, row.updated_at);
 });
@@ -176,7 +182,40 @@ test('unordered relations reuse a reversed existing edge and flag incompatible f
   const state = enrichmentFixture(), r = enrichment.relations[0];
   const id = (code: string) => enrichment.localities.find(l => l.pcbsCode === code)!.villageId;
   state.relations.push({ id: 1, village_id: id(r.to), related_village_id: id(r.from), relation_type: 'neighbor', distance_km: new Prisma.Decimal('2.00'), notes: 'Keep existing', created_at: new Date(), updated_at: new Date() });
-  assert.equal(planEnrichment(state).report.proposed.relationshipsToInsert, 10);
+  assert.equal(planEnrichment(state).report.proposed.relationshipsToInsert, 11);
   state.relations[0].relation_type = 'different';
   assert.equal(planEnrichment(state).report.canApply, false);
+});
+
+test('approved administrations, seven additional elevations and new neighbor match the field-level research', () => {
+  for (const row of approved.localities) {
+    const locality = enrichment.localities.find(l=>l.villageId===row.id)!;
+    assert.equal(locality.fields.local_administration!.value,row.local_administration.proposedValue);
+    assert.equal(locality.fields.local_administration!.source,'cec2025');
+    assert.match(locality.fields.local_administration!.locator,new RegExp('row '+row.local_administration.evidence[0].xlsxRow+';'));
+    if(row.elevation.proposedMissingValue!==null) assert.equal(locality.fields.elevation!.value,row.elevation.proposedMissingValue);
+    assert.equal(locality.landAreaResearchOnly.proposedDatabaseValue,null);
+  }
+  assert.equal(enrichment.localities.find(l=>l.villageId===14)!.fields.local_administration!.value,'بلدية طولكرم');
+  assert.equal(enrichment.localities.find(l=>l.villageId===15)!.fields.local_administration!.value,'مجلس قروي إكتابا');
+  const edge=enrichment.relations.find(r=>r.from==='010010'&&r.to==='010005')!;
+  assert.equal(edge.relation_type,'neighbor');assert.equal(edge.distance_km,null);
+  assert.deepEqual(edge.sources,['pcbsJenin']);
+  assert.deepEqual(enrichment.localities.filter(l=>!l.fields.elevation).map(l=>l.villageId).sort((a,b)=>a-b),[4,7,27]);
+});
+
+test('alternative names reject duplicate spelling, unsupported classification and missing source evidence', () => {
+  const aliases=enrichment.localities.flatMap(l=>l.alternativeNames);
+  assert.equal(aliases.length,4);assert.ok(aliases.every(n=>!n.name_type.includes('historical')));
+  for(const mutate of [
+    (m: typeof enrichment)=>{const row=m.localities.find(l=>l.alternativeNames.length)!;row.alternativeNames.push({...row.alternativeNames[0]});},
+    (m: typeof enrichment)=>{m.localities.find(l=>l.alternativeNames.length)!.alternativeNames[0].source='unregistered';},
+    (m: typeof enrichment)=>{m.localities.find(l=>l.alternativeNames.length)!.alternativeNames[0].name_type='historical' as never;}
+  ]) {const m=structuredClone(enrichment);mutate(m);assert.throws(()=>validateEnrichmentManifest(m));}
+  const state=enrichmentFixture();const l=enrichment.localities.find(l=>l.villageId===3)!,name=l.alternativeNames[0];
+  state.names.push({id:1,village_id:3,name:name.name.toUpperCase(),language:'EN',name_type:name.name_type,source_id:null,notes:null,created_at:new Date(),updated_at:new Date()});
+  const conflict=planEnrichment(state);assert.equal(conflict.report.canApply,false);
+  assert.equal(conflict.namePlans.find(n=>n.villageId===3)!.existing?.id,1);
+  state.names=[];state.villages.find(v=>v.id===3)!.name_en='Huwwara';
+  assert.equal(planEnrichment(state).report.canApply,false,'Never duplicate a primary name');
 });

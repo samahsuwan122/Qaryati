@@ -45,7 +45,7 @@ test('reviewed descriptions: reproducible fresh seed and atomic rewrite on isola
     await t.test('only descriptions change; all other fields, sources, relations and sequences survive',async()=>{
       const result=await rewriteDescriptions(db,before);assert.equal(result.changed,33);
       for(const r of descriptionRevisions)assert.equal(result.after.tables['public.Villages'].rows.find(v=>v.id===r.villageId)!.description,r.after);
-      assert.equal(result.after.tables['public.Sources'].rows.length,1);assert.equal(result.after.tables['public.Village_Relations'].rows.length,11);
+      assert.equal(result.after.tables['public.Sources'].rows.length,1);assert.equal(result.after.tables['public.Village_Relations'].rows.length,enrichment.relations.length);
     });
     await t.test('a second invocation makes zero changes',async()=>{
       const stable=await villageDatabaseSnapshot(db);assert.equal((await rewriteDescriptions(db,stable)).changed,0);assert.deepEqual(await villageDatabaseSnapshot(db),stable);
