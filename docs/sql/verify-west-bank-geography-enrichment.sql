@@ -1,9 +1,11 @@
 -- DBeaver: select the connection 127.0.0.1:5433/qaryati_db first.
 -- Read-only verification, safe both BEFORE and AFTER a separately approved apply.
--- Latest applied 2026-10-27: 11 governorates, 33 localities, 33 coordinate pairs,
--- 33 descriptions, 33 administrations, 30 elevations, Artas origin only,
--- 41 Sources, 4 spelling/transliteration variants, 12 neighbor relations.
--- land_area remains NULL; original non-null values and all actual IDs preserved.
+-- Latest applied 2026-10-28: 11 governorates, 33 localities, 33 coordinate pairs,
+-- 33 descriptions, 33 administrations, 33 elevations, 33 name-origin texts (32 explanations plus Qalqas unresolved-origin note) (uncertainty retained),
+-- 92 Sources, 5 spelling/transliteration variants plus 1 historical recorded name, 13 neighbor relations.
+-- land_area: 33 total-locality metric-dunum values; 0 NULL. IDs15/31/32 were explicitly reassigned; original identities archived.
+-- Detailed area expectations: verify-west-bank-land-area.sql.
+-- Exact current origin texts/citations: verify-west-bank-name-origins.sql.
 -- Docker reports its internal port (5432); SQL cannot prove the external mapping 5433.
 BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY;
 DO $$ BEGIN
@@ -32,6 +34,7 @@ SELECT v.id,v.name_ar,v.name_en,a.name_ar AS governorate,v.latitude,v.longitude,
 FROM "Villages" v JOIN "Administrative_Areas" a ON a.id=v.administrative_area_id ORDER BY a.id,v.id;
 SELECT count(*) FILTER (WHERE latitude IS NOT NULL AND longitude IS NOT NULL) AS coordinate_pairs,
        count(description) AS descriptions,count(name_origin) AS name_origins,count(elevation) AS elevations,
+       count(land_area) AS total_land_areas_metric_dunums,
        count(*) FILTER (WHERE latitude IS NULL OR longitude IS NULL) AS missing_coordinates,
        count(*) FILTER (WHERE name_origin IS NULL) AS missing_origins,
        count(*) FILTER (WHERE elevation IS NULL) AS missing_elevations,
@@ -51,17 +54,17 @@ WHERE a.id IS NULL OR b.id IS NULL OR r.village_id=r.related_village_id;
 SELECT village_id,lower(trim(name)),lower(trim(language)),lower(trim(name_type)),count(*)
 FROM "Village_Names" GROUP BY 1,2,3,4 HAVING count(*)>1;
 SELECT n.id FROM "Village_Names" n LEFT JOIN "Sources" s ON s.id=n.source_id
-WHERE s.id IS NULL OR n.name_type NOT IN ('alternative_spelling','transliteration');
-SELECT id FROM "Villages" WHERE land_area IS NOT NULL
-   OR (name_origin IS NOT NULL AND id<>29)
-   OR (id IN (4,7,27) AND elevation IS NOT NULL)
+WHERE s.id IS NULL OR n.name_type NOT IN ('alternative_spelling','transliteration','historical');
+SELECT id FROM "Villages" WHERE land_area < 0 OR land_area > 99999999.99
+   OR name_origin IS NULL
+   OR elevation IS NULL
    OR local_administration IS NULL;
-WITH expected(id,elevation) AS (VALUES (8,100),(9,120),(13,320),(14,150),(15,170),(31,960),(32,450))
+WITH expected(id,elevation) AS (VALUES (4,420),(7,150),(27,829),(8,100),(9,120),(13,320),(14,150),(15,340),(31,500),(32,570))
 SELECT e.id FROM expected e LEFT JOIN "Villages" v ON v.id=e.id
 WHERE v.elevation IS DISTINCT FROM e.elevation;
 SELECT count(*)=1 AS rummana_zububa_single_neighbor FROM "Village_Relations"
 WHERE least(village_id,related_village_id)=7 AND greatest(village_id,related_village_id)=8
-  AND relation_type='neighbor' AND distance_km IS NULL;
+  AND relation_type='neighbor' AND distance_km=2.78;
 -- Simple URL diagnostic only; the seed additionally normalizes percent encoding and query order.
 SELECT regexp_replace(regexp_replace(source_url,'^https?://',''),'/$','') AS source_document,count(*)
 FROM "Sources" WHERE source_url IS NOT NULL GROUP BY 1 HAVING count(*)>1;

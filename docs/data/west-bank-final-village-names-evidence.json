@@ -1,0 +1,136 @@
+{
+  "version": 1,
+  "approvedOn": "2026-10-27",
+  "scope": {
+    "approvedOn": "2026-10-27",
+    "scope": "Only missing origins of Kafa14 and Beit Maqdum32, historical recorded name for Qalqas33; Qalqas origin stays NULL. Preserve all preceding non-null values and source metadata.",
+    "evidence": "docs/data/west-bank-final-village-names-evidence.json",
+    "originsPopulated": 32,
+    "originsNull": [
+      33
+    ],
+    "nameRecords": 5,
+    "nameTypes": {
+      "spellingOrTransliteration": 4,
+      "historicalRecorded": 1
+    }
+  },
+  "sources": {
+    "finalNameKafa2011": {
+      "title": "طولكرم وجوارها من عام 1281–1337هـ / 1864–1918م",
+      "publisher": "جامعة النجاح الوطنية — محمد بدر عبد الرحيم",
+      "url": "https://scholar.najah.edu/sites/default/files/all-thesis/tulkarem_and_its_vicinity_1281_1337_a.h__1864_1918_a.d.pdf",
+      "year": 2011,
+      "accessedOn": "2026-10-27",
+      "notes": "Master thesis supervised by Amin Abu Bakr. Physical PDF p65 / printed p49, Kafa heading and footnote3: naming interpretation cites Mustafa Dabbagh, Biladuna Filastin vol3 p307 and Muhammad Hasan Shurrab, Mu’jam Buldan Filastin p619. Same Kafa southeast of Tulkarm, described separately from Shufa. Published linguistic interpretation, not an independently demonstrated naming event. No elevation, area or administration from this historical account imported.",
+      "nameOriginCitations": [
+        {
+          "villageId": 14,
+          "pcbsCode": "100710",
+          "name_ar": "كفا",
+          "value": "يُذكر أن اسم كفا يعني «لوى وجنى»، وفق تفسير ورد في دراسة تاريخية.",
+          "category": "B",
+          "locator": "Physical PDF p65, printed p49, heading كفا and footnote3",
+          "attribution": "Muhammad Badr Abd al Rahim, Najah MA2011, citing Dabbagh vol3 p307 and Shurrab p619; published linguistic interpretation of this Tulkarm locality; independent historical derivation is not asserted."
+        }
+      ]
+    },
+    "finalNameBeitMaqdum2008": {
+      "title": "عن بيت مقدوم",
+      "publisher": "فلسطين في الذاكرة — إياد الرجوب",
+      "url": "https://www.palestineremembered.com/GeoPoints/Kh__Bayt_Maqdum_3676/Article_9397.html",
+      "year": 2008,
+      "publicationDate": "2008-04-19",
+      "accessedOn": "2026-10-27",
+      "notes": "First locality paragraph explicitly links the name of Beit Maqdum west of Hebron, Dura vicinity, to ancient Maqida and says the village stands on its remains. Historical tradition in a named user contribution, not an independently established etymology or archaeological identification. The website disclaims author opinions. Biblical quotations are not treated as proof of modern-locality identity. No current administrative relationship changed.",
+      "nameOriginCitations": [
+        {
+          "villageId": 32,
+          "pcbsCode": "502765",
+          "name_ar": "بيت مقدوم",
+          "value": "تربط رواية منشورة اسم بيت مقدوم بمدينة كنعانية قديمة تُدعى «مقيدة»، يُقال إن القرية قامت على أنقاضها.",
+          "category": "B",
+          "locator": "First locality paragraph; contribution by Iyad al Rajoub, 2008-04-19",
+          "attribution": "Iyad al Rajoub’s published historical tradition explicitly derives Beit Maqdum from Maqida; locality west of Hebron / Dura vicinity. Not independently established etymology or archaeological identity."
+        }
+      ]
+    },
+    "finalNameQalqasWiki": {
+      "title": "قلقس — التاريخ: الدولة العثمانية",
+      "publisher": "ويكيبيديا العربية — مساهمو الموسوعة",
+      "url": "https://ar.wikipedia.org/wiki/%D9%82%D9%84%D9%82%D8%B3",
+      "year": null,
+      "accessedOn": "2026-10-27",
+      "notes": "Village33; PCBS502855; historical recorded name خربة قلقس. Hebron locality matched by article introduction, map identity, PCBS population and linked ARIJ Qalqas profile. Article inspected as oldid71793343, permanent reference https://ar.wikipedia.org/w/index.php?title=%D9%82%D9%84%D9%82%D8%B3&oldid=71793343 . Ottoman-period section records the Arabic name and cites SWP III p358. Historical record classification only, not a name-origin claim, official former-name decree or assertion that the name ceased to be used. Wikipedia text says1882, while the cited volume was published1883; no exact survey year is approved. Conflicting elevation values in the infobox are outside this batch and are not imported."
+    },
+    "finalNameQalqasSwp1883": {
+      "title": "The Survey of Western Palestine, Memoirs, Volume III — Khurbet Kilkis",
+      "publisher": "Palestine Exploration Fund — C. R. Conder and H. H. Kitchener",
+      "url": "https://archive.org/stream/surveyofwesternp03conduoft/surveyofwesternp03conduoft_djvu.txt",
+      "year": 1883,
+      "accessedOn": "2026-10-27",
+      "notes": "Village33; PCBS502855; supporting historical recorded-name evidence, printed p358 entry Khurbet Kilkis (Kw), in Hebron sheet XXI. OCR spaces/case vary; title page/preface identifies the 1883 edition. Read the entry itself: not the adjacent March1875 visit date for Khurbet Kila. Arabic form خربة قلقس follows the explicit Wikipedia rendering; primary record corroborates the Khurbet form without proving a naming event. Reference recordedPeriod: nineteenth-century publication, not a certified official renaming date."
+    }
+  },
+  "localities": [
+    {
+      "villageId": 14,
+      "pcbsCode": "100710",
+      "name_ar": "كفا",
+      "governorateId": 5,
+      "previousNameOrigin": null,
+      "name_origin": "يُذكر أن اسم كفا يعني «لوى وجنى»، وفق تفسير ورد في دراسة تاريخية.",
+      "category": "B",
+      "source": "finalNameKafa2011",
+      "url": "https://scholar.najah.edu/sites/default/files/all-thesis/tulkarem_and_its_vicinity_1281_1337_a.h__1864_1918_a.d.pdf",
+      "locator": "Physical PDF p65, printed p49, heading كفا and footnote3",
+      "attribution": "Muhammad Badr Abd al Rahim, Najah MA2011, citing Dabbagh vol3 p307 and Shurrab p619; published linguistic interpretation of this Tulkarm locality; independent historical derivation is not asserted.",
+      "limitations": "Master thesis supervised by Amin Abu Bakr. Physical PDF p65 / printed p49, Kafa heading and footnote3: naming interpretation cites Mustafa Dabbagh, Biladuna Filastin vol3 p307 and Muhammad Hasan Shurrab, Mu’jam Buldan Filastin p619. Same Kafa southeast of Tulkarm, described separately from Shufa. Published linguistic interpretation, not an independently demonstrated naming event. No elevation, area or administration from this historical account imported."
+    },
+    {
+      "villageId": 32,
+      "pcbsCode": "502765",
+      "name_ar": "بيت مقدوم",
+      "governorateId": 11,
+      "previousNameOrigin": null,
+      "name_origin": "تربط رواية منشورة اسم بيت مقدوم بمدينة كنعانية قديمة تُدعى «مقيدة»، يُقال إن القرية قامت على أنقاضها.",
+      "category": "B",
+      "source": "finalNameBeitMaqdum2008",
+      "url": "https://www.palestineremembered.com/GeoPoints/Kh__Bayt_Maqdum_3676/Article_9397.html",
+      "locator": "First locality paragraph; contribution by Iyad al Rajoub, 2008-04-19",
+      "attribution": "Iyad al Rajoub’s published historical tradition explicitly derives Beit Maqdum from Maqida; locality west of Hebron / Dura vicinity. Not independently established etymology or archaeological identity.",
+      "limitations": "First locality paragraph explicitly links the name of Beit Maqdum west of Hebron, Dura vicinity, to ancient Maqida and says the village stands on its remains. Historical tradition in a named user contribution, not an independently established etymology or archaeological identification. The website disclaims author opinions. Biblical quotations are not treated as proof of modern-locality identity. No current administrative relationship changed."
+    },
+    {
+      "villageId": 33,
+      "pcbsCode": "502855",
+      "name_ar": "قلقس",
+      "governorateId": 11,
+      "previousNameOrigin": null,
+      "name_origin": null,
+      "nameOriginDecision": "Keep NULL; recorded name is not an etymology.",
+      "alternativeName": {
+        "name": "خربة قلقس",
+        "language": "ar",
+        "name_type": "historical",
+        "source": "finalNameQalqasWiki",
+        "supportingSources": [
+          "finalNameQalqasSwp1883"
+        ],
+        "locator": "Wikipedia التاريخ / الدولة العثمانية, explicit Arabic recorded name; SWP III printed p358 Khurbet Kilkis (Kw)",
+        "notes": "اسم مسجّل تاريخيًا للبلدة نفسها؛ لا يدل على سبب التسمية أو قرار رسمي بتغيير الاسم، ولا يثبت أن استعماله توقف. ورد بصيغة Khurbet Kilkis في المسح المنشور سنة1883؛ لم يُعتمد عام1882 المذكور في ويكيبيديا كتاريخ مسح موثق. Supporting historical source: https://archive.org/stream/surveyofwesternp03conduoft/surveyofwesternp03conduoft_djvu.txt ; PCBS502855; village33.",
+        "recordedNameEvidence": {
+          "kind": "historical_recorded",
+          "recordedName": "خربة قلقس",
+          "recordedPeriod": "Nineteenth-century record published1883; exact survey date and official renaming date not established",
+          "pcbsCode": "502855"
+        }
+      },
+      "source": "finalNameQalqasWiki",
+      "url": "https://ar.wikipedia.org/wiki/%D9%82%D9%84%D9%82%D8%B3",
+      "supportingSource": "finalNameQalqasSwp1883",
+      "limitations": "Village33; PCBS502855; historical recorded name خربة قلقس. Hebron locality matched by article introduction, map identity, PCBS population and linked ARIJ Qalqas profile. Article inspected as oldid71793343, permanent reference https://ar.wikipedia.org/w/index.php?title=%D9%82%D9%84%D9%82%D8%B3&oldid=71793343 . Ottoman-period section records the Arabic name and cites SWP III p358. Historical record classification only, not a name-origin claim, official former-name decree or assertion that the name ceased to be used. Wikipedia text says1882, while the cited volume was published1883; no exact survey year is approved. Conflicting elevation values in the infobox are outside this batch and are not imported."
+    }
+  ],
+  "oldResearchPreserved": "Earlier origin reviews/apply reports retain their event counts and NULL decisions; this verified user-approved supplement supersedes those NULL decisions for14 and32 only."
+}

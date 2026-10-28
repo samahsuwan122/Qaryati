@@ -2,7 +2,7 @@
 
 Review: 2026-10-25. Owner: Samah. Branch: `feature/villages-geography`.
 
-Subsequent pilot update (2026-10-26): [PCBS dataset and guarded dry-run seed](villages-geography-pilot-dataset.md) replaces the four-record seed behavior described in this dated review. It supplies 11/33 selected identities, explicit target validation and transactional table locking; actual application to qaryati_db remains deferred. The pilot report records newer 36/14/7 check counts; the original review results below remain historical evidence.
+Current-state pointer (2026-10-29): the [PCBS pilot](villages-geography-pilot-dataset.md) and enrichment have been applied:11 governorates,33 localities with current IDs1–33,92 Sources, six additional names and13 reviewed relations. See [latest verification](villages-geography-handoff-verification.md), [design](villages-geography-design.md) and [handoff](villages-geography-integration-handoff.md). The review below and its earlier test totals describe2026-10-25, including the then-unresolved decisions; they remain historical evidence rather than current status.
 
 The implemented Village & Geography behavior passes its current functional checks and is suitable for a controlled team integration review. **It is not production-ready: village POST and PATCH have no authentication or authorization.** Conditional development routes do not replace access control. A merge into a deployed/shared environment must wait for the security work below, or an explicitly agreed environment that cannot expose these writes. This review performs no merge, commit or push.
 

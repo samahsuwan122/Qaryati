@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "reviewedOn": "2026-10-26",
-  "scope": "Local primary-key grouping by governorate. PCBS codes, evidence IDs and governorate IDs do not change.",
+  "reviewedOn": "2026-10-28",
+  "scope": "Local primary-key grouping by governorate. PCBS codes, evidence IDs and governorate IDs do not change. IDs15/31/32 explicitly reassigned before team integration on2026-10-28; see retired identity archive.",
   "localities": [
     {
       "pcbsCode": "151090",
@@ -144,14 +144,14 @@
       "storedNameEn": "Kafa"
     },
     {
-      "pcbsCode": "100595",
-      "previousId": 13,
+      "pcbsCode": "100730",
+      "previousId": null,
       "villageId": 15,
       "governorateId": 5,
       "governorateKey": "10",
       "governorate_ar": "طولكرم",
-      "name_ar": "إكتابا",
-      "storedNameEn": "Iktaba"
+      "name_ar": "رامين",
+      "storedNameEn": "Ramin"
     },
     {
       "pcbsCode": "251250",
@@ -304,24 +304,24 @@
       "storedNameEn": "Wadi Fukin"
     },
     {
-      "pcbsCode": "502680",
-      "previousId": 31,
+      "pcbsCode": "502640",
+      "previousId": null,
       "villageId": 31,
       "governorateId": 11,
       "governorateKey": "50",
       "governorate_ar": "الخليل",
-      "name_ar": "بيت عينون",
-      "storedNameEn": "Beit E’inun"
+      "name_ar": "ترقوميا",
+      "storedNameEn": "Tarqumiya"
     },
     {
-      "pcbsCode": "502765",
-      "previousId": 32,
+      "pcbsCode": "502450",
+      "previousId": null,
       "villageId": 32,
       "governorateId": 11,
       "governorateKey": "50",
       "governorate_ar": "الخليل",
-      "name_ar": "بيت مقدوم",
-      "storedNameEn": "Beit Maqdum"
+      "name_ar": "صوريف",
+      "storedNameEn": "Surif"
     },
     {
       "pcbsCode": "502855",
@@ -333,5 +333,6 @@
       "name_ar": "قلقس",
       "storedNameEn": "Qalqas"
     }
-  ]
+  ],
+  "previousIdMeaning": "Historical previous ID belongs to unchanged identities only. New identities15/31/32 have previousId=null: their first pilot IDs were explicitly assigned on2026-10-28. The historical grouping operator uses its frozen2026-10-26 report instead of this current map."
 }

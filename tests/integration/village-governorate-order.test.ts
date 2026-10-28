@@ -7,6 +7,7 @@ import { applySeed } from '../../prisma/pilot/west-bank';
 import { inspectEnrichment } from '../../prisma/pilot/geography-enrichment';
 import { groupVillageIds, villageIdOrder } from '../../prisma/pilot/group-village-ids';
 import { villageDatabaseSnapshot, villageForeignKeys } from '../../prisma/pilot/renumber-villages';
+import currentMapping from '../../prisma/data/west-bank-village-id-order.json';
 
 test('governorate village grouping: reproducible seed and transactional key permutation',async t=>{
   const url=process.env.TEST_DATABASE_URL;
@@ -19,13 +20,15 @@ test('governorate village grouping: reproducible seed and transactional key perm
       const villages=await prisma.village.findMany({orderBy:{id:'asc'},include:{administrative_area:true}});
       assert.equal(villages.length,33);
       for(const [i,row] of villages.entries()) {
-        assert.equal(row.id,i+1);assert.equal(row.name_ar,villageIdOrder[i].name_ar);
-        assert.equal(row.administrative_area.name_ar,villageIdOrder[i].governorate_ar);
-        assert.equal(row.administrative_area_id,villageIdOrder[i].governorateId);
+        assert.equal(row.id,i+1);assert.equal(row.name_ar,currentMapping.localities[i].name_ar);
+        assert.equal(row.administrative_area.name_ar,currentMapping.localities[i].governorate_ar);
+        assert.equal(row.administrative_area_id,currentMapping.localities[i].governorateId);
       }
       const geographyPlan=await prisma.$transaction(inspectEnrichment);
       assert.equal(geographyPlan.report.canApply,true);assert.deepEqual(geographyPlan.report.conflicts,[]);
       const stable=await villageDatabaseSnapshot(db);await prisma.$transaction(applySeed);assert.deepEqual(await villageDatabaseSnapshot(db),stable);
+      await assert.rejects(groupVillageIds(db,stable),/Unreviewed village identity/,'Historical operator must reject the newer replacement identities');
+      assert.deepEqual(await villageDatabaseSnapshot(db),stable);
       await prisma.village.deleteMany();await prisma.administrativeArea.deleteMany();
     });
     for(let id=1;id<=11;id++) await db.query('INSERT INTO "Administrative_Areas"(id,name_ar,area_type,updated_at) VALUES($1,$2,\'governorate\',now())',[id,villageIdOrder.find(r=>r.governorateId===id)!.governorate_ar]);

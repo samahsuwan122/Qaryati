@@ -43,7 +43,7 @@ test('reviewed descriptions: reproducible fresh seed and atomic rewrite on isola
       await db.query('UPDATE "Villages" SET description=$1 WHERE id=33',[descriptionRevisions.find(r=>r.villageId===33)!.before]);
     });
     await t.test('only descriptions change; all other fields, sources, relations and sequences survive',async()=>{
-      const result=await rewriteDescriptions(db,before);assert.equal(result.changed,33);
+      const result=await rewriteDescriptions(db,before);assert.equal(result.changed,descriptionRevisions.filter(r=>r.before!==r.after).length);
       for(const r of descriptionRevisions)assert.equal(result.after.tables['public.Villages'].rows.find(v=>v.id===r.villageId)!.description,r.after);
       assert.equal(result.after.tables['public.Sources'].rows.length,1);assert.equal(result.after.tables['public.Village_Relations'].rows.length,enrichment.relations.length);
     });

@@ -16,6 +16,9 @@ const villages: ExistingVillage[] = [
 
 test('pilot evidence has exactly 11 West Bank governorates, 33 unique source-backed localities and correct membership', () => {
   validateDataset();
+  const qalqilya=dataset.governorates.find(g=>g.key==='20')!;
+  assert.equal(qalqilya.name_en,'Qalqiliya','Retain the official PCBS spelling');
+  assert.equal(planSeed([],[]).report.proposedAdditions.governorates.find(g=>g.key==='20')!.name_en,'Qalqilya','Fresh display spelling matches the existing pilot');
   assert.deepEqual(dataset.governorates.map(g => g.key), ['01', '05', '10', '15', '20', '25', '30', '35', '40', '45', '50']);
   const evidence = readFileSync('tests/fixtures/pcbs-west-bank-selected.csv', 'utf8').trim().split(/\r?\n/).slice(1).map(line => line.split(','));
   assert.equal(evidence.length, 33);
@@ -24,8 +27,8 @@ test('pilot evidence has exactly 11 West Bank governorates, 33 unique source-bac
     assert.ok(source, row.name_en);
     assert.deepEqual(source, [row.pcbsCode, row.governorate, String(row.type), String(row.sourcePage), row.name_en]);
   }
-  assert.equal(dataset.localities.filter(l => l.type === 1).length, 8);
-  assert.equal(dataset.localities.filter(l => l.type === 2).length, 25);
+  assert.equal(dataset.localities.filter(l => l.type === 1).length, 10);
+  assert.equal(dataset.localities.filter(l => l.type === 2).length, 23);
 });
 
 test('pilot refuses all non-target connections and pg connection override options', () => {

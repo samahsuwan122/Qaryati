@@ -1,0 +1,161 @@
+{
+  "reviewedOn": "2026-10-27",
+  "passed": true,
+  "backup": {
+    "verified": true,
+    "target": "127.0.0.1:5433/qaryati_db",
+    "createdAt": "2026-10-27T19:41:29.589Z",
+    "path": "backups/final-land-areas-20261027/qaryati_db-before-final-land-areas.dump",
+    "bytes": 80176,
+    "sha256": "255357c4e0727535ff29c8fa936dc85810f632f94f14de66b5e660fe344eb067",
+    "tables": 15,
+    "fullArchiveDecoded": true,
+    "allTableDataInToc": true,
+    "restoreTestPerformed": false,
+    "databaseUnchanged": true
+  },
+  "database": {
+    "passed": true,
+    "target": "127.0.0.1:5433/qaryati_db",
+    "readOnly": true,
+    "all15TablesCompared": true,
+    "allOtherVillageFieldsAndTimestampsPreserved": true,
+    "allOtherTablesAndExisting80SourcesPreserved": true,
+    "idsAndGovernoratesUnchanged": true,
+    "allNineForeignKeysRechecked": true,
+    "affectedExistingDependentRows": 0,
+    "affectedAuditRows": 0,
+    "replacementsApplied": false,
+    "oldIds15_31_32Preserved": true,
+    "finalCounts": {
+      "governorates": 11,
+      "villages": 33,
+      "nameOrigins": 33,
+      "landAreas": 30,
+      "elevations": 33,
+      "descriptions": 33,
+      "coordinatePairs": 33,
+      "localAdministrations": 33,
+      "sources": 83,
+      "alternativeNames": 5,
+      "neighborRelations": 12
+    },
+    "remainingLandNullIds": [
+      15,
+      31,
+      32
+    ],
+    "backupVerified": true
+  },
+  "seedDryRun": {
+    "command": "npm.cmd run seed:geography",
+    "passed": true,
+    "writesApplied": false,
+    "proposed": {
+      "villageUpdates": 0,
+      "coordinatePairs": 0,
+      "descriptions": 0,
+      "localAdministrations": 0,
+      "nameOrigins": 0,
+      "elevations": 0,
+      "landAreas": 0,
+      "sourcesToInsert": 0,
+      "sourcesToReuse": 83,
+      "sourceNotesToAppend": 0,
+      "relationshipsToInsert": 0,
+      "alternativeNamesToInsert": 0,
+      "villagesToCreate": 0
+    },
+    "databaseUnchanged": true
+  },
+  "api": {
+    "passed": true,
+    "requests": 5,
+    "all33ListRowsCompared": true,
+    "targetedVillageAndGeographyReads": 2,
+    "elevations": 33,
+    "landAreas": 30,
+    "remainingLandNullIds": [
+      15,
+      31,
+      32
+    ],
+    "mode": "GET only; loopback Express; database READ ONLY"
+  },
+  "sql": {
+    "passed": true,
+    "all33LandValuesCompared": true,
+    "newNumericFieldChecks": 2,
+    "remainingTestDatabases": 0,
+    "readOnly": true
+  },
+  "checks": {
+    "typecheck": {
+      "command": "npm.cmd run typecheck",
+      "passed": true
+    },
+    "testTypecheck": {
+      "command": "npm.cmd run test:typecheck",
+      "passed": true
+    },
+    "targetedUnit": {
+      "command": "node --import tsx --test tests/villages/geography-enrichment.test.ts tests/villages/pilot.test.ts",
+      "passed": 23,
+      "failed": 0,
+      "skipped": 0
+    },
+    "targetedIntegration": {
+      "suite": "tests/integration/geography-enrichment.test.ts",
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0,
+      "isolatedDatabaseDropped": true,
+      "fullIntegrationSuiteRun": false
+    },
+    "openapi": {
+      "command": "npm.cmd run docs:validate",
+      "passed": true,
+      "operations": 15,
+      "specification": "3.0.3"
+    },
+    "performanceSuiteRun": false,
+    "fullUnitSuiteRun": false,
+    "gitDiffCheck": {
+      "command": "git diff --check",
+      "passed": true
+    }
+  },
+  "replacementResearch": {
+    "candidates": [
+      "رامين",
+      "ترقوميا",
+      "صوريف"
+    ],
+    "requiredValuesNonNull": true,
+    "allRequiredFieldsHaveSourceReferences": true,
+    "coordinateRangesAndUnitsValid": true,
+    "uncertaintyPreserved": true,
+    "futureCountChecked": 33,
+    "futureGovernorateCountChecked": 11,
+    "futureCountPerGovernorateChecked": 3,
+    "actualReplacementsApplied": false,
+    "approvalAndTeamCoordinationStillRequired": true
+  },
+  "workspacePreservation": {
+    "preexistingFilesCompared": 138,
+    "unchangedPreexistingFiles": 129,
+    "permittedChangedPreexistingFiles": [
+      "docs/sql/verify-west-bank-land-area.sql",
+      "docs/sql/verify-west-bank-name-origins.sql",
+      "docs/data/west-bank-geography-enrichment.md",
+      "docs/sql/verify-west-bank-geography-enrichment.sql",
+      "docs/villages-geography-design.md",
+      "docs/villages-geography-requirements-checklist.md",
+      "prisma/data/west-bank-geography-enrichment.json",
+      "tests/integration/geography-enrichment.test.ts",
+      "tests/villages/geography-enrichment.test.ts"
+    ],
+    "historicalReportsPreserved": true,
+    "schemaMigrationsAndOtherModulesPreserved": true
+  }
+}

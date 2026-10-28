@@ -1,0 +1,1474 @@
+{
+  "version": 1,
+  "reviewedOn": "2026-10-27",
+  "phase": "research-only-awaiting-approval",
+  "notASeed": true,
+  "approvedForApply": false,
+  "databaseWritesPerformed": false,
+  "databaseConnectionPerformed": false,
+  "scope": "name_origin only; 33 current real IDs; no edits to existing seed, schema, migrations, code or historical reports",
+  "idMapping": {
+    "path": "prisma/data/west-bank-village-id-order.json",
+    "sha256": "c01b88116c20d58e66088de1af052d567c67c52d068495fb34d95474bd331fca"
+  },
+  "policies": [
+    "A supports only the narrow proposed wording; it is not proof of every statement on a village page.",
+    "B and C reviewTextNotForSeeding is an attributed uncertain paraphrase for human review; proposedDatabaseValue is null.",
+    "D means no usable matching encyclopedia explanation found in this review, not proof that no explanation exists anywhere.",
+    "Library records and combined articles are labeled, never presented as independent locality pages.",
+    "A different website repeating the same council, ARIJ profile or historian is not independent verification.",
+    "existingSeedValue is from the current repository manifest, not a live database query.",
+    "Preserve Artas value verbatim. New Huwara candidate concerns the white-soil meaning only; no Syriac or naming-date claim."
+  ],
+  "categories": {
+    "A": "تفسير مؤيد مستقلًا في حدود الصياغة المقترحة",
+    "B": "تفسير منشور غير محسوم",
+    "C": "تفسيرات متعارضة أو متنافسة",
+    "D": "لم يعثر على تفسير موسوعي مطابق صالح للتقييم"
+  },
+  "counts": {
+    "localities": 33,
+    "byCategory": {
+      "A": 2,
+      "B": 6,
+      "C": 13,
+      "D": 12
+    },
+    "proposedNonNull": 2,
+    "proposedNull": 31,
+    "newCandidatesAwaitingApproval": 1,
+    "existingValuesPreserved": 1,
+    "localityArticlesLocated": 26,
+    "combinedArticles": 1,
+    "libraryFallbacks": 2,
+    "noStandalonePageLocated": 4,
+    "localityNameOriginSectionsReadIncludingIndexed": 21
+  },
+  "safeForLaterApproval": [
+    {
+      "villageId": 3,
+      "operation": "fill-null-only-after-approval",
+      "value": "يُفسَّر اسم حوارة بالحُوّار، أي التراب الأبيض، في إشارة إلى طبيعة أرضها."
+    },
+    {
+      "villageId": 29,
+      "operation": "preserve-existing-no-op",
+      "value": "اسمها مشتق من «هورتوس» اللاتينية، ومعناها الحديقة."
+    }
+  ],
+  "reviewRequiredIds": [
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    12,
+    13,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    23,
+    25,
+    26,
+    28,
+    30
+  ],
+  "keepNullNoUsableExplanationIds": [
+    1,
+    9,
+    10,
+    11,
+    14,
+    15,
+    22,
+    24,
+    27,
+    31,
+    32,
+    33
+  ],
+  "localities": [
+    {
+      "villageId": 1,
+      "pcbsCode": "151090",
+      "name_ar": "بيت فوريك",
+      "name_en": "Beit Furik",
+      "governorateId": 1,
+      "governorate_ar": "نابلس",
+      "existingSeedValue": null,
+      "category": "D",
+      "reviewTextNotForSeeding": null,
+      "proposedDatabaseValue": null,
+      "decision": "keep-null",
+      "palqura": {
+        "articleId": 1471,
+        "articleUrl": "https://palqura.com/ar/article/1471/%D8%A8%D9%8A%D8%AA-%D9%81%D9%8F%D9%88%D9%92%D8%B1%D9%90%D9%8A%D9%83",
+        "pageType": "locality-article",
+        "nameOriginSectionRead": false,
+        "publicationDate": null,
+        "accessedOn": "2026-10-27",
+        "evidenceType": "صفحة تعريفية؛ لا قسم تسمية",
+        "readingNotes": "صفحة نابلس تطابق بيت فوريك، لكنها لا تعرض سبب التسمية. بقي تعارض روايتي أريج الفينيقية والكنعانية محفوظًا في البحث السابق؛ لا يُنسب أي منهما للموسوعة.",
+        "accessLimitation": "Browser reader/indexed copies; direct HTTPS download failed certificate validation. Some routes returned cache miss/403. No claim that every URL was fetched live."
+      },
+      "independentVerification": "لم يوجد شرح في صفحة الموسوعة",
+      "crossChecks": [],
+      "previousResearchPreserved": {
+        "proposedValue": null,
+        "status": "withheld",
+        "reason": "روايتان متنافستان: فينيقية وكنعانية.",
+        "evidence": [
+          {
+            "sourceKey": "arij-151090",
+            "url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Beit%20Furik_vp_en.pdf#page=6",
+            "physicalPdfPage": 6,
+            "locator": "PDF page 6, History",
+            "role": "rejected narrative; not proof of origin"
+          }
+        ]
+      }
+    },
+    {
+      "villageId": 2,
+      "pcbsCode": "151245",
+      "name_ar": "جماعين",
+      "name_en": "Jamma'in",
+      "governorateId": 1,
+      "governorate_ar": "نابلس",
+      "existingSeedValue": null,
+      "category": "C",
+      "reviewTextNotForSeeding": "تتعدد تفسيرات اسم جماعين بين «عين الإله» الآرامية واجتماع العلماء، ولا يُحسم أحدها.",
+      "proposedDatabaseValue": null,
+      "decision": "keep-null",
+      "palqura": {
+        "articleId": 1081,
+        "articleUrl": "https://palqura.com/ar/article/1081/%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%D9%86%3A-%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%D9%84-%D9%85%D9%86-%D9%82%D8%B1%D9%89-%D8%A7%D9%84%D9%83%D8%B1%D8%B3%D9%8A",
+        "pageType": "locality-article",
+        "nameOriginSectionRead": true,
+        "publicationDate": null,
+        "accessedOn": "2026-10-27",
+        "evidenceType": "نقل عن الحموي والدباغ؛ اشتقاقات متنافسة",
+        "readingNotes": "قسم سبب التسمية يذكر جماعيل عند الحموي، ثم اشتقاقًا آراميًا غير مسند مباشرة، ثم يعارضه بتفسير جماعين للعلم عند الدباغ. بالمر ص229 يربط اللفظ بالجماعة، ولا يحسم اجتماع العلماء أو الجيوش. لا تُنسب فرضية عين الإله إلى الحموي لمجرد وروده بجوارها.",
+        "accessLimitation": "Browser reader/indexed copies; direct HTTPS download failed certificate validation. Some routes returned cache miss/403. No claim that every URL was fetched live."
+      },
+      "independentVerification": "توثيق الاسم القديم لا يثبت اشتقاقه",
+      "crossChecks": [
+        {
+          "url": "https://archive.org/stream/surveyofwesternp00conduoft/surveyofwesternp00conduoft_djvu.txt",
+          "result": "مقارنة محدودة، ص229؛ لا يثبت اجتماع العلماء أو اشتقاق عين الإله"
+        }
+      ],
+      "previousResearchPreserved": {
+        "proposedValue": null,
+        "status": "withheld",
+        "reason": "روايتا اجتماع العلماء والجيوش غير محسومتين.",
+        "evidence": [
+          {
+            "sourceKey": "arij-151245",
+            "url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Jamma%27in_vp_en.pdf#page=6",
+            "physicalPdfPage": 6,
+            "locator": "PDF page 6, History",
+            "role": "rejected narrative; not proof of origin"
+          }
+        ]
+      }
+    },
+    {
+      "villageId": 3,
+      "pcbsCode": "151185",
+      "name_ar": "حوارة",
+      "name_en": "Huwara",
+      "governorateId": 1,
+      "governorate_ar": "نابلس",
+      "existingSeedValue": null,
+      "category": "A",
+      "reviewTextNotForSeeding": "يُفسَّر اسم حوارة بالحُوّار، أي التراب الأبيض، في إشارة إلى طبيعة أرضها.",
+      "proposedDatabaseValue": "يُفسَّر اسم حوارة بالحُوّار، أي التراب الأبيض، في إشارة إلى طبيعة أرضها.",
+      "decision": "candidate-awaiting-user-approval",
+      "palqura": {
+        "articleId": 1063,
+        "articleUrl": "https://palqura.com/ar/article/1063/%D8%AD%D9%88%D8%A7%D8%B1%D8%A9",
+        "pageType": "locality-article",
+        "nameOriginSectionRead": true,
+        "publicationDate": null,
+        "accessedOn": "2026-10-27",
+        "evidenceType": "تفسير لغوي؛ مقابلة بمعجم أسماء مستقل",
+        "readingNotes": "قسم سبب التسمية يربط الاسم بالبياض وتربة الحور. بالمر، قائمة أسماء المسح الغربي 1881، ص229، الورقة XIV، الموضع Np، يفسر اسم البلدة بالدلالة نفسها. المقترح يقتصر على الدلالة، ولا يثبت لغة الجذر أو واقعة التسمية أو تاريخها. ملف أريج الإنجليزي يضع poplar بعد Al Hur؛ لا نترجم ذلك إلى شجر الحور أو نستعمله سببًا مستقلًا.",
+        "accessLimitation": "Browser reader/indexed copies; direct HTTPS download failed certificate validation. Some routes returned cache miss/403. No claim that every URL was fetched live."
+      },
+      "independentVerification": "الدلالة على التراب الأبيض مؤيدة؛ السريانية غير محسومة",
+      "crossChecks": [
+        {
+          "url": "https://archive.org/stream/surveyofwesternp00conduoft/surveyofwesternp00conduoft_djvu.txt",
+          "result": "يدعم دلالة التراب الأبيض؛ ص229، الورقة XIV، Np"
+        }
+      ],
+      "previousResearchPreserved": {
+        "proposedValue": null,
+        "status": "withheld",
+        "reason": "اشتقاق سرياني/تربة بيضاء منقول بلا تأييد مستقل.",
+        "evidence": [
+          {
+            "sourceKey": "arij-151185",
+            "url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Huwwara_tp_en.pdf#page=6",
+            "physicalPdfPage": 6,
+            "locator": "PDF page 6, History",
+            "role": "rejected narrative; not proof of origin"
+          }
+        ]
+      }
+    },
+    {
+      "villageId": 4,
+      "pcbsCode": "201020",
+      "name_ar": "إماتين",
+      "name_en": "Immatin",
+      "governorateId": 2,
+      "governorate_ar": "قلقيلية",
+      "existingSeedValue": null,
+      "category": "C",
+      "reviewTextNotForSeeding": "يُرجّح تفسير إماتين بالمكان الأول أو المفضّل، وتَرِد رواية أخرى تربطها بمعنى أهل الخير.",
+      "proposedDatabaseValue": null,
+      "decision": "keep-null",
+      "palqura": {
+        "articleId": 1291,
+        "articleUrl": "https://palqura.com/ar/article/1291/%D8%A5%D9%85%D9%91%D9%8E%D8%A7%D8%AA%D9%90%D9%8A%D9%86",
+        "pageType": "locality-article",
+        "nameOriginSectionRead": true,
+        "publicationDate": null,
+        "accessedOn": "2026-10-27",
+        "evidenceType": "ترجيح منسوب للدباغ ورواية أخرى بلا تعيين",
+        "readingNotes": "قسم سبب التسمية: إمّا بمعنى الأول/المفضل مع علامة تثنية، أو إيماثان وأهل الخير. قائمة المراجع تحيل إلى الدباغ ص366–368 وأريج. ملف أريج السابق يعرض المرتفع اللاتيني وأمتين، فلا يعد شاهدًا مستقلًا مؤيدًا للنص الجديد. قصة فرعطون تخص فرعتا، رغم نقلها عن مجلس إماتين، واستبعدت تمامًا.",
+        "accessLimitation": "Browser reader/indexed copies; direct HTTPS download failed certificate validation. Some routes returned cache miss/403. No claim that every URL was fetched live."
+      },
+      "independentVerification": "آرامي/لاتيني وروايات مختلفة؛ غير محسوم",
+      "crossChecks": [],
+      "previousResearchPreserved": {
+        "proposedValue": null,
+        "status": "withheld",
+        "reason": "روايتا المكان المرتفع وأمتين متعارضتان.",
+        "evidence": [
+          {
+            "sourceKey": "arij-201020",
+            "url": "http://vprofile.arij.org/qalqiliya/pdfs/vprofile/immatin_vp_en.pdf#page=6",
+            "physicalPdfPage": 6,
+            "locator": "PDF page 6, History",
+            "role": "rejected narrative; not proof of origin"
+          }
+        ]
+      }
+    },
+    {
+      "villageId": 5,
+      "pcbsCode": "200945",
+      "name_ar": "جيت",
+      "name_en": "Jit",
+      "governorateId": 2,
+      "governorate_ar": "قلقيلية",
+      "existingSeedValue": null,
+      "category": "B",
+      "reviewTextNotForSeeding": "تربط رواية المجلس القروي اسم جيت بلفظ قيل إنه لاتيني ويعني بلد الزيت.",
+      "proposedDatabaseValue": null,
+      "decision": "keep-null",
+      "palqura": {
+        "articleId": 926,
+        "articleUrl": "https://palqura.com/ar/article/926/%D8%A7%D9%84%D8%B3%D9%83%D8%A7%D9%86",
+        "pageType": "locality-article",
+        "nameOriginSectionRead": true,
+        "publicationDate": null,
+        "accessedOn": "2026-10-27",
+        "evidenceType": "رواية مجلس قروي؛ أريج ضمن المراجع",
+        "readingNotes": "قسم سبب التسمية ينسب تفسير جييت وبلد الزيت إلى المجلس القروي. قائمة المراجع تضم دليل أريج؛ إعادة الرواية ليست استقلالًا. بالمر ص187 يسجل اسم المكان دون إثبات المعنى اللاتيني المزعوم. جيت قلقيلية، لا جت المثلث ولا جيت قرى أخرى.",
+        "accessLimitation": "Browser reader/indexed copies; direct HTTPS download failed certificate validation. Some routes returned cache miss/403. No claim that every URL was fetched live."
+      },
+      "independentVerification": "لا شاهد لغوي مستقل على الاشتقاق اللاتيني",
+      "crossChecks": [
+        {
+          "url": "https://archive.org/stream/surveyofwesternp00conduoft/surveyofwesternp00conduoft_djvu.txt",
+          "result": "ص187؛ لا يقدم تصديقًا للاشتقاق اللاتيني"
+        }
+      ],
+      "previousResearchPreserved": {
+        "proposedValue": null,
+        "status": "withheld",
+        "reason": "اشتقاق لاتيني مزعوم غير مؤيد لغويًا.",
+        "evidence": [
+          {
+            "sourceKey": "arij-200945",
+            "url": "http://vprofile.arij.org/qalqiliya/pdfs/vprofile/jit_vp_en.pdf#page=6",
+            "physicalPdfPage": 6,
+            "locator": "PDF page 6, History",
+            "role": "rejected narrative; not proof of origin"
+          }
+        ]
+      }
+    },
+    {
+      "villageId": 6,
+      "pcbsCode": "200925",
+      "name_ar": "كفر قدوم",
+      "name_en": "Kafr Qaddum",
+      "governorateId": 2,
+      "governorate_ar": "قلقيلية",
+      "existingSeedValue": null,
+      "category": "C",
+      "reviewTextNotForSeeding": "يُرجّح تفسير كفر قدوم بالقرية المتقدمة، وتُروى حكاية أخرى تربط الاسم بقدوم الخليل.",
+      "proposedDatabaseValue": null,
+      "decision": "keep-null",
+      "palqura": {
+        "articleId": 964,
+        "articleUrl": "https://palqura.com/ar/article/964/%D8%A7%D9%84%D8%B3%D9%83%D8%A7%D9%86",
+        "pageType": "locality-article",
+        "nameOriginSectionRead": true,
+        "publicationDate": null,
+        "accessedOn": "2026-10-27",
+        "evidenceType": "ترجيح للدباغ مقابل حكاية دينية شعبية",
+        "readingNotes": "قسم سبب التسمية يعرض قدّاما السريانية ثم حكاية اختتان إبراهيم بالقدوم. وجود مقام لا يثبت وقوع الحكاية أو منشأ الاسم. مراجع الصفحة: الدباغ ص376–381 وأريج. بالمر ص183 يعرض دلالة المقدمة/الشرق، دون إثبات قصة الختان. لا نساوي الرواية الشعبية بالترجيح اللغوي.",
+        "accessLimitation": "Browser reader/indexed copies; direct HTTPS download failed certificate validation. Some routes returned cache miss/403. No claim that every URL was fetched live."
+      },
+      "independentVerification": "الجذر العام لا يثبت حكاية الختان ولا يحسم المعنى",
+      "crossChecks": [
+        {
+          "url": "https://archive.org/stream/surveyofwesternp00conduoft/surveyofwesternp00conduoft_djvu.txt",
+          "result": "ص183؛ دلالة لغوية مغايرة جزئيًا؛ لا يثبت الحكاية الدينية"
+        }
+      ],
+      "previousResearchPreserved": {
+        "proposedValue": null,
+        "status": "withheld",
+        "reason": "الاشتقاق السرياني محتمل لا محسوم.",
+        "evidence": [
+          {
+            "sourceKey": "arij-200925",
+            "url": "http://vprofile.arij.org/qalqiliya/pdfs/vprofile/kafqaddum-vp-en.pdf#page=6",
+            "physicalPdfPage": 6,
+            "locator": "PDF page 6, History",
+            "role": "rejected narrative; not proof of origin"
+          }
+        ]
+      }
+    },
+    {
+      "villageId": 7,
+      "pcbsCode": "010010",
+      "name_ar": "رمانة",
+      "name_en": "Rummana",
+      "governorateId": 3,
+      "governorate_ar": "جنين",
+      "existingSeedValue": null,
+      "category": "C",
+      "reviewTextNotForSeeding": "يُرجّح في رواية منشورة ارتباط اسم رمانة بالآثار والزيتون الرومي، دون دليل يحسم الاشتقاق.",
+      "proposedDatabaseValue": null,
+      "decision": "keep-null",
+      "palqura": {
+        "articleId": 1061,
+        "articleUrl": "https://palqura.com/ar/article/1061/youtube",
+        "pageType": "locality-article",
+        "nameOriginSectionRead": true,
+        "publicationDate": null,
+        "accessedOn": "2026-10-27",
+        "evidenceType": "تخمين بصيغة لعل؛ لا دراسة مسماة",
+        "readingNotes": "قسم سبب التسمية يربط الاسم على سبيل الاحتمال بزيتون وآثار رومية. المراجع المعروضة لا تقدم دراسة اشتقاق، بل اسم الباحث ورابط GeoNames؛ الأخير لا يثبت أصل الاسم. مسار فلسطين التراثي يفسر اسم رمانة جنين بالرمان. لا تثبت الآثار الرومانية أن الاسم مشتق من الروم. استُبعد مدخل بالمر ص133 لأنه لموضع آخر متشابه الاسم؛ لا يُستعمل شاهدًا لهذه البلدة.",
+        "accessLimitation": "Browser reader/indexed copies; direct HTTPS download failed certificate validation. Some routes returned cache miss/403. No claim that every URL was fetched live."
+      },
+      "independentVerification": "معنى الرمان القديم ينافس التخمين الروماني",
+      "crossChecks": [
+        {
+          "url": "https://paltrails.ps/content/hike-trail/rummana-to-burqin.html",
+          "result": "مسار فلسطين التراثي، رمانة–برقين: يفسر الاسم بالرمان ويطابق رمانة شمال غربي جنين؛ لا يحسم سبب التسمية أمام الرواية الرومانية"
+        }
+      ],
+      "previousResearchPreserved": {
+        "proposedValue": null,
+        "status": "withheld",
+        "reason": "روايتا الرمان والزيتون الروماني غير محسومتين.",
+        "evidence": []
+      }
+    },
+    {
+      "villageId": 8,
+      "pcbsCode": "010005",
+      "name_ar": "زبوبا",
+      "name_en": "Zububa",
+      "governorateId": 3,
+      "governorate_ar": "جنين",
+      "existingSeedValue": null,
+      "category": "C",
+      "reviewTextNotForSeeding": "تتعدد روايات اسم زبوبا بين لفظ قديم للذباب ونسبته إلى زنوبيا أو زبيبة، دون حسم.",
+      "proposedDatabaseValue": null,
+      "decision": "keep-null",
+      "palqura": {
+        "articleId": 1406,
+        "articleUrl": "https://palqura.com/ar/article/1406/%D8%B2%D9%8E%D8%A8%D9%8F%D9%88%D8%A8%D9%8E%D8%A7",
+        "pageType": "locality-article",
+        "nameOriginSectionRead": true,
+        "publicationDate": null,
+        "accessedOn": "2026-10-27",
+        "evidenceType": "روايات شعبية متنافسة",
+        "readingNotes": "قسم سبب التسمية يجمع ثلاث روايات. قسم المراجع يربط صراحة بمشاركة فلسطين في الذاكرة المؤرخة 28 مارس 2008؛ نصها يكرر الروايات، فلا يعد شاهدًا ثانيًا. لا دليل أصلي على مرور زنوبيا أو صلة زبيبة أم عنترة بتسمية البلدة.",
+        "accessLimitation": "Browser reader/indexed copies; direct HTTPS download failed certificate validation. Some routes returned cache miss/403. No claim that every URL was fetched live."
+      },
+      "independentVerification": "عُثر على مصدر النقل نفسه، لا تأييد مستقل",
+      "crossChecks": [
+        {
+          "url": "https://www.palestineremembered.com/GeoPoints/Zububa_1729/Article_9115.html",
+          "result": "نفس مصدر النقل المشار إليه في الموسوعة؛ ليس استقلالًا"
+        }
+      ],
+      "previousResearchPreserved": {
+        "proposedValue": null,
+        "status": "withheld",
+        "reason": "لم يثبت أصل التسمية في المصادر المراجعة.",
+        "evidence": []
+      }
+    },
+    {
+      "villageId": 9,
+      "pcbsCode": "010030",
+      "name_ar": "الجلمة",
+      "name_en": "Al Jalama",
+      "governorateId": 3,
+      "governorate_ar": "جنين",
+      "existingSeedValue": null,
+      "category": "D",
+      "reviewTextNotForSeeding": null,
+      "proposedDatabaseValue": null,
+      "decision": "keep-null",
+      "palqura": {
+        "articleId": 1123,
+        "articleUrl": "https://palqura.com/ar/article/1123/%D8%B3%D8%A8%D8%A8-%D8%A7%D9%84%D8%AA%D8%B3%D9%85%D9%8A%D8%A9",
+        "pageType": "locality-article",
+        "nameOriginSectionRead": true,
+        "publicationDate": null,
+        "accessedOn": "2026-10-27",
+        "evidenceType": "تعداد مواضع متشابهة الاسم",
+        "readingNotes": "مطابقة الجلمة/جنين، لا الجلمة/طولكرم المقال280. قسم سبب التسمية يعدد ست قرى فقط. ورد شرح للمرتفع قليلًا في فقرة المشكلات، لكنه غير مسند بدراسة تسمية؛ لا يُرفع إلى تفسير معتمد. الباحث المدرسي المذكور لا يساوي إحالة أصلية لكل جملة.",
+        "accessLimitation": "Browser reader/indexed copies; direct HTTPS download failed certificate validation. Some routes returned cache miss/403. No claim that every URL was fetched live."
+      },
+      "independentVerification": "لا تفسير اشتقاق في القسم المطلوب",
+      "crossChecks": [],
+      "previousResearchPreserved": {
+        "proposedValue": null,
+        "status": "withheld",
+        "reason": "لم يثبت أصل التسمية في المصادر المراجعة.",
+        "evidence": []
+      }
+    },
+    {
+      "villageId": 10,
+      "pcbsCode": "050420",
+      "name_ar": "بردلة",
+      "name_en": "Bardala",
+      "governorateId": 4,
+      "governorate_ar": "طوباس والأغوار الشمالية",
+      "existingSeedValue": null,
+      "category": "D",
+      "reviewTextNotForSeeding": null,
+      "proposedDatabaseValue": null,
+      "decision": "keep-null",
+      "palqura": {
+        "articleId": 1220,
+        "articleUrl": "https://palqura.com/ar/article/1220/%D9%85%D8%B5%D8%A7%D8%AF%D8%B1-%D8%A7%D9%84%D9%85%D9%8A%D8%A7%D9%87",
+        "pageType": "locality-article",
+        "nameOriginSectionRead": false,
+        "publicationDate": null,
+        "accessedOn": "2026-10-27",
+        "evidenceType": "صفحة بلا قسم تسمية",
+        "readingNotes": "مطابقة بردلة/طوباس. القائمة والمتن المقروءان لا يعرضان سبب التسمية. الرواية السابقة عن بردويل مصدرها أريج، وليست اقتباسًا وجدناه في هذه الصفحة؛ تبقى غير مؤيدة ولا تُنقل إلى الحقل.",
+        "accessLimitation": "Browser reader/indexed copies; direct HTTPS download failed certificate validation. Some routes returned cache miss/403. No claim that every URL was fetched live."
+      },
+      "independentVerification": "لا تفسير في صفحة الموسوعة",
+      "crossChecks": [],
+      "previousResearchPreserved": {
+        "proposedValue": null,
+        "status": "withheld",
+        "reason": "رواية بردويل الأمير غير مؤيدة بسجل تسمية.",
+        "evidence": [
+          {
+            "sourceKey": "arij-050420",
+            "url": "http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=97#page=4",
+            "physicalPdfPage": 4,
+            "locator": "PDF page 4, History",
+            "role": "rejected narrative; not proof of origin"
+          }
+        ]
+      }
+    },
+    {
+      "villageId": 11,
+      "pcbsCode": "050450",
+      "name_ar": "عين البيضا",
+      "name_en": "'Ein el Beida",
+      "governorateId": 4,
+      "governorate_ar": "طوباس والأغوار الشمالية",
+      "existingSeedValue": null,
+      "category": "D",
+      "reviewTextNotForSeeding": null,
+      "proposedDatabaseValue": null,
+      "decision": "keep-null",
+      "palqura": {
+        "articleId": null,
+        "articleUrl": null,
+        "pageType": "not-found",
+        "nameOriginSectionRead": false,
+        "publicationDate": null,
+        "accessedOn": "2026-10-27",
+        "evidenceType": "لم يُعثر على صفحة تجمع مستقلة",
+        "readingNotes": "بُحث عن عين البيضا وعين البيضاء وعين البيضة، ورُوجع فهرس طوباس. لم يُعثر على صفحة مستقلة مطابقة؛ نتائج عيون المشهد وصفورية والقبو والبصة ليست هذا التجمع. ملف أريج السابق يربط الاسم بعين ماء، لكنه لا يصبح تحققًا مستقلًا بمجرد هذا الفحص.",
+        "accessLimitation": "Browser reader/indexed copies; direct HTTPS download failed certificate validation. Some routes returned cache miss/403. No claim that every URL was fetched live.",
+        "searchedIndexUrl": "https://palqura.com/ar/city/17/%D8%B7%D9%88%D8%A8%D8%A7%D8%B3",
+        "searchQueries": [
+          "site:palqura.com \"عين البيضا\" \"سبب التسمية\"",
+          "site:palqura.com \"عين البيضا\""
+        ]
+      },
+      "independentVerification": "لا شاهد موسوعي مطابق",
+      "crossChecks": [],
+      "previousResearchPreserved": {
+        "proposedValue": null,
+        "status": "withheld",
+        "reason": "ارتباط الاسم بالعين رواية محلية دون تثبيت تاريخ التسمية.",
+        "evidence": [
+          {
+            "sourceKey": "arij-050450",
+            "url": "http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=98#page=4",
+            "physicalPdfPage": 4,
+            "locator": "PDF page 4, History",
+            "role": "rejected narrative; not proof of origin"
+          }
+        ]
+      }
+    },
+    {
+      "villageId": 12,
+      "pcbsCode": "050550",
+      "name_ar": "تياسير",
+      "name_en": "Tayasir",
+      "governorateId": 4,
+      "governorate_ar": "طوباس والأغوار الشمالية",
+      "existingSeedValue": null,
+      "category": "B",
+      "reviewTextNotForSeeding": "يُرجّح ارتباط تياسير بموقع قديم قيل إن اسمه يعني السعيد، دون إثبات واضح لتحول الاسم.",
+      "proposedDatabaseValue": null,
+      "decision": "keep-null",
+      "palqura": {
+        "articleId": 1362,
+        "articleUrl": "https://palqura.com/ar/article/1362/%D8%A7%D9%84%D8%B3%D9%83%D8%A7%D9%86",
+        "pageType": "locality-article",
+        "nameOriginSectionRead": true,
+        "publicationDate": null,
+        "accessedOn": "2026-10-27",
+        "evidenceType": "ترجيح تاريخي بلا مرجع مباشر في القسم",
+        "readingNotes": "القسم يذكر اشيد ومعنى سعيد وعهدًا رومانيًا باسم اسر. الربط ببلدة قديمة اقتراح، لا سلسلة لغوية موثقة لأصل تياسير. يختلف رسم الاسم القديم عن أشير في البحث السابق؛ لا نصحح الروايتين بالتخمين ولا نستورد الاسم البديل.",
+        "accessLimitation": "Browser reader/indexed copies; direct HTTPS download failed certificate validation. Some routes returned cache miss/403. No claim that every URL was fetched live."
+      },
+      "independentVerification": "لم تثبت مطابقة الأسماء القديمة أو الاشتقاق",
+      "crossChecks": [],
+      "previousResearchPreserved": {
+        "proposedValue": null,
+        "status": "withheld",
+        "reason": "الاشتقاق الكنعاني المنقول غير مؤيد لغويًا.",
+        "evidence": [
+          {
+            "sourceKey": "arij-050550",
+            "url": "http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=104#page=4",
+            "physicalPdfPage": 4,
+            "locator": "PDF page 4, History",
+            "role": "rejected narrative; not proof of origin"
+          }
+        ]
+      }
+    },
+    {
+      "villageId": 13,
+      "pcbsCode": "100690",
+      "name_ar": "كفر اللبد",
+      "name_en": "Kafr al Labad",
+      "governorateId": 5,
+      "governorate_ar": "طولكرم",
+      "existingSeedValue": null,
+      "category": "C",
+      "reviewTextNotForSeeding": "تربط رواية اسم كفر اللبد بكثافة الأشجار على جبالها، لكن تفسير اللفظ وأصل التسمية غير محسومين.",
+      "proposedDatabaseValue": null,
+      "decision": "keep-null",
+      "palqura": {
+        "articleId": 1118,
+        "articleUrl": "https://palqura.com/ar/article/1118/%D8%B3%D8%A8%D8%A8-%D8%A7%D9%84%D8%AA%D8%B3%D9%85%D9%8A%D8%A9",
+        "pageType": "locality-article",
+        "nameOriginSectionRead": true,
+        "publicationDate": null,
+        "accessedOn": "2026-10-27",
+        "evidenceType": "تفسير وصفي وإحالة مبهمة إلى كتب",
+        "readingNotes": "القسم يربط الاسم بالأشجار والمرتفعات ثم الإقامة بالأرض ويذكر الكنعانية بلا كتاب محدد. بالمر ص184 يقدّم تفسيرًا مرتبطًا باللباد النسيجي. لا ندمج هذه المعاني في أصل واحد، ولا نطبّق أي تفسير كحقيقة.",
+        "accessLimitation": "Browser reader/indexed copies; direct HTTPS download failed certificate validation. Some routes returned cache miss/403. No claim that every URL was fetched live."
+      },
+      "independentVerification": "تفسير لغوي قديم مختلف؛ لا حسم",
+      "crossChecks": [
+        {
+          "url": "https://archive.org/stream/surveyofwesternp00conduoft/surveyofwesternp00conduoft_djvu.txt",
+          "result": "ص184؛ تفسير باللباد النسيجي، لا الأشجار؛ لا حسم تاريخي"
+        }
+      ],
+      "previousResearchPreserved": {
+        "proposedValue": null,
+        "status": "withheld",
+        "reason": "لم يثبت أصل التسمية في المصادر المراجعة.",
+        "evidence": []
+      }
+    },
+    {
+      "villageId": 14,
+      "pcbsCode": "100710",
+      "name_ar": "كفا",
+      "name_en": "Kafa",
+      "governorateId": 5,
+      "governorate_ar": "طولكرم",
+      "existingSeedValue": null,
+      "category": "D",
+      "reviewTextNotForSeeding": null,
+      "proposedDatabaseValue": null,
+      "decision": "keep-null",
+      "palqura": {
+        "articleId": null,
+        "articleUrl": null,
+        "pageType": "not-found",
+        "nameOriginSectionRead": false,
+        "publicationDate": null,
+        "accessedOn": "2026-10-27",
+        "evidenceType": "لم يُعثر على صفحة تجمع مستقلة",
+        "readingNotes": "بُحث عن كفا وكفّا وعزبة كفا، ورُوجع فهرس طولكرم. وردت كفا في كتاب عائلات وفي حدود فرعون، لا في صفحة تسمية مطابقة. لم يُنسب أصل اسم طولكرم أو فرعون إلى كفا.",
+        "accessLimitation": "Browser reader/indexed copies; direct HTTPS download failed certificate validation. Some routes returned cache miss/403. No claim that every URL was fetched live.",
+        "searchedIndexUrl": "https://palqura.com/ar/city/9/%D8%B7%D9%88%D9%84%D9%83%D8%B1%D9%85",
+        "searchQueries": [
+          "site:palqura.com \"كفا\" \"سبب التسمية\"",
+          "site:palqura.com \"كفا\""
+        ]
+      },
+      "independentVerification": "الذكر الجغرافي أو العائلي لا يفسر الاسم",
+      "crossChecks": [],
+      "previousResearchPreserved": {
+        "proposedValue": null,
+        "status": "withheld",
+        "reason": "لم يثبت أصل التسمية في المصادر المراجعة.",
+        "evidence": []
+      }
+    },
+    {
+      "villageId": 15,
+      "pcbsCode": "100595",
+      "name_ar": "إكتابا",
+      "name_en": "Iktaba",
+      "governorateId": 5,
+      "governorate_ar": "طولكرم",
+      "existingSeedValue": null,
+      "category": "D",
+      "reviewTextNotForSeeding": null,
+      "proposedDatabaseValue": null,
+      "decision": "keep-null",
+      "palqura": {
+        "articleId": null,
+        "articleUrl": null,
+        "pageType": "not-found",
+        "nameOriginSectionRead": false,
+        "publicationDate": null,
+        "accessedOn": "2026-10-27",
+        "evidenceType": "لم يُعثر على صفحة تجمع مستقلة",
+        "readingNotes": "بُحث عن إكتابا واكتابا واكتابه ورُوجع فهرس طولكرم. فقرات عنبتا تصف خربة اكتابا وسكانها؛ لم يُنقل أصل عنبتا إلى إكتابا ولم يُستنتج معنى لغوي للاسم.",
+        "accessLimitation": "Browser reader/indexed copies; direct HTTPS download failed certificate validation. Some routes returned cache miss/403. No claim that every URL was fetched live.",
+        "searchedIndexUrl": "https://palqura.com/ar/city/9/%D8%B7%D9%88%D9%84%D9%83%D8%B1%D9%85",
+        "searchQueries": [
+          "site:palqura.com \"إكتابا\" \"سبب التسمية\"",
+          "site:palqura.com \"إكتابا\""
+        ]
+      },
+      "independentVerification": "ذكر إكتابا في عنبتا لا يثبت أصل اسمها",
+      "crossChecks": [],
+      "previousResearchPreserved": {
+        "proposedValue": null,
+        "status": "withheld",
+        "reason": "لم يثبت أصل التسمية في المصادر المراجعة.",
+        "evidence": []
+      }
+    },
+    {
+      "villageId": 16,
+      "pcbsCode": "251250",
+      "name_ar": "دير إستيا",
+      "name_en": "Deir Istiya",
+      "governorateId": 6,
+      "governorate_ar": "سلفيت",
+      "existingSeedValue": null,
+      "category": "C",
+      "reviewTextNotForSeeding": "يُرجّح تفسير إستيا بلفظ سرياني يعني الحائط، وتوجد تفسيرات أخرى لم يُحسم الترجيح بينها.",
+      "proposedDatabaseValue": null,
+      "decision": "keep-null",
+      "palqura": {
+        "articleId": 1247,
+        "articleUrl": "https://palqura.com/ar/article/1247/%D8%A7%D9%84%D8%A8%D9%84%D8%AF%D8%A9-%D9%88%D8%A7%D8%AA%D9%81%D8%A7%D9%82-%D8%A3%D9%88%D8%B3%D9%84%D9%88",
+        "pageType": "locality-article",
+        "nameOriginSectionRead": true,
+        "publicationDate": null,
+        "accessedOn": "2026-10-27",
+        "evidenceType": "تفسير لغوي؛ قائمة مراجع الدباغ وأريج",
+        "readingNotes": "القسم يجزم أكثر من أريج بمعنى إستا؛ أريج يستخدم الترجيح. Travel Palestine يعرض المعنى بصيغة ترجيح ولا يكشف استقلاله. رسالة النجاح، ص73 المطبوعة، تسرد السرياني واحتمالًا آخر للاسم مع إحالات؛ عُرف موضعها من النص المفهرس وتعذر جلب كامل PDF. بالمر ص228 لا يفسر إستيا بالحائط. وُجدت إحالة شارون/كنعان إلى تفسير ديني مختلف، لكن الأصل لم يُقرأ، فسُجلت مسار مراجعة فقط. رابط قديم يصنف القرية خطأ في الناصرة؛ الصفحة الحالية والموقع يطابقان سلفيت.",
+        "accessLimitation": "Browser reader/indexed copies; direct HTTPS download failed certificate validation. Some routes returned cache miss/403. No claim that every URL was fetched live."
+      },
+      "independentVerification": "تكرار مؤسسي، مع تفسيرات منافسة",
+      "crossChecks": [
+        {
+          "url": "https://www.travelpalestine.ps/ar/Site/280/Deir-Istiya",
+          "result": "ترجيح متكرر، لا استقلال موضح"
+        },
+        {
+          "url": "https://scholar.najah.edu/sites/default/files/all-thesis/reviving_and_developing_the_historical_center.pdf",
+          "result": "نص رسالة مفهرس، ص73؛ تعذر جلب PDF الكامل؛ ليس تحققًا كاملاً"
+        },
+        {
+          "url": "https://archive.org/stream/surveyofwesternp00conduoft/surveyofwesternp00conduoft_djvu.txt",
+          "result": "ص228؛ لا يثبت تفسير الحائط"
+        }
+      ],
+      "previousResearchPreserved": {
+        "proposedValue": null,
+        "status": "withheld",
+        "reason": "الاشتقاق السرياني مصاغ كاحتمال.",
+        "evidence": [
+          {
+            "sourceKey": "arij-251250",
+            "url": "http://vprofile.arij.org/salfit/pdfs/vprofile/Deir.pdf#page=6",
+            "physicalPdfPage": 6,
+            "locator": "PDF page 6, History",
+            "role": "rejected narrative; not proof of origin"
+          }
+        ]
+      }
+    },
+    {
+      "villageId": 17,
+      "pcbsCode": "251300",
+      "name_ar": "مردا",
+      "name_en": "Marda",
+      "governorateId": 6,
+      "governorate_ar": "سلفيت",
+      "existingSeedValue": null,
+      "category": "C",
+      "reviewTextNotForSeeding": "تتعدد تفسيرات اسم مردا بين المكان الحصين والتمرد والأرض الرملية المنبسطة، ولا يُحسم أحدها.",
+      "proposedDatabaseValue": null,
+      "decision": "keep-null",
+      "palqura": {
+        "articleId": 1226,
+        "articleUrl": "https://palqura.com/ar/article/1226/%D8%A7%D9%84%D8%B3%D9%83%D8%A7%D9%86",
+        "pageType": "locality-article",
+        "nameOriginSectionRead": true,
+        "publicationDate": null,
+        "accessedOn": "2026-10-27",
+        "evidenceType": "اشتقاقات احتمالية متعددة بلا دراسة معينة",
+        "readingNotes": "قسم سبب التسمية يستخدم يعتقد وقد تعني، ويعرض ثلاثة معانٍ. النص السابق في أريج يكرر الاحتمالات؛ هذا لا يثبت استقلالًا. لا يُختار معنى التحصين لمجرد ملاءمته للموقع.",
+        "accessLimitation": "Browser reader/indexed copies; direct HTTPS download failed certificate validation. Some routes returned cache miss/403. No claim that every URL was fetched live."
+      },
+      "independentVerification": "لم يُحسم المعنى أو زمن التسمية",
+      "crossChecks": [],
+      "previousResearchPreserved": {
+        "proposedValue": null,
+        "status": "withheld",
+        "reason": "تفسيرات لغوية متنافسة.",
+        "evidence": [
+          {
+            "sourceKey": "arij-251300",
+            "url": "http://vprofile.arij.org/salfit/pdfs/vprofile/Marda_vp_en.pdf#page=6",
+            "physicalPdfPage": 6,
+            "locator": "PDF page 6, History",
+            "role": "rejected narrative; not proof of origin"
+          }
+        ]
+      }
+    },
+    {
+      "villageId": 18,
+      "pcbsCode": "251425",
+      "name_ar": "كفر الديك",
+      "name_en": "Kafr ad Dik",
+      "governorateId": 6,
+      "governorate_ar": "سلفيت",
+      "existingSeedValue": null,
+      "category": "B",
+      "reviewTextNotForSeeding": "تُروى حكاية تنسب اسم كفر الديك إلى رجل لُقّب بالديك واستقر في البلدة قديمًا.",
+      "proposedDatabaseValue": null,
+      "decision": "keep-null",
+      "palqura": {
+        "articleId": 1371,
+        "articleUrl": "https://palqura.com/ar/article/1371/%D8%A7%D9%84%D8%B3%D9%83%D8%A7%D9%86",
+        "pageType": "locality-article",
+        "nameOriginSectionRead": true,
+        "publicationDate": null,
+        "accessedOn": "2026-10-27",
+        "evidenceType": "رواية مجلس بلدي منقولة صراحة عبر أريج",
+        "readingNotes": "قسم سبب التسمية يصرح بالمجلس وأريج. الاسم السابق كفير بن مهنا جزء من الرواية نفسها؛ لا يوصف اسمًا تاريخيًا مثبتًا ولا يضاف إلى Village_Names. وجود باحث محلي في قائمة المراجع لا يثبت كل تفصيل من الرواية.",
+        "accessLimitation": "Browser reader/indexed copies; direct HTTPS download failed certificate validation. Some routes returned cache miss/403. No claim that every URL was fetched live."
+      },
+      "independentVerification": "المصدر الوسيط نفسه؛ لا توثيق مستقل للشخص",
+      "crossChecks": [],
+      "previousResearchPreserved": {
+        "proposedValue": null,
+        "status": "withheld",
+        "reason": "قصة صاحب اسم الديك منقولة دون تأييد مستقل.",
+        "evidence": [
+          {
+            "sourceKey": "arij-251425",
+            "url": "http://vprofile.arij.org/salfit/pdfs/vprofile/Kafr%20ad%20Dik_tp_en.pdf#page=6",
+            "physicalPdfPage": 6,
+            "locator": "PDF page 6, History",
+            "role": "rejected narrative; not proof of origin"
+          }
+        ]
+      }
+    },
+    {
+      "villageId": 19,
+      "pcbsCode": "301760",
+      "name_ar": "بلعين",
+      "name_en": "Bil'in",
+      "governorateId": 7,
+      "governorate_ar": "رام الله والبيرة",
+      "existingSeedValue": null,
+      "category": "C",
+      "reviewTextNotForSeeding": "تُفسَّر بلعين في رواية بمعنى بلا عيون ماء، وتوجد رواية أخرى عن قائد روماني.",
+      "proposedDatabaseValue": null,
+      "decision": "keep-null",
+      "palqura": {
+        "articleId": 1056,
+        "articleUrl": "https://palqura.com/ar/article/1056/%D8%B3%D8%A8%D8%A8-%D8%A7%D9%84%D8%AA%D8%B3%D9%85%D9%8A%D8%A9",
+        "pageType": "locality-article",
+        "nameOriginSectionRead": true,
+        "publicationDate": null,
+        "accessedOn": "2026-10-27",
+        "evidenceType": "تفسير شعبي غير مسند في القسم",
+        "readingNotes": "القسم المفهرس يقول بلا عين ماء؛ أريج ص6 ينقل عن مجلس 2010 رواية القائد بل يين. مقابلة منشورة لدى مدار 2013 تكرر تفسير بلا عين، لكنها ليست دراسة اشتقاق ولا تفسر التعارض. تعذر فتح بعض مسارات المقال مباشرة؛ النص مفهرس لا معاينة حية مضمونة.",
+        "accessLimitation": "Browser reader/indexed copies; direct HTTPS download failed certificate validation. Some routes returned cache miss/403. No claim that every URL was fetched live.",
+        "sectionAccess": "Indexed full section; attempted direct routes failed. Attribution evaluated from indexed article content."
+      },
+      "independentVerification": "الرواية تختلف عن أريج؛ شاهد مقابلة لا يحسمها",
+      "crossChecks": [
+        {
+          "url": "https://www.madarcenter.org/المشهد-الإسرائيلي/465-من-الارشيف/19-ثقافة-وفن/870-المخرج-غاي-دافيدي-لـ-المشهد-الإسرائيلي-لا-أمثل-إسرائيل-من-خلال-فيلم-خمس-كاميرات-مكسورة",
+          "result": "مقابلة تكرر بلا عين؛ ليست دراسة اشتقاق، ولا تحسم تعارض أريج"
+        }
+      ],
+      "previousResearchPreserved": {
+        "proposedValue": null,
+        "status": "withheld",
+        "reason": "قصة القائد الروماني غير مسندة بمرجع تاريخي محدد.",
+        "evidence": [
+          {
+            "sourceKey": "arij-301760",
+            "url": "http://vprofile.arij.org/ramallah/pdfs/vprofile/Bi%27lin.pdf#page=6",
+            "physicalPdfPage": 6,
+            "locator": "PDF page 6, History",
+            "role": "rejected narrative; not proof of origin"
+          }
+        ]
+      }
+    },
+    {
+      "villageId": 20,
+      "pcbsCode": "301755",
+      "name_ar": "كفر نعمة",
+      "name_en": "Kafr Ni'ma",
+      "governorateId": 7,
+      "governorate_ar": "رام الله والبيرة",
+      "existingSeedValue": null,
+      "category": "C",
+      "reviewTextNotForSeeding": "تُروى حكاية تنسب كفر نعمة إلى امرأة اسمها نعمة، لكنها محل اعتراض ولا تثبت التسمية.",
+      "proposedDatabaseValue": null,
+      "decision": "keep-null",
+      "palqura": {
+        "articleId": 1264,
+        "articleUrl": "https://palqura.com/ar/article/1264/%D9%83%D9%81%D8%B1-%D9%86%D8%B9%D9%85%D8%A9",
+        "pageType": "locality-article",
+        "nameOriginSectionRead": true,
+        "publicationDate": null,
+        "accessedOn": "2026-10-27",
+        "evidenceType": "رواية ينقلها الدباغ مع نقد منسوب لأحمد ذياب",
+        "readingNotes": "القسم ينقل قصة المرأة الوحيدة الناجية ثم اعتراض أحمد ذياب المبني على قدم التجمع والوثائق. أريج يروي بيت أو قصر زعيم اسمه نعمة؛ لا يثبت ذلك بديلًا نهائيًا. نسخة مدونة 2007 تكرر مادة القسم فلا تعد دليلًا مستقلًا. فهرس/سيرة بيرزيت يثبت وجود كتاب كفر نعمة الأصل والإنسان، لا صحة اقتباس لم نقرأ أصله.",
+        "accessLimitation": "Browser reader/indexed copies; direct HTTPS download failed certificate validation. Some routes returned cache miss/403. No claim that every URL was fetched live."
+      },
+      "independentVerification": "تعارض داخلي ورواية أريج مختلفة",
+      "crossChecks": [
+        {
+          "url": "https://odaihanini.blogspot.com/2007/11/blog-post.html",
+          "result": "نص سابق مشابه، لا شاهد مستقل"
+        },
+        {
+          "url": "https://fada.birzeit.edu/jspui/bitstream/20.500.11889/4900/1/أعلام%20من%20فلسطين.pdf",
+          "result": "وجود كتاب أحمد ذياب، ص40؛ لا يثبت نص نقد لم يقرأ أصله"
+        }
+      ],
+      "previousResearchPreserved": {
+        "proposedValue": null,
+        "status": "withheld",
+        "reason": "قصة الزعيم نعمة غير مؤيدة بسجل مستقل.",
+        "evidence": [
+          {
+            "sourceKey": "arij-301755",
+            "url": "http://vprofile.arij.org/ramallah/pdfs/vprofile/Kafr%20Ni%27ma_vp_en.pdf#page=6",
+            "physicalPdfPage": 6,
+            "locator": "PDF page 6, History",
+            "role": "rejected narrative; not proof of origin"
+          }
+        ]
+      }
+    },
+    {
+      "villageId": 21,
+      "pcbsCode": "301850",
+      "name_ar": "بيت سيرا",
+      "name_en": "Beit Sira",
+      "governorateId": 7,
+      "governorate_ar": "رام الله والبيرة",
+      "existingSeedValue": null,
+      "category": "C",
+      "reviewTextNotForSeeding": "يُربط اسم بيت سيرا بمسار القوافل، ويُرجّح له أيضًا أصل آرامي، دون تفسير محسوم.",
+      "proposedDatabaseValue": null,
+      "decision": "keep-null",
+      "palqura": {
+        "articleId": 1254,
+        "articleUrl": "https://palqura.com/ar/article/1254/%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9-%D9%88%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%AD%D8%A9",
+        "pageType": "locality-article",
+        "nameOriginSectionRead": true,
+        "publicationDate": null,
+        "accessedOn": "2026-10-27",
+        "evidenceType": "ترجيحات متعددة وإحالة إلى الدباغ 1991",
+        "readingNotes": "القسم المفهرس يعرض طريق القوافل وSeira ومعاني الحبل والصف والسلسلة. وجود إحالة للدباغ لا يحول الاعتقاد إلى يقين؛ أريج ليس شاهدًا مستقلًا إذا أعاد النقل. الوصول المباشر لبعض المسارات تعذر؛ لم يخترع رابط قسم رقمي.",
+        "accessLimitation": "Browser reader/indexed copies; direct HTTPS download failed certificate validation. Some routes returned cache miss/403. No claim that every URL was fetched live.",
+        "sectionAccess": "Indexed full section; attempted direct routes failed. Attribution evaluated from indexed article content."
+      },
+      "independentVerification": "لا ترجيح مستقل بين المسار والاشتقاق اللغوي",
+      "crossChecks": [],
+      "previousResearchPreserved": {
+        "proposedValue": null,
+        "status": "withheld",
+        "reason": "روايات القوافل والاشتقاق الآرامي واليوناني غير محسومة.",
+        "evidence": [
+          {
+            "sourceKey": "arij-301850",
+            "url": "http://vprofile.arij.org/ramallah/pdfs/vprofile/Beit_Sira_vp_en.pdf#page=6",
+            "physicalPdfPage": 6,
+            "locator": "PDF page 6, History",
+            "role": "rejected narrative; not proof of origin"
+          }
+        ]
+      }
+    },
+    {
+      "villageId": 22,
+      "pcbsCode": "351140",
+      "name_ar": "الجفتلك",
+      "name_en": "Al Jiftlik",
+      "governorateId": 8,
+      "governorate_ar": "أريحا والأغوار",
+      "existingSeedValue": null,
+      "category": "D",
+      "reviewTextNotForSeeding": null,
+      "proposedDatabaseValue": null,
+      "decision": "keep-null",
+      "palqura": {
+        "articleId": 878,
+        "articleUrl": "https://palqura.com/ar/article/878/%D8%A7%D9%84%D8%AC%D9%81%D8%AA%D9%84%D9%83",
+        "pageType": "locality-article",
+        "nameOriginSectionRead": false,
+        "publicationDate": null,
+        "accessedOn": "2026-10-27",
+        "evidenceType": "صفحة بلا قسم تسمية",
+        "readingNotes": "صفحة أريحا تعرض الآثار والسجن ولا تعرض قسم سبب التسمية. شاهد التراث الثقافي الأردني يشرح مصطلح الجفتلك الزراعي في سياق عجلون، لا يثبت حادثة تسمية هذا التجمع. احتُفظ برواية أريج التركية في البحث السابق فقط؛ لا نوسع المراجعة إلى تحديث حقل آخر.",
+        "accessLimitation": "Browser reader/indexed copies; direct HTTPS download failed certificate validation. Some routes returned cache miss/403. No claim that every URL was fetched live."
+      },
+      "independentVerification": "المعنى العثماني العام لا يثبت سبب تسمية التجمع",
+      "crossChecks": [
+        {
+          "url": "https://ich.gov.jo/?q=node%2F52044",
+          "result": "مصطلح زراعي في عجلون؛ لا يثبت حادثة تسمية التجمع الفلسطيني"
+        }
+      ],
+      "previousResearchPreserved": {
+        "proposedValue": null,
+        "status": "withheld",
+        "reason": "المعنى المعجمي التركي لا يثبت وحده واقعة تسمية التجمع.",
+        "evidence": [
+          {
+            "sourceKey": "arij-351140",
+            "url": "http://vprofile.arij.org/jericho/pdfs/vprofile/Al%20Jiftlik_en_FINAL.pdf#page=6",
+            "physicalPdfPage": 6,
+            "locator": "PDF page 6, History",
+            "role": "rejected narrative; not proof of origin"
+          }
+        ]
+      }
+    },
+    {
+      "villageId": 23,
+      "pcbsCode": "351510",
+      "name_ar": "فصايل",
+      "name_en": "Fasayil",
+      "governorateId": 8,
+      "governorate_ar": "أريحا والأغوار",
+      "existingSeedValue": null,
+      "category": "C",
+      "reviewTextNotForSeeding": "تربط رواية محلية اسم فصايل بالخيول الأصيلة، بينما يربطه تفسير تاريخي باسم فاسائيل.",
+      "proposedDatabaseValue": null,
+      "decision": "keep-null",
+      "palqura": {
+        "articleId": 3745,
+        "articleUrl": "https://palqura.com/ar/article/3745",
+        "pageType": "library-record-not-locality-article",
+        "nameOriginSectionRead": false,
+        "publicationDate": null,
+        "accessedOn": "2026-10-27",
+        "evidenceType": "ملف أريج في مكتبة الموسوعة؛ رواية مجلس 2011",
+        "readingNotes": "لم يُعثر على مقال تجمع مستقل. دليل أريج العربي 2012، صفحة PDF6/المطبوعة5، نبذة تاريخية، يربط الاسم بالأصايل أي الخيول الأصيلة. ليس الحديث عن فصائل سياسية؛ صيغة factions بالإنجليزية ليست معنى عربيًا يعتمد. نص رسالة النجاح المفهرس يذكر فاسائيل مع احتمال عربي أيضًا؛ تعذر تحميل PDF الكامل لكبره، ولا تُعد المطابقة الأثرية وحدها برهان اسم التجمع الحديث.",
+        "accessLimitation": "Browser reader/indexed copies; direct HTTPS download failed certificate validation. Some routes returned cache miss/403. No claim that every URL was fetched live.",
+        "documentUrl": "https://palqura.com/books/%D9%82%D8%B1%D9%8A%D8%A9-%D9%81%D8%B5%D8%A7%D9%8A%D9%84.pdf#page=6",
+        "documentYear": 2012,
+        "documentSectionRead": "نبذة تاريخية؛ PDF6 / المطبوعة5؛ أريج عن مجلس فصايل 2011"
+      },
+      "independentVerification": "روايتان مختلفتان؛ لا تطابق محسوم بين القديم والحديث",
+      "crossChecks": [
+        {
+          "url": "https://repository.najah.edu/server/api/core/bitstreams/696401fb-83b1-4105-ae39-3da24debb96b/content",
+          "result": "نص مفهرس يعرض فاسائيل واحتمالًا عربيًا؛ PDF13MB تعذر عبر أداة التصفح؛ لا حسم"
+        }
+      ],
+      "previousResearchPreserved": {
+        "proposedValue": null,
+        "status": "withheld",
+        "reason": "رواية فرق الخيل غير مؤيدة؛ لا يُفترض تطابق التجمع مع موقع أثري قديم.",
+        "evidence": [
+          {
+            "sourceKey": "arij-351510",
+            "url": "http://vprofile.arij.org/jericho/pdfs/vprofile/Fasayil_vp_Final.pdf#page=6",
+            "physicalPdfPage": 6,
+            "locator": "PDF page 6, History",
+            "role": "rejected narrative; not proof of origin"
+          }
+        ]
+      }
+    },
+    {
+      "villageId": 24,
+      "pcbsCode": "351110",
+      "name_ar": "الزبيدات",
+      "name_en": "Az Zubeidat",
+      "governorateId": 8,
+      "governorate_ar": "أريحا والأغوار",
+      "existingSeedValue": null,
+      "category": "D",
+      "reviewTextNotForSeeding": null,
+      "proposedDatabaseValue": null,
+      "decision": "keep-null",
+      "palqura": {
+        "articleId": 3748,
+        "articleUrl": "https://palqura.com/ar/article/3748/%D8%AF%D9%84%D9%8A%D9%84-%D9%82%D8%B1%D9%8A%D8%A9-%D8%A7%D9%84%D8%B2%D8%A8%D9%8A%D8%AF%D8%A7%D8%AA",
+        "pageType": "library-record-not-locality-article",
+        "nameOriginSectionRead": false,
+        "publicationDate": null,
+        "accessedOn": "2026-10-27",
+        "evidenceType": "سجل كتاب؛ تنزيل النص أعاد 403",
+        "readingNotes": "سجل كتاب أريج 2012 يطابق الزبيدات/أريحا، لكن تنزيل الزبيداتvp_AR.pdf أعاد 403 ولم يُقرأ. المقال735 يخص عرب الزبيد في صفد، واستبعد تمامًا. رواية أريج الإنجليزية المحفوظة عن العشيرة القادمة من بئر السبع لم تكتسب توثيقًا مستقلًا بهذا السجل، وتبقى في البحث السابق.",
+        "accessLimitation": "Browser reader/indexed copies; direct HTTPS download failed certificate validation. Some routes returned cache miss/403. No claim that every URL was fetched live.",
+        "documentUrl": "https://palqura.com/books/%D8%A7%D9%84%D8%B2%D8%A8%D9%8A%D8%AF%D8%A7%D8%AAvp_AR.pdf",
+        "documentRead": false,
+        "documentFailure": "HTTP 403"
+      },
+      "independentVerification": "لا قسم تسمية مقروء مطابق في الموسوعة",
+      "crossChecks": [],
+      "previousResearchPreserved": {
+        "proposedValue": null,
+        "status": "withheld",
+        "reason": "نسبة الاسم للعشيرة منقولة؛ لم يثبت تاريخ التسمية استقلالًا.",
+        "evidence": [
+          {
+            "sourceKey": "arij-351110",
+            "url": "http://vprofile.arij.org/jericho/pdfs/vprofile/Az%20Zubeidat_en_Final.pdf#page=6",
+            "physicalPdfPage": 6,
+            "locator": "PDF page 6, History",
+            "role": "rejected narrative; not proof of origin"
+          }
+        ]
+      }
+    },
+    {
+      "villageId": 25,
+      "pcbsCode": "401930",
+      "name_ar": "بيت دقو",
+      "name_en": "Beit Duqqu",
+      "governorateId": 9,
+      "governorate_ar": "القدس",
+      "existingSeedValue": null,
+      "category": "B",
+      "reviewTextNotForSeeding": "تُروى حكاية تربط بيت دقو بلقب الدقّاق وأحد شيوخ التصوف، دون توثيق مستقل حاسم.",
+      "proposedDatabaseValue": null,
+      "decision": "keep-null",
+      "palqura": {
+        "articleId": 1149,
+        "articleUrl": "https://palqura.com/ar/article/1149/%D8%A7%D9%84%D8%AD%D8%AF%D9%88%D8%AF",
+        "pageType": "locality-article",
+        "nameOriginSectionRead": true,
+        "publicationDate": null,
+        "accessedOn": "2026-10-27",
+        "evidenceType": "حكاية مؤسس؛ المرجع صفحة القرية على فيسبوك",
+        "readingNotes": "القسم يذكر الشيخ عمر والدق على الطبول. بحث مستقل عثر على حاشية مشابهة في موسوعة تراجم النساء المقدسيات ص488؛ لا إحالة أصلية لدراسة الاسم فيها، فلا تكفي للاعتماد. موقع القرية المعاصر يسمي مؤسسًا آخر في فقرة، ثم عمر في فقرة العائلات؛ هو تنبيه للمراجعة، لا تصحيح محقق ولا إثبات هجرات. لم تُدّعَ زيارة منشور فيسبوك المذكور كمصدر.",
+        "accessLimitation": "Browser reader/indexed copies; direct HTTPS download failed certificate validation. Some routes returned cache miss/403. No claim that every URL was fetched live.",
+        "sectionAccess": "Indexed full section; attempted direct routes failed. Attribution evaluated from indexed article content."
+      },
+      "independentVerification": "ظهور مماثل لا يكفي لإثبات الاستقلال",
+      "crossChecks": [
+        {
+          "url": "https://rcja.org.jo/media/attachments/2025/04/23/nsa-mqdsyat1.pdf",
+          "result": "حاشية ص488 تكرر عمر والدقاق دون أصل اشتقاق معين"
+        },
+        {
+          "url": "https://www.beitduqqo.com/ar/about",
+          "result": "موقع محلي غير متحقق الصفة الرسمية؛ تفاوت تسمية المؤسس، مسار مراجعة فقط"
+        }
+      ],
+      "previousResearchPreserved": {
+        "proposedValue": null,
+        "status": "withheld",
+        "reason": "قصة المؤسس الدقاق غير مؤيدة بسجل تأسيس.",
+        "evidence": [
+          {
+            "sourceKey": "arij-401930",
+            "url": "http://vprofile.arij.org/jerusalem/pdfs/vprofile/Beit%20Duqqu_EN.pdf#page=6",
+            "physicalPdfPage": 6,
+            "locator": "PDF page 6, History",
+            "role": "rejected narrative; not proof of origin"
+          }
+        ]
+      }
+    },
+    {
+      "villageId": 26,
+      "pcbsCode": "401980",
+      "name_ar": "القبيبة",
+      "name_en": "Al Qubeiba",
+      "governorateId": 9,
+      "governorate_ar": "القدس",
+      "existingSeedValue": null,
+      "category": "B",
+      "reviewTextNotForSeeding": "تُنسب تسمية القبيبة، بحسب رواية منشورة، إلى الأبنية ذات القباب في القرية.",
+      "proposedDatabaseValue": null,
+      "decision": "keep-null",
+      "palqura": {
+        "articleId": 1052,
+        "articleUrl": "https://palqura.com/ar/article/1052/%D8%A7%D9%84%D9%82%D8%A8%D9%8A%D8%A8%D8%A9-%D9%82%D8%A8%D9%8A%D8%A8%D8%A9-%D8%B9%D9%85%D9%88%D8%A7%D8%B3",
+        "pageType": "locality-article",
+        "nameOriginSectionRead": true,
+        "publicationDate": null,
+        "accessedOn": "2026-10-27",
+        "evidenceType": "تفسير معماري؛ مراجع بحث محلي",
+        "readingNotes": "المطابقة للقبيبة شمال غربي القدس بالحدود، لا قبيبة ابن شاهين/الرملة المقال828 ولا قبيبة بني عواد/الخليل. قسم التسمية يربطها بالمباني المقببة؛ بالمر يسجل دلالة القبة الصغيرة في نطاق القدس، ولا يثبت أن هذه المباني سبب التسمية. عنوان عمواس في الموسوعة لا يثبت المطابقة بموقع عمواس المهجر.",
+        "accessLimitation": "Browser reader/indexed copies; direct HTTPS download failed certificate validation. Some routes returned cache miss/403. No claim that every URL was fetched live."
+      },
+      "independentVerification": "المعنى اللغوي مؤيد؛ سبب التسمية المحدد غير مثبت",
+      "crossChecks": [
+        {
+          "url": "https://archive.org/stream/surveyofwesternp00conduoft/surveyofwesternp00conduoft_djvu.txt",
+          "result": "ص313، الورقة XVII، Ls؛ يدعم معنى القبة الصغيرة، لا سبب البناء المحدد"
+        }
+      ],
+      "previousResearchPreserved": {
+        "proposedValue": null,
+        "status": "withheld",
+        "reason": "اشتقاق القباب مطروح كاحتمال.",
+        "evidence": [
+          {
+            "sourceKey": "arij-401980",
+            "url": "http://vprofile.arij.org/jerusalem/pdfs/vprofile/Al%20Qubeiba_EN.pdf#page=6",
+            "physicalPdfPage": 6,
+            "locator": "PDF page 6, History",
+            "role": "rejected narrative; not proof of origin"
+          }
+        ]
+      }
+    },
+    {
+      "villageId": 27,
+      "pcbsCode": "402020",
+      "name_ar": "بيت سوريك",
+      "name_en": "Beit Surik",
+      "governorateId": 9,
+      "governorate_ar": "القدس",
+      "existingSeedValue": null,
+      "category": "D",
+      "reviewTextNotForSeeding": null,
+      "proposedDatabaseValue": null,
+      "decision": "keep-null",
+      "palqura": {
+        "articleId": 1031,
+        "articleUrl": "https://palqura.com/ar/article/1031",
+        "pageType": "locality-article",
+        "nameOriginSectionRead": false,
+        "publicationDate": null,
+        "accessedOn": "2026-10-27",
+        "evidenceType": "صفحة بلا قسم تسمية",
+        "readingNotes": "قُرئت صفحة بيت سوريك/القدس وفُحص وجود التسمية، ولم يوجد قسم أو تفسير. نتائج القبيبة والقسطل وبدو تتحدث عن أسمائها هي، لا عن أصل اسم بيت سوريك.",
+        "accessLimitation": "Browser reader/indexed copies; direct HTTPS download failed certificate validation. Some routes returned cache miss/403. No claim that every URL was fetched live."
+      },
+      "independentVerification": "لا اشتقاق منشور في صفحة التجمع",
+      "crossChecks": [],
+      "previousResearchPreserved": {
+        "proposedValue": null,
+        "status": "withheld",
+        "reason": "لم يثبت أصل التسمية في المصادر المراجعة.",
+        "evidence": []
+      }
+    },
+    {
+      "villageId": 28,
+      "pcbsCode": "452175",
+      "name_ar": "بتير",
+      "name_en": "Battir",
+      "governorateId": 10,
+      "governorate_ar": "بيت لحم",
+      "existingSeedValue": null,
+      "category": "C",
+      "reviewTextNotForSeeding": "تتعدد تفسيرات اسم بتير بين بيت الطير وحظيرة الغنم والجذر الدال على القطع، دون حسم.",
+      "proposedDatabaseValue": null,
+      "decision": "keep-null",
+      "palqura": {
+        "articleId": 951,
+        "articleUrl": "https://palqura.com/ar/article/951/%D8%A7%D9%84%D8%AD%D8%AF%D9%88%D8%AF",
+        "pageType": "locality-article",
+        "nameOriginSectionRead": true,
+        "publicationDate": null,
+        "accessedOn": "2026-10-27",
+        "evidenceType": "تفسيرات منسوبة إلى مؤرخين دون تعيينهم",
+        "readingNotes": "القسم يعرض بيت إير وبت تيرا وبتر، دون أصل علمي لكل دعوى. تقرير قادر، ص18 الفعلية، يعرض القطع، في مقابل احتمالات أريج السابقة. تكرار تفسير واحد لا يبطل الآخرين ولا يكفي لاعتماده. الأسماء القديمة لا تثبت معنى الأصل؛ المطابقة لبتير/بيت لحم لا بتير الأردن.",
+        "accessLimitation": "Browser reader/indexed copies; direct HTTPS download failed certificate validation. Some routes returned cache miss/403. No claim that every URL was fetched live."
+      },
+      "independentVerification": "أريج وملف قـادر لا يحسمان الروايات",
+      "crossChecks": [
+        {
+          "url": "https://www.qader.org/cached_uploads/download/2022/08/29/battir-community-profile-1661775977.pdf#page=18",
+          "result": "ملف قادر يورد بتر؛ لم يحسم تعارض الأصول؛ تاريخ الرفع ليس تاريخ التأليف"
+        }
+      ],
+      "previousResearchPreserved": {
+        "proposedValue": null,
+        "status": "withheld",
+        "reason": "روايتا باتارا وبيت الطيور غير محسومتين.",
+        "evidence": [
+          {
+            "sourceKey": "arij-452175",
+            "url": "http://vprofile.arij.org/bethlehem/pdfs/VP/Battir_vp_en.pdf#page=6",
+            "physicalPdfPage": 6,
+            "locator": "PDF page 6, History",
+            "role": "rejected narrative; not proof of origin"
+          }
+        ]
+      }
+    },
+    {
+      "villageId": 29,
+      "pcbsCode": "452300",
+      "name_ar": "إرطاس",
+      "name_en": "Artas",
+      "governorateId": 10,
+      "governorate_ar": "بيت لحم",
+      "existingSeedValue": "اسمها مشتق من «هورتوس» اللاتينية، ومعناها الحديقة.",
+      "category": "A",
+      "reviewTextNotForSeeding": "اسمها مشتق من «هورتوس» اللاتينية، ومعناها الحديقة.",
+      "proposedDatabaseValue": "اسمها مشتق من «هورتوس» اللاتينية، ومعناها الحديقة.",
+      "decision": "preserve-existing-verbatim",
+      "palqura": {
+        "articleId": 839,
+        "articleUrl": "https://palqura.com/ar/article/839/%D8%A7%D9%84%D8%B3%D9%83%D8%A7%D9%86",
+        "pageType": "locality-article",
+        "nameOriginSectionRead": true,
+        "publicationDate": null,
+        "accessedOn": "2026-10-27",
+        "evidenceType": "دراستان أكاديميتان مستقلتان؛ نص الموسوعة ملتبس",
+        "readingNotes": "الموسوعة تستعمل يونانية/لاتينية وArtasium، وتعرض لقب الجنة المغلقة؛ لا يُستبدل النص المعتمد بذلك. أعيدت قراءة نايلي 2009 ص64/صفحة PDF2 وقليبو 2014 صفحة PDF1؛ يتفقان على الجذر اللاتيني. الربط بسليمان أو توقيت تسمية صليبية غير داخل المقترح. النص الحالي محفوظ حرفيًا ولو كان أقصر من 10 كلمات.",
+        "accessLimitation": "Browser reader/indexed copies; direct HTTPS download failed certificate validation. Some routes returned cache miss/403. No claim that every URL was fetched live."
+      },
+      "independentVerification": "محفوظ: الجذر اللاتيني هورتوس فقط",
+      "crossChecks": [
+        {
+          "url": "https://ciaotest.cc.columbia.edu/journals/jps/v38i4/f_0025852_21144.pdf#page=2",
+          "result": "قراءة PDF كاملة للموضع؛ الأصل اللاتيني فقط"
+        },
+        {
+          "url": "https://www.fime.fi/wp-content/uploads/2017/02/Levant-Letters-1-2014.pdf#page=1",
+          "result": "قراءة PDF كاملة للموضع؛ الأصل اللاتيني فقط"
+        }
+      ],
+      "previousResearchPreserved": {
+        "proposedValue": "اسمها مشتق من «هورتوس» اللاتينية، ومعناها الحديقة.",
+        "status": "documented-academic-derivation",
+        "reason": "اقتُصر على الاشتقاق اللاتيني المشترك؛ لم تُعتمد القصص الدينية أو Artasium.",
+        "evidence": [
+          {
+            "sourceKey": "nameArtas2009",
+            "url": "https://ciaotest.cc.columbia.edu/journals/jps/v38i4/f_0025852_21144.pdf#page=2",
+            "physicalPdfPage": 2
+          },
+          {
+            "sourceKey": "nameArtas2014",
+            "url": "https://www.fime.fi/wp-content/uploads/2017/02/Levant-Letters-1-2014.pdf#page=1",
+            "physicalPdfPage": 1
+          }
+        ]
+      }
+    },
+    {
+      "villageId": 30,
+      "pcbsCode": "452235",
+      "name_ar": "وادي فوكين",
+      "name_en": "Wadi Fukin",
+      "governorateId": 10,
+      "governorate_ar": "بيت لحم",
+      "existingSeedValue": null,
+      "category": "B",
+      "reviewTextNotForSeeding": "تُفسَّر وادي فوكين في رواية منشورة بوادي الشوك، عبر تحولات لغوية لم تُثبت بدراسة مستقلة.",
+      "proposedDatabaseValue": null,
+      "decision": "keep-null",
+      "palqura": {
+        "articleId": 871,
+        "articleUrl": "https://palqura.com/ar/article/871/%D8%B3%D8%A8%D8%A8-%D8%A7%D9%84%D8%AA%D8%B3%D9%85%D9%8A%D8%A9",
+        "pageType": "locality-article",
+        "nameOriginSectionRead": true,
+        "publicationDate": null,
+        "accessedOn": "2026-10-27",
+        "evidenceType": "نقل عن كتب غير معينة؛ المرجع أريج",
+        "readingNotes": "القسم يسرد سوك ثم فوك ثم فوكين. قائمة المراجع تشير لأريج؛ التطابق ليس استقلالًا. بالمر ص333 يسجل وادي فوكين دون تأكيد معنى الشوك. لا تُحوَّل سلسلة أصوات محتملة إلى تاريخ مثبت.",
+        "accessLimitation": "Browser reader/indexed copies; direct HTTPS download failed certificate validation. Some routes returned cache miss/403. No claim that every URL was fetched live."
+      },
+      "independentVerification": "لا دراسة لغوية مستقلة تؤكد سلسلة التحولات",
+      "crossChecks": [
+        {
+          "url": "https://archive.org/stream/surveyofwesternp00conduoft/surveyofwesternp00conduoft_djvu.txt",
+          "result": "ص333؛ لا يثبت تفسير الشوك أو التحولات الصوتية"
+        }
+      ],
+      "previousResearchPreserved": {
+        "proposedValue": null,
+        "status": "withheld",
+        "reason": "سلسلة اشتقاق آرامي بلا مرجع لغوي محدد.",
+        "evidence": [
+          {
+            "sourceKey": "arij-452235",
+            "url": "http://vprofile.arij.org/bethlehem/pdfs/VP/Wadi%20Fukin_vp_en.pdf#page=6",
+            "physicalPdfPage": 6,
+            "locator": "PDF page 6, History",
+            "role": "rejected narrative; not proof of origin"
+          }
+        ]
+      }
+    },
+    {
+      "villageId": 31,
+      "pcbsCode": "502680",
+      "name_ar": "بيت عينون",
+      "name_en": "Beit E’inun",
+      "governorateId": 11,
+      "governorate_ar": "الخليل",
+      "existingSeedValue": null,
+      "category": "D",
+      "reviewTextNotForSeeding": null,
+      "proposedDatabaseValue": null,
+      "decision": "keep-null",
+      "palqura": {
+        "articleId": null,
+        "articleUrl": null,
+        "pageType": "not-found",
+        "nameOriginSectionRead": false,
+        "publicationDate": null,
+        "accessedOn": "2026-10-27",
+        "evidenceType": "لا صفحة مستقلة؛ ذكر في مقال سعير",
+        "readingNotes": "لم تُعثر صفحة بيت عينون المستقلة في فهرس الخليل والبحث. مقال سعير726، قسم الخرب، يذكر بيت عينون نفسها، لكن عبارة أصل الاسم دائرية وتصف إلهة دون إحالة أصلية واضحة؛ لا نعتمدها. بيت عينون/الخليل ليست خربة عينون/طوباس، وتفسير عين السمكة في فهرس طوباس مستبعد تمامًا.",
+        "accessLimitation": "Browser reader/indexed copies; direct HTTPS download failed certificate validation. Some routes returned cache miss/403. No claim that every URL was fetched live.",
+        "secondaryMentionUrl": "https://palqura.com/ar/article/726/%D8%A7%D9%84%D8%AE%D8%B1%D8%A8-%D9%81%D9%8A-%D8%A7%D9%84%D9%82%D8%B1%D9%8A%D8%A9",
+        "searchedIndexUrl": "https://palqura.com/ar/city/12/%D8%A7%D9%84%D8%AE%D9%84%D9%8A%D9%84",
+        "searchQueries": [
+          "site:palqura.com \"بيت عينون\" \"سبب التسمية\"",
+          "site:palqura.com \"بيت عينون\""
+        ]
+      },
+      "independentVerification": "التفسير الثانوي ملتبس بلا أصل قابل للتحقق",
+      "crossChecks": [],
+      "previousResearchPreserved": {
+        "proposedValue": null,
+        "status": "withheld",
+        "reason": "لم يثبت أصل التسمية في المصادر المراجعة.",
+        "evidence": []
+      }
+    },
+    {
+      "villageId": 32,
+      "pcbsCode": "502765",
+      "name_ar": "بيت مقدوم",
+      "name_en": "Beit Maqdum",
+      "governorateId": 11,
+      "governorate_ar": "الخليل",
+      "existingSeedValue": null,
+      "category": "D",
+      "reviewTextNotForSeeding": null,
+      "proposedDatabaseValue": null,
+      "decision": "keep-null",
+      "palqura": {
+        "articleId": 841,
+        "articleUrl": "https://palqura.com/ar/article/841/%D8%AA%D8%AC%D9%85%D8%B9-%D9%82%D8%B1%D9%88%D9%8A-%D8%AE%D8%B1%D8%A8%D8%A9-%D8%A7%D9%84%D9%83%D9%88%D9%85-%D8%A7%D9%84%D9%85%D9%88%D8%B1%D9%82-%D8%A8%D9%8A%D8%AA-%D9%85%D9%82%D8%AF%D9%88%D9%85-%D8%AD%D9%85%D8%B5%D8%A9",
+        "pageType": "combined-localities-article",
+        "nameOriginSectionRead": false,
+        "publicationDate": null,
+        "accessedOn": "2026-10-27",
+        "evidenceType": "مقال تجمع مشترك بلا قسم تسمية",
+        "readingNotes": "المقال يجمع الكوم والمورق وبيت مقدوم وحمصة. شرح سبب اسم الكوم يخص الكوم، وأخبار القصر تخص المورق. ذكر Maceda عند بيت مقدوم مطابقة تاريخية مزعومة، لا اشتقاق لبيت مقدوم؛ لا تُستورد أي من هذه الأصول إلى الحقل.",
+        "accessLimitation": "Browser reader/indexed copies; direct HTTPS download failed certificate validation. Some routes returned cache miss/403. No claim that every URL was fetched live."
+      },
+      "independentVerification": "الاسم الروماني المحتمل لا يفسر الاسم الحالي",
+      "crossChecks": [],
+      "previousResearchPreserved": {
+        "proposedValue": null,
+        "status": "withheld",
+        "reason": "لم يثبت أصل التسمية في المصادر المراجعة.",
+        "evidence": []
+      }
+    },
+    {
+      "villageId": 33,
+      "pcbsCode": "502855",
+      "name_ar": "قلقس",
+      "name_en": "Qalqas",
+      "governorateId": 11,
+      "governorate_ar": "الخليل",
+      "existingSeedValue": null,
+      "category": "D",
+      "reviewTextNotForSeeding": null,
+      "proposedDatabaseValue": null,
+      "decision": "keep-null",
+      "palqura": {
+        "articleId": 1219,
+        "articleUrl": "https://palqura.com/ar/article/1219/%D9%82%D9%84%D9%82%D8%B3",
+        "pageType": "locality-article",
+        "nameOriginSectionRead": false,
+        "publicationDate": null,
+        "accessedOn": "2026-10-27",
+        "evidenceType": "صفحة شبه فارغة؛ لا قسم تسمية",
+        "readingNotes": "العنوان قلقس/الخليل والصور يطابقان التجمع، لكن المتن التعريفي يعرض الرقم1 ولا يعرض سبب التسمية. لا يُستنتج اشتقاق نباتي من التشابه مع القلقاس.",
+        "accessLimitation": "Browser reader/indexed copies; direct HTTPS download failed certificate validation. Some routes returned cache miss/403. No claim that every URL was fetched live."
+      },
+      "independentVerification": "لا شرح ذو معنى في الصفحة",
+      "crossChecks": [],
+      "previousResearchPreserved": {
+        "proposedValue": null,
+        "status": "withheld",
+        "reason": "لم يثبت أصل التسمية في المصادر المراجعة.",
+        "evidence": []
+      }
+    }
+  ]
+}

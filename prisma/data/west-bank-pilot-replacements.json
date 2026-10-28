@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "approvedOn": "2026-10-28",
+  "archive": "docs/data/west-bank-pilot-retired-identities-20261028.json",
+  "archiveSha256": "7f0bf21f94207f28a78ebffd64e8fcf1916489968f26fd5dd9c4990a58579439",
+  "userConfirmedNoExternalReferences": true,
+  "sourceResearch": "docs/data/west-bank-replacement-alternatives.json",
+  "mapping": [
+    {
+      "villageId": 15,
+      "retiredPcbsCode": "100595",
+      "retiredNameAr": "إكتابا",
+      "pcbsCode": "100730",
+      "name_ar": "رامين",
+      "name_en": "Ramin",
+      "governorateId": 5
+    },
+    {
+      "villageId": 31,
+      "retiredPcbsCode": "502680",
+      "retiredNameAr": "بيت عينون",
+      "pcbsCode": "502640",
+      "name_ar": "ترقوميا",
+      "name_en": "Tarqumiya",
+      "governorateId": 11
+    },
+    {
+      "villageId": 32,
+      "retiredPcbsCode": "502765",
+      "retiredNameAr": "بيت مقدوم",
+      "pcbsCode": "502450",
+      "name_ar": "صوريف",
+      "name_en": "Surif",
+      "governorateId": 11
+    }
+  ]
+}

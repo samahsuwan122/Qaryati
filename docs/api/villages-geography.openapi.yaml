@@ -7,6 +7,9 @@ info:
     bearer/basic security scheme is declared because shared authentication/authorization is not implemented.
     Name/neighbor writes are local-development-only; existing village POST/PATCH is currently unguarded. See
     docs/villages-geography-design.md for provenance and security limitations.
+    The local pilot revision of 2026-10-28 explicitly reassigned IDs 15, 31 and 32 to new identities
+    Ramin, Tarqumiya and Surif before team integration. Retired identities are archived by PCBS code.
+    The pilot has 33 populated land areas in metric dunums and 33 reported locality elevations in meters.
 servers:
   - url: http://127.0.0.1:3000/api/v1
     description: Local development; change port to match PORT.
@@ -86,7 +89,7 @@ paths:
         - in: query
           name: governorate_id
           required: false
-          description: Administrative area ID filter; a missing area simply gives an empty page.
+          description: Governorate ID filter, never a municipality ID; a missing ID simply gives an empty page. Current implementation filters the stored administrative_area_id directly.
           schema:
             type: integer
             format: int32
@@ -1434,8 +1437,7 @@ components:
           format: int32
           minimum: 1
           maximum: 2147483647
-          description: References any existing AdministrativeArea.id for compatibility; not restricted to area_type
-            governorate.
+          description: Governorate ID, never a municipality ID. Stored as administrative_area_id. Current writes check an existing area reference but do not yet enforce area_type=governorate; this is a documented validation gap.
         location_description:
           type: string
           minLength: 1
@@ -1469,7 +1471,7 @@ components:
           minimum: 0
           maximum: 99999999.99
           multipleOf: 0.01
-          description: Decimal(10,2). Unit awaits team agreement. Zero is valid; null is rejected on writes.
+          description: Total single-locality land in metric dunums (1 dunum = 1000 square meters), per documented source coverage and reference period. Excludes built-up-only areas and combined localities or municipal service extents. Decimal(10,2); storage precision does not imply survey accuracy. Zero is valid; null is rejected on writes and unknown values are omitted on reads.
       additionalProperties: false
       required:
         - name_ar
@@ -1500,8 +1502,7 @@ components:
           format: int32
           minimum: 1
           maximum: 2147483647
-          description: References any existing AdministrativeArea.id for compatibility; not restricted to area_type
-            governorate.
+          description: Governorate ID, never a municipality ID. Stored as administrative_area_id. Current writes check an existing area reference but do not yet enforce area_type=governorate; this is a documented validation gap.
         location_description:
           type: string
           minLength: 1
@@ -1535,7 +1536,7 @@ components:
           minimum: 0
           maximum: 99999999.99
           multipleOf: 0.01
-          description: Decimal(10,2). Unit awaits team agreement. Zero is valid; null is rejected on writes.
+          description: Total single-locality land in metric dunums (1 dunum = 1000 square meters), per documented source coverage and reference period. Excludes built-up-only areas and combined localities or municipal service extents. Decimal(10,2); storage precision does not imply survey accuracy. Zero is valid; null is rejected on writes and unknown values are omitted on reads.
       minProperties: 1
       additionalProperties: false
     Village:
@@ -1569,8 +1570,7 @@ components:
           format: int32
           minimum: 1
           maximum: 2147483647
-          description: References any existing AdministrativeArea.id for compatibility; not restricted to area_type
-            governorate.
+          description: Governorate ID, never a municipality ID. Stored as administrative_area_id. Current writes check an existing area reference but do not yet enforce area_type=governorate; this is a documented validation gap.
         location_description:
           type: string
           minLength: 1
@@ -1604,7 +1604,7 @@ components:
           minimum: 0
           maximum: 99999999.99
           multipleOf: 0.01
-          description: Decimal(10,2). Unit awaits team agreement. Zero is valid; null is rejected on writes.
+          description: Total single-locality land in metric dunums (1 dunum = 1000 square meters), per documented source coverage and reference period. Excludes built-up-only areas and combined localities or municipal service extents. Decimal(10,2); storage precision does not imply survey accuracy. Zero is valid; null is rejected on writes and unknown values are omitted on reads.
       description: Optional null database fields are omitted. No village timestamps are returned. Write validation
         constraints apply to values submitted through this API.
       required:
@@ -1813,7 +1813,7 @@ components:
           maximum: 999999.99
           multipleOf: 0.01
           nullable: true
-          description: Decimal(8,2). Measurement method is not stored. Omit when unknown; null clears the value.
+          description: Decimal(8,2), kilometers. Pilot values are approximate Haversine distances between stored locality reference points, not driving or border distances. Method metadata is documented outside the database. Omit when unknown; null clears the value.
         notes:
           type: string
           minLength: 1
@@ -1839,7 +1839,7 @@ components:
           maximum: 999999.99
           multipleOf: 0.01
           nullable: true
-          description: Decimal(8,2). Measurement method is not stored. Omit when unknown; null clears the value.
+          description: Decimal(8,2), kilometers. Pilot values are approximate Haversine distances between stored locality reference points, not driving or border distances. Method metadata is documented outside the database. Omit when unknown; null clears the value.
         notes:
           type: string
           minLength: 1
@@ -1873,7 +1873,7 @@ components:
           type: string
           nullable: true
           pattern: ^\d+(\.\d{1,2})?$
-          description: Prisma Decimal serializes as a string, or null when unknown. Never inferred.
+          description: Prisma Decimal serializes as a string, or null when unknown. The13 pilot values are approximate Haversine distances in kilometers between locality reference points, not driving or border distances. The API does not calculate them automatically.
         notes:
           type: string
           nullable: true

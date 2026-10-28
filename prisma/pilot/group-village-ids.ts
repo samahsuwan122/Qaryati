@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict';
 import type { Client } from 'pg';
-import mapping from '../data/west-bank-village-id-order.json';
+import historical from '../../docs/data/village-governorate-id-order.json';
 import { villageDatabaseSnapshot, villageForeignKeys, type DatabaseSnapshot, type ForeignKey } from './renumber-villages';
 
-export const villageIdOrder = mapping.localities;
+// This one-time historical correction must never reinterpret its old identities
+// using a later pilot revision that explicitly reassigned some of the IDs.
+export const villageIdOrder = historical.mapping;
 const quote = (s: string) => '"' + s.replaceAll('"', '""') + '"';
 const references = ['Agriculture.village_id','Facilities.village_id','Heritage_Items.village_id',
   'Historical_Events.village_id','Landmarks.village_id','Population_Records.village_id',

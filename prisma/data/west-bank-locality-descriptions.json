@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "reviewedOn": "2026-10-26",
+  "reviewedOn": "2026-10-28",
   "scope": "Descriptions only; current local IDs 1-33. Sources and every other database field remain unchanged.",
   "revisions": [
     {
@@ -411,32 +411,32 @@
     },
     {
       "villageId": 15,
-      "pcbsCode": "100595",
-      "name_ar": "إكتابا",
+      "pcbsCode": "100730",
+      "name_ar": "رامين",
       "governorateId": 5,
       "governorate_ar": "طولكرم",
-      "before": "إكتابا تجمع فلسطيني ضمن محافظة طولكرم بحسب جداول PCBS لعام 2017.",
-      "after": "تقع إكتابا في الضفة الغربية من فلسطين، وتتبع محافظة طولكرم.",
-      "wordCount": 10,
-      "direction": null,
-      "referenceCity": null,
+      "before": "تقع رامين شرق مدينة طولكرم، وتتبع محافظة طولكرم في الضفة الغربية.",
+      "after": "تقع رامين شرق مدينة طولكرم، وتتبع محافظة طولكرم في الضفة الغربية.",
+      "wordCount": 11,
+      "direction": "شرق",
+      "referenceCity": "طولكرم",
       "evidence": [
         {
-          "purpose": "original geographic reference retained",
-          "url": "https://www.pcbs.gov.ps/Downloads/book2498.pdf",
-          "publisher": "Palestinian Central Bureau of Statistics",
-          "year": 2019,
-          "locator": "PDF page 39, Table 4"
+          "purpose": "geographic direction",
+          "url": "https://www.pcbs.gov.ps/Downloads/book619.pdf#page=82",
+          "publisher": "الجهاز المركزي للإحصاء الفلسطيني",
+          "year": 2000,
+          "locator": "p82"
         },
         {
           "purpose": "governorate membership",
           "url": "https://www.pcbs.gov.ps/Downloads/book2498.pdf",
-          "publisher": "PCBS",
+          "publisher": "الجهاز المركزي للإحصاء الفلسطيني",
           "year": 2019,
-          "locator": "Physical PDF page 39, PCBS 2017 locality table"
+          "locator": "PCBS2017 table 4 p40"
         }
       ],
-      "omittedDetails": "Existing evidence establishes Tulkarm governorate membership, not a verified direction from a city."
+      "omittedDetails": "No unsupported distances or borders; old identity and its description archived separately."
     },
     {
       "villageId": 16,
@@ -875,61 +875,61 @@
     },
     {
       "villageId": 31,
-      "pcbsCode": "502680",
-      "name_ar": "بيت عينون",
+      "pcbsCode": "502640",
+      "name_ar": "ترقوميا",
       "governorateId": 11,
       "governorate_ar": "الخليل",
-      "before": "تقع بيت عينون في الجهة الشرقية لمدينة الخليل بحسب جدول المداخل المنشور لدى مركز أبحاث الأراضي.",
-      "after": "تقع بيت عينون في الضفة الغربية من فلسطين، وتتبع محافظة الخليل.",
-      "wordCount": 11,
-      "direction": null,
-      "referenceCity": null,
+      "before": "تقع ترقوميا شمال غرب مدينة الخليل، وتتبع محافظة الخليل في الضفة الغربية.",
+      "after": "تقع ترقوميا شمال غرب مدينة الخليل، وتتبع محافظة الخليل في الضفة الغربية.",
+      "wordCount": 12,
+      "direction": "شمال غرب",
+      "referenceCity": "الخليل",
       "evidence": [
         {
-          "purpose": "original geographic reference retained",
-          "url": "https://poica.org/2023/11/%D8%A7%D9%84%D8%AD%D8%B1%D8%A8-%D8%B9%D9%84%D9%89-%D9%82%D8%B7%D8%A7%D8%B9-%D8%BA%D8%B2%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D8%B5%D8%B1-%D8%AA%D9%84%D9%82%D9%8A-%D8%A8%D8%B8%D9%84%D8%A7%D9%84%D9%87/",
-          "publisher": "Land Research Center (LRC), published by POICA",
-          "year": 2023,
-          "locator": "locality/location paragraph or eastern-entry table"
+          "purpose": "geographic direction",
+          "url": "https://www.pcbs.gov.ps/Downloads/book627.pdf",
+          "publisher": "الجهاز المركزي للإحصاء الفلسطيني",
+          "year": 2000,
+          "locator": "p70"
         },
         {
           "purpose": "governorate membership",
           "url": "https://www.pcbs.gov.ps/Downloads/book2498.pdf",
-          "publisher": "PCBS",
+          "publisher": "الجهاز المركزي للإحصاء الفلسطيني",
           "year": 2019,
-          "locator": "Physical PDF page 55, PCBS 2017 locality table"
+          "locator": "PCBS2017 table 12 p55"
         }
       ],
-      "omittedDetails": "The cited institutional table concerns a Hebron eastern entry/junction; it is insufficient to assign a precise city-relative direction to the locality itself."
+      "omittedDetails": "No unsupported distances or borders; old identity and its description archived separately."
     },
     {
       "villageId": 32,
-      "pcbsCode": "502765",
-      "name_ar": "بيت مقدوم",
+      "pcbsCode": "502450",
+      "name_ar": "صوريف",
       "governorateId": 11,
       "governorate_ar": "الخليل",
-      "before": "تقع بيت مقدوم ضمن مجموعة الكوم والمورق وبيت مقدوم وحمصا غرب مدينة الخليل كما يتناولها ملف أريج المشترك.",
-      "after": "تقع بيت مقدوم في الضفة الغربية من فلسطين، وتتبع محافظة الخليل.",
+      "before": "تقع صوريف شمال مدينة الخليل، وتتبع محافظة الخليل في الضفة الغربية.",
+      "after": "تقع صوريف شمال مدينة الخليل، وتتبع محافظة الخليل في الضفة الغربية.",
       "wordCount": 11,
-      "direction": null,
-      "referenceCity": null,
+      "direction": "شمال",
+      "referenceCity": "الخليل",
       "evidence": [
         {
-          "purpose": "original geographic reference retained",
-          "url": "http://vprofile.arij.org/hebron/pdfs/Al%20Kum-Al%20Muwaraq-Beit%20Maqdum-humsa_pr_en.pdf",
-          "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
-          "year": 2009,
-          "locator": "PDF page 5, location paragraph"
+          "purpose": "geographic direction",
+          "url": "https://www.pcbs.gov.ps/Downloads/book627.pdf",
+          "publisher": "الجهاز المركزي للإحصاء الفلسطيني",
+          "year": 2000,
+          "locator": "p27"
         },
         {
           "purpose": "governorate membership",
           "url": "https://www.pcbs.gov.ps/Downloads/book2498.pdf",
-          "publisher": "PCBS",
+          "publisher": "الجهاز المركزي للإحصاء الفلسطيني",
           "year": 2019,
-          "locator": "Physical PDF page 56, PCBS 2017 locality table"
+          "locator": "PCBS2017 table 12 p55"
         }
       ],
-      "omittedDetails": "The ARIJ geographic paragraph covers four incorporated settlements collectively; use locality-specific PCBS membership without assigning the group description to this locality."
+      "omittedDetails": "No unsupported distances or borders; old identity and its description archived separately."
     },
     {
       "villageId": 33,

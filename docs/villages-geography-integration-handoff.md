@@ -1,6 +1,8 @@
 # Village & Geography integration handoff
 
-Owner: Samah. Reviewed 2026-10-25 on `feature/villages-geography`. Companion: [final review and evidence matrix](villages-geography-final-review.md), [OpenAPI](api/villages-geography.openapi.yaml), [design](villages-geography-design.md), [checklist](villages-geography-requirements-checklist.md).
+> تحديث 2026-10-28: استُبدلت الهويات القديمة إكتابا15 وبيت عينون31 وبيت مقدوم32 برامين15 وترقوميا31 وصوريف32 قبل تكامل الفريق، بعد موافقة المستخدم وفحص المراجع والنسخ الاحتياطي. بقيت القرى33 والمحافظات11 والمعرفات1–33؛ المساحات والارتفاعات وأصول الأسماء33/33، والمصادر92 والأسماء الإضافية6 والجوار13. انظر [التعيين الحالي ونتيجة التطبيق](data/west-bank-pilot-replacements-20261028.md). الجداول وتقارير الأحداث الأقدم أدناه أدلة تاريخية لهوياتها الأصلية؛ لا تُنقل حقائقها إلى البدائل لمجرد تساويID.
+
+Owner: Samah. Updated 2026-10-29 on `feature/villages-geography`. Companion: [dated final review and evidence matrix](villages-geography-final-review.md), [OpenAPI](api/villages-geography.openapi.yaml), [design](villages-geography-design.md), [checklist](villages-geography-requirements-checklist.md).
 
 This is an integration contract and work allocation, not a claim that the other owners' modules are implemented. The branch is functionally checked for a controlled integration review. **Unprotected village POST/PATCH blocks production or any reachable shared deployment until Aya's real access control is integrated.** No automatic commit, push, merge or production action is included.
 
@@ -28,11 +30,11 @@ Village identifiers are database-generated positive signed-Int32 integers (1..21
 | Public field / structure | Shared database representation | Consumer rule |
 | --- | --- | --- |
 | Village.id | `Villages.id` (`Village` Prisma model) | Stable FK target while record exists |
-| governorate_id | `Village.administrative_area_id -> AdministrativeArea.id` | Current writes accept any existing area; governorate-only restriction is undecided |
+| governorate_id | `Village.administrative_area_id -> AdministrativeArea.id` | Governorate only; never a municipality ID. Existing writes do not yet enforce area_type; that validation gap requires a separately scoped change |
 | location_description | `Village.description` | Descriptive supplied text, not a geocoded/verified address |
 | name_ar; optional name_en/name_origin/local_administration | Village scalars | Trimmed input; missing optional Village values omitted, not fabricated or replaced with empty strings |
 | latitude / longitude | Decimal(9,6), bounded ±90 / ±180 | Returned numbers, stored rounding to six places; zero is valid; omitted means unknown |
-| elevation / land_area | signed Int / Decimal(10,2) | Returned numbers if known; negative elevation and zero area valid; agree measurement units before exchanging derived values |
+| elevation / land_area | signed Int / Decimal(10,2) | Returned numbers if known; negative elevation and zero area valid; locality elevation in meters, total single-locality land in metric dunums (1000m²), with documented source scope/reference period |
 | Name.source_id | `Village_Names.source_id -> Sources.id`, nullable | ID only, not expanded Source metadata or proof of review |
 | Neighbor IDs / distance_km | `Village_Relations` endpoints; Decimal(8,2) | Stored orientation preserved; pair unique in either order; distance response string/null, not always a JSON number |
 
@@ -61,11 +63,15 @@ Child-only name/relation deletion preserves Village records. Deleting a Village 
 | Aya | Supply real identity/active-user checks, roles/permissions, authorization per operation, server-derived actor context and durable audit writes; integrate with Samah; define deny/audit-failure behavior | Anonymous401, insufficient-permission403, authorized success, disabled/inactive-user behavior, no mutation/audit-success on denial, correct old/new values and actor for all nine operations |
 | Zakia | Consume geography/coordinates for external map/geolocation; own provider client/timeouts/quotas/fallback/validation/secrets; link agriculture/facilities by Village.id; coordinate enrichment through authorized Village service/API | No calls when coordinates unknown; zero preserved; provider errors do not overwrite facts; correct FK/error behavior; no invented coordinates or automatic overwrite without evidence/policy |
 | Team / assigned Source owner | Agree Source lookup/lifecycle, evidence retention, record verification and whether a shared claim model is required | Reviewed ERD/ADR and separately reviewed migration only if agreed; source-null behavior documented and tested |
-| Whole team | Decide measurement units/CRS, distance calculation, name/language/relation vocabularies, town representation, governorate-only semantics, error unification, homonyms/Unicode and archive/delete policy | Written agreed contracts/ADRs and coordinated tests; no unilateral schema or API change |
+| Whole team | Carry forward the documented WGS84 latitude/longitude, meter elevation, metric-dunum total-land, Haversine km and governorate-only contracts; decide municipality representation, vocabularies, external towns, errors, homonyms/Unicode and archive/delete policy | Written contracts/ADRs and coordinated tests; no unilateral schema or API change |
 
 Samah's HTTP reads are concrete available integration interfaces. A stable cross-module in-process lookup/transaction port has not been agreed; do not assume another module can import controller internals or write Village tables directly. If shared transactions are needed for audit, agree a service/repository boundary with Samah rather than bypassing validation. Alaa and Zakia own their feature logic and tests; those implementations are outside this review.
 
-For Zakia, latitude/longitude fields alone do not establish provider CRS, coordinate ordering, confidence or source. Agree those explicitly, as well as units of elevation/land area and whether distance means straight-line or road distance. Do not infer unknown numeric fields as zero or equate village coordinates with Landmark/Facility coordinates. External data acquisition/enrichment must retain its source and pass the same permission/integrity rules as human edits.
+For Zakia, the pilot uses approximate WGS84 locality reference points (latitude then longitude), elevations in meters and total locality land in metric dunums (1000m²). distance_km is spherical Haversine straight-line distance between those points, rounded to two decimals with radius6371km, not road or boundary distance. Map each provider's CRS/order and confidence explicitly to this contract. Do not infer unknown numeric fields as zero or equate village coordinates with Landmark/Facility coordinates. External enrichment must retain its source and pass the same permission/integrity rules as human edits.
+
+All13 relationships passed the [published boundary-evidence review](data/village-relation-boundary-verification-20261029.md). This is source-reported land/locality adjacency, not a current cadastral polygon certification. The three approved replacement identities are Ramin15, Tarqumiya31 and Surif32; the other30 and all governorate IDs remain unchanged. The current manifest contains23 Rural and10 Urban classifications, six additional names and92 Sources.
+
+Fresh identity seeding uses Qalqilya as the stored governorate spelling, while retaining PCBS Qalqiliya and its accepted alias in the evidence. Additional-name IDs are generated independently of village IDs: the live database has Qalqas's historical name at5 and Tarqumiyah at6, while a fresh seed may insert them in the opposite order. Match and compare child identity plus its real source FK, not those illustrative child IDs. Existing records and IDs are never changed by ordinary seeds.
 
 ## Aya integration: every mutation, permissions and audit events
 
@@ -130,7 +136,7 @@ docker compose -p qaryati-integration-review -f compose.yaml down
 
 Keep commands in a disposable shell or restore prior environment variables afterward. Inspect each command's exit code; do not continue treating a failed check as success. The runner creates a random `qaryati_test_<hex>`, applies the original migration and drops only that owned database in finally. If a run is interrupted, identify ownership before cleanup; never reset a shared database or broadly delete containers/volumes. This review's own project/resources have already been removed.
 
-Expected current baseline: 32 unit/HTTP, 12 integration (parent plus 11 cases), seven performance foundation checks; OAS 15 operations. All passed in this review. Integrated auth will require additional tests and reviewed updates to production write expectations. Verify existing 400/404/409, optional-field mapping, source SetNull, edge reversal/concurrency, child-only deletes and unrelated router behavior. Then add real 401/403, per-role/active-user checks, cross-module FK blockers and actor/audit atomicity tests. Use actual auth in the isolated environment; do not bypass security for testing.
+Current suite inventory:65 unit/HTTP tests,53 PostgreSQL integration tests (47 cases plus six parent tests), seven performance foundation checks and15 OpenAPI operations. See the [latest handoff verification](villages-geography-handoff-verification.md) for the actual execution results. Integrated auth will require additional tests and reviewed updates to production write expectations. Verify existing400/404/409, optional-field mapping, source SetNull, edge reversal/concurrency, child-only deletes and unrelated router behavior. Then add real401/403, per-role/active-user checks, cross-module FK blockers and actor/audit atomicity tests. Use actual auth in the isolated environment; do not bypass security for testing.
 
 The CI workflow runs on PRs and feature pushes, plus manual/reusable triggers; Node 24, npm ci, client generation, checks above and an isolated PostgreSQL 17 service. See [CI reuse details](villages-geography-ci.md). It does not deploy, run public load tests or establish project-wide coverage.
 

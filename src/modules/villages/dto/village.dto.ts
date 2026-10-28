@@ -8,6 +8,7 @@ export interface CreateVillageDto {
   latitude?: number;
   longitude?: number;
   elevation?: number;
+  /** Total single-locality land, metric dunums (1 = 1000 m²); not built-up area. */
   land_area?: number;
 }
 
@@ -22,6 +23,7 @@ export interface VillageResponseDto {
   latitude?: number;
   longitude?: number;
   elevation?: number;
+  /** Total single-locality land, metric dunums (1 = 1000 m²); not built-up area. */
   land_area?: number;
 }
 

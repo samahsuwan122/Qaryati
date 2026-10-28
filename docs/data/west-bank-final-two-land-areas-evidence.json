@@ -1,0 +1,161 @@
+{
+  "version": 1,
+  "reviewedOn": "2026-10-27",
+  "purpose": "Approved two scalar updates only; no replacement authorization",
+  "target": "127.0.0.1:5433/qaryati_db",
+  "unit": "metric_dunum",
+  "squareMetersPerDunum": 1000,
+  "sources": {
+    "finalAreaFurikPcbs": {
+      "title": "دليل التجمعات السكانية — محافظة نابلس؛ بيت فوريك",
+      "publisher": "الجهاز المركزي للإحصاء الفلسطيني",
+      "url": "https://www.pcbs.gov.ps/Downloads/book622.pdf",
+      "year": 2000,
+      "accessedOn": "2026-10-27",
+      "notes": "PCBS151090; real Village1 Beit Furik, Nablus. Physical PDFp101 / printedp102 explicitly reports TOTAL locality land36663dunums separately from builtup909.2. July2000 publication verified on the actual downloaded cover; no measurement date or cadastral polygon supplied. Same total on municipal about page; municipality also mentions Tana as dependent lands, so value is the named Beit Furik source land extent, not a second locality area added or population merged. Historic reference only, not a newly measured present-day polygon. Other claims ARIJ28552 electoral2011/LRC34910/PLA35700 with implausible km-square unit remain documented; no arithmetic reconciliation or silent unit repair."
+    },
+    "finalAreaFurikMunicipality": {
+      "title": "نبذة عن البلدة — بيت فوريك",
+      "publisher": "بلدية بيت فوريك",
+      "url": "https://beitfurik.ps/town/about",
+      "year": null,
+      "accessedOn": "2026-10-27",
+      "notes": "Names Beit Furik and reports total town land36663dunums, structural plan4658.36 separately. Mentions Tana among dependent lands. Supports same total as PCBS locality paragraph; does not establish a separately surveyed current boundary or permit adding Tana twice. Population2026 is not an area measurement date. Existing elevation/description/coordinates/admin are preserved despite other values on page."
+    },
+    "finalAreaJammainLrc": {
+      "title": "حرق 78 شجرة زيتون في بلدة جماعين",
+      "publisher": "مركز أبحاث الأراضي — القدس (عبر POICA)",
+      "url": "https://poica.org/2012/05/%D8%AD%D8%B1%D9%82-78-%D8%B4%D8%AC%D8%B1%D8%A9-%D8%B2%D9%8A%D8%AA%D9%88%D9%86-%D9%81%D9%8A-%D8%A8%D9%84%D8%AF%D8%A9-%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%D9%86/",
+      "year": 2012,
+      "publicationDate": "2012-05-11",
+      "accessedOn": "2026-10-27",
+      "notes": "PCBS151245; real Village2 Jammain, Nablus. Section بلدة جماعين في سطور reports total21000dunums and separately2912builtup. Article event2012-05-09; publication2012-05-11; neither is claimed survey date. Not settlement233dunums or damaged olive groves. Independent named locality total. ARIJ19420 is electoral2011 scope; Najah encyclopedia22000 is another undated total with unknown boundary equivalence. Adopt explicit approved LRC2012 reported total without asserting geometric resolution of differing sources."
+    }
+  },
+  "localities": [
+    {
+      "villageId": 1,
+      "pcbsCode": "151090",
+      "name_ar": "بيت فوريك",
+      "value": 36663,
+      "source": "finalAreaFurikPcbs",
+      "supportingSources": [
+        "finalAreaFurikMunicipality"
+      ],
+      "locator": "PCBS book622 PDFp101 / printedp102 locality paragraph; municipality about page total36663, structural4658.36.",
+      "reliability": "Explicit total of named Beit Furik locality, not built-up or electoral boundary; corroborating municipal statement. Source land extent includes dependent lands where stated; not a separately added Tana area, combined LGU sum or a claim of current surveyed boundaries. Divergent measurements retained, not silently resolved.",
+      "area": {
+        "unit": "metric_dunum",
+        "kind": "total_locality_land",
+        "scope": "single_locality",
+        "coverage": "إجمالي أرض بيت فوريك في تعريف التجمع لدى PCBS؛ المبني909.2 منفصل. تؤيد البلدية36663 وتفصل المخطط4658.36 وتذكر تبعية طانا؛ لا إضافة مستقلة لمساحتها أو ادعاء تطابق مضلع معاصر.",
+        "measurementYear": null,
+        "referenceYear": 2000,
+        "yearBasis": "July2000 is the source publication period; original area measurement date remains unknown. Municipal population2026 is not an area measurement date."
+      }
+    },
+    {
+      "villageId": 2,
+      "pcbsCode": "151245",
+      "name_ar": "جماعين",
+      "value": 21000,
+      "source": "finalAreaJammainLrc",
+      "locator": "LRC/POICA 2012-05-11, section بلدة جماعين في سطور; total21000 vs builtup2912.",
+      "reliability": "Explicit total land of the individual Jammain locality, metric dunums; no built-up, electoral, crop-holding, damaged parcel or combined municipality extent. Reference2012 is publication year, not survey date. Other undated total22000 remains a recorded conflict; no invented boundary reconciliation.",
+      "area": {
+        "unit": "metric_dunum",
+        "kind": "total_locality_land",
+        "scope": "single_locality",
+        "coverage": "إجمالي أرض جماعين وحدها بحسب LRC2012؛ مساحة البناء2912 جزء منفصل؛ ليست مساحة مستوطنة أو حدود الهيئة الانتخابية أو مجموعة قرى.",
+        "measurementYear": null,
+        "referenceYear": 2012,
+        "yearBasis": "سنة نشر المقال2012؛ تاريخ الحدث9مايو وتاريخ النشر11مايو ليسا تاريخ مسح مثبتًا."
+      }
+    }
+  ],
+  "otherPublishedMeasurements": [
+    {
+      "villageId": 1,
+      "pcbsCode": "151090",
+      "name_ar": "بيت فوريك",
+      "field": "land_area",
+      "previousValue": null,
+      "proposedValue": null,
+      "unit": "metric_dunum",
+      "status": "withheld",
+      "reason": "لا تتطابق الحدود: أريج28552 لحدود الهيئة الانتخابية2011، البلدية36663 وتذكر طانا، LRC34910، وصفحة التسوية الجديدة تنشر35700 بوحدةكم². لا تصحيح تخميني للوحدة ولا تخصيص مساحة لطانا أو استبدال الحدود.",
+      "previousEvidence": [
+        {
+          "sourceKey": "arij-151090",
+          "url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Beit%20Furik_vp_en.pdf#page=5",
+          "physicalPdfPage": 5,
+          "reportedTotal": 28552,
+          "builtUp": null,
+          "unit": "metric dunum",
+          "scope": "حدود الهيئات المحلية 2011؛ ملف أريج 2014",
+          "status": "historical-reported-total"
+        }
+      ],
+      "additionalEvidence": [
+        {
+          "url": "https://beitfurik.ps/town/about",
+          "originalValue": 36663,
+          "originalUnit": "dunum",
+          "scope": "Town page also includes Khirbet Tana; boundary equivalence unresolved"
+        },
+        {
+          "url": "https://www.pla.pna.ps/ar/Village/103/%D8%A8%D9%8A%D8%AA-%D9%81%D9%88%D8%B1%D9%8A%D9%83",
+          "originalValue": 35700,
+          "originalUnit": "كم مربع",
+          "scope": "Land office total; published unit implausible and not silently corrected"
+        }
+      ],
+      "measurementYear": null,
+      "publicationYear": null
+    },
+    {
+      "villageId": 2,
+      "pcbsCode": "151245",
+      "name_ar": "جماعين",
+      "field": "land_area",
+      "previousValue": null,
+      "proposedValue": null,
+      "unit": "metric_dunum",
+      "status": "withheld",
+      "reason": "أريج19420 لحدود الهيئة الانتخابية2011؛ LRC2012 يعطي21000، ودائرة المعارف بجامعة النجاح تعطي22000 دونم، دون تطابق موثق للحدود أو تاريخ القياس. لا اختيار اعتباطي بين إجماليين مختلفين.",
+      "previousEvidence": [
+        {
+          "sourceKey": "arij-151245",
+          "url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Jamma%27in_vp_en.pdf#page=5",
+          "physicalPdfPage": 5,
+          "reportedTotal": 19420,
+          "builtUp": null,
+          "unit": "metric dunum",
+          "scope": "حدود الهيئات المحلية 2011؛ ملف أريج 2014",
+          "status": "historical-reported-total"
+        }
+      ],
+      "additionalEvidence": [
+        {
+          "url": "https://poica.org/2012/05/%D8%AD%D8%B1%D9%82-78-%D8%B4%D8%AC%D8%B1%D8%A9-%D8%B2%D9%8A%D8%AA%D9%88%D9%86-%D9%81%D9%8A-%D8%A8%D9%84%D8%AF%D8%A9-%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%D9%86/",
+          "originalValue": 21000,
+          "originalUnit": "dunum",
+          "scope": "LRC total vs builtup2912; survey/boundary equivalence unknown"
+        },
+        {
+          "url": "https://palwiki.najah.edu/index.php/%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%D9%86",
+          "originalValue": 22000,
+          "originalUnit": "dunum",
+          "scope": "Published locality total versus structural plan2912; publication/measurement year unknown"
+        }
+      ],
+      "measurementYear": null,
+      "publicationYear": null
+    }
+  ],
+  "notes": [
+    "Earlier research reports are historical and remain unchanged; this approved evidence supersedes earlier withholding for IDs1 and2.",
+    "These numbers are source-reported locality land extents, not a unified present-day cadastral survey.",
+    "No origin, coordinates, elevation, description, authority, ID or relation is updated."
+  ]
+}

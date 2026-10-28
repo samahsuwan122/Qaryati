@@ -1,3 +1,4 @@
+-- Current pilot revision2026-10-28; historical grouping evidence remains unchanged in docs/data.
 -- DBeaver: connect ONLY to 127.0.0.1:5433/qaryati_db.
 -- READ ONLY; no nextval, setval or updates. SQL sees Docker's internal port.
 BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY;
@@ -20,7 +21,7 @@ WITH expected(id,governorate_id,name_ar) AS (VALUES
   (12,4,'تياسير'),
   (13,5,'كفر اللبد'),
   (14,5,'كفا'),
-  (15,5,'إكتابا'),
+  (15,5,'رامين'),
   (16,6,'دير إستيا'),
   (17,6,'مردا'),
   (18,6,'كفر الديك'),
@@ -36,8 +37,8 @@ WITH expected(id,governorate_id,name_ar) AS (VALUES
   (28,10,'بتير'),
   (29,10,'إرطاس'),
   (30,10,'وادي فوكين'),
-  (31,11,'بيت عينون'),
-  (32,11,'بيت مقدوم'),
+  (31,11,'ترقوميا'),
+  (32,11,'صوريف'),
   (33,11,'قلقس')
 )
 SELECT e.*,v.id AS actual_id,v.name_ar AS actual_name,v.administrative_area_id

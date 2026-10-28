@@ -1,0 +1,90 @@
+{
+  "reviewedAt": "2026-10-27T19:26:00.903Z",
+  "applied": false,
+  "readyForReplacement": false,
+  "checks": [
+    {
+      "name": "Three distinct new PCBS identities; current real IDs and governorates preserved",
+      "passed": true
+    },
+    {
+      "name": "Every proposed field has source URLs, locators and measurement scope",
+      "passed": true
+    },
+    {
+      "name": "Coordinates reproduce actual distinct locality nodes; WGS84 order and decimal ranges valid",
+      "passed": true
+    },
+    {
+      "name": "Unresolved and conditional measurements remain blocked instead of silently selected",
+      "passed": true
+    },
+    {
+      "name": "All nine real FK constraints inventoried; no affected child rows, names, neighbors or audits",
+      "passed": true
+    },
+    {
+      "name": "Old identities and existing seed evidence archived exactly, never reassigned",
+      "passed": true
+    },
+    {
+      "name": "Proposed final membership has 33 unique IDs and three per unchanged governorate",
+      "passed": true
+    },
+    {
+      "name": "Single prospective neighbor pair has no self or reverse duplicate; old relations untouched",
+      "passed": true
+    },
+    {
+      "name": "Fresh backup still has its verified SHA256 and is Git-ignored",
+      "passed": true
+    },
+    {
+      "name": "Every pre-existing tracked or untracked project file retained byte-for-byte",
+      "passed": true
+    }
+  ],
+  "existingTargetedTests": {
+    "command": "node --import tsx --test tests/villages/geography-enrichment.test.ts tests/villages/pilot.test.ts",
+    "passed": 23,
+    "failed": 0,
+    "skipped": 0
+  },
+  "openApi": {
+    "command": "npm.cmd run docs:validate",
+    "passed": true,
+    "operations": 15
+  },
+  "databaseVerification": {
+    "target": "127.0.0.1:5433/qaryati_db",
+    "allTablesAndSequencesUnchanged": true,
+    "backupStillVerified": true,
+    "tables": 15
+  },
+  "allPreexistingProjectFilesUnchanged": true,
+  "newFiles": [
+    "docs/data/west-bank-pilot-replacement-review.md",
+    "docs/data/west-bank-pilot-replacement-candidates.json",
+    "docs/data/west-bank-pilot-replacement-dependencies.json",
+    "docs/data/west-bank-pilot-replacement-preserved-localities.json",
+    "docs/data/west-bank-pilot-replacement-validation.json"
+  ],
+  "notRun": [
+    "full integration suite",
+    "performance suite",
+    "large API request batch"
+  ],
+  "backup": {
+    "verified": true,
+    "target": "127.0.0.1:5433/qaryati_db",
+    "createdAt": "2026-10-27T19:05:47.074Z",
+    "path": "backups/pilot-replacement-review-20261027/qaryati_db-before-pilot-replacement-review.dump",
+    "bytes": 80176,
+    "sha256": "5e8e75a96b6a4cb23c4ebf8a39052e80441e8d768804e981ceaf79bba3b04877",
+    "tables": 15,
+    "fullArchiveDecoded": true,
+    "allTableDataInToc": true,
+    "restoreTestPerformed": false,
+    "databaseUnchanged": true
+  }
+}

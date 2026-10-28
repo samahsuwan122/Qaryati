@@ -1,4 +1,4 @@
-pcbs_code,governorate_prefix,type_2017,pdf_page,english_name
+pcbsCode,governorate,type,sourcePage,name_en
 010010,01,2,34,Rummana
 010005,01,2,34,Zububa
 010030,01,2,34,Al Jalama
@@ -7,7 +7,7 @@ pcbs_code,governorate_prefix,type_2017,pdf_page,english_name
 050550,05,2,38,Tayasir
 100690,10,1,39,Kafr al Labad
 100710,10,2,39,Kafa
-100595,10,2,39,Iktaba
+100730,10,2,40,Ramin
 151090,15,1,42,Beit Furik
 151245,15,1,42,Jamma'in
 151185,15,1,42,Huwwara
@@ -29,6 +29,6 @@ pcbs_code,governorate_prefix,type_2017,pdf_page,english_name
 452175,45,1,53,Battir
 452300,45,2,53,Artas
 452235,45,2,53,Wadi Fukin
-502680,50,2,55,Beit E’inun
-502765,50,2,56,Beit Maqdum
+502640,50,1,55,Tarqumiya
+502450,50,1,55,Surif
 502855,50,2,56,Qalqas

@@ -12,6 +12,9 @@ export function key(value: string): string {
   return value.normalize('NFKC').replace(/[\u064B-\u065F\u0670\u0640]/g, '').toLowerCase().replace(/&/g, 'and').replace(/[\s'’‘\-()]+/g, '');
 }
 type Identity = { name_ar: string; name_en: string; englishAliases: string[]; arabicAliases?: string[] };
+// Keep the PCBS spelling as evidence while reproducing the reviewed display
+// spelling on empty installations. Existing rows are never renamed.
+function storedGovernorateName(item: Identity & { storedNameEn?: string }) { return item.storedNameEn ?? item.name_en; }
 function arabicMatch(row: { name_ar: string }, item: Identity) { return [item.name_ar, ...(item.arabicAliases ?? [])].some(n => key(n) === key(row.name_ar)); }
 function englishMatch(row: { name_en: string | null }, item: Identity) { return row.name_en !== null && [item.name_en, ...item.englishAliases].some(n => key(n) === key(row.name_en!)); }
 function matches(row: { name_ar: string; name_en: string | null }, item: Identity) { return arabicMatch(row, item) || englishMatch(row, item); }
@@ -24,6 +27,7 @@ export function validateDataset(): void {
   if (villageOrder.localities.length !== 33 || new Set(villageOrder.localities.map(l=>l.pcbsCode)).size !== 33 || villageOrder.localities.some((l,i)=>l.villageId!==i+1 || !data.localities.some(p=>p.pcbsCode===l.pcbsCode&&p.governorate===l.governorateKey&&p.name_ar===l.name_ar))) throw new Error('Invalid pilot creation order.');
   for (const gov of data.governorates) {
     if (!gov.name_ar.trim() || !gov.name_en.trim() || !Number.isInteger(gov.sourcePage) || data.localities.filter(l => l.governorate === gov.key).length !== 3) throw new Error('Invalid governorate evidence/membership.');
+    if (![gov.name_en,...gov.englishAliases].some(n=>key(n)===key(storedGovernorateName(gov)))) throw new Error('Invalid stored governorate spelling.');
   }
   for (const row of data.localities) {
     if (!governors.has(row.governorate) || !/^\d{6}$/.test(row.pcbsCode) || !row.pcbsCode.startsWith(row.governorate) || ![1, 2].includes(row.type) || !row.name_ar.trim() || !row.name_en.trim() || !Number.isInteger(row.sourcePage) || !Number.isInteger(row.directoryPage)) throw new Error('Invalid locality evidence/membership.');
@@ -74,7 +78,7 @@ export function planSeed(areas: ExistingArea[], villages: ExistingVillage[]) {
       datasetVersion: data.version, referenceYear: data.referenceYear,
       existing: { governorates: areas.filter(a => a.area_type.toLowerCase() === 'governorate').length, villages: villages.length },
       proposedAdditions: {
-        governorates: governorates.filter(g => !g.existing).map(g => ({ key: g.item.key, name_ar: g.item.name_ar, name_en: g.item.name_en })),
+        governorates: governorates.filter(g => !g.existing).map(g => ({ key: g.item.key, name_ar: g.item.name_ar, name_en: storedGovernorateName(g.item) })),
         villages: localities.filter(l => !l.existing).map(l => ({ pcbsCode: l.item.pcbsCode, governorate: l.item.governorate, name_ar: l.item.name_ar, name_en: l.item.name_en }))
       },
       preserved: {
@@ -109,7 +113,7 @@ export async function applySeed(tx: Prisma.TransactionClient) {
   // Empty installations reproduce the current governorate IDs as well. On a
   // populated database, every existing area's identity and ID still wins.
   for (const { item, existing } of [...plan.governorates].sort((a,b)=>governorateOrder(a.item.key)-governorateOrder(b.item.key))) {
-    const area = existing ?? await tx.administrativeArea.create({ data: { name_ar: item.name_ar, name_en: item.name_en, area_type: 'governorate' } });
+    const area = existing ?? await tx.administrativeArea.create({ data: { name_ar: item.name_ar, name_en: storedGovernorateName(item), area_type: 'governorate' } });
     ids.set(item.key, area.id);
   }
   for (const { item, existing } of plan.localities) if (!existing) {
