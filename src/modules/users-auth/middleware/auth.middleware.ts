@@ -1,52 +1,85 @@
 
 import type { Request, Response, NextFunction } from "express";
 import { verifyAccessToken } from "../services/token.service";
+import type { UserRepository } from "../repositories/user.repository";
+import type { UserRole } from "../types/auth.types";
 
 export interface AuthenticatedRequest extends Request {
   user?: {
     id: string;
-    role: "admin" | "editor" | "viewer";
+    role: UserRole;
   };
 }
 
-export function authenticateToken(
-  req: AuthenticatedRequest,
-  res: Response,
-  next: NextFunction,
-): void {
-  const authorization = req.headers.authorization;
+export function createAuthenticateToken(
+  userRepository: UserRepository,
+) {
+  return async (
+    req: AuthenticatedRequest,
+    res: Response,
+    next: NextFunction,
+  ): Promise<void> => {
+    const authorization = req.headers.authorization;
 
-  if (!authorization || !authorization.startsWith("Bearer ")) {
-    res.status(401).json({
-      success: false,
-      message: "Authentication token is required.",
-    });
-    return;
-  }
+    if (!authorization || !authorization.startsWith("Bearer ")) {
+      res.status(401).json({
+        status: "error",
+        message: "Authentication token is required.",
+      });
+      return;
+    }
 
-  const token = authorization.slice("Bearer ".length).trim();
+    const token = authorization.slice("Bearer ".length).trim();
 
-  if (!token) {
-    res.status(401).json({
-      success: false,
-      message: "Authentication token is required.",
-    });
-    return;
-  }
+    if (!token) {
+      res.status(401).json({
+        status: "error",
+        message: "Authentication token is required.",
+      });
+      return;
+    }
 
-  try {
-    const payload = verifyAccessToken(token);
+    let payload;
 
-    req.user = {
-      id: payload.sub,
-      role: payload.role,
-    };
+    try {
+      payload = verifyAccessToken(token);
+    } catch {
+      res.status(401).json({
+        status: "error",
+        message: "Invalid or expired authentication token.",
+      });
+      return;
+    }
 
-    next();
-  } catch {
-    res.status(401).json({
-      success: false,
-      message: "Invalid or expired authentication token.",
-    });
-  }
+    try {
+      const userId = Number(payload.sub);
+
+      if (!Number.isSafeInteger(userId) || userId <= 0) {
+        res.status(401).json({
+          status: "error",
+          message: "Invalid authentication token.",
+        });
+        return;
+      }
+
+      const user = await userRepository.findById(userId);
+
+      if (!user || !user.isActive) {
+        res.status(401).json({
+          status: "error",
+          message: "Account is inactive or unavailable.",
+        });
+        return;
+      }
+
+      req.user = {
+        id: String(user.id),
+        role: user.role,
+      };
+
+      next();
+    } catch (error) {
+      next(error);
+    }
+  };
 }

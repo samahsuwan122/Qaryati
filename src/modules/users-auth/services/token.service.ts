@@ -1,3 +1,4 @@
+import "dotenv/config";
 
 import jwt, { type JwtPayload as JwtLibraryPayload } from "jsonwebtoken";
 import type { UserRole } from "../types/auth.types";
