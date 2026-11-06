@@ -1,10 +1,14 @@
 
 import "dotenv/config";
-
 import express from "express";
-import { createAuthRoutes } from "./modules/users-auth/routes/auth.routes";
-import { PrismaUserRepository } from "./modules/users-auth/repositories/prisma-user.repository";
+
+import { HttpError } from "./shared/errors/http-error";
 import { prisma } from "./shared/database/prisma";
+
+import { createAuthRoutes } from "./modules/users-auth/routes/auth.routes";
+import { createUserManagementRoutes } from "./modules/users-auth/routes/user-management.routes";
+import { createVillageRoutes } from "./modules/villages/routes/village.routes";
+import { PrismaUserRepository } from "./modules/users-auth/repositories/prisma-user.repository";
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
@@ -20,10 +24,23 @@ app.get("/api/v1/health", (req, res) => {
   });
 });
 
-// Authentication routes
+// Initialize user repository
 const userRepository = new PrismaUserRepository();
 
+// Authentication routes
 app.use("/api/v1/auth", createAuthRoutes(userRepository));
+
+// User management routes
+app.use(
+  "/api/v1/users",
+  createUserManagementRoutes(userRepository)
+);
+
+// Village routes
+app.use(
+  "/api/v1/villages",
+  createVillageRoutes(userRepository)
+);
 
 // Global error handler
 app.use(
@@ -32,7 +49,17 @@ app.use(
     req: express.Request,
     res: express.Response,
     next: express.NextFunction
-  ) => {
+  ): void => {
+    // Handle expected HTTP errors
+    if (error instanceof HttpError) {
+      res.status(error.statusCode).json({
+        status: "error",
+        message: error.message,
+      });
+      return;
+    }
+
+    // Handle unexpected server errors
     console.error("Unhandled server error:", error);
 
     res.status(500).json({
