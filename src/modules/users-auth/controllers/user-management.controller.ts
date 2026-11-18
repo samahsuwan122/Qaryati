@@ -1,5 +1,6 @@
 
 import type { Request, Response, NextFunction } from "express";
+import type { AuthenticatedRequest } from "../middleware/auth.middleware";
 
 import {
   UserManagementService,
@@ -82,10 +83,20 @@ export class UserManagementController {
 
   // POST /api/v1/users
   createUser = async (
-    req: Request,
+    req: AuthenticatedRequest,
     res: Response,
     next: NextFunction
   ): Promise<void> => {
+    const actorId = Number(req.user?.id);
+
+    if (!Number.isSafeInteger(actorId) || actorId <= 0) {
+      res.status(401).json({
+        status: "error",
+        message: "Authentication is required.",
+      });
+      return;
+    }
+
     const validation = validateCreateUserRequest(req.body);
 
     if (!validation.data) {
@@ -99,7 +110,8 @@ export class UserManagementController {
 
     try {
       const user = await this.userManagementService.createUser(
-        validation.data
+        validation.data,
+        actorId
       );
 
       res.status(201).json({

@@ -11,7 +11,7 @@ export function authorizeRoles(...allowedRoles: UserRole[]) {
   ): void => {
     if (!req.user) {
       res.status(401).json({
-        success: false,
+        status: "error",
         message: "Authentication is required.",
       });
       return;
@@ -19,7 +19,7 @@ export function authorizeRoles(...allowedRoles: UserRole[]) {
 
     if (!allowedRoles.includes(req.user.role)) {
       res.status(403).json({
-        success: false,
+        status: "error",
         message: "You do not have permission to perform this action.",
       });
       return;

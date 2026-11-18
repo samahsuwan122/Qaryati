@@ -2,6 +2,7 @@
 import { prisma } from "../../../shared/database/prisma";
 import { hashPassword } from "./password.service";
 import type { CreateUserInput } from "../validators/user-management.validator";
+import { createAuditLog } from "./audit-log.service";
 
 const publicUserSelect = {
   id: true,
@@ -47,7 +48,7 @@ export class UserManagementService {
   }
 
   // POST /api/v1/users
-  async createUser(input: CreateUserInput) {
+  async createUser(input: CreateUserInput, actorId: number) {
     const role = await prisma.role.findUnique({
       where: {
         name: input.role,
@@ -64,15 +65,33 @@ export class UserManagementService {
     const passwordHash = await hashPassword(input.password);
 
     try {
-      return await prisma.user.create({
-        data: {
-          name: input.name,
-          email: input.email,
-          password_hash: passwordHash,
-          role_id: role.id,
-          is_active: true,
-        },
-        select: publicUserSelect,
+      return await prisma.$transaction(async (tx) => {
+        const user = await tx.user.create({
+          data: {
+            name: input.name,
+            email: input.email,
+            password_hash: passwordHash,
+            role_id: role.id,
+            is_active: true,
+          },
+          select: publicUserSelect,
+        });
+
+        await createAuditLog(tx, {
+          actorId,
+          action: "CREATE",
+          entityType: "User",
+          entityId: user.id,
+          newValues: {
+            id: user.id,
+            name: user.name,
+            email: user.email,
+            role: input.role,
+            is_active: user.is_active,
+          },
+        });
+
+        return user;
       });
     } catch (error) {
       if (
