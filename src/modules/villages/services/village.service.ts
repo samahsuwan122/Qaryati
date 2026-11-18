@@ -1,344 +1,181 @@
-﻿
-import { VillageRepository } from "../repositories/village.repository";
-import type { CreateVillageDto } from "../dto/create-village.dto";
-import type { UpdateVillageDto } from "../dto/update-village.dto";
+
+import type {
+  CreateVillageDto,
+  VillageResponseDto,
+  VillageListQueryDto,
+  VillageListResponseDto,
+} from "../dto/village.dto";
+
+import type {
+  VillageRepository,
+  VillageDeleteResult,
+} from "../repositories/village.repository";
+
 import { HttpError } from "../../../shared/errors/http-error";
 
-export class VillageService {
-  constructor(
-    private readonly villageRepository = new VillageRepository()
-  ) {}
-
-  // Get all villages
-  async getAllVillages() {
-    return this.villageRepository.findAll();
-  }
-
-  // Get a village by ID
-  async getVillageById(id: number) {
-    if (!Number.isSafeInteger(id) || id <= 0) {
-      throw new HttpError(
-        400,
-        "Valid village ID is required."
-      );
-    }
-
-    const village = await this.villageRepository.findById(id);
-
-    if (!village) {
-      throw new HttpError(404, "Village not found.");
-    }
-
-    return village;
-  }
-
-  // Create a new village
-  async createVillage(data: CreateVillageDto) {
-    // Validate request body
-    if (
-      !data ||
-      typeof data !== "object" ||
-      Array.isArray(data)
-    ) {
-      throw new HttpError(400, "Invalid village data.");
-    }
-
-    // Validate Arabic village name
-    if (
-      typeof data.name_ar !== "string" ||
-      !data.name_ar.trim()
-    ) {
-      throw new HttpError(
-        400,
-        "Village Arabic name is required."
-      );
-    }
-
-    // Validate administrative area ID
-    if (
-      !Number.isInteger(data.administrative_area_id) ||
-      data.administrative_area_id <= 0
-    ) {
-      throw new HttpError(
-        400,
-        "Valid administrative area ID is required."
-      );
-    }
-
-    // Validate optional text fields
-    const optionalTextFields = [
-      "name_en",
-      "name_origin",
-      "description",
-      "local_administration",
-    ] as const;
-
-    for (const field of optionalTextFields) {
-      const value = data[field];
-
-      if (
-        value !== undefined &&
-        typeof value !== "string"
-      ) {
-        throw new HttpError(
-          400,
-          `${field} must be a string.`
-        );
-      }
-    }
-
-    // Validate latitude
-    if (
-      data.latitude !== undefined &&
-      (
-        typeof data.latitude !== "number" ||
-        !Number.isFinite(data.latitude) ||
-        data.latitude < -90 ||
-        data.latitude > 90
-      )
-    ) {
-      throw new HttpError(
-        400,
-        "Latitude must be between -90 and 90."
-      );
-    }
-
-    // Validate longitude
-    if (
-      data.longitude !== undefined &&
-      (
-        typeof data.longitude !== "number" ||
-        !Number.isFinite(data.longitude) ||
-        data.longitude < -180 ||
-        data.longitude > 180
-      )
-    ) {
-      throw new HttpError(
-        400,
-        "Longitude must be between -180 and 180."
-      );
-    }
-
-    // Validate elevation
-    if (
-      data.elevation !== undefined &&
-      !Number.isInteger(data.elevation)
-    ) {
-      throw new HttpError(
-        400,
-        "Elevation must be an integer."
-      );
-    }
-
-    // Validate land area
-    if (
-      data.land_area !== undefined &&
-      (
-        typeof data.land_area !== "number" ||
-        !Number.isFinite(data.land_area) ||
-        data.land_area < 0
-      )
-    ) {
-      throw new HttpError(
-        400,
-        "Land area must be a non-negative number."
-      );
-    }
+// CREATE - Create a new village
+export function makeCreateVillageService(
+  repository: VillageRepository,
+): (input: CreateVillageDto) => Promise<VillageResponseDto> {
+  return async (input: CreateVillageDto): Promise<VillageResponseDto> => {
 
     // Check if administrative area exists
-    const administrativeArea =
-      await this.villageRepository.findAdministrativeAreaById(
-        data.administrative_area_id
-      );
+    const areaExists = await repository.administrativeAreaExists(
+      input.governorate_id,
+    );
 
-    if (!administrativeArea) {
+    if (!areaExists) {
       throw new HttpError(
         400,
-        "Administrative area does not exist."
+        "Administrative area does not exist.",
       );
     }
 
-    // Create village
-    return this.villageRepository.createVillage({
-      ...data,
-      name_ar: data.name_ar.trim(),
-    });
-  }
+    const villageData: CreateVillageDto = {
+      name_ar: input.name_ar.trim(),
+      governorate_id: input.governorate_id,
 
-  // Update an existing village
-  async updateVillage(id: number, data: UpdateVillageDto) {
-    // Validate village ID and check existence
-    await this.getVillageById(id);
+      ...(input.name_en !== undefined && {
+        name_en: input.name_en.trim(),
+      }),
 
-    // Validate request body
-    if (
-      !data ||
-      typeof data !== "object" ||
-      Array.isArray(data)
-    ) {
-      throw new HttpError(400, "Invalid village data.");
-    }
+      ...(input.name_origin !== undefined && {
+        name_origin: input.name_origin.trim(),
+      }),
 
-    const allowedFields = [
-      "name_ar",
-      "name_en",
-      "name_origin",
-      "administrative_area_id",
-      "description",
-      "local_administration",
-      "latitude",
-      "longitude",
-      "elevation",
-      "land_area",
-    ] as const;
+      ...(input.location_description !== undefined && {
+        location_description: input.location_description.trim(),
+      }),
 
-    // Reject unknown fields
-    const providedFields = Object.keys(data);
+      ...(input.local_administration !== undefined && {
+        local_administration: input.local_administration.trim(),
+      }),
 
-    if (
-      providedFields.length === 0 ||
-      providedFields.some(
-        (field) =>
-          !allowedFields.includes(
-            field as (typeof allowedFields)[number]
-          )
-      )
-    ) {
-      throw new HttpError(
-        400,
-        "No valid village fields provided."
+      ...(input.elevation !== undefined && { elevation: input.elevation }),
+      ...(input.land_area !== undefined && { land_area: input.land_area }),
+
+      ...(input.latitude !== undefined && {
+        latitude: input.latitude,
+      }),
+
+      ...(input.longitude !== undefined && {
+        longitude: input.longitude,
+      }),
+    };
+
+    return repository.create(villageData);
+  };
+}
+
+// READ - Get all villages
+export function makeGetAllVillagesService(
+  repository: VillageRepository,
+): () => Promise<VillageResponseDto[]> {
+  return async (): Promise<VillageResponseDto[]> => {
+    return repository.findAll();
+  };
+}
+
+// READ - Get one village by ID
+export function makeGetVillageByIdService(
+  repository: VillageRepository,
+): (id: number) => Promise<VillageResponseDto | null> {
+  return async (id: number): Promise<VillageResponseDto | null> => {
+    return repository.findById(id);
+  };
+}
+
+// READ - Search, filter, sort, and paginate villages
+export function makeListVillagesService(
+  repository: VillageRepository,
+): (query: VillageListQueryDto) => Promise<VillageListResponseDto> {
+  return async (
+    query: VillageListQueryDto,
+  ): Promise<VillageListResponseDto> => {
+    const normalizedQuery: VillageListQueryDto = {
+      ...query,
+
+      ...(query.search !== undefined && {
+        search: query.search.trim(),
+      }),
+    };
+
+    return repository.findPage(normalizedQuery);
+  };
+}
+
+// UPDATE - Modify selected village fields
+export function makeUpdateVillageService(
+  repository: VillageRepository,
+): (
+  id: number,
+  input: Partial<CreateVillageDto>,
+) => Promise<VillageResponseDto | null> {
+  return async (
+    id: number,
+    input: Partial<CreateVillageDto>,
+  ): Promise<VillageResponseDto | null> => {
+
+    // Check administrative area only when it is being changed
+    if (input.governorate_id !== undefined) {
+      const areaExists = await repository.administrativeAreaExists(
+        input.governorate_id,
       );
-    }
 
-    // Validate Arabic name when provided
-    if (data.name_ar !== undefined) {
-      if (
-        typeof data.name_ar !== "string" ||
-        !data.name_ar.trim()
-      ) {
+      if (!areaExists) {
         throw new HttpError(
           400,
-          "Village Arabic name cannot be empty."
+          "Administrative area does not exist.",
         );
       }
     }
 
-    // Validate optional text fields
-    const optionalTextFields = [
-      "name_en",
-      "name_origin",
-      "description",
-      "local_administration",
-    ] as const;
+    const villageData: Partial<CreateVillageDto> = {
+      ...(input.name_ar !== undefined && {
+        name_ar: input.name_ar.trim(),
+      }),
 
-    for (const field of optionalTextFields) {
-      const value = data[field];
+      ...(input.name_en !== undefined && {
+        name_en: input.name_en.trim(),
+      }),
 
-      if (
-        value !== undefined &&
-        value !== null &&
-        typeof value !== "string"
-      ) {
-        throw new HttpError(
-          400,
-          `${field} must be a string or null.`
-        );
-      }
-    }
+      ...(input.name_origin !== undefined && {
+        name_origin: input.name_origin.trim(),
+      }),
 
-    // Validate administrative area when provided
-    if (data.administrative_area_id !== undefined) {
-      if (
-        !Number.isSafeInteger(data.administrative_area_id) ||
-        data.administrative_area_id <= 0
-      ) {
-        throw new HttpError(
-          400,
-          "Valid administrative area ID is required."
-        );
-      }
+      ...(input.governorate_id !== undefined && {
+        governorate_id: input.governorate_id,
+      }),
 
-      const administrativeArea =
-        await this.villageRepository.findAdministrativeAreaById(
-          data.administrative_area_id
-        );
+      ...(input.location_description !== undefined && {
+        location_description: input.location_description.trim(),
+      }),
 
-      if (!administrativeArea) {
-        throw new HttpError(
-          400,
-          "Administrative area does not exist."
-        );
-      }
-    }
+      ...(input.local_administration !== undefined && {
+        local_administration: input.local_administration.trim(),
+      }),
 
-    // Validate latitude
-    if (
-      data.latitude !== undefined &&
-      data.latitude !== null &&
-      (
-        typeof data.latitude !== "number" ||
-        !Number.isFinite(data.latitude) ||
-        data.latitude < -90 ||
-        data.latitude > 90
-      )
-    ) {
-      throw new HttpError(
-        400,
-        "Latitude must be between -90 and 90."
-      );
-    }
+      ...(input.elevation !== undefined && { elevation: input.elevation }),
+      ...(input.land_area !== undefined && { land_area: input.land_area }),
 
-    // Validate longitude
-    if (
-      data.longitude !== undefined &&
-      data.longitude !== null &&
-      (
-        typeof data.longitude !== "number" ||
-        !Number.isFinite(data.longitude) ||
-        data.longitude < -180 ||
-        data.longitude > 180
-      )
-    ) {
-      throw new HttpError(
-        400,
-        "Longitude must be between -180 and 180."
-      );
-    }
+      ...(input.latitude !== undefined && {
+        latitude: input.latitude,
+      }),
 
-    // Validate elevation
-    if (
-      data.elevation !== undefined &&
-      data.elevation !== null &&
-      !Number.isSafeInteger(data.elevation)
-    ) {
-      throw new HttpError(
-        400,
-        "Elevation must be an integer or null."
-      );
-    }
+      ...(input.longitude !== undefined && {
+        longitude: input.longitude,
+      }),
+    };
 
-    // Validate land area
-    if (
-      data.land_area !== undefined &&
-      data.land_area !== null &&
-      (
-        typeof data.land_area !== "number" ||
-        !Number.isFinite(data.land_area) ||
-        data.land_area < 0
-      )
-    ) {
-      throw new HttpError(
-        400,
-        "Land area must be a non-negative number."
-      );
-    }
+    return repository.update(id, villageData);
+  };
+}
 
-    // Update only the provided fields
-    return this.villageRepository.updateVillage(id, {
-      ...data,
-      ...(data.name_ar !== undefined
-        ? { name_ar: data.name_ar.trim() }
-        : {}),
-    });
-  }
+// DELETE - Delete a village safely
+export function makeDeleteVillageService(
+  repository: VillageRepository,
+): (id: number) => Promise<VillageDeleteResult> {
+  return async (id: number): Promise<VillageDeleteResult> => {
+    return repository.deleteById(id);
+  };
 }

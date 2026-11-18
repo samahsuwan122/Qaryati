@@ -1,75 +1,30 @@
-﻿
-import type { Request, Response, NextFunction } from "express";
-import { VillageService } from "../services/village.service";
-import type { CreateVillageDto } from "../dto/create-village.dto";
-import type { UpdateVillageDto } from "../dto/update-village.dto";
-import { HttpError } from "../../../shared/errors/http-error";
+﻿import type { RequestHandler } from "express";
 
-export class VillageController {
-  constructor(
-    private readonly villageService: VillageService
-  ) {}
+import type {
+  CreateVillageDto,
+  VillageResponseDto,
+} from "../dto/village.dto";
 
-  // Get all villages
-  getAllVillages = async (
-    req: Request,
-    res: Response,
-    next: NextFunction
-  ): Promise<void> => {
+type CreateVillageUseCase = (
+  input: CreateVillageDto,
+) => Promise<VillageResponseDto>;
+
+type GetAllVillagesUseCase = (
+) => Promise<VillageResponseDto[]>;
+
+type GetVillageByIdUseCase = (
+  id: number,
+) => Promise<VillageResponseDto | null>;
+
+// POST - Create a new village
+export function makeCreateVillageController(
+  createVillage: CreateVillageUseCase,
+): RequestHandler {
+  return async (req, res, next) => {
     try {
-      const villages = await this.villageService.getAllVillages();
-
-      res.status(200).json({
-        status: "success",
-        data: villages,
-      });
-    } catch (error) {
-      next(error);
-    }
-  };
-
-  // Get a village by ID
-  getVillageById = async (
-    req: Request,
-    res: Response,
-    next: NextFunction
-  ): Promise<void> => {
-    try {
-      const rawId = req.params.id;
-
-      if (
-        typeof rawId !== "string" ||
-        !/^[1-9]\d*$/.test(rawId)
-      ) {
-        throw new HttpError(
-          400,
-          "Valid village ID is required."
-        );
-      }
-
-      const id = Number(rawId);
-
-      const village = await this.villageService.getVillageById(id);
-
-      res.status(200).json({
-        status: "success",
-        data: village,
-      });
-    } catch (error) {
-      next(error);
-    }
-  };
-
-  // Create a new village
-  createVillage = async (
-    req: Request,
-    res: Response,
-    next: NextFunction
-  ): Promise<void> => {
-    try {
-      const data = req.body as CreateVillageDto;
-
-      const village = await this.villageService.createVillage(data);
+      const village = await createVillage(
+        req.body as CreateVillageDto,
+      );
 
       res.status(201).json({
         status: "success",
@@ -79,13 +34,31 @@ export class VillageController {
       next(error);
     }
   };
+}
 
-  // Update an existing village
-  updateVillage = async (
-    req: Request,
-    res: Response,
-    next: NextFunction
-  ): Promise<void> => {
+// GET - Get all villages
+export function makeGetAllVillagesController(
+  getAllVillages: GetAllVillagesUseCase,
+): RequestHandler {
+  return async (_req, res, next) => {
+    try {
+      const villages = await getAllVillages();
+
+      res.status(200).json({
+        status: "success",
+        data: villages,
+      });
+    } catch (error) {
+      next(error);
+    }
+  };
+}
+
+// GET - Get a village by ID
+export function makeGetVillageByIdController(
+  getVillageById: GetVillageByIdUseCase,
+): RequestHandler {
+  return async (req, res, next) => {
     try {
       const rawId = req.params.id;
 
@@ -93,19 +66,32 @@ export class VillageController {
         typeof rawId !== "string" ||
         !/^[1-9]\d*$/.test(rawId)
       ) {
-        throw new HttpError(
-          400,
-          "Valid village ID is required."
-        );
+        res.status(400).json({
+          message: "Invalid village ID",
+        });
+        return;
       }
 
       const id = Number(rawId);
-      const data = req.body as UpdateVillageDto;
 
-      const village = await this.villageService.updateVillage(
-        id,
-        data
-      );
+      if (
+        !Number.isSafeInteger(id) ||
+        id > 2147483647
+      ) {
+        res.status(400).json({
+          message: "Invalid village ID",
+        });
+        return;
+      }
+
+      const village = await getVillageById(id);
+
+      if (village === null) {
+        res.status(404).json({
+          message: "Village not found",
+        });
+        return;
+      }
 
       res.status(200).json({
         status: "success",

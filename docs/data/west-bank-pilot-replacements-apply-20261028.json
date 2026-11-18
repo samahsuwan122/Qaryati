@@ -1,0 +1,2160 @@
+{
+  "applied": true,
+  "appliedAt": "2026-10-28T00:21:05.595Z",
+  "target": "127.0.0.1:5433/qaryati_db",
+  "backup": {
+    "verified": true,
+    "target": "127.0.0.1:5433/qaryati_db",
+    "createdAt": "2026-10-27T23:39:59.532Z",
+    "path": "backups/pilot-replacement-apply-20261028/qaryati_db-before-approved-pilot-replacements.dump",
+    "bytes": 81063,
+    "sha256": "5842e787e61f0b1783bf1a7a4695baa33cd5c16cd13e4d1f12b6aabf792a828d",
+    "tables": 15,
+    "fullArchiveDecoded": true,
+    "allTableDataInToc": true,
+    "restoreTestPerformed": false,
+    "databaseUnchanged": true
+  },
+  "archive": "docs/data/west-bank-pilot-retired-identities-20261028.json",
+  "archiveSha256": "7f0bf21f94207f28a78ebffd64e8fcf1916489968f26fd5dd9c4990a58579439",
+  "userConfirmedNoExternalReferences": true,
+  "identityReassignments": [
+    {
+      "villageId": 15,
+      "retiredPcbsCode": "100595",
+      "retiredNameAr": "إكتابا",
+      "pcbsCode": "100730",
+      "name_ar": "رامين",
+      "name_en": "Ramin",
+      "governorateId": 5
+    },
+    {
+      "villageId": 31,
+      "retiredPcbsCode": "502680",
+      "retiredNameAr": "بيت عينون",
+      "pcbsCode": "502640",
+      "name_ar": "ترقوميا",
+      "name_en": "Tarqumiya",
+      "governorateId": 11
+    },
+    {
+      "villageId": 32,
+      "retiredPcbsCode": "502765",
+      "retiredNameAr": "بيت مقدوم",
+      "pcbsCode": "502450",
+      "name_ar": "صوريف",
+      "name_en": "Surif",
+      "governorateId": 11
+    }
+  ],
+  "before": {
+    "villages": 33,
+    "governorates": 11,
+    "landAreas": 30,
+    "elevations": 33,
+    "nameOrigins": 33,
+    "sources": 83,
+    "names": 5,
+    "neighbors": 12
+  },
+  "after": {
+    "villages": 33,
+    "governorates": 11,
+    "landAreas": 33,
+    "elevations": 33,
+    "nameOrigins": 33,
+    "sources": 92,
+    "names": 6,
+    "neighbors": 13
+  },
+  "all30OtherVillagesPreservedExactly": true,
+  "all83ExistingSourcesPreservedExactly": true,
+  "allExistingNamesAnd12RelationsPreservedExactly": true,
+  "all15TablesCompared": true,
+  "foreignKeys": [
+    {
+      "name": "Agriculture_village_id_fkey",
+      "schema": "public",
+      "table": "Agriculture",
+      "columns": [
+        "village_id"
+      ],
+      "target_columns": [
+        "id"
+      ],
+      "update_action": "c",
+      "validated": true,
+      "definition": "FOREIGN KEY (village_id) REFERENCES \"Villages\"(id) ON UPDATE CASCADE ON DELETE RESTRICT"
+    },
+    {
+      "name": "Facilities_village_id_fkey",
+      "schema": "public",
+      "table": "Facilities",
+      "columns": [
+        "village_id"
+      ],
+      "target_columns": [
+        "id"
+      ],
+      "update_action": "c",
+      "validated": true,
+      "definition": "FOREIGN KEY (village_id) REFERENCES \"Villages\"(id) ON UPDATE CASCADE ON DELETE RESTRICT"
+    },
+    {
+      "name": "Heritage_Items_village_id_fkey",
+      "schema": "public",
+      "table": "Heritage_Items",
+      "columns": [
+        "village_id"
+      ],
+      "target_columns": [
+        "id"
+      ],
+      "update_action": "c",
+      "validated": true,
+      "definition": "FOREIGN KEY (village_id) REFERENCES \"Villages\"(id) ON UPDATE CASCADE ON DELETE RESTRICT"
+    },
+    {
+      "name": "Historical_Events_village_id_fkey",
+      "schema": "public",
+      "table": "Historical_Events",
+      "columns": [
+        "village_id"
+      ],
+      "target_columns": [
+        "id"
+      ],
+      "update_action": "c",
+      "validated": true,
+      "definition": "FOREIGN KEY (village_id) REFERENCES \"Villages\"(id) ON UPDATE CASCADE ON DELETE RESTRICT"
+    },
+    {
+      "name": "Landmarks_village_id_fkey",
+      "schema": "public",
+      "table": "Landmarks",
+      "columns": [
+        "village_id"
+      ],
+      "target_columns": [
+        "id"
+      ],
+      "update_action": "c",
+      "validated": true,
+      "definition": "FOREIGN KEY (village_id) REFERENCES \"Villages\"(id) ON UPDATE CASCADE ON DELETE RESTRICT"
+    },
+    {
+      "name": "Population_Records_village_id_fkey",
+      "schema": "public",
+      "table": "Population_Records",
+      "columns": [
+        "village_id"
+      ],
+      "target_columns": [
+        "id"
+      ],
+      "update_action": "c",
+      "validated": true,
+      "definition": "FOREIGN KEY (village_id) REFERENCES \"Villages\"(id) ON UPDATE CASCADE ON DELETE RESTRICT"
+    },
+    {
+      "name": "Village_Names_village_id_fkey",
+      "schema": "public",
+      "table": "Village_Names",
+      "columns": [
+        "village_id"
+      ],
+      "target_columns": [
+        "id"
+      ],
+      "update_action": "c",
+      "validated": true,
+      "definition": "FOREIGN KEY (village_id) REFERENCES \"Villages\"(id) ON UPDATE CASCADE ON DELETE RESTRICT"
+    },
+    {
+      "name": "Village_Relations_related_village_id_fkey",
+      "schema": "public",
+      "table": "Village_Relations",
+      "columns": [
+        "related_village_id"
+      ],
+      "target_columns": [
+        "id"
+      ],
+      "update_action": "c",
+      "validated": true,
+      "definition": "FOREIGN KEY (related_village_id) REFERENCES \"Villages\"(id) ON UPDATE CASCADE ON DELETE RESTRICT"
+    },
+    {
+      "name": "Village_Relations_village_id_fkey",
+      "schema": "public",
+      "table": "Village_Relations",
+      "columns": [
+        "village_id"
+      ],
+      "target_columns": [
+        "id"
+      ],
+      "update_action": "c",
+      "validated": true,
+      "definition": "FOREIGN KEY (village_id) REFERENCES \"Villages\"(id) ON UPDATE CASCADE ON DELETE RESTRICT"
+    }
+  ],
+  "sequence": {
+    "last_value": "34",
+    "is_called": false
+  },
+  "postSeedDryRun": {
+    "mode": "dry-run",
+    "writesApplied": false,
+    "target": "127.0.0.1:5433/qaryati_db",
+    "actualTotals": {
+      "governorates": 11,
+      "localities": 33,
+      "sources": 92,
+      "alternativeNames": 6,
+      "relationships": 13
+    },
+    "verified": {
+      "coordinatePairs": 33,
+      "approximatePoints": 33,
+      "documentedSurveyedCenters": 0,
+      "descriptions": 33,
+      "localAdministrations": 33,
+      "nameOriginsApproved": 33,
+      "elevationsReported": 33,
+      "landAreas": 33,
+      "landAreaUnit": "metric_dunum",
+      "alternativeNamesForInsertion": 6,
+      "neighboringRelationships": 13
+    },
+    "excludedResearch": {
+      "nameOrigins": 0
+    },
+    "proposed": {
+      "villageUpdates": 0,
+      "coordinatePairs": 0,
+      "descriptions": 0,
+      "localAdministrations": 0,
+      "nameOrigins": 0,
+      "elevations": 0,
+      "landAreas": 0,
+      "sourcesToInsert": 0,
+      "sourcesToReuse": 92,
+      "sourceNotesToAppend": 0,
+      "relationshipsToInsert": 0,
+      "alternativeNamesToInsert": 0,
+      "villagesToCreate": 0
+    },
+    "conflicts": [],
+    "preservedDifferences": [],
+    "remainingNulls": {
+      "latitude": [],
+      "longitude": [],
+      "description": [],
+      "name_origin": [],
+      "elevation": [],
+      "land_area": [],
+      "local_administration": []
+    },
+    "mappings": [
+      {
+        "pcbsCode": "010010",
+        "villageId": 7,
+        "name_ar": "رمانة",
+        "existing": {
+          "latitude": "32.523948",
+          "longitude": "35.205900",
+          "description": "تقع رمانة شمال غرب مدينة جنين، وتتبع محافظة جنين في الضفة الغربية.",
+          "name_origin": "توجد تفسيرات تربط اسم رمانة بثمرة الرمان، وأخرى تربطه بالآثار والزيتون الرومي القديم، دون حسم.",
+          "elevation": 150,
+          "land_area": "9650.00",
+          "local_administration": "مجلس قروي رمانة"
+        },
+        "proposed": {
+          "latitude": 32.523948,
+          "longitude": 35.2059,
+          "description": "تقع رمانة شمال غرب مدينة جنين، وتتبع محافظة جنين في الضفة الغربية.",
+          "local_administration": "مجلس قروي رمانة",
+          "land_area": 9650,
+          "name_origin": "توجد تفسيرات تربط اسم رمانة بثمرة الرمان، وأخرى تربطه بالآثار والزيتون الرومي القديم، دون حسم.",
+          "elevation": 150
+        },
+        "changes": {}
+      },
+      {
+        "pcbsCode": "010005",
+        "villageId": 8,
+        "name_ar": "زبوبا",
+        "existing": {
+          "latitude": "32.544129",
+          "longitude": "35.223358",
+          "description": "تقع زبوبا شمال غرب مدينة جنين، وتتبع محافظة جنين في الضفة الغربية.",
+          "name_origin": "تتعدد روايات اسم زبوبا بين لفظ قديم للذباب ونسبته إلى زنوبيا أو زبيبة، دون حسم.",
+          "elevation": 100,
+          "land_area": "1750.00",
+          "local_administration": "مجلس قروي زبوبا"
+        },
+        "proposed": {
+          "latitude": 32.544129,
+          "longitude": 35.223358,
+          "description": "تقع زبوبا شمال غرب مدينة جنين، وتتبع محافظة جنين في الضفة الغربية.",
+          "local_administration": "مجلس قروي زبوبا",
+          "elevation": 100,
+          "land_area": 1750,
+          "name_origin": "تتعدد روايات اسم زبوبا بين لفظ قديم للذباب ونسبته إلى زنوبيا أو زبيبة، دون حسم."
+        },
+        "changes": {}
+      },
+      {
+        "pcbsCode": "010030",
+        "villageId": 9,
+        "name_ar": "الجلمة",
+        "existing": {
+          "latitude": "32.508513",
+          "longitude": "35.313256",
+          "description": "تقع الجلمة شمال مدينة جنين، وتتبع محافظة جنين في الضفة الغربية.",
+          "name_origin": "يُقال إن اسم الجلمة يعني الموضع المرتفع قليلًا، في ارتباط بطبيعة موقع القرية.",
+          "elevation": 120,
+          "land_area": "3700.00",
+          "local_administration": "مجلس قروي الجلمة"
+        },
+        "proposed": {
+          "latitude": 32.508513,
+          "longitude": 35.313256,
+          "description": "تقع الجلمة شمال مدينة جنين، وتتبع محافظة جنين في الضفة الغربية.",
+          "local_administration": "مجلس قروي الجلمة",
+          "elevation": 120,
+          "land_area": 3700,
+          "name_origin": "يُقال إن اسم الجلمة يعني الموضع المرتفع قليلًا، في ارتباط بطبيعة موقع القرية."
+        },
+        "changes": {}
+      },
+      {
+        "pcbsCode": "050420",
+        "villageId": 10,
+        "name_ar": "بردلة",
+        "existing": {
+          "latitude": "32.386215",
+          "longitude": "35.480699",
+          "description": "تقع بردلة شمال شرق مدينة طوباس، وتتبع محافظة طوباس والأغوار الشمالية في الضفة الغربية.",
+          "name_origin": "تُروى رواية تنسب اسم بردلة إلى أمير قديم اسمه بردويل، ارتبط اسمه بالمنطقة.",
+          "elevation": -71,
+          "land_area": "20000.00",
+          "local_administration": "مجلس قروي بردلة"
+        },
+        "proposed": {
+          "latitude": 32.386215,
+          "longitude": 35.480699,
+          "description": "تقع بردلة شمال شرق مدينة طوباس، وتتبع محافظة طوباس والأغوار الشمالية في الضفة الغربية.",
+          "elevation": -71,
+          "local_administration": "مجلس قروي بردلة",
+          "land_area": 20000,
+          "name_origin": "تُروى رواية تنسب اسم بردلة إلى أمير قديم اسمه بردويل، ارتبط اسمه بالمنطقة."
+        },
+        "changes": {}
+      },
+      {
+        "pcbsCode": "050450",
+        "villageId": 11,
+        "name_ar": "عين البيضا",
+        "existing": {
+          "latitude": "32.380681",
+          "longitude": "35.510344",
+          "description": "تقع عين البيضا شمال مدينة طوباس، وتتبع محافظة طوباس والأغوار الشمالية في الضفة الغربية.",
+          "name_origin": "يُقال إن اسم عين البيضا مرتبط بعين ماء كانت تجري في القرية قديمًا.",
+          "elevation": -166,
+          "land_area": "15000.00",
+          "local_administration": "مجلس قروي عين البيضا"
+        },
+        "proposed": {
+          "latitude": 32.380681,
+          "longitude": 35.510344,
+          "description": "تقع عين البيضا شمال مدينة طوباس، وتتبع محافظة طوباس والأغوار الشمالية في الضفة الغربية.",
+          "elevation": -166,
+          "local_administration": "مجلس قروي عين البيضا",
+          "land_area": 15000,
+          "name_origin": "يُقال إن اسم عين البيضا مرتبط بعين ماء كانت تجري في القرية قديمًا."
+        },
+        "changes": {}
+      },
+      {
+        "pcbsCode": "050550",
+        "villageId": 12,
+        "name_ar": "تياسير",
+        "existing": {
+          "latitude": "32.339211",
+          "longitude": "35.396533",
+          "description": "تقع تياسير شمال مدينة طوباس، وتتبع محافظة طوباس والأغوار الشمالية في الضفة الغربية.",
+          "name_origin": "يُرجّح ارتباط تياسير بموقع قديم قيل إن اسمه يعني السعيد، دون إثبات واضح لتحول الاسم.",
+          "elevation": 300,
+          "land_area": "26000.00",
+          "local_administration": "مجلس قروي تياسير"
+        },
+        "proposed": {
+          "latitude": 32.339211,
+          "longitude": 35.396533,
+          "description": "تقع تياسير شمال مدينة طوباس، وتتبع محافظة طوباس والأغوار الشمالية في الضفة الغربية.",
+          "elevation": 300,
+          "local_administration": "مجلس قروي تياسير",
+          "land_area": 26000,
+          "name_origin": "يُرجّح ارتباط تياسير بموقع قديم قيل إن اسمه يعني السعيد، دون إثبات واضح لتحول الاسم."
+        },
+        "changes": {}
+      },
+      {
+        "pcbsCode": "100690",
+        "villageId": 13,
+        "name_ar": "كفر اللبد",
+        "existing": {
+          "latitude": "32.296101",
+          "longitude": "35.107543",
+          "description": "تقع كفر اللبد شرق مدينة طولكرم، وتتبع محافظة طولكرم في الضفة الغربية.",
+          "name_origin": "توجد تفسيرات تربط كفر اللبد بكثافة الأشجار أو الإقامة بالأرض، وأخرى تفسّر اللفظ باللباد النسيجي.",
+          "elevation": 320,
+          "land_area": "14876.00",
+          "local_administration": "بلدية كفر اللبد"
+        },
+        "proposed": {
+          "latitude": 32.296101,
+          "longitude": 35.107543,
+          "description": "تقع كفر اللبد شرق مدينة طولكرم، وتتبع محافظة طولكرم في الضفة الغربية.",
+          "local_administration": "بلدية كفر اللبد",
+          "elevation": 320,
+          "name_origin": "توجد تفسيرات تربط كفر اللبد بكثافة الأشجار أو الإقامة بالأرض، وأخرى تفسّر اللفظ باللباد النسيجي.",
+          "land_area": 14876
+        },
+        "changes": {}
+      },
+      {
+        "pcbsCode": "100710",
+        "villageId": 14,
+        "name_ar": "كفا",
+        "existing": {
+          "latitude": "32.293080",
+          "longitude": "35.050448",
+          "description": "تقع كفا في الضفة الغربية من فلسطين، وتتبع محافظة طولكرم.",
+          "name_origin": "يُذكر أن اسم كفا يعني «لوى وجنى»، وفق تفسير ورد في دراسة تاريخية.",
+          "elevation": 150,
+          "land_area": "2000.00",
+          "local_administration": "بلدية طولكرم"
+        },
+        "proposed": {
+          "latitude": 32.29308,
+          "longitude": 35.050448,
+          "description": "تقع كفا في الضفة الغربية من فلسطين، وتتبع محافظة طولكرم.",
+          "local_administration": "بلدية طولكرم",
+          "elevation": 150,
+          "land_area": 2000,
+          "name_origin": "يُذكر أن اسم كفا يعني «لوى وجنى»، وفق تفسير ورد في دراسة تاريخية."
+        },
+        "changes": {}
+      },
+      {
+        "pcbsCode": "100730",
+        "villageId": 15,
+        "name_ar": "رامين",
+        "existing": {
+          "latitude": "32.285655",
+          "longitude": "35.149944",
+          "description": "تقع رامين شرق مدينة طولكرم، وتتبع محافظة طولكرم في الضفة الغربية.",
+          "name_origin": "يُفسَّر الاسم بالسريانية بمعنى الأماكن العالية والمشرفة، وتربطه رواية أخرى بشخص يُدعى رابن، دون حسم تاريخي.",
+          "elevation": 340,
+          "land_area": "8868.00",
+          "local_administration": "مجلس قروي رامين"
+        },
+        "proposed": {
+          "latitude": 32.285655,
+          "longitude": 35.149944,
+          "description": "تقع رامين شرق مدينة طولكرم، وتتبع محافظة طولكرم في الضفة الغربية.",
+          "local_administration": "مجلس قروي رامين",
+          "elevation": 340,
+          "land_area": 8868,
+          "name_origin": "يُفسَّر الاسم بالسريانية بمعنى الأماكن العالية والمشرفة، وتربطه رواية أخرى بشخص يُدعى رابن، دون حسم تاريخي."
+        },
+        "changes": {}
+      },
+      {
+        "pcbsCode": "151090",
+        "villageId": 1,
+        "name_ar": "بيت فوريك",
+        "existing": {
+          "latitude": "32.179144",
+          "longitude": "35.334947",
+          "description": "تقع بيت فوريك جنوب شرق مدينة نابلس، وتتبع محافظة نابلس في الضفة الغربية.",
+          "name_origin": "توجد روايتان تفسّران اسم بيت فوريك بارتباطه بجماعة فينيقية، أو بأصل كنعاني يعني بيت العبادة.",
+          "elevation": 520,
+          "land_area": "36663.00",
+          "local_administration": "بلدية بيت فوريك"
+        },
+        "proposed": {
+          "latitude": 32.179144,
+          "longitude": 35.334947,
+          "description": "تقع بيت فوريك جنوب شرق مدينة نابلس، وتتبع محافظة نابلس في الضفة الغربية.",
+          "elevation": 520,
+          "local_administration": "بلدية بيت فوريك",
+          "name_origin": "توجد روايتان تفسّران اسم بيت فوريك بارتباطه بجماعة فينيقية، أو بأصل كنعاني يعني بيت العبادة.",
+          "land_area": 36663
+        },
+        "changes": {}
+      },
+      {
+        "pcbsCode": "151245",
+        "villageId": 2,
+        "name_ar": "جماعين",
+        "existing": {
+          "latitude": "32.131742",
+          "longitude": "35.202159",
+          "description": "تقع جماعين جنوب مدينة نابلس، وتتبع محافظة نابلس في الضفة الغربية.",
+          "name_origin": "توجد تفسيرات تربط جماعين باجتماع العلماء أو الجيوش، وأخرى تربط جماعيل بعبارة آرامية تعني عين الإله.",
+          "elevation": 542,
+          "land_area": "21000.00",
+          "local_administration": "بلدية جماعين"
+        },
+        "proposed": {
+          "latitude": 32.131742,
+          "longitude": 35.202159,
+          "description": "تقع جماعين جنوب مدينة نابلس، وتتبع محافظة نابلس في الضفة الغربية.",
+          "elevation": 542,
+          "local_administration": "بلدية جماعين",
+          "name_origin": "توجد تفسيرات تربط جماعين باجتماع العلماء أو الجيوش، وأخرى تربط جماعيل بعبارة آرامية تعني عين الإله.",
+          "land_area": 21000
+        },
+        "changes": {}
+      },
+      {
+        "pcbsCode": "151185",
+        "villageId": 3,
+        "name_ar": "حوارة",
+        "existing": {
+          "latitude": "32.152136",
+          "longitude": "35.257133",
+          "description": "تقع حوارة جنوب مدينة نابلس، وتتبع محافظة نابلس في الضفة الغربية.",
+          "name_origin": "يُفسَّر اسم حوارة بالحُوّار، أي التراب الأبيض، في إشارة إلى طبيعة أرضها.",
+          "elevation": 503,
+          "land_area": "8520.00",
+          "local_administration": "بلدية حوارة"
+        },
+        "proposed": {
+          "latitude": 32.152136,
+          "longitude": 35.257133,
+          "description": "تقع حوارة جنوب مدينة نابلس، وتتبع محافظة نابلس في الضفة الغربية.",
+          "elevation": 503,
+          "local_administration": "بلدية حوارة",
+          "name_origin": "يُفسَّر اسم حوارة بالحُوّار، أي التراب الأبيض، في إشارة إلى طبيعة أرضها.",
+          "land_area": 8520
+        },
+        "changes": {}
+      },
+      {
+        "pcbsCode": "201020",
+        "villageId": 4,
+        "name_ar": "إماتين",
+        "existing": {
+          "latitude": "32.191640",
+          "longitude": "35.158360",
+          "description": "تقع إماتين في الضفة الغربية من فلسطين، وتتبع محافظة قلقيلية.",
+          "name_origin": "توجد تفسيرات تربط إماتين بالمكان الأول أو المفضّل، وأهل الخير، والمكان المرتفع، ورواية أخرى عن أمتين سكنتا القرية.",
+          "elevation": 420,
+          "land_area": "7346.00",
+          "local_administration": "مجلس قروي إماتين"
+        },
+        "proposed": {
+          "latitude": 32.19164,
+          "longitude": 35.15836,
+          "description": "تقع إماتين في الضفة الغربية من فلسطين، وتتبع محافظة قلقيلية.",
+          "local_administration": "مجلس قروي إماتين",
+          "land_area": 7346,
+          "name_origin": "توجد تفسيرات تربط إماتين بالمكان الأول أو المفضّل، وأهل الخير، والمكان المرتفع، ورواية أخرى عن أمتين سكنتا القرية.",
+          "elevation": 420
+        },
+        "changes": {}
+      },
+      {
+        "pcbsCode": "200945",
+        "villageId": 5,
+        "name_ar": "جيت",
+        "existing": {
+          "latitude": "32.211520",
+          "longitude": "35.171758",
+          "description": "تقع جيت شمال شرق مدينة قلقيلية، وتتبع محافظة قلقيلية في الضفة الغربية.",
+          "name_origin": "تربط رواية المجلس القروي اسم جيت بلفظ قيل إنه لاتيني ويعني بلد الزيت.",
+          "elevation": 501,
+          "land_area": "6354.00",
+          "local_administration": "مجلس قروي جيت"
+        },
+        "proposed": {
+          "latitude": 32.21152,
+          "longitude": 35.171758,
+          "description": "تقع جيت شمال شرق مدينة قلقيلية، وتتبع محافظة قلقيلية في الضفة الغربية.",
+          "elevation": 501,
+          "local_administration": "مجلس قروي جيت",
+          "land_area": 6354,
+          "name_origin": "تربط رواية المجلس القروي اسم جيت بلفظ قيل إنه لاتيني ويعني بلد الزيت."
+        },
+        "changes": {}
+      },
+      {
+        "pcbsCode": "200925",
+        "villageId": 6,
+        "name_ar": "كفر قدوم",
+        "existing": {
+          "latitude": "32.220615",
+          "longitude": "35.142905",
+          "description": "تقع كفر قدوم شمال شرق مدينة قلقيلية، وتتبع محافظة قلقيلية في الضفة الغربية.",
+          "name_origin": "يُرجّح تفسير كفر قدوم بالقرية المتقدمة أو الشرقية، وتُروى حكاية أخرى تربط الاسم بآلة القدوم وختان الخليل.",
+          "elevation": 379,
+          "land_area": "18783.00",
+          "local_administration": "مجلس قروي كفر قدوم"
+        },
+        "proposed": {
+          "latitude": 32.220615,
+          "longitude": 35.142905,
+          "description": "تقع كفر قدوم شمال شرق مدينة قلقيلية، وتتبع محافظة قلقيلية في الضفة الغربية.",
+          "elevation": 379,
+          "local_administration": "مجلس قروي كفر قدوم",
+          "land_area": 18783,
+          "name_origin": "يُرجّح تفسير كفر قدوم بالقرية المتقدمة أو الشرقية، وتُروى حكاية أخرى تربط الاسم بآلة القدوم وختان الخليل."
+        },
+        "changes": {}
+      },
+      {
+        "pcbsCode": "251250",
+        "villageId": 16,
+        "name_ar": "دير إستيا",
+        "existing": {
+          "latitude": "32.129125",
+          "longitude": "35.140875",
+          "description": "تقع دير إستيا شمال مدينة سلفيت، وتتبع محافظة سلفيت في الضفة الغربية.",
+          "name_origin": "توجد تفسيرات تربط دير إستيا بلفظ سرياني يعني الحائط، أو بلقب شيخ صنعة أو قائد، دون حسم.",
+          "elevation": 379,
+          "land_area": "34129.00",
+          "local_administration": "بلدية دير إستيا"
+        },
+        "proposed": {
+          "latitude": 32.129125,
+          "longitude": 35.140875,
+          "description": "تقع دير إستيا شمال مدينة سلفيت، وتتبع محافظة سلفيت في الضفة الغربية.",
+          "elevation": 379,
+          "local_administration": "بلدية دير إستيا",
+          "land_area": 34129,
+          "name_origin": "توجد تفسيرات تربط دير إستيا بلفظ سرياني يعني الحائط، أو بلقب شيخ صنعة أو قائد، دون حسم."
+        },
+        "changes": {}
+      },
+      {
+        "pcbsCode": "251300",
+        "villageId": 17,
+        "name_ar": "مردا",
+        "existing": {
+          "latitude": "32.114325",
+          "longitude": "35.195635",
+          "description": "تقع مردا شمال مدينة سلفيت، وتتبع محافظة سلفيت في الضفة الغربية.",
+          "name_origin": "تتعدد تفسيرات اسم مردا بين المكان الحصين والتمرد والأرض الرملية المنبسطة، ولا يُحسم أحدها.",
+          "elevation": 449,
+          "land_area": "8816.00",
+          "local_administration": "مجلس قروي مردا"
+        },
+        "proposed": {
+          "latitude": 32.114325,
+          "longitude": 35.195635,
+          "description": "تقع مردا شمال مدينة سلفيت، وتتبع محافظة سلفيت في الضفة الغربية.",
+          "elevation": 449,
+          "local_administration": "مجلس قروي مردا",
+          "land_area": 8816,
+          "name_origin": "تتعدد تفسيرات اسم مردا بين المكان الحصين والتمرد والأرض الرملية المنبسطة، ولا يُحسم أحدها."
+        },
+        "changes": {}
+      },
+      {
+        "pcbsCode": "251425",
+        "villageId": 18,
+        "name_ar": "كفر الديك",
+        "existing": {
+          "latitude": "32.066284",
+          "longitude": "35.083506",
+          "description": "تقع كفر الديك غرب مدينة سلفيت، وتتبع محافظة سلفيت في الضفة الغربية.",
+          "name_origin": "تُروى حكاية تنسب اسم كفر الديك إلى رجل لُقّب بالديك واستقر في البلدة قديمًا.",
+          "elevation": 375,
+          "land_area": "15529.00",
+          "local_administration": "بلدية كفر الديك"
+        },
+        "proposed": {
+          "latitude": 32.066284,
+          "longitude": 35.083506,
+          "description": "تقع كفر الديك غرب مدينة سلفيت، وتتبع محافظة سلفيت في الضفة الغربية.",
+          "elevation": 375,
+          "local_administration": "بلدية كفر الديك",
+          "land_area": 15529,
+          "name_origin": "تُروى حكاية تنسب اسم كفر الديك إلى رجل لُقّب بالديك واستقر في البلدة قديمًا."
+        },
+        "changes": {}
+      },
+      {
+        "pcbsCode": "301760",
+        "villageId": 19,
+        "name_ar": "بلعين",
+        "existing": {
+          "latitude": "31.928564",
+          "longitude": "35.072006",
+          "description": "تقع بلعين غرب مدينة رام الله، وتتبع محافظة رام الله والبيرة في الضفة الغربية.",
+          "name_origin": "تُفسَّر بلعين في رواية بمعنى بلا عيون ماء، وتوجد رواية أخرى عن قائد روماني.",
+          "elevation": 350,
+          "land_area": "4659.00",
+          "local_administration": "مجلس قروي بلعين"
+        },
+        "proposed": {
+          "latitude": 31.928564,
+          "longitude": 35.072006,
+          "description": "تقع بلعين غرب مدينة رام الله، وتتبع محافظة رام الله والبيرة في الضفة الغربية.",
+          "elevation": 350,
+          "local_administration": "مجلس قروي بلعين",
+          "land_area": 4659,
+          "name_origin": "تُفسَّر بلعين في رواية بمعنى بلا عيون ماء، وتوجد رواية أخرى عن قائد روماني."
+        },
+        "changes": {}
+      },
+      {
+        "pcbsCode": "301755",
+        "villageId": 20,
+        "name_ar": "كفر نعمة",
+        "existing": {
+          "latitude": "31.927124",
+          "longitude": "35.094051",
+          "description": "تقع كفر نعمة غرب مدينة رام الله، وتتبع محافظة رام الله والبيرة في الضفة الغربية.",
+          "name_origin": "تُروى حكاية عن امرأة اسمها نعمة يعترض عليها باحثون، ورواية أخرى تربط الاسم بقصر زعيم حمل الاسم نفسه.",
+          "elevation": 494,
+          "land_area": "8191.00",
+          "local_administration": "مجلس قروي كفر نعمة"
+        },
+        "proposed": {
+          "latitude": 31.927124,
+          "longitude": 35.094051,
+          "description": "تقع كفر نعمة غرب مدينة رام الله، وتتبع محافظة رام الله والبيرة في الضفة الغربية.",
+          "elevation": 494,
+          "local_administration": "مجلس قروي كفر نعمة",
+          "land_area": 8191,
+          "name_origin": "تُروى حكاية عن امرأة اسمها نعمة يعترض عليها باحثون، ورواية أخرى تربط الاسم بقصر زعيم حمل الاسم نفسه."
+        },
+        "changes": {}
+      },
+      {
+        "pcbsCode": "301850",
+        "villageId": 21,
+        "name_ar": "بيت سيرا",
+        "existing": {
+          "latitude": "31.887747",
+          "longitude": "35.044369",
+          "description": "تقع بيت سيرا غرب مدينة رام الله، وتتبع محافظة رام الله والبيرة في الضفة الغربية.",
+          "name_origin": "يُربط اسم بيت سيرا بمسار القوافل، ويُرجّح له أيضًا أصل آرامي، دون تفسير محسوم.",
+          "elevation": 285,
+          "land_area": "5614.00",
+          "local_administration": "مجلس قروي بيت سيرا"
+        },
+        "proposed": {
+          "latitude": 31.887747,
+          "longitude": 35.044369,
+          "description": "تقع بيت سيرا غرب مدينة رام الله، وتتبع محافظة رام الله والبيرة في الضفة الغربية.",
+          "elevation": 285,
+          "local_administration": "مجلس قروي بيت سيرا",
+          "land_area": 5614,
+          "name_origin": "يُربط اسم بيت سيرا بمسار القوافل، ويُرجّح له أيضًا أصل آرامي، دون تفسير محسوم."
+        },
+        "changes": {}
+      },
+      {
+        "pcbsCode": "351140",
+        "villageId": 22,
+        "name_ar": "الجفتلك",
+        "existing": {
+          "latitude": "32.143865",
+          "longitude": "35.497059",
+          "description": "تقع الجفتلك شمال مدينة أريحا، وتتبع محافظة أريحا والأغوار في الضفة الغربية.",
+          "name_origin": "يُقال إن اسم الجفتلك مأخوذ من لفظة تركية تعني المزرعة، وترتبط التسمية بالمصطلح الزراعي العثماني.",
+          "elevation": -189,
+          "land_area": "185032.00",
+          "local_administration": "مجلس قروي الجفتلك"
+        },
+        "proposed": {
+          "latitude": 32.143865,
+          "longitude": 35.497059,
+          "description": "تقع الجفتلك شمال مدينة أريحا، وتتبع محافظة أريحا والأغوار في الضفة الغربية.",
+          "elevation": -189,
+          "local_administration": "مجلس قروي الجفتلك",
+          "land_area": 185032,
+          "name_origin": "يُقال إن اسم الجفتلك مأخوذ من لفظة تركية تعني المزرعة، وترتبط التسمية بالمصطلح الزراعي العثماني."
+        },
+        "changes": {}
+      },
+      {
+        "pcbsCode": "351510",
+        "villageId": 23,
+        "name_ar": "فصايل",
+        "existing": {
+          "latitude": "32.025974",
+          "longitude": "35.444737",
+          "description": "تقع فصايل شمال مدينة أريحا، وتتبع محافظة أريحا والأغوار في الضفة الغربية.",
+          "name_origin": "توجد تفسيرات تربط فصايل بالخيول الأصيلة أو باسم فاسائيل، وأخرى تربطها بفصل نهر الأردن بين أراضي الغور.",
+          "elevation": -281,
+          "land_area": "46826.00",
+          "local_administration": "مجلس قروي فصايل"
+        },
+        "proposed": {
+          "latitude": 32.025974,
+          "longitude": 35.444737,
+          "description": "تقع فصايل شمال مدينة أريحا، وتتبع محافظة أريحا والأغوار في الضفة الغربية.",
+          "elevation": -281,
+          "local_administration": "مجلس قروي فصايل",
+          "land_area": 46826,
+          "name_origin": "توجد تفسيرات تربط فصايل بالخيول الأصيلة أو باسم فاسائيل، وأخرى تربطها بفصل نهر الأردن بين أراضي الغور."
+        },
+        "changes": {}
+      },
+      {
+        "pcbsCode": "351110",
+        "villageId": 24,
+        "name_ar": "الزبيدات",
+        "existing": {
+          "latitude": "32.172488",
+          "longitude": "35.529986",
+          "description": "تقع الزبيدات شمال مدينة أريحا، وتتبع محافظة أريحا والأغوار في الضفة الغربية.",
+          "name_origin": "تُروى رواية تربط اسم الزبيدات بعشيرة الزبيدات التي قدم أفراد منها من منطقة بئر السبع.",
+          "elevation": -275,
+          "land_area": "4123.00",
+          "local_administration": "مجلس قروي الزبيدات"
+        },
+        "proposed": {
+          "latitude": 32.172488,
+          "longitude": 35.529986,
+          "description": "تقع الزبيدات شمال مدينة أريحا، وتتبع محافظة أريحا والأغوار في الضفة الغربية.",
+          "elevation": -275,
+          "local_administration": "مجلس قروي الزبيدات",
+          "land_area": 4123,
+          "name_origin": "تُروى رواية تربط اسم الزبيدات بعشيرة الزبيدات التي قدم أفراد منها من منطقة بئر السبع."
+        },
+        "changes": {}
+      },
+      {
+        "pcbsCode": "401930",
+        "villageId": 25,
+        "name_ar": "بيت دقو",
+        "existing": {
+          "latitude": "31.858232",
+          "longitude": "35.132501",
+          "description": "تقع بيت دقو شمال غرب مدينة القدس، وتتبع محافظة القدس في الضفة الغربية.",
+          "name_origin": "تُروى حكاية تربط بيت دقو بلقب الدقّاق وأحد شيوخ التصوف، دون توثيق مستقل حاسم.",
+          "elevation": 664,
+          "land_area": "5512.00",
+          "local_administration": "مجلس قروي بيت دقو"
+        },
+        "proposed": {
+          "latitude": 31.858232,
+          "longitude": 35.132501,
+          "description": "تقع بيت دقو شمال غرب مدينة القدس، وتتبع محافظة القدس في الضفة الغربية.",
+          "elevation": 664,
+          "local_administration": "مجلس قروي بيت دقو",
+          "land_area": 5512,
+          "name_origin": "تُروى حكاية تربط بيت دقو بلقب الدقّاق وأحد شيوخ التصوف، دون توثيق مستقل حاسم."
+        },
+        "changes": {}
+      },
+      {
+        "pcbsCode": "401980",
+        "villageId": 26,
+        "name_ar": "القبيبة",
+        "existing": {
+          "latitude": "31.840301",
+          "longitude": "35.137149",
+          "description": "تقع القبيبة شمال غرب مدينة القدس، وتتبع محافظة القدس في الضفة الغربية.",
+          "name_origin": "تُنسب تسمية القبيبة، بحسب رواية منشورة، إلى الأبنية ذات القباب في القرية.",
+          "elevation": 751,
+          "land_area": "2160.00",
+          "local_administration": "بلدية القبيبة"
+        },
+        "proposed": {
+          "latitude": 31.840301,
+          "longitude": 35.137149,
+          "description": "تقع القبيبة شمال غرب مدينة القدس، وتتبع محافظة القدس في الضفة الغربية.",
+          "elevation": 751,
+          "local_administration": "بلدية القبيبة",
+          "land_area": 2160,
+          "name_origin": "تُنسب تسمية القبيبة، بحسب رواية منشورة، إلى الأبنية ذات القباب في القرية."
+        },
+        "changes": {}
+      },
+      {
+        "pcbsCode": "402020",
+        "villageId": 27,
+        "name_ar": "بيت سوريك",
+        "existing": {
+          "latitude": "31.823018",
+          "longitude": "35.149594",
+          "description": "تقع بيت سوريك شمال غرب مدينة القدس، وتتبع محافظة القدس في الضفة الغربية.",
+          "name_origin": "تُروى رواية تربط تسمية بيت سوريك بمغارة قديمة تحمل اسم القرية.",
+          "elevation": 829,
+          "land_area": "5778.00",
+          "local_administration": "بلدية بيت سوريك"
+        },
+        "proposed": {
+          "latitude": 31.823018,
+          "longitude": 35.149594,
+          "description": "تقع بيت سوريك شمال غرب مدينة القدس، وتتبع محافظة القدس في الضفة الغربية.",
+          "local_administration": "بلدية بيت سوريك",
+          "land_area": 5778,
+          "name_origin": "تُروى رواية تربط تسمية بيت سوريك بمغارة قديمة تحمل اسم القرية.",
+          "elevation": 829
+        },
+        "changes": {}
+      },
+      {
+        "pcbsCode": "452175",
+        "villageId": 28,
+        "name_ar": "بتير",
+        "existing": {
+          "latitude": "31.725431",
+          "longitude": "35.135404",
+          "description": "تقع بتير شمال غرب مدينة بيت لحم، وتتبع محافظة بيت لحم في الضفة الغربية.",
+          "name_origin": "تتعدد تفسيرات اسم بتير بين بيت الطير وحظيرة الغنم والجذر الدال على القطع، دون حسم.",
+          "elevation": 761,
+          "land_area": "6795.00",
+          "local_administration": "بلدية بتير"
+        },
+        "proposed": {
+          "latitude": 31.725431,
+          "longitude": 35.135404,
+          "description": "تقع بتير شمال غرب مدينة بيت لحم، وتتبع محافظة بيت لحم في الضفة الغربية.",
+          "elevation": 761,
+          "local_administration": "بلدية بتير",
+          "land_area": 6795,
+          "name_origin": "تتعدد تفسيرات اسم بتير بين بيت الطير وحظيرة الغنم والجذر الدال على القطع، دون حسم."
+        },
+        "changes": {}
+      },
+      {
+        "pcbsCode": "452300",
+        "villageId": 29,
+        "name_ar": "إرطاس",
+        "existing": {
+          "latitude": "31.690545",
+          "longitude": "35.187471",
+          "description": "تقع إرطاس جنوب غرب مدينة بيت لحم، وتتبع محافظة بيت لحم في الضفة الغربية.",
+          "name_origin": "اسمها مشتق من «هورتوس» اللاتينية، ومعناها الحديقة.",
+          "elevation": 732,
+          "land_area": "3514.00",
+          "local_administration": "مجلس قروي إرطاس"
+        },
+        "proposed": {
+          "latitude": 31.690545,
+          "longitude": 35.187471,
+          "description": "تقع إرطاس جنوب غرب مدينة بيت لحم، وتتبع محافظة بيت لحم في الضفة الغربية.",
+          "elevation": 732,
+          "local_administration": "مجلس قروي إرطاس",
+          "name_origin": "اسمها مشتق من «هورتوس» اللاتينية، ومعناها الحديقة.",
+          "land_area": 3514
+        },
+        "changes": {}
+      },
+      {
+        "pcbsCode": "452235",
+        "villageId": 30,
+        "name_ar": "وادي فوكين",
+        "existing": {
+          "latitude": "31.707398",
+          "longitude": "35.103465",
+          "description": "يقع وادي فوكين جنوب غرب مدينة بيت لحم، ويتبع محافظة بيت لحم في الضفة الغربية.",
+          "name_origin": "تُفسَّر وادي فوكين في رواية منشورة بوادي الشوك، عبر تحولات لغوية لم تُثبت بدراسة مستقلة.",
+          "elevation": 643,
+          "land_area": "3262.00",
+          "local_administration": "مجلس قروي وادي فوكين"
+        },
+        "proposed": {
+          "latitude": 31.707398,
+          "longitude": 35.103465,
+          "description": "يقع وادي فوكين جنوب غرب مدينة بيت لحم، ويتبع محافظة بيت لحم في الضفة الغربية.",
+          "elevation": 643,
+          "local_administration": "مجلس قروي وادي فوكين",
+          "land_area": 3262,
+          "name_origin": "تُفسَّر وادي فوكين في رواية منشورة بوادي الشوك، عبر تحولات لغوية لم تُثبت بدراسة مستقلة."
+        },
+        "changes": {}
+      },
+      {
+        "pcbsCode": "502640",
+        "villageId": 31,
+        "name_ar": "ترقوميا",
+        "existing": {
+          "latitude": "31.575325",
+          "longitude": "35.008919",
+          "description": "تقع ترقوميا شمال غرب مدينة الخليل، وتتبع محافظة الخليل في الضفة الغربية.",
+          "name_origin": "يُرجّح ارتباط الاسم بـ«تريكومياس» بمعنى القرى الثلاث، وهو تفسير منشور لم يُحسم تاريخيًا.",
+          "elevation": 500,
+          "land_area": "23440.00",
+          "local_administration": "بلدية ترقوميا"
+        },
+        "proposed": {
+          "latitude": 31.575325,
+          "longitude": 35.008919,
+          "description": "تقع ترقوميا شمال غرب مدينة الخليل، وتتبع محافظة الخليل في الضفة الغربية.",
+          "local_administration": "بلدية ترقوميا",
+          "elevation": 500,
+          "land_area": 23440,
+          "name_origin": "يُرجّح ارتباط الاسم بـ«تريكومياس» بمعنى القرى الثلاث، وهو تفسير منشور لم يُحسم تاريخيًا."
+        },
+        "changes": {}
+      },
+      {
+        "pcbsCode": "502450",
+        "villageId": 32,
+        "name_ar": "صوريف",
+        "existing": {
+          "latitude": "31.650401",
+          "longitude": "35.064113",
+          "description": "تقع صوريف شمال مدينة الخليل، وتتبع محافظة الخليل في الضفة الغربية.",
+          "name_origin": "توجد تفسيرات تربط الاسم بـ«سريفا» بمعنى سكّ الدراهم، أو بـ«سور الريف»؛ ولم يُحسم أصله.",
+          "elevation": 570,
+          "land_area": "31133.00",
+          "local_administration": "بلدية صوريف"
+        },
+        "proposed": {
+          "latitude": 31.650401,
+          "longitude": 35.064113,
+          "description": "تقع صوريف شمال مدينة الخليل، وتتبع محافظة الخليل في الضفة الغربية.",
+          "local_administration": "بلدية صوريف",
+          "elevation": 570,
+          "land_area": 31133,
+          "name_origin": "توجد تفسيرات تربط الاسم بـ«سريفا» بمعنى سكّ الدراهم، أو بـ«سور الريف»؛ ولم يُحسم أصله."
+        },
+        "changes": {}
+      },
+      {
+        "pcbsCode": "502855",
+        "villageId": 33,
+        "name_ar": "قلقس",
+        "existing": {
+          "latitude": "31.493244",
+          "longitude": "35.095795",
+          "description": "تقع قلقس جنوب مدينة الخليل، وتتبع محافظة الخليل في الضفة الغربية.",
+          "name_origin": "ورد اسم قلقس تاريخيًا بصيغة «خربة قلقس» في المصادر القديمة، ولم يُحسم أصل تسميتها.",
+          "elevation": 850,
+          "land_area": "7000.00",
+          "local_administration": "بلدية الخليل"
+        },
+        "proposed": {
+          "latitude": 31.493244,
+          "longitude": 35.095795,
+          "description": "تقع قلقس جنوب مدينة الخليل، وتتبع محافظة الخليل في الضفة الغربية.",
+          "elevation": 850,
+          "local_administration": "بلدية الخليل",
+          "land_area": 7000,
+          "name_origin": "ورد اسم قلقس تاريخيًا بصيغة «خربة قلقس» في المصادر القديمة، ولم يُحسم أصل تسميتها."
+        },
+        "changes": {}
+      }
+    ],
+    "sourcePlan": [
+      {
+        "key": "osm",
+        "url": "http://download.geofabrik.de/asia/israel-and-palestine-261024.osm.pbf",
+        "action": "reuse",
+        "existingId": 1
+      },
+      {
+        "key": "geonames",
+        "url": "https://download.geonames.org/export/dump/PS.zip",
+        "action": "reuse",
+        "existingId": 2
+      },
+      {
+        "key": "pcbs",
+        "url": "https://www.pcbs.gov.ps/Downloads/book2498.pdf",
+        "action": "reuse",
+        "existingId": 3
+      },
+      {
+        "key": "rummana",
+        "url": "https://www.paltrails.ps/content/hike-trail/rummana-to-burqin.html",
+        "action": "reuse",
+        "existingId": 4
+      },
+      {
+        "key": "zububa",
+        "url": "https://mas.ps/cached_uploads/download/migrated_files/20142210142134-1640016321.pdf",
+        "action": "reuse",
+        "existingId": 5
+      },
+      {
+        "key": "jalama",
+        "url": "https://info.wafa.ps/pages/details/30667",
+        "action": "reuse",
+        "existingId": 6
+      },
+      {
+        "key": "labad",
+        "url": "https://poica.org/2009/08/%D8%A3%D8%B9%D9%85%D8%A7%D9%84-%D8%AA%D9%88%D8%B3%D9%8A%D8%B9-%D9%81%D9%8A-%D9%85%D8%B3%D8%AA%D8%B9%D9%85%D8%B1%D8%A9-%D8%A3%D9%81%D9%86%D9%8A-%D8%AD%D9%8A%D9%81%D8%AA%D8%B3-%D8%B9%D9%84%D9%89/",
+        "action": "reuse",
+        "existingId": 7
+      },
+      {
+        "key": "einun",
+        "url": "https://poica.org/2023/11/%D8%A7%D9%84%D8%AD%D8%B1%D8%A8-%D8%B9%D9%84%D9%89-%D9%82%D8%B7%D8%A7%D8%B9-%D8%BA%D8%B2%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D8%B5%D8%B1-%D8%AA%D9%84%D9%82%D9%8A-%D8%A8%D8%B8%D9%84%D8%A7%D9%84%D9%87/",
+        "action": "reuse",
+        "existingId": 8
+      },
+      {
+        "key": "arij-050420",
+        "url": "http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=97",
+        "action": "reuse",
+        "existingId": 9
+      },
+      {
+        "key": "arij-050450",
+        "url": "http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=98",
+        "action": "reuse",
+        "existingId": 10
+      },
+      {
+        "key": "arij-050550",
+        "url": "http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=104",
+        "action": "reuse",
+        "existingId": 11
+      },
+      {
+        "key": "arij-151090",
+        "url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Beit%20Furik_vp_en.pdf",
+        "action": "reuse",
+        "existingId": 12
+      },
+      {
+        "key": "arij-151245",
+        "url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Jamma%27in_vp_en.pdf",
+        "action": "reuse",
+        "existingId": 13
+      },
+      {
+        "key": "arij-151185",
+        "url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Huwwara_tp_en.pdf",
+        "action": "reuse",
+        "existingId": 14
+      },
+      {
+        "key": "arij-201020",
+        "url": "http://vprofile.arij.org/qalqiliya/pdfs/vprofile/immatin_vp_en.pdf",
+        "action": "reuse",
+        "existingId": 15
+      },
+      {
+        "key": "arij-200945",
+        "url": "http://vprofile.arij.org/qalqiliya/pdfs/vprofile/jit_vp_en.pdf",
+        "action": "reuse",
+        "existingId": 16
+      },
+      {
+        "key": "arij-200925",
+        "url": "http://vprofile.arij.org/qalqiliya/pdfs/vprofile/kafqaddum-vp-en.pdf",
+        "action": "reuse",
+        "existingId": 17
+      },
+      {
+        "key": "arij-251250",
+        "url": "http://vprofile.arij.org/salfit/pdfs/vprofile/Deir.pdf",
+        "action": "reuse",
+        "existingId": 18
+      },
+      {
+        "key": "arij-251300",
+        "url": "http://vprofile.arij.org/salfit/pdfs/vprofile/Marda_vp_en.pdf",
+        "action": "reuse",
+        "existingId": 19
+      },
+      {
+        "key": "arij-251425",
+        "url": "http://vprofile.arij.org/salfit/pdfs/vprofile/Kafr%20ad%20Dik_tp_en.pdf",
+        "action": "reuse",
+        "existingId": 20
+      },
+      {
+        "key": "arij-301760",
+        "url": "http://vprofile.arij.org/ramallah/pdfs/vprofile/Bi%27lin.pdf",
+        "action": "reuse",
+        "existingId": 21
+      },
+      {
+        "key": "arij-301755",
+        "url": "http://vprofile.arij.org/ramallah/pdfs/vprofile/Kafr%20Ni%27ma_vp_en.pdf",
+        "action": "reuse",
+        "existingId": 22
+      },
+      {
+        "key": "arij-301850",
+        "url": "http://vprofile.arij.org/ramallah/pdfs/vprofile/Beit_Sira_vp_en.pdf",
+        "action": "reuse",
+        "existingId": 23
+      },
+      {
+        "key": "arij-351140",
+        "url": "http://vprofile.arij.org/jericho/pdfs/vprofile/Al%20Jiftlik_en_FINAL.pdf",
+        "action": "reuse",
+        "existingId": 24
+      },
+      {
+        "key": "arij-351510",
+        "url": "http://vprofile.arij.org/jericho/pdfs/vprofile/Fasayil_vp_Final.pdf",
+        "action": "reuse",
+        "existingId": 25
+      },
+      {
+        "key": "arij-351110",
+        "url": "http://vprofile.arij.org/jericho/pdfs/vprofile/Az%20Zubeidat_en_Final.pdf",
+        "action": "reuse",
+        "existingId": 26
+      },
+      {
+        "key": "arij-401930",
+        "url": "http://vprofile.arij.org/jerusalem/pdfs/vprofile/Beit%20Duqqu_EN.pdf",
+        "action": "reuse",
+        "existingId": 27
+      },
+      {
+        "key": "arij-401980",
+        "url": "http://vprofile.arij.org/jerusalem/pdfs/vprofile/Al%20Qubeiba_EN.pdf",
+        "action": "reuse",
+        "existingId": 28
+      },
+      {
+        "key": "arij-402020",
+        "url": "http://vprofile.arij.org/jerusalem/pdfs/vprofile/Beit%20Surik_Tp_En.pdf",
+        "action": "reuse",
+        "existingId": 29
+      },
+      {
+        "key": "arij-452175",
+        "url": "http://vprofile.arij.org/bethlehem/pdfs/VP/Battir_vp_en.pdf",
+        "action": "reuse",
+        "existingId": 30
+      },
+      {
+        "key": "arij-452300",
+        "url": "http://vprofile.arij.org/bethlehem/pdfs/VP/Artas_vp_en.pdf",
+        "action": "reuse",
+        "existingId": 31
+      },
+      {
+        "key": "arij-452235",
+        "url": "http://vprofile.arij.org/bethlehem/pdfs/VP/Wadi%20Fukin_vp_en.pdf",
+        "action": "reuse",
+        "existingId": 32
+      },
+      {
+        "key": "arij-502765",
+        "url": "http://vprofile.arij.org/hebron/pdfs/Al%20Kum-Al%20Muwaraq-Beit%20Maqdum-humsa_pr_en.pdf",
+        "action": "reuse",
+        "existingId": 33
+      },
+      {
+        "key": "arij-502855",
+        "url": "http://vprofile.arij.org/hebron/pdfs/Qalqas.pdf",
+        "action": "reuse",
+        "existingId": 34
+      },
+      {
+        "key": "cec2025",
+        "url": "https://www.elections.ps/Portals/0/dalel2025.pdf",
+        "action": "reuse",
+        "existingId": 35
+      },
+      {
+        "key": "pcbsJenin",
+        "url": "https://www.pcbs.gov.ps/Downloads/book608.pdf",
+        "action": "reuse",
+        "existingId": 36
+      },
+      {
+        "key": "pcbsTulkarm",
+        "url": "https://www.pcbs.gov.ps/Downloads/book619.pdf",
+        "action": "reuse",
+        "existingId": 37
+      },
+      {
+        "key": "pcbsHebron",
+        "url": "https://www.pcbs.gov.ps/Downloads/book627.pdf",
+        "action": "reuse",
+        "existingId": 38
+      },
+      {
+        "key": "nameArtas2009",
+        "url": "https://ciaotest.cc.columbia.edu/journals/jps/v38i4/f_0025852_21144.pdf",
+        "action": "reuse",
+        "existingId": 39
+      },
+      {
+        "key": "nameArtas2014",
+        "url": "https://www.fime.fi/wp-content/uploads/2017/02/Levant-Letters-1-2014.pdf",
+        "action": "reuse",
+        "existingId": 40
+      },
+      {
+        "key": "cec2007",
+        "url": "https://www.elections.ps/tabid/828/language/ar-PS/Default.aspx",
+        "action": "reuse",
+        "existingId": 41
+      },
+      {
+        "key": "lrcKafaLand",
+        "url": "https://poica.org/2011/04/%D8%A5%D8%AE%D8%B7%D8%A7%D8%B1-5-%D8%B9%D8%A7%D8%A6%D9%84%D8%A7%D8%AA-%D9%85%D9%86-%D8%AE%D8%B1%D8%A8%D8%A9-%D9%83%D9%81%D8%A7-%D8%A8%D8%A5%D8%AE%D9%84%D8%A7%D8%A1-%D8%A3%D8%B1%D8%A7%D8%B6%D9%8A%D9%87/",
+        "action": "reuse",
+        "existingId": 42
+      },
+      {
+        "key": "qaderBattirLand",
+        "url": "https://www.qader.org/cached_uploads/download/2022/08/29/battir-community-profile-1661775977.pdf",
+        "action": "reuse",
+        "existingId": 43
+      },
+      {
+        "key": "lrcImmatinLand",
+        "url": "https://poica.org/2020/07/%D8%A5%D8%AE%D8%B7%D8%A7%D8%B1-%D8%A8%D8%A5%D8%AE%D9%84%D8%A7%D8%A1-%D8%A8%D9%88%D8%AC%D9%88%D8%A8-%D8%A7%D9%84%D8%A7%D8%AE%D9%84%D8%A7%D8%A1-%D9%84%D9%80-10-%D8%AF%D9%88%D9%86%D9%85/",
+        "action": "reuse",
+        "existingId": 44
+      },
+      {
+        "key": "palquraOrigin2",
+        "url": "https://palqura.com/ar/article/1081/%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%D9%86%3A-%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%D9%84-%D9%85%D9%86-%D9%82%D8%B1%D9%89-%D8%A7%D9%84%D9%83%D8%B1%D8%B3%D9%8A",
+        "action": "reuse",
+        "existingId": 45
+      },
+      {
+        "key": "palquraOrigin3",
+        "url": "https://palqura.com/ar/article/1063/%D8%AD%D9%88%D8%A7%D8%B1%D8%A9",
+        "action": "reuse",
+        "existingId": 46
+      },
+      {
+        "key": "palquraOrigin4",
+        "url": "https://palqura.com/ar/article/1291/%D8%A5%D9%85%D9%91%D9%8E%D8%A7%D8%AA%D9%90%D9%8A%D9%86",
+        "action": "reuse",
+        "existingId": 47
+      },
+      {
+        "key": "palquraOrigin5",
+        "url": "https://palqura.com/ar/article/926/%D8%A7%D9%84%D8%B3%D9%83%D8%A7%D9%86",
+        "action": "reuse",
+        "existingId": 48
+      },
+      {
+        "key": "palquraOrigin6",
+        "url": "https://palqura.com/ar/article/964/%D8%A7%D9%84%D8%B3%D9%83%D8%A7%D9%86",
+        "action": "reuse",
+        "existingId": 49
+      },
+      {
+        "key": "palquraOrigin7",
+        "url": "https://palqura.com/ar/article/1061/youtube",
+        "action": "reuse",
+        "existingId": 50
+      },
+      {
+        "key": "palquraOrigin8",
+        "url": "https://palqura.com/ar/article/1406/%D8%B2%D9%8E%D8%A8%D9%8F%D9%88%D8%A8%D9%8E%D8%A7",
+        "action": "reuse",
+        "existingId": 51
+      },
+      {
+        "key": "palquraOrigin9",
+        "url": "https://palqura.com/ar/article/1123/%D8%B3%D8%A8%D8%A8-%D8%A7%D9%84%D8%AA%D8%B3%D9%85%D9%8A%D8%A9",
+        "action": "reuse",
+        "existingId": 52
+      },
+      {
+        "key": "palquraOrigin12",
+        "url": "https://palqura.com/ar/article/1362/%D8%A7%D9%84%D8%B3%D9%83%D8%A7%D9%86",
+        "action": "reuse",
+        "existingId": 53
+      },
+      {
+        "key": "palquraOrigin13",
+        "url": "https://palqura.com/ar/article/1118/%D8%B3%D8%A8%D8%A8-%D8%A7%D9%84%D8%AA%D8%B3%D9%85%D9%8A%D8%A9",
+        "action": "reuse",
+        "existingId": 54
+      },
+      {
+        "key": "palquraOrigin16",
+        "url": "https://palqura.com/ar/article/1247/%D8%A7%D9%84%D8%A8%D9%84%D8%AF%D8%A9-%D9%88%D8%A7%D8%AA%D9%81%D8%A7%D9%82-%D8%A3%D9%88%D8%B3%D9%84%D9%88",
+        "action": "reuse",
+        "existingId": 55
+      },
+      {
+        "key": "palquraOrigin17",
+        "url": "https://palqura.com/ar/article/1226/%D8%A7%D9%84%D8%B3%D9%83%D8%A7%D9%86",
+        "action": "reuse",
+        "existingId": 56
+      },
+      {
+        "key": "palquraOrigin18",
+        "url": "https://palqura.com/ar/article/1371/%D8%A7%D9%84%D8%B3%D9%83%D8%A7%D9%86",
+        "action": "reuse",
+        "existingId": 57
+      },
+      {
+        "key": "palquraOrigin19",
+        "url": "https://palqura.com/ar/article/1056/%D8%B3%D8%A8%D8%A8-%D8%A7%D9%84%D8%AA%D8%B3%D9%85%D9%8A%D8%A9",
+        "action": "reuse",
+        "existingId": 58
+      },
+      {
+        "key": "palquraOrigin20",
+        "url": "https://palqura.com/ar/article/1264/%D9%83%D9%81%D8%B1-%D9%86%D8%B9%D9%85%D8%A9",
+        "action": "reuse",
+        "existingId": 59
+      },
+      {
+        "key": "palquraOrigin21",
+        "url": "https://palqura.com/ar/article/1254/%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9-%D9%88%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%AD%D8%A9",
+        "action": "reuse",
+        "existingId": 60
+      },
+      {
+        "key": "palquraOrigin25",
+        "url": "https://palqura.com/ar/article/1149/%D8%A7%D9%84%D8%AD%D8%AF%D9%88%D8%AF",
+        "action": "reuse",
+        "existingId": 61
+      },
+      {
+        "key": "palquraOrigin26",
+        "url": "https://palqura.com/ar/article/1052/%D8%A7%D9%84%D9%82%D8%A8%D9%8A%D8%A8%D8%A9-%D9%82%D8%A8%D9%8A%D8%A8%D8%A9-%D8%B9%D9%85%D9%88%D8%A7%D8%B3",
+        "action": "reuse",
+        "existingId": 62
+      },
+      {
+        "key": "palquraOrigin28",
+        "url": "https://palqura.com/ar/article/951/%D8%A7%D9%84%D8%AD%D8%AF%D9%88%D8%AF",
+        "action": "reuse",
+        "existingId": 63
+      },
+      {
+        "key": "palquraOrigin30",
+        "url": "https://palqura.com/ar/article/871/%D8%B3%D8%A8%D8%A8-%D8%A7%D9%84%D8%AA%D8%B3%D9%85%D9%8A%D8%A9",
+        "action": "reuse",
+        "existingId": 64
+      },
+      {
+        "key": "palmerNames1881",
+        "url": "https://archive.org/stream/surveyofwesternp00conduoft/surveyofwesternp00conduoft_djvu.txt",
+        "action": "reuse",
+        "existingId": 65
+      },
+      {
+        "key": "iktabaMemory2008",
+        "url": "https://www.palestineremembered.com/GeoPoints/Iktaba_2084/Article_8392.html",
+        "action": "reuse",
+        "existingId": 66
+      },
+      {
+        "key": "iktabaSeba2016",
+        "url": "https://www.sebafm.net/?app=article.show.846",
+        "action": "reuse",
+        "existingId": 67
+      },
+      {
+        "key": "deirIstiyaThesis",
+        "url": "https://scholar.najah.edu/sites/default/files/all-thesis/reviving_and_developing_the_historical_center.pdf",
+        "action": "reuse",
+        "existingId": 68
+      },
+      {
+        "key": "fasayilArabic2012",
+        "url": "https://palqura.com/books/%D9%82%D8%B1%D9%8A%D8%A9-%D9%81%D8%B5%D8%A7%D9%8A%D9%84.pdf",
+        "action": "reuse",
+        "existingId": 69
+      },
+      {
+        "key": "fasayilToponymyThesis",
+        "url": "https://repository.najah.edu/server/api/core/bitstreams/696401fb-83b1-4105-ae39-3da24debb96b/content",
+        "action": "reuse",
+        "existingId": 70
+      },
+      {
+        "key": "beitSurikMolg2013",
+        "url": "https://www.molg.pna.ps/uploads/userfiles/file/pdfs/MolgMagazine17.pdf",
+        "action": "reuse",
+        "existingId": 71
+      },
+      {
+        "key": "beitEinunHebronThesis",
+        "url": "https://dspace.hebron.edu/jspui/bitstream/123456789/1302/1/%D8%A7%D9%84%D8%AC%D8%BA%D8%B1%D8%A7%D9%81%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%D9%8A%D8%A9%20%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D8%A7%D9%84%D8%AE%D9%84%D9%8A%D9%84%20%D9%81%D9%8A%20%D8%A7%D9%84%D9%81%D8%AA%D8%B1%D8%A9%20%D8%A7%D9%84%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D9%8A%D8%A9%2811-922%D9%87%D9%80634-1517%D9%85%29.pdf",
+        "action": "reuse",
+        "existingId": 72
+      },
+      {
+        "key": "finalNameKafa2011",
+        "url": "https://scholar.najah.edu/sites/default/files/all-thesis/tulkarem_and_its_vicinity_1281_1337_a.h__1864_1918_a.d.pdf",
+        "action": "reuse",
+        "existingId": 73
+      },
+      {
+        "key": "finalNameBeitMaqdum2008",
+        "url": "https://www.palestineremembered.com/GeoPoints/Kh__Bayt_Maqdum_3676/Article_9397.html",
+        "action": "reuse",
+        "existingId": 74
+      },
+      {
+        "key": "finalNameQalqasWiki",
+        "url": "https://ar.wikipedia.org/wiki/%D9%82%D9%84%D9%82%D8%B3",
+        "action": "reuse",
+        "existingId": 75
+      },
+      {
+        "key": "finalNameQalqasSwp1883",
+        "url": "https://archive.org/stream/surveyofwesternp03conduoft/surveyofwesternp03conduoft_djvu.txt",
+        "action": "reuse",
+        "existingId": 76
+      },
+      {
+        "key": "numericImmatinRiwaq",
+        "url": "https://buildings.riwaq.org/riwaq-register/district-town/409",
+        "action": "reuse",
+        "existingId": 77
+      },
+      {
+        "key": "numericBeitSurikArabic",
+        "url": "https://palqura.com/books/%D8%AF%D9%84%D9%8A%D9%84-%D8%A8%D9%8A%D8%AA-%D8%B3%D9%88%D8%B1%D9%8A%D9%83.pdf",
+        "action": "reuse",
+        "existingId": 78
+      },
+      {
+        "key": "numericHuwaraLrc",
+        "url": "https://poica.org/2017/06/%D9%85%D8%B3%D8%AA%D8%B9%D9%85%D8%B1%D9%88-%D9%8A%D8%AA%D8%B3%D9%87%D8%A7%D8%B1-%D9%8A%D8%AD%D8%B1%D9%82%D9%88%D9%86-%D8%A3%D9%83%D8%AB%D8%B1-%D9%85%D9%86-%D9%85%D8%A7%D8%A6%D8%AA%D9%8A-%D8%B4/",
+        "action": "reuse",
+        "existingId": 79
+      },
+      {
+        "key": "numericKafrLabadPla",
+        "url": "https://www.pla.pna.ps/ar/Village/49/%D9%83%D9%81%D8%B1-%D8%A7%D9%84%D9%84%D8%A8%D8%AF",
+        "action": "reuse",
+        "existingId": 80
+      },
+      {
+        "key": "finalAreaFurikPcbs",
+        "url": "https://www.pcbs.gov.ps/Downloads/book622.pdf",
+        "action": "reuse",
+        "existingId": 81
+      },
+      {
+        "key": "finalAreaFurikMunicipality",
+        "url": "https://beitfurik.ps/town/about",
+        "action": "reuse",
+        "existingId": 82
+      },
+      {
+        "key": "finalAreaJammainLrc",
+        "url": "https://poica.org/2012/05/%D8%AD%D8%B1%D9%82-78-%D8%B4%D8%AC%D8%B1%D8%A9-%D8%B2%D9%8A%D8%AA%D9%88%D9%86-%D9%81%D9%8A-%D8%A8%D9%84%D8%AF%D8%A9-%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%D9%86/",
+        "action": "reuse",
+        "existingId": 83
+      },
+      {
+        "key": "replacement_cec2025",
+        "url": "https://www.elections.ps/Portals/0/dalel2025ex.xlsx",
+        "action": "reuse",
+        "existingId": 84
+      },
+      {
+        "key": "replacement_raminPalqura",
+        "url": "https://palqura.com/ar/article/1167/السكان",
+        "action": "reuse",
+        "existingId": 85
+      },
+      {
+        "key": "replacement_raminOrigin",
+        "url": "https://www.palestineremembered.com/GeoPoints/Ramin_1508/Article_2939.html",
+        "action": "reuse",
+        "existingId": 86
+      },
+      {
+        "key": "replacement_tarqumiyaLand",
+        "url": "https://www.pla.pna.ps/ar/Village/34/ترقوميا",
+        "action": "reuse",
+        "existingId": 87
+      },
+      {
+        "key": "replacement_tarqumiyaOrigin",
+        "url": "https://palqura.com/ar/article/725/تَرْقُومّيا",
+        "action": "reuse",
+        "existingId": 88
+      },
+      {
+        "key": "replacement_surifAdministration2026",
+        "url": "https://www.molg.pna.ps/EN/articles/30098/",
+        "action": "reuse",
+        "existingId": 89
+      },
+      {
+        "key": "replacement_surifLand",
+        "url": "https://www.pla.pna.ps/ar/Village/171/صوريف",
+        "action": "reuse",
+        "existingId": 90
+      },
+      {
+        "key": "replacement_tarqumiyaAgreementStudy",
+        "url": "https://dspace.alquds.edu/server/api/core/bitstreams/da89c821-02cc-43f8-9551-44d630d29832/content",
+        "action": "reuse",
+        "existingId": 91
+      },
+      {
+        "key": "replacement_surifOrigin",
+        "url": "https://palqura.com/ar/article/721/صوريف",
+        "action": "reuse",
+        "existingId": 92
+      }
+    ],
+    "sourceNotesPlan": [],
+    "relationshipPlan": [
+      {
+        "villageId": 1,
+        "relatedVillageId": 22,
+        "distance_km": null,
+        "action": "preserve"
+      },
+      {
+        "villageId": 2,
+        "relatedVillageId": 3,
+        "distance_km": null,
+        "action": "preserve"
+      },
+      {
+        "villageId": 2,
+        "relatedVillageId": 17,
+        "distance_km": null,
+        "action": "preserve"
+      },
+      {
+        "villageId": 4,
+        "relatedVillageId": 5,
+        "distance_km": null,
+        "action": "preserve"
+      },
+      {
+        "villageId": 4,
+        "relatedVillageId": 6,
+        "distance_km": null,
+        "action": "preserve"
+      },
+      {
+        "villageId": 4,
+        "relatedVillageId": 16,
+        "distance_km": null,
+        "action": "preserve"
+      },
+      {
+        "villageId": 5,
+        "relatedVillageId": 6,
+        "distance_km": null,
+        "action": "preserve"
+      },
+      {
+        "villageId": 10,
+        "relatedVillageId": 11,
+        "distance_km": null,
+        "action": "preserve"
+      },
+      {
+        "villageId": 19,
+        "relatedVillageId": 20,
+        "distance_km": null,
+        "action": "preserve"
+      },
+      {
+        "villageId": 22,
+        "relatedVillageId": 23,
+        "distance_km": null,
+        "action": "preserve"
+      },
+      {
+        "villageId": 25,
+        "relatedVillageId": 26,
+        "distance_km": null,
+        "action": "preserve"
+      },
+      {
+        "villageId": 7,
+        "relatedVillageId": 8,
+        "distance_km": null,
+        "action": "preserve"
+      },
+      {
+        "villageId": 15,
+        "relatedVillageId": 13,
+        "distance_km": null,
+        "action": "preserve"
+      }
+    ],
+    "alternativeNamePlan": [
+      {
+        "villageId": 8,
+        "name": "زبوبة",
+        "language": "ar",
+        "name_type": "alternative_spelling",
+        "source": "pcbsJenin",
+        "action": "preserve"
+      },
+      {
+        "villageId": 11,
+        "name": "عين البيضاء",
+        "language": "ar",
+        "name_type": "alternative_spelling",
+        "source": "cec2007",
+        "action": "preserve"
+      },
+      {
+        "villageId": 3,
+        "name": "Huwwara",
+        "language": "en",
+        "name_type": "transliteration",
+        "source": "pcbs",
+        "action": "preserve"
+      },
+      {
+        "villageId": 29,
+        "name": "Ertas",
+        "language": "en",
+        "name_type": "transliteration",
+        "source": "geonames",
+        "action": "preserve"
+      },
+      {
+        "villageId": 31,
+        "name": "Tarqumiyah",
+        "language": "en",
+        "name_type": "transliteration",
+        "source": "osm",
+        "action": "preserve"
+      },
+      {
+        "villageId": 33,
+        "name": "خربة قلقس",
+        "language": "ar",
+        "name_type": "historical",
+        "source": "finalNameQalqasWiki",
+        "action": "preserve"
+      }
+    ],
+    "canApply": true,
+    "limitations": [
+      "All point coordinates are approximate reference locations, not official centers, area boundaries or surveyed extents.",
+      "Published name-origin traditions and competing hypotheses are approved with uncertainty; inclusion does not establish historical truth. Artas is preserved verbatim. Prior exclusions remain archived research.",
+      "Local administrations reflect the official 2025 directory, independently of PCBS 2017 rural/urban classification.",
+      "land_area is total single-locality land in metric dunums (1000 square meters), as reported for its documented source/reference period; not built-up area, a multi-locality authority extent, a cadastral certificate or a claim of current surveyed boundaries. Unknown measurement years remain explicit null in field evidence.",
+      "Scalar geography and relations have no Source FK; evidence stays in the manifest and relation notes. Origin citations are also appended to Sources notes, not represented as a nonexistent foreign key. Alternative names reference real Sources.",
+      "Four additional names are spelling/transliteration variants; Qalqas has one separately evidenced historical recorded name, not a name-origin explanation or official former-name decree.",
+      "Existing non-null village values and timestamps are preserved. Existing source notes may receive the explicit append-only origin citations; other source metadata and timestamps are preserved."
+    ]
+  },
+  "finalVillages": [
+    {
+      "id": 1,
+      "name_ar": "بيت فوريك",
+      "name_en": "Beit Furik",
+      "governorateId": 1,
+      "land_area": 36663,
+      "elevation": 520,
+      "name_origin": "توجد روايتان تفسّران اسم بيت فوريك بارتباطه بجماعة فينيقية، أو بأصل كنعاني يعني بيت العبادة."
+    },
+    {
+      "id": 2,
+      "name_ar": "جماعين",
+      "name_en": "Jamma'in",
+      "governorateId": 1,
+      "land_area": 21000,
+      "elevation": 542,
+      "name_origin": "توجد تفسيرات تربط جماعين باجتماع العلماء أو الجيوش، وأخرى تربط جماعيل بعبارة آرامية تعني عين الإله."
+    },
+    {
+      "id": 3,
+      "name_ar": "حوارة",
+      "name_en": "Huwara",
+      "governorateId": 1,
+      "land_area": 8520,
+      "elevation": 503,
+      "name_origin": "يُفسَّر اسم حوارة بالحُوّار، أي التراب الأبيض، في إشارة إلى طبيعة أرضها."
+    },
+    {
+      "id": 4,
+      "name_ar": "إماتين",
+      "name_en": "Immatin",
+      "governorateId": 2,
+      "land_area": 7346,
+      "elevation": 420,
+      "name_origin": "توجد تفسيرات تربط إماتين بالمكان الأول أو المفضّل، وأهل الخير، والمكان المرتفع، ورواية أخرى عن أمتين سكنتا القرية."
+    },
+    {
+      "id": 5,
+      "name_ar": "جيت",
+      "name_en": "Jit",
+      "governorateId": 2,
+      "land_area": 6354,
+      "elevation": 501,
+      "name_origin": "تربط رواية المجلس القروي اسم جيت بلفظ قيل إنه لاتيني ويعني بلد الزيت."
+    },
+    {
+      "id": 6,
+      "name_ar": "كفر قدوم",
+      "name_en": "Kafr Qaddum",
+      "governorateId": 2,
+      "land_area": 18783,
+      "elevation": 379,
+      "name_origin": "يُرجّح تفسير كفر قدوم بالقرية المتقدمة أو الشرقية، وتُروى حكاية أخرى تربط الاسم بآلة القدوم وختان الخليل."
+    },
+    {
+      "id": 7,
+      "name_ar": "رمانة",
+      "name_en": "Rummana",
+      "governorateId": 3,
+      "land_area": 9650,
+      "elevation": 150,
+      "name_origin": "توجد تفسيرات تربط اسم رمانة بثمرة الرمان، وأخرى تربطه بالآثار والزيتون الرومي القديم، دون حسم."
+    },
+    {
+      "id": 8,
+      "name_ar": "زبوبا",
+      "name_en": "Zububa",
+      "governorateId": 3,
+      "land_area": 1750,
+      "elevation": 100,
+      "name_origin": "تتعدد روايات اسم زبوبا بين لفظ قديم للذباب ونسبته إلى زنوبيا أو زبيبة، دون حسم."
+    },
+    {
+      "id": 9,
+      "name_ar": "الجلمة",
+      "name_en": "Al Jalama",
+      "governorateId": 3,
+      "land_area": 3700,
+      "elevation": 120,
+      "name_origin": "يُقال إن اسم الجلمة يعني الموضع المرتفع قليلًا، في ارتباط بطبيعة موقع القرية."
+    },
+    {
+      "id": 10,
+      "name_ar": "بردلة",
+      "name_en": "Bardala",
+      "governorateId": 4,
+      "land_area": 20000,
+      "elevation": -71,
+      "name_origin": "تُروى رواية تنسب اسم بردلة إلى أمير قديم اسمه بردويل، ارتبط اسمه بالمنطقة."
+    },
+    {
+      "id": 11,
+      "name_ar": "عين البيضا",
+      "name_en": "'Ein el Beida",
+      "governorateId": 4,
+      "land_area": 15000,
+      "elevation": -166,
+      "name_origin": "يُقال إن اسم عين البيضا مرتبط بعين ماء كانت تجري في القرية قديمًا."
+    },
+    {
+      "id": 12,
+      "name_ar": "تياسير",
+      "name_en": "Tayasir",
+      "governorateId": 4,
+      "land_area": 26000,
+      "elevation": 300,
+      "name_origin": "يُرجّح ارتباط تياسير بموقع قديم قيل إن اسمه يعني السعيد، دون إثبات واضح لتحول الاسم."
+    },
+    {
+      "id": 13,
+      "name_ar": "كفر اللبد",
+      "name_en": "Kafr al Labad",
+      "governorateId": 5,
+      "land_area": 14876,
+      "elevation": 320,
+      "name_origin": "توجد تفسيرات تربط كفر اللبد بكثافة الأشجار أو الإقامة بالأرض، وأخرى تفسّر اللفظ باللباد النسيجي."
+    },
+    {
+      "id": 14,
+      "name_ar": "كفا",
+      "name_en": "Kafa",
+      "governorateId": 5,
+      "land_area": 2000,
+      "elevation": 150,
+      "name_origin": "يُذكر أن اسم كفا يعني «لوى وجنى»، وفق تفسير ورد في دراسة تاريخية."
+    },
+    {
+      "id": 15,
+      "name_ar": "رامين",
+      "name_en": "Ramin",
+      "governorateId": 5,
+      "land_area": 8868,
+      "elevation": 340,
+      "name_origin": "يُفسَّر الاسم بالسريانية بمعنى الأماكن العالية والمشرفة، وتربطه رواية أخرى بشخص يُدعى رابن، دون حسم تاريخي."
+    },
+    {
+      "id": 16,
+      "name_ar": "دير إستيا",
+      "name_en": "Deir Istiya",
+      "governorateId": 6,
+      "land_area": 34129,
+      "elevation": 379,
+      "name_origin": "توجد تفسيرات تربط دير إستيا بلفظ سرياني يعني الحائط، أو بلقب شيخ صنعة أو قائد، دون حسم."
+    },
+    {
+      "id": 17,
+      "name_ar": "مردا",
+      "name_en": "Marda",
+      "governorateId": 6,
+      "land_area": 8816,
+      "elevation": 449,
+      "name_origin": "تتعدد تفسيرات اسم مردا بين المكان الحصين والتمرد والأرض الرملية المنبسطة، ولا يُحسم أحدها."
+    },
+    {
+      "id": 18,
+      "name_ar": "كفر الديك",
+      "name_en": "Kafr ad Dik",
+      "governorateId": 6,
+      "land_area": 15529,
+      "elevation": 375,
+      "name_origin": "تُروى حكاية تنسب اسم كفر الديك إلى رجل لُقّب بالديك واستقر في البلدة قديمًا."
+    },
+    {
+      "id": 19,
+      "name_ar": "بلعين",
+      "name_en": "Bil'in",
+      "governorateId": 7,
+      "land_area": 4659,
+      "elevation": 350,
+      "name_origin": "تُفسَّر بلعين في رواية بمعنى بلا عيون ماء، وتوجد رواية أخرى عن قائد روماني."
+    },
+    {
+      "id": 20,
+      "name_ar": "كفر نعمة",
+      "name_en": "Kafr Ni'ma",
+      "governorateId": 7,
+      "land_area": 8191,
+      "elevation": 494,
+      "name_origin": "تُروى حكاية عن امرأة اسمها نعمة يعترض عليها باحثون، ورواية أخرى تربط الاسم بقصر زعيم حمل الاسم نفسه."
+    },
+    {
+      "id": 21,
+      "name_ar": "بيت سيرا",
+      "name_en": "Beit Sira",
+      "governorateId": 7,
+      "land_area": 5614,
+      "elevation": 285,
+      "name_origin": "يُربط اسم بيت سيرا بمسار القوافل، ويُرجّح له أيضًا أصل آرامي، دون تفسير محسوم."
+    },
+    {
+      "id": 22,
+      "name_ar": "الجفتلك",
+      "name_en": "Al Jiftlik",
+      "governorateId": 8,
+      "land_area": 185032,
+      "elevation": -189,
+      "name_origin": "يُقال إن اسم الجفتلك مأخوذ من لفظة تركية تعني المزرعة، وترتبط التسمية بالمصطلح الزراعي العثماني."
+    },
+    {
+      "id": 23,
+      "name_ar": "فصايل",
+      "name_en": "Fasayil",
+      "governorateId": 8,
+      "land_area": 46826,
+      "elevation": -281,
+      "name_origin": "توجد تفسيرات تربط فصايل بالخيول الأصيلة أو باسم فاسائيل، وأخرى تربطها بفصل نهر الأردن بين أراضي الغور."
+    },
+    {
+      "id": 24,
+      "name_ar": "الزبيدات",
+      "name_en": "Az Zubeidat",
+      "governorateId": 8,
+      "land_area": 4123,
+      "elevation": -275,
+      "name_origin": "تُروى رواية تربط اسم الزبيدات بعشيرة الزبيدات التي قدم أفراد منها من منطقة بئر السبع."
+    },
+    {
+      "id": 25,
+      "name_ar": "بيت دقو",
+      "name_en": "Beit Duqqu",
+      "governorateId": 9,
+      "land_area": 5512,
+      "elevation": 664,
+      "name_origin": "تُروى حكاية تربط بيت دقو بلقب الدقّاق وأحد شيوخ التصوف، دون توثيق مستقل حاسم."
+    },
+    {
+      "id": 26,
+      "name_ar": "القبيبة",
+      "name_en": "Al Qubeiba",
+      "governorateId": 9,
+      "land_area": 2160,
+      "elevation": 751,
+      "name_origin": "تُنسب تسمية القبيبة، بحسب رواية منشورة، إلى الأبنية ذات القباب في القرية."
+    },
+    {
+      "id": 27,
+      "name_ar": "بيت سوريك",
+      "name_en": "Beit Surik",
+      "governorateId": 9,
+      "land_area": 5778,
+      "elevation": 829,
+      "name_origin": "تُروى رواية تربط تسمية بيت سوريك بمغارة قديمة تحمل اسم القرية."
+    },
+    {
+      "id": 28,
+      "name_ar": "بتير",
+      "name_en": "Battir",
+      "governorateId": 10,
+      "land_area": 6795,
+      "elevation": 761,
+      "name_origin": "تتعدد تفسيرات اسم بتير بين بيت الطير وحظيرة الغنم والجذر الدال على القطع، دون حسم."
+    },
+    {
+      "id": 29,
+      "name_ar": "إرطاس",
+      "name_en": "Artas",
+      "governorateId": 10,
+      "land_area": 3514,
+      "elevation": 732,
+      "name_origin": "اسمها مشتق من «هورتوس» اللاتينية، ومعناها الحديقة."
+    },
+    {
+      "id": 30,
+      "name_ar": "وادي فوكين",
+      "name_en": "Wadi Fukin",
+      "governorateId": 10,
+      "land_area": 3262,
+      "elevation": 643,
+      "name_origin": "تُفسَّر وادي فوكين في رواية منشورة بوادي الشوك، عبر تحولات لغوية لم تُثبت بدراسة مستقلة."
+    },
+    {
+      "id": 31,
+      "name_ar": "ترقوميا",
+      "name_en": "Tarqumiya",
+      "governorateId": 11,
+      "land_area": 23440,
+      "elevation": 500,
+      "name_origin": "يُرجّح ارتباط الاسم بـ«تريكومياس» بمعنى القرى الثلاث، وهو تفسير منشور لم يُحسم تاريخيًا."
+    },
+    {
+      "id": 32,
+      "name_ar": "صوريف",
+      "name_en": "Surif",
+      "governorateId": 11,
+      "land_area": 31133,
+      "elevation": 570,
+      "name_origin": "توجد تفسيرات تربط الاسم بـ«سريفا» بمعنى سكّ الدراهم، أو بـ«سور الريف»؛ ولم يُحسم أصله."
+    },
+    {
+      "id": 33,
+      "name_ar": "قلقس",
+      "name_en": "Qalqas",
+      "governorateId": 11,
+      "land_area": 7000,
+      "elevation": 850,
+      "name_origin": "ورد اسم قلقس تاريخيًا بصيغة «خربة قلقس» في المصادر القديمة، ولم يُحسم أصل تسميتها."
+    }
+  ],
+  "databaseVerification": {
+    "passed": true,
+    "all15TablesCompared": true,
+    "nextGeneratedVillageId": 34,
+    "allForeignKeysValid": true,
+    "oldDependentRecordsReinterpreted": false,
+    "remainingTemporaryTestDatabases": 0
+  },
+  "cliDryRuns": {
+    "passed": true,
+    "pilotAdditions": 0,
+    "geographyWrites": 0,
+    "databaseUnchanged": true
+  },
+  "apiVerification": {
+    "passed": true,
+    "requests": 14,
+    "all33ListRowsCompared": true,
+    "targetedVillageAndGeographyReads": 3,
+    "elevations": 33,
+    "landAreas": 33,
+    "remainingLandNullIds": [],
+    "mode": "GET only; loopback Express; database READ ONLY"
+  },
+  "newSources": [
+    {
+      "id": 84,
+      "title": "Pilot replacement evidence: cec2025",
+      "url": "https://www.elections.ps/Portals/0/dalel2025ex.xlsx",
+      "publisher": "لجنة الانتخابات المركزية"
+    },
+    {
+      "id": 85,
+      "title": "Pilot replacement evidence: raminPalqura",
+      "url": "https://palqura.com/ar/article/1167/السكان",
+      "publisher": "موسوعة القرى الفلسطينية"
+    },
+    {
+      "id": 86,
+      "title": "Pilot replacement evidence: raminOrigin",
+      "url": "https://www.palestineremembered.com/GeoPoints/Ramin_1508/Article_2939.html",
+      "publisher": "فلسطين في الذاكرة؛ مادة منقولة عن طولكرم نت"
+    },
+    {
+      "id": 87,
+      "title": "Pilot replacement evidence: tarqumiyaLand",
+      "url": "https://www.pla.pna.ps/ar/Village/34/ترقوميا",
+      "publisher": "سلطة الأراضي الفلسطينية — مكتب تسوية ترقوميا"
+    },
+    {
+      "id": 88,
+      "title": "Pilot replacement evidence: tarqumiyaOrigin",
+      "url": "https://palqura.com/ar/article/725/تَرْقُومّيا",
+      "publisher": "موسوعة القرى الفلسطينية"
+    },
+    {
+      "id": 89,
+      "title": "Pilot replacement evidence: surifAdministration2026",
+      "url": "https://www.molg.pna.ps/EN/articles/30098/",
+      "publisher": "وزارة الحكم المحلي"
+    },
+    {
+      "id": 90,
+      "title": "Pilot replacement evidence: surifLand",
+      "url": "https://www.pla.pna.ps/ar/Village/171/صوريف",
+      "publisher": "سلطة الأراضي الفلسطينية — مكتب تسوية صوريف"
+    },
+    {
+      "id": 91,
+      "title": "Pilot replacement evidence: tarqumiyaAgreementStudy",
+      "url": "https://dspace.alquds.edu/server/api/core/bitstreams/da89c821-02cc-43f8-9551-44d630d29832/content",
+      "publisher": "جامعة القدس — دراسة تسوية الأراضي"
+    },
+    {
+      "id": 92,
+      "title": "Pilot replacement evidence: surifOrigin",
+      "url": "https://palqura.com/ar/article/721/صوريف",
+      "publisher": "موسوعة القرى الفلسطينية"
+    }
+  ],
+  "sqlVerification": {
+    "passed": true,
+    "readOnly": true,
+    "databaseUnchanged": true,
+    "checks": [
+      {
+        "file": "docs/sql/verify-west-bank-pilot-replacements.sql",
+        "passed": true,
+        "trueAssertions": 15
+      },
+      {
+        "file": "docs/sql/verify-west-bank-land-area.sql",
+        "passed": true,
+        "trueAssertions": 17
+      },
+      {
+        "file": "docs/sql/verify-west-bank-name-origins.sql",
+        "passed": true,
+        "trueAssertions": 16
+      },
+      {
+        "file": "docs/sql/verify-village-governorate-id-order.sql",
+        "passed": true,
+        "trueAssertions": 10
+      },
+      {
+        "file": "docs/sql/verify-west-bank-geography-enrichment.sql",
+        "passed": true,
+        "trueAssertions": 2
+      }
+    ]
+  }
+}

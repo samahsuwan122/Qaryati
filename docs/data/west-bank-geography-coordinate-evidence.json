@@ -1,0 +1,593 @@
+{
+  "license": {
+    "OSM": "© OpenStreetMap contributors; ODbL 1.0 https://www.openstreetmap.org/copyright",
+    "GeoNames": "CC BY 4.0 https://creativecommons.org/licenses/by/4.0/"
+  },
+  "osmExtract": {
+    "title": "OpenStreetMap selected locality place nodes, Geofabrik 2026-10-24 extract",
+    "publisher": "OpenStreetMap contributors / Geofabrik",
+    "url": "http://download.geofabrik.de/asia/israel-and-palestine-261024.osm.pbf",
+    "year": 2026,
+    "accessedOn": "2026-10-26",
+    "notes": "© OpenStreetMap contributors, ODbL 1.0: https://www.openstreetmap.org/copyright . Approximate locality label points, not surveyed centers. Dataset timestamp 2026-10-24T20:20:51Z. HTTP download used; HTTPS certificate failed in this environment.",
+    "sha256": "62eac87387b85b55fb4e4ea8aac4bd7d3d1ed2d60c0c936f755c534c78bf1fbb"
+  },
+  "geonamesExtract": {
+    "title": "GeoNames Palestine country gazetteer: selected populated places",
+    "publisher": "GeoNames",
+    "url": "https://download.geonames.org/export/dump/PS.zip",
+    "year": null,
+    "accessedOn": "2026-10-26",
+    "notes": "CC BY 4.0. WGS84 latitude then longitude; feature class P / PPL. Approximate gazetteer reference point, not surveyed center. Row modification dates are recorded separately; publication date unknown. https://download.geonames.org/export/dump/readme.txt",
+    "sha256": "cf8c714e2a54a61e418ef34bd5cd088efd6fd533c62db415bb89072444e2fb68"
+  },
+  "points": [
+    {
+      "pcbsCode": "010010",
+      "provider": "OSM",
+      "id": 332787202,
+      "latitude": 32.5239484,
+      "longitude": 35.2059004,
+      "feature": "place/village",
+      "version": 8,
+      "modified": "2026-09-30 12:58:47+00:00",
+      "tags": {
+        "name": "رمانة",
+        "name:ar": "رمانة",
+        "name:en": "Rumanah",
+        "place": "village",
+        "wikidata": "Q7379315"
+      }
+    },
+    {
+      "pcbsCode": "010005",
+      "provider": "OSM",
+      "id": 332787149,
+      "latitude": 32.5441293,
+      "longitude": 35.2233579,
+      "feature": "place/village",
+      "version": 8,
+      "modified": "2026-10-02 22:15:22+00:00",
+      "tags": {
+        "name": "زبوبا",
+        "name:ar": "زبوبا",
+        "name:en": "Zububa",
+        "place": "village",
+        "wikidata": "Q2911499"
+      }
+    },
+    {
+      "pcbsCode": "010030",
+      "provider": "OSM",
+      "id": 332785255,
+      "latitude": 32.5085131,
+      "longitude": 35.3132558,
+      "feature": "place/village",
+      "version": 8,
+      "modified": "2026-09-30 12:58:47+00:00",
+      "tags": {
+        "name": "الجلمة",
+        "name:ar": "الجلمة",
+        "name:en": "Jalameh",
+        "place": "village",
+        "wikidata": "Q2777877"
+      }
+    },
+    {
+      "pcbsCode": "050420",
+      "provider": "OSM",
+      "id": 333786211,
+      "latitude": 32.3862146,
+      "longitude": 35.4806987,
+      "feature": "place/village",
+      "version": 9,
+      "modified": "2026-10-05 11:54:58+00:00",
+      "tags": {
+        "name": "بردلة‎",
+        "name:ar": "بردلة‎",
+        "name:en": "Bardala",
+        "place": "village",
+        "wikidata": "Q2920541"
+      }
+    },
+    {
+      "pcbsCode": "050450",
+      "provider": "OSM",
+      "id": 333786286,
+      "latitude": 32.3806814,
+      "longitude": 35.5103444,
+      "feature": "place/village",
+      "version": 7,
+      "modified": "2026-10-05 11:54:58+00:00",
+      "tags": {
+        "name": "عين البيضاء",
+        "name:ar": "عين البيضاء",
+        "name:en": "Ein al-Beida",
+        "place": "village",
+        "wikidata": "Q12228972"
+      }
+    },
+    {
+      "pcbsCode": "050550",
+      "provider": "OSM",
+      "id": 333786588,
+      "latitude": 32.3392107,
+      "longitude": 35.3965329,
+      "feature": "place/village",
+      "version": 5,
+      "modified": "2021-04-14 00:37:05+00:00",
+      "tags": {
+        "name": "تياسير‎",
+        "name:en": "Tayasir",
+        "place": "village",
+        "wikidata": "Q4120042"
+      }
+    },
+    {
+      "pcbsCode": "100690",
+      "provider": "OSM",
+      "id": 332962623,
+      "latitude": 32.2961007,
+      "longitude": 35.1075429,
+      "feature": "place/village",
+      "version": 6,
+      "modified": "2026-09-30 12:58:47+00:00",
+      "tags": {
+        "name": "كفراللبد",
+        "name:ar": "كفراللبد",
+        "name:en": "Kafr al Labad",
+        "place": "village",
+        "wikidata": "Q6346227"
+      }
+    },
+    {
+      "pcbsCode": "100710",
+      "provider": "OSM",
+      "id": 432413354,
+      "latitude": 32.2930796,
+      "longitude": 35.0504484,
+      "feature": "place/village",
+      "version": 3,
+      "modified": "2021-04-15 00:44:23+00:00",
+      "tags": {
+        "name": "كفا",
+        "name:ar": "كفا",
+        "name:en": "Kafa",
+        "place": "village"
+      }
+    },
+    {
+      "pcbsCode": "100595",
+      "provider": "OSM",
+      "id": 333129376,
+      "latitude": 32.3237147,
+      "longitude": 35.04732,
+      "feature": "place/village",
+      "version": 5,
+      "modified": "2024-04-14 13:58:53+00:00",
+      "tags": {
+        "name": "إكتابا‎",
+        "name:ar": "إكتابا‎",
+        "name:en": "Iktaba",
+        "place": "village",
+        "wikidata": "Q5996268"
+      }
+    },
+    {
+      "pcbsCode": "151090",
+      "provider": "OSM",
+      "id": 332778921,
+      "latitude": 32.1791437,
+      "longitude": 35.3349466,
+      "feature": "place/town",
+      "version": 12,
+      "modified": "2026-10-05 11:54:58+00:00",
+      "tags": {
+        "name": "بيت فوريك",
+        "name:ar": "بيت فوريك",
+        "name:en": "Beit Furik",
+        "place": "town",
+        "wikidata": "Q246369"
+      }
+    },
+    {
+      "pcbsCode": "151245",
+      "provider": "OSM",
+      "id": 332780429,
+      "latitude": 32.1317415,
+      "longitude": 35.2021585,
+      "feature": "place/town",
+      "version": 14,
+      "modified": "2026-09-30 12:58:47+00:00",
+      "tags": {
+        "name": "جمّاعين‎",
+        "name:ar": "جمّاعين‎",
+        "name:en": "Jamma'in",
+        "place": "town",
+        "wikidata": "Q2896581"
+      }
+    },
+    {
+      "pcbsCode": "151185",
+      "provider": "OSM",
+      "id": 332780054,
+      "latitude": 32.1521357,
+      "longitude": 35.2571332,
+      "feature": "place/village",
+      "version": 11,
+      "modified": "2026-08-25 18:17:25+00:00",
+      "tags": {
+        "name": "حُوّاره‎",
+        "name:ar": "حُوّاره‎",
+        "name:en": "Huwara",
+        "place": "village",
+        "wikidata": "Q2898928"
+      }
+    },
+    {
+      "pcbsCode": "201020",
+      "provider": "GeoNames",
+      "id": "283609",
+      "name": "Immātīn",
+      "namesForIdentityOnly": [
+        "Immatin",
+        "Immātīn",
+        "Um et Tin",
+        "Um et Tīn",
+        "Umm at Tin",
+        "Umm at Tīn",
+        "amatyn",
+        "إماتين"
+      ],
+      "latitude": 32.19164,
+      "longitude": 35.15836,
+      "feature": "P/PPL",
+      "country": "PS",
+      "modified": "2023-11-13"
+    },
+    {
+      "pcbsCode": "200945",
+      "provider": "OSM",
+      "id": 432313306,
+      "latitude": 32.2115204,
+      "longitude": 35.1717581,
+      "feature": "place/village",
+      "version": 6,
+      "modified": "2026-09-30 12:58:47+00:00",
+      "tags": {
+        "name": "جت",
+        "name:en": "Jit",
+        "place": "village",
+        "wikidata": "Q6203219"
+      }
+    },
+    {
+      "pcbsCode": "200925",
+      "provider": "OSM",
+      "id": 332960158,
+      "latitude": 32.2206146,
+      "longitude": 35.142905,
+      "feature": "place/village",
+      "version": 11,
+      "modified": "2024-04-14 14:01:09+00:00",
+      "tags": {
+        "name": "كفر قدوم",
+        "name:ar": "كفر قدوم",
+        "name:en": "Kafr Qaddum",
+        "place": "village",
+        "wikidata": "Q2896936"
+      }
+    },
+    {
+      "pcbsCode": "251250",
+      "provider": "OSM",
+      "id": 333122688,
+      "latitude": 32.1291248,
+      "longitude": 35.1408754,
+      "feature": "place/village",
+      "version": 7,
+      "modified": "2021-04-14 00:37:05+00:00",
+      "tags": {
+        "name": "دير إسيتا",
+        "name:en": "Deir Istiya",
+        "place": "village",
+        "wikidata": "Q5252508"
+      }
+    },
+    {
+      "pcbsCode": "251300",
+      "provider": "OSM",
+      "id": 257449054,
+      "latitude": 32.1143248,
+      "longitude": 35.1956354,
+      "feature": "place/village",
+      "version": 11,
+      "modified": "2024-04-14 13:58:53+00:00",
+      "tags": {
+        "name": "مردة",
+        "name:ar": "مردة",
+        "name:en": "Marda",
+        "place": "village",
+        "wikidata": "Q6758606"
+      }
+    },
+    {
+      "pcbsCode": "251425",
+      "provider": "OSM",
+      "id": 332789559,
+      "latitude": 32.0662843,
+      "longitude": 35.0835058,
+      "feature": "place/village",
+      "version": 11,
+      "modified": "2026-09-30 12:58:47+00:00",
+      "tags": {
+        "name": "كفر الديك",
+        "name:ar": "كفر الديك",
+        "name:en": "Kafr ad Dik",
+        "place": "village",
+        "wikidata": "Q12060929"
+      }
+    },
+    {
+      "pcbsCode": "301760",
+      "provider": "OSM",
+      "id": 332787949,
+      "latitude": 31.9285641,
+      "longitude": 35.0720062,
+      "feature": "place/village",
+      "version": 7,
+      "modified": "2021-04-14 00:37:05+00:00",
+      "tags": {
+        "name": "بلعين‎",
+        "name:ar": "بلعين‎",
+        "name:en": "Bil'in",
+        "place": "village",
+        "wikidata": "Q860197"
+      }
+    },
+    {
+      "pcbsCode": "301755",
+      "provider": "OSM",
+      "id": 334240317,
+      "latitude": 31.9271239,
+      "longitude": 35.0940508,
+      "feature": "place/village",
+      "version": 6,
+      "modified": "2026-09-29 23:42:45+00:00",
+      "tags": {
+        "name": "كفر نعمة",
+        "name:ar": "كفر نعمة",
+        "name:en": "Kafr Ni'ma",
+        "place": "village",
+        "wikidata": "Q6346196"
+      }
+    },
+    {
+      "pcbsCode": "301850",
+      "provider": "OSM",
+      "id": 432296071,
+      "latitude": 31.887747,
+      "longitude": 35.0443687,
+      "feature": "place/village",
+      "version": 6,
+      "modified": "2021-04-14 00:37:05+00:00",
+      "tags": {
+        "name": "بيت سيرا",
+        "name:ar": "بيت سيرا",
+        "name:en": "Bait Siera",
+        "place": "village",
+        "wikidata": "Q2777855"
+      }
+    },
+    {
+      "pcbsCode": "351140",
+      "provider": "OSM",
+      "id": 8253581921,
+      "latitude": 32.1438648,
+      "longitude": 35.4970585,
+      "feature": "place/village",
+      "version": 3,
+      "modified": "2022-04-05 09:29:59+00:00",
+      "tags": {
+        "name": "الجفتلك",
+        "name:ar": "الجفتلك",
+        "name:en": "Al-Jiftlik",
+        "place": "village"
+      }
+    },
+    {
+      "pcbsCode": "351510",
+      "provider": "OSM",
+      "id": 432335658,
+      "latitude": 32.0259736,
+      "longitude": 35.4447369,
+      "feature": "place/village",
+      "version": 7,
+      "modified": "2021-04-14 22:38:41+00:00",
+      "tags": {
+        "name": "فصايل",
+        "name:ar": "فصايل",
+        "name:en": "Fasayel",
+        "place": "village",
+        "wikidata": "Q2540208"
+      }
+    },
+    {
+      "pcbsCode": "351110",
+      "provider": "OSM",
+      "id": 8253581919,
+      "latitude": 32.1724884,
+      "longitude": 35.5299857,
+      "feature": "place/village",
+      "version": 3,
+      "modified": "2024-04-14 13:58:53+00:00",
+      "tags": {
+        "name": "الزبيدات",
+        "name:ar": "الزبيدات",
+        "name:en": "Az-Zubaidat",
+        "place": "village",
+        "wikidata": "Q4831966"
+      }
+    },
+    {
+      "pcbsCode": "401930",
+      "provider": "OSM",
+      "id": 332795433,
+      "latitude": 31.8582318,
+      "longitude": 35.1325012,
+      "feature": "place/village",
+      "version": 7,
+      "modified": "2026-10-13 04:05:59+00:00",
+      "tags": {
+        "name": "بيت دقّو",
+        "name:ar": "بيت دقّو",
+        "name:en": "Beit Doqqu",
+        "place": "village",
+        "wikidata": "Q4881426"
+      }
+    },
+    {
+      "pcbsCode": "401980",
+      "provider": "OSM",
+      "id": 332794419,
+      "latitude": 31.8403005,
+      "longitude": 35.1371489,
+      "feature": "place/village",
+      "version": 6,
+      "modified": "2021-04-14 00:37:05+00:00",
+      "tags": {
+        "name": "القبيبة",
+        "name:ar": "القبيبة",
+        "name:en": "Al Qubeiba",
+        "place": "village",
+        "wikidata": "Q6041947"
+      }
+    },
+    {
+      "pcbsCode": "402020",
+      "provider": "OSM",
+      "id": 334462582,
+      "latitude": 31.823018,
+      "longitude": 35.1495944,
+      "feature": "place/village",
+      "version": 8,
+      "modified": "2022-05-04 21:12:22+00:00",
+      "tags": {
+        "name": "بيت سوريك",
+        "name:ar": "بيت سوريك",
+        "name:en": "Beit Surik",
+        "place": "village",
+        "wikidata": "Q2918328"
+      }
+    },
+    {
+      "pcbsCode": "452175",
+      "provider": "OSM",
+      "id": 431635457,
+      "latitude": 31.7254314,
+      "longitude": 35.1354044,
+      "feature": "place/village",
+      "version": 8,
+      "modified": "2024-07-15 07:23:13+00:00",
+      "tags": {
+        "name": "بتير",
+        "name:ar": "بتير",
+        "name:en": "Battir",
+        "place": "village",
+        "wikidata": "Q2915285"
+      }
+    },
+    {
+      "pcbsCode": "452300",
+      "provider": "OSM",
+      "id": 431626325,
+      "latitude": 31.6905453,
+      "longitude": 35.1874714,
+      "feature": "place/village",
+      "version": 10,
+      "modified": "2025-10-25 21:08:11+00:00",
+      "tags": {
+        "name": "ارطاس",
+        "name:en": "Artas",
+        "place": "village",
+        "wikidata": "Q3624069"
+      }
+    },
+    {
+      "pcbsCode": "452235",
+      "provider": "OSM",
+      "id": 431633191,
+      "latitude": 31.7073978,
+      "longitude": 35.1034654,
+      "feature": "place/village",
+      "version": 8,
+      "modified": "2023-05-03 09:55:03+00:00",
+      "tags": {
+        "name": "وادي فوكين",
+        "name:ar": "وادي فوكين",
+        "name:en": "Wadi Fukin",
+        "place": "village",
+        "wikidata": "Q2896954"
+      }
+    },
+    {
+      "pcbsCode": "502680",
+      "provider": "GeoNames",
+      "id": "7890813",
+      "name": "Bayt ‘Īnūn",
+      "namesForIdentityOnly": [
+        "Bayt `Inun",
+        "Bayt ‘Īnūn",
+        "Khirbat Bayt `Anun",
+        "Khirbat Bayt `Aynun",
+        "Khirbat Bayt ‘Aynūn",
+        "Khirbat Bayt ‘Ānūn",
+        "Khirbat Beit `Anun",
+        "Khirbat Beit ‘Anun",
+        "بيت عينون"
+      ],
+      "latitude": 31.5587,
+      "longitude": 35.1244,
+      "feature": "P/PPL",
+      "country": "PS",
+      "modified": "2023-11-13"
+    },
+    {
+      "pcbsCode": "502765",
+      "provider": "GeoNames",
+      "id": "7890843",
+      "name": "Bayt Maqdum",
+      "namesForIdentityOnly": [
+        "Bayt Maqdum",
+        "Bayt Maqdūm",
+        "Khirbat Bayt Maqdum",
+        "Khirbat Bayt Maqdūm",
+        "Khirbat Beit Maqdum",
+        "byt mqdwm",
+        "بيت مقدوم"
+      ],
+      "latitude": 31.53537,
+      "longitude": 34.97192,
+      "feature": "P/PPL",
+      "country": "PS",
+      "modified": "2016-12-10"
+    },
+    {
+      "pcbsCode": "502855",
+      "provider": "OSM",
+      "id": 4244262771,
+      "latitude": 31.4932438,
+      "longitude": 35.0957946,
+      "feature": "place/village",
+      "version": 6,
+      "modified": "2021-04-16 00:32:07+00:00",
+      "tags": {
+        "name": "قلقاس",
+        "name:ar": "قلقاس",
+        "name:en": "Qalqas",
+        "place": "village",
+        "wikidata": "Q7266389"
+      }
+    }
+  ]
+}

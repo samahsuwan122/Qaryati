@@ -1,0 +1,135 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+
+import { makeCreateVillageService } from "../../src/modules/villages/services/village.service";
+
+import type { CreateVillageDto } from "../../src/modules/villages/dto/village.dto";
+
+import type { VillageRepository } from "../../src/modules/villages/repositories/village.repository";
+
+// Test 1: Normalize text before saving.
+test("trims village text fields", async () => {
+  const received: CreateVillageDto[] = [];
+
+  const mockRepository: VillageRepository = {
+    async findAll() { return []; },
+    async findById() { return null; },
+    async findPage(q) { return { data: [], pagination: { ...q, total: 0, totalPages: 0 } }; },
+    async update() { return null; },
+    async deleteById() { return "not_found"; },
+    async create(input) {
+      received.push(input);
+
+      return {
+        id: 1,
+        ...input,
+      };
+    },
+  };
+
+  const createVillage = makeCreateVillageService(mockRepository);
+
+  const result = await createVillage({
+    name_ar: "  بيت فوريك  ",
+    name_en: "  Beit Furik  ",
+    name_origin: "  Example origin  ",
+    governorate_id: 1,
+    location_description: "  Example location  ",
+    local_administration: "  Example council  ",
+  });
+
+  assert.deepEqual(received[0], {
+    name_ar: "بيت فوريك",
+    name_en: "Beit Furik",
+    name_origin: "Example origin",
+    governorate_id: 1,
+    location_description: "Example location",
+    local_administration: "Example council",
+  });
+
+  assert.equal(result.id, 1);
+  assert.equal(result.name_ar, "بيت فوريك");
+});
+
+// Test 2: Optional fields can be omitted.
+test("accepts missing optional fields", async () => {
+  const received: CreateVillageDto[] = [];
+
+  const mockRepository: VillageRepository = {
+    async findAll() { return []; },
+    async findById() { return null; },
+    async findPage(q) { return { data: [], pagination: { ...q, total: 0, totalPages: 0 } }; },
+    async update() { return null; },
+    async deleteById() { return "not_found"; },
+    async create(input) {
+      received.push(input);
+      return { id: 2, ...input };
+    },
+  };
+
+  const createVillage = makeCreateVillageService(mockRepository);
+
+  const result = await createVillage({
+    name_ar: "جماعين",
+    governorate_id: 1,
+  });
+
+  assert.deepEqual(received[0], {
+    name_ar: "جماعين",
+    governorate_id: 1,
+  });
+
+  assert.equal(result.id, 2);
+  assert.equal(result.name_ar, "جماعين");
+});
+
+// Test 3: Zero is a valid numeric value.
+test("preserves zero coordinates", async () => {
+  const mockRepository: VillageRepository = {
+    async findAll() { return []; },
+    async findById() { return null; },
+    async findPage(q) { return { data: [], pagination: { ...q, total: 0, totalPages: 0 } }; },
+    async update() { return null; },
+    async deleteById() { return "not_found"; },
+    async create(input) {
+      return { id: 3, ...input };
+    },
+  };
+
+  const createVillage = makeCreateVillageService(mockRepository);
+
+  const result = await createVillage({
+    name_ar: "Test Village",
+    governorate_id: 1,
+    latitude: 0,
+    longitude: 0,
+  });
+
+  assert.equal(result.latitude, 0);
+  assert.equal(result.longitude, 0);
+});
+
+// Test 4: Repository errors must propagate.
+test("propagates repository errors", async () => {
+  const mockRepository: VillageRepository = {
+    async findAll() { return []; },
+    async findById() { return null; },
+    async findPage(q) { return { data: [], pagination: { ...q, total: 0, totalPages: 0 } }; },
+    async update() { return null; },
+    async deleteById() { return "not_found"; },
+    async create() {
+      throw new Error("Mock database failure");
+    },
+  };
+
+  const createVillage = makeCreateVillageService(mockRepository);
+
+  await assert.rejects(
+    () =>
+      createVillage({
+        name_ar: "بيت فوريك",
+        governorate_id: 1,
+      }),
+    /Mock database failure/,
+  );
+});

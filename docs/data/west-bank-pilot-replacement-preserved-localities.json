@@ -1,0 +1,603 @@
+{
+  "status": "research_snapshot_not_removal",
+  "capturedAt": "2026-10-27T19:05:47.087Z",
+  "backup": {
+    "verified": true,
+    "target": "127.0.0.1:5433/qaryati_db",
+    "createdAt": "2026-10-27T19:05:47.074Z",
+    "path": "backups/pilot-replacement-review-20261027/qaryati_db-before-pilot-replacement-review.dump",
+    "bytes": 80176,
+    "sha256": "5e8e75a96b6a4cb23c4ebf8a39052e80441e8d768804e981ceaf79bba3b04877",
+    "tables": 15,
+    "fullArchiveDecoded": true,
+    "allTableDataInToc": true,
+    "restoreTestPerformed": false,
+    "databaseUnchanged": true
+  },
+  "records": [
+    {
+      "databaseRecord": {
+        "id": 15,
+        "name_ar": "إكتابا",
+        "name_en": "Iktaba",
+        "latitude": 32.323715,
+        "elevation": 170,
+        "land_area": null,
+        "longitude": 35.04732,
+        "created_at": "2026-10-26T11:45:03.544",
+        "updated_at": "2026-10-26T11:45:03.544",
+        "description": "تقع إكتابا في الضفة الغربية من فلسطين، وتتبع محافظة طولكرم.",
+        "name_origin": "يُرجّح اشتقاق إكتابا من «قتابا» السريانية بمعنى الميل للخصام، وتربطها رواية أخرى بعين ماء اسمها عين تابا.",
+        "local_administration": "مجلس قروي إكتابا",
+        "administrative_area_id": 5
+      },
+      "pilotIdentity": {
+        "pcbsCode": "100595",
+        "governorate": "10",
+        "name_ar": "إكتابا",
+        "name_en": "Iktaba",
+        "englishAliases": [],
+        "type": 2,
+        "sourcePage": 39,
+        "directoryPage": 35
+      },
+      "idOrder": {
+        "pcbsCode": "100595",
+        "previousId": 13,
+        "villageId": 15,
+        "governorateId": 5,
+        "governorateKey": "10",
+        "governorate_ar": "طولكرم",
+        "name_ar": "إكتابا",
+        "storedNameEn": "Iktaba"
+      },
+      "descriptionEvidence": {
+        "villageId": 15,
+        "pcbsCode": "100595",
+        "name_ar": "إكتابا",
+        "governorateId": 5,
+        "governorate_ar": "طولكرم",
+        "before": "إكتابا تجمع فلسطيني ضمن محافظة طولكرم بحسب جداول PCBS لعام 2017.",
+        "after": "تقع إكتابا في الضفة الغربية من فلسطين، وتتبع محافظة طولكرم.",
+        "wordCount": 10,
+        "direction": null,
+        "referenceCity": null,
+        "evidence": [
+          {
+            "purpose": "original geographic reference retained",
+            "url": "https://www.pcbs.gov.ps/Downloads/book2498.pdf",
+            "publisher": "Palestinian Central Bureau of Statistics",
+            "year": 2019,
+            "locator": "PDF page 39, Table 4"
+          },
+          {
+            "purpose": "governorate membership",
+            "url": "https://www.pcbs.gov.ps/Downloads/book2498.pdf",
+            "publisher": "PCBS",
+            "year": 2019,
+            "locator": "Physical PDF page 39, PCBS 2017 locality table"
+          }
+        ],
+        "omittedDetails": "Existing evidence establishes Tulkarm governorate membership, not a verified direction from a city."
+      },
+      "enrichmentManifestEntry": {
+        "pcbsCode": "100595",
+        "villageId": 15,
+        "governorateId": 5,
+        "name_ar": "إكتابا",
+        "name_en": "Iktaba",
+        "coordinates": {
+          "latitude": 32.323715,
+          "longitude": 35.04732,
+          "crs": "EPSG:4326",
+          "pointKind": "approximate OSM locality label node; not surveyed center",
+          "source": "osm",
+          "locator": "https://www.openstreetmap.org/node/333129376",
+          "featureType": "place/village",
+          "referenceId": "333129376",
+          "modified": "2024-04-14 13:58:53+00:00",
+          "version": 5
+        },
+        "fields": {
+          "description": {
+            "value": "تقع إكتابا في الضفة الغربية من فلسطين، وتتبع محافظة طولكرم.",
+            "source": "pcbs",
+            "locator": "PDF page 39, Table 4",
+            "reliability": "institutional location statement; no undocumented distances"
+          },
+          "local_administration": {
+            "value": "مجلس قروي إكتابا",
+            "source": "cec2025",
+            "locator": "Physical PDF page 16; Excel sheet المحافظات row 121; locality code 100595, authority code 100595; merged authority cells resolved.",
+            "reliability": "Official local-body directory 2025; locality membership, not inferred from the locality name or PCBS rural/urban class."
+          },
+          "elevation": {
+            "value": 170,
+            "source": "pcbsTulkarm",
+            "locator": "Physical PDF page 52, locality altitude paragraph",
+            "reliability": "Historical PCBS locality-reported meters relative to sea level; measurement position/vertical datum not specified; not a sampled coordinate elevation."
+          },
+          "name_origin": {
+            "value": "يُرجّح اشتقاق إكتابا من «قتابا» السريانية بمعنى الميل للخصام، وتربطها رواية أخرى بعين ماء اسمها عين تابا.",
+            "source": "iktabaMemory2008",
+            "locator": "Palestine Remembered first locality paragraph; Seba FM التسمية",
+            "reliability": "Published naming explanation; classification C. Historical certainty is not implied. Anonymous/compiled 2008 Qtabā hypothesis and 2016 Ain Taba tradition. Modern Tulkarm locality matched, not an unrelated place. Neither language derivation independently proven.",
+            "originEvidence": {
+              "category": "C",
+              "attribution": "Anonymous/compiled 2008 Qtabā hypothesis and 2016 Ain Taba tradition. Modern Tulkarm locality matched, not an unrelated place. Neither language derivation independently proven."
+            },
+            "supportingSources": [
+              "iktabaSeba2016"
+            ]
+          }
+        },
+        "alternativeNames": [],
+        "nearbyResearchOnly": [],
+        "landAreaResearchOnly": {
+          "proposedDatabaseValue": null,
+          "reason": "No agreed application-wide land_area unit or unambiguous locality-only scope. Do not confuse total land with built-up area.",
+          "sourceStatementForReview": "No reliable, unambiguous, current locality-only area selected.",
+          "source": "pcbs"
+        },
+        "limitations": [
+          "No independently verified name origin, historical name or locality elevation selected from the inspected institutional material."
+        ],
+        "withheldFacts": []
+      },
+      "sourceSpecifications": {
+        "osm": {
+          "title": "OpenStreetMap selected locality place nodes, Geofabrik 2026-10-24 extract",
+          "publisher": "OpenStreetMap contributors / Geofabrik",
+          "url": "http://download.geofabrik.de/asia/israel-and-palestine-261024.osm.pbf",
+          "year": 2026,
+          "accessedOn": "2026-10-26",
+          "notes": "© OpenStreetMap contributors, ODbL 1.0: https://www.openstreetmap.org/copyright . Approximate locality label points, not surveyed centers. Dataset timestamp 2026-10-24T20:20:51Z. HTTP download used; HTTPS certificate failed in this environment.",
+          "sha256": "62eac87387b85b55fb4e4ea8aac4bd7d3d1ed2d60c0c936f755c534c78bf1fbb"
+        },
+        "pcbs": {
+          "title": "PCBS PHC 2017 Main Indicators by Locality Type",
+          "publisher": "Palestinian Central Bureau of Statistics",
+          "url": "https://www.pcbs.gov.ps/Downloads/book2498.pdf",
+          "year": 2019,
+          "accessedOn": "2026-10-26",
+          "notes": "2017 membership only; basic governorate description does not assert an exact position within the governorate.",
+          "sha256": "0785a086c589a8f7c6d548812d508c00b59ce13f69032e9dba2f394990c54a57"
+        },
+        "cec2025": {
+          "title": "دليل الحدود الانتخابية للهيئات المحلية 2025",
+          "publisher": "لجنة الانتخابات المركزية بالتعاون مع وزارة الحكم المحلي والجهاز المركزي للإحصاء",
+          "url": "https://www.elections.ps/Portals/0/dalel2025.pdf",
+          "year": 2025,
+          "accessedOn": "2026-10-27",
+          "notes": "حالة الهيئات وفق إصدار 2025؛ لا يثبت عدم حدوث تعديل لاحق. تبعية التجمع لا تساوي تصنيفه الريفي/الحضري في تعداد 2017. Workbook: https://www.elections.ps/Portals/0/dalel2025ex.xlsx; sheet المحافظات; rows and resolved merged-cell mappings are in docs/data/west-bank-missing-geography-research.json.",
+          "sha256": "3669d7cb015a77086727a30f91f0eae3ea632b76adbc96857f7d303fa4956ea2"
+        },
+        "pcbsTulkarm": {
+          "title": "دليل التجمعات السكانية: محافظة طولكرم",
+          "publisher": "الجهاز المركزي للإحصاء الفلسطيني",
+          "url": "https://www.pcbs.gov.ps/Downloads/book619.pdf",
+          "year": null,
+          "accessedOn": "2026-10-27",
+          "notes": "دليل تاريخي من سلسلة مسح التجمعات/تعداد التسعينيات؛ تاريخ إصدار دليل طولكرم والخليل غير محسوم هنا. ليست أرقام مساحة أو ارتفاع مسحًا جديدًا لعام 2026.",
+          "sha256": "5b804cd43af97d1222e1d751a003290dcc49ef7a502d26187feaf2faea04d758"
+        },
+        "iktabaMemory2008": {
+          "title": "إكتابا: موجز عن القرية",
+          "publisher": "فلسطين في الذاكرة — مشاركة منشورة",
+          "url": "https://www.palestineremembered.com/GeoPoints/Iktaba_2084/Article_8392.html",
+          "year": 2008,
+          "accessedOn": "2026-10-27",
+          "notes": "Published unverified Syriac Qtabā interpretation; Tulkarm locality identified in the article. Historical administrative and geographic claims in this source are not approved by this batch.",
+          "publicationDate": "2008-01-12",
+          "nameOriginCitations": [
+            {
+              "villageId": 15,
+              "pcbsCode": "100595",
+              "name_ar": "إكتابا",
+              "value": "يُرجّح اشتقاق إكتابا من «قتابا» السريانية بمعنى الميل للخصام، وتربطها رواية أخرى بعين ماء اسمها عين تابا.",
+              "category": "C",
+              "locator": "Palestine Remembered first locality paragraph; Seba FM التسمية",
+              "attribution": "Anonymous/compiled 2008 Qtabā hypothesis and 2016 Ain Taba tradition. Modern Tulkarm locality matched, not an unrelated place. Neither language derivation independently proven."
+            }
+          ]
+        },
+        "iktabaSeba2016": {
+          "title": "بلدة إكتابا",
+          "publisher": "صبا أف أم",
+          "url": "https://www.sebafm.net/?app=article.show.846",
+          "year": 2016,
+          "accessedOn": "2026-10-27",
+          "notes": "Published Ain Taba naming tradition. Tulkarm locality matched using article position and named surroundings; Jenin in the agency dateline is not its governorate. No primary etymological study identified.",
+          "publicationDate": "2016-04-30",
+          "nameOriginCitations": [
+            {
+              "villageId": 15,
+              "pcbsCode": "100595",
+              "name_ar": "إكتابا",
+              "value": "يُرجّح اشتقاق إكتابا من «قتابا» السريانية بمعنى الميل للخصام، وتربطها رواية أخرى بعين ماء اسمها عين تابا.",
+              "category": "C",
+              "locator": "Palestine Remembered first locality paragraph; Seba FM التسمية",
+              "attribution": "Anonymous/compiled 2008 Qtabā hypothesis and 2016 Ain Taba tradition. Modern Tulkarm locality matched, not an unrelated place. Neither language derivation independently proven."
+            }
+          ]
+        }
+      },
+      "dependentNames": [],
+      "dependentNeighbors": []
+    },
+    {
+      "databaseRecord": {
+        "id": 31,
+        "name_ar": "بيت عينون",
+        "name_en": "Beit E’inun",
+        "latitude": 31.5587,
+        "elevation": 960,
+        "land_area": null,
+        "longitude": 35.1244,
+        "created_at": "2026-10-26T11:45:03.579",
+        "updated_at": "2026-10-26T11:45:03.579",
+        "description": "تقع بيت عينون في الضفة الغربية من فلسطين، وتتبع محافظة الخليل.",
+        "name_origin": "يُرجّح ارتباط اسم بيت عينون ببيت عنوت، الذي يُفسَّر بمعنى بيت الإلهة الكنعانية عناة.",
+        "local_administration": "بلدية سعير",
+        "administrative_area_id": 11
+      },
+      "pilotIdentity": {
+        "pcbsCode": "502680",
+        "governorate": "50",
+        "name_ar": "بيت عينون",
+        "name_en": "Beit E’inun",
+        "englishAliases": [
+          "Beit Einun",
+          "Beit 'Einun"
+        ],
+        "type": 2,
+        "sourcePage": 55,
+        "directoryPage": 76
+      },
+      "idOrder": {
+        "pcbsCode": "502680",
+        "previousId": 31,
+        "villageId": 31,
+        "governorateId": 11,
+        "governorateKey": "50",
+        "governorate_ar": "الخليل",
+        "name_ar": "بيت عينون",
+        "storedNameEn": "Beit E’inun"
+      },
+      "descriptionEvidence": {
+        "villageId": 31,
+        "pcbsCode": "502680",
+        "name_ar": "بيت عينون",
+        "governorateId": 11,
+        "governorate_ar": "الخليل",
+        "before": "تقع بيت عينون في الجهة الشرقية لمدينة الخليل بحسب جدول المداخل المنشور لدى مركز أبحاث الأراضي.",
+        "after": "تقع بيت عينون في الضفة الغربية من فلسطين، وتتبع محافظة الخليل.",
+        "wordCount": 11,
+        "direction": null,
+        "referenceCity": null,
+        "evidence": [
+          {
+            "purpose": "original geographic reference retained",
+            "url": "https://poica.org/2023/11/%D8%A7%D9%84%D8%AD%D8%B1%D8%A8-%D8%B9%D9%84%D9%89-%D9%82%D8%B7%D8%A7%D8%B9-%D8%BA%D8%B2%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D8%B5%D8%B1-%D8%AA%D9%84%D9%82%D9%8A-%D8%A8%D8%B8%D9%84%D8%A7%D9%84%D9%87/",
+            "publisher": "Land Research Center (LRC), published by POICA",
+            "year": 2023,
+            "locator": "locality/location paragraph or eastern-entry table"
+          },
+          {
+            "purpose": "governorate membership",
+            "url": "https://www.pcbs.gov.ps/Downloads/book2498.pdf",
+            "publisher": "PCBS",
+            "year": 2019,
+            "locator": "Physical PDF page 55, PCBS 2017 locality table"
+          }
+        ],
+        "omittedDetails": "The cited institutional table concerns a Hebron eastern entry/junction; it is insufficient to assign a precise city-relative direction to the locality itself."
+      },
+      "enrichmentManifestEntry": {
+        "pcbsCode": "502680",
+        "villageId": 31,
+        "governorateId": 11,
+        "name_ar": "بيت عينون",
+        "name_en": "Beit E’inun",
+        "coordinates": {
+          "latitude": 31.5587,
+          "longitude": 35.1244,
+          "crs": "EPSG:4326",
+          "pointKind": "approximate gazetteer locality reference point; not surveyed center",
+          "source": "geonames",
+          "locator": "PS.txt geonameid=7890813",
+          "featureType": "P/PPL",
+          "referenceId": "7890813",
+          "modified": "2023-11-13"
+        },
+        "fields": {
+          "description": {
+            "value": "تقع بيت عينون في الضفة الغربية من فلسطين، وتتبع محافظة الخليل.",
+            "source": "einun",
+            "locator": "locality/location paragraph or eastern-entry table",
+            "reliability": "institutional location statement; no undocumented distances"
+          },
+          "local_administration": {
+            "value": "بلدية سعير",
+            "source": "cec2025",
+            "locator": "Physical PDF page 41; Excel sheet المحافظات row 590; locality code 502680, authority code 502620; merged authority cells resolved.",
+            "reliability": "Official local-body directory 2025; locality membership, not inferred from the locality name or PCBS rural/urban class."
+          },
+          "elevation": {
+            "value": 960,
+            "source": "pcbsHebron",
+            "locator": "Physical PDF page 82, locality altitude paragraph",
+            "reliability": "Historical PCBS locality-reported meters relative to sea level; measurement position/vertical datum not specified; not a sampled coordinate elevation."
+          },
+          "name_origin": {
+            "value": "يُرجّح ارتباط اسم بيت عينون ببيت عنوت، الذي يُفسَّر بمعنى بيت الإلهة الكنعانية عناة.",
+            "source": "beitEinunHebronThesis",
+            "locator": "Physical PDF p29, footnote4",
+            "reliability": "Published naming explanation; classification B. Historical certainty is not implied. Muhammad Hisham Hajouj, Hebron University thesis, citing Shurrab and Khammar: Beit Anun/Einun near Ash Shuyukh, Hebron, interpreted as house of Anat. Not Beit Anath in Galilee; ancient-modern continuity unproved.",
+            "originEvidence": {
+              "category": "B",
+              "attribution": "Muhammad Hisham Hajouj, Hebron University thesis, citing Shurrab and Khammar: Beit Anun/Einun near Ash Shuyukh, Hebron, interpreted as house of Anat. Not Beit Anath in Galilee; ancient-modern continuity unproved."
+            }
+          }
+        },
+        "alternativeNames": [],
+        "nearbyResearchOnly": [],
+        "landAreaResearchOnly": {
+          "proposedDatabaseValue": null,
+          "reason": "No agreed application-wide land_area unit or unambiguous locality-only scope. Do not confuse total land with built-up area.",
+          "sourceStatementForReview": "No reliable, unambiguous, current locality-only area selected.",
+          "source": "einun"
+        },
+        "limitations": [
+          "No independently verified name origin, historical name or locality elevation selected from the inspected institutional material."
+        ],
+        "withheldFacts": []
+      },
+      "sourceSpecifications": {
+        "geonames": {
+          "title": "GeoNames Palestine country gazetteer: selected populated places",
+          "publisher": "GeoNames",
+          "url": "https://download.geonames.org/export/dump/PS.zip",
+          "year": null,
+          "accessedOn": "2026-10-26",
+          "notes": "CC BY 4.0. WGS84 latitude then longitude; feature class P / PPL. Approximate gazetteer reference point, not surveyed center. Row modification dates are recorded separately; publication date unknown. https://download.geonames.org/export/dump/readme.txt",
+          "sha256": "cf8c714e2a54a61e418ef34bd5cd088efd6fd533c62db415bb89072444e2fb68"
+        },
+        "einun": {
+          "title": "Gaza war effects on Hebron governorate: eastern entry table",
+          "publisher": "Land Research Center (LRC), published by POICA",
+          "url": "https://poica.org/2023/11/%D8%A7%D9%84%D8%AD%D8%B1%D8%A8-%D8%B9%D9%84%D9%89-%D9%82%D8%B7%D8%A7%D8%B9-%D8%BA%D8%B2%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D8%B5%D8%B1-%D8%AA%D9%84%D9%82%D9%8A-%D8%A8%D8%B8%D9%84%D8%A7%D9%84%D9%87/",
+          "year": 2023,
+          "accessedOn": "2026-10-26",
+          "notes": "Hebron eastern entry table names Beit Einun. Not Khirbet Einun east of Tubas; those are different places."
+        },
+        "cec2025": {
+          "title": "دليل الحدود الانتخابية للهيئات المحلية 2025",
+          "publisher": "لجنة الانتخابات المركزية بالتعاون مع وزارة الحكم المحلي والجهاز المركزي للإحصاء",
+          "url": "https://www.elections.ps/Portals/0/dalel2025.pdf",
+          "year": 2025,
+          "accessedOn": "2026-10-27",
+          "notes": "حالة الهيئات وفق إصدار 2025؛ لا يثبت عدم حدوث تعديل لاحق. تبعية التجمع لا تساوي تصنيفه الريفي/الحضري في تعداد 2017. Workbook: https://www.elections.ps/Portals/0/dalel2025ex.xlsx; sheet المحافظات; rows and resolved merged-cell mappings are in docs/data/west-bank-missing-geography-research.json.",
+          "sha256": "3669d7cb015a77086727a30f91f0eae3ea632b76adbc96857f7d303fa4956ea2"
+        },
+        "pcbsHebron": {
+          "title": "دليل التجمعات السكانية: محافظة الخليل",
+          "publisher": "الجهاز المركزي للإحصاء الفلسطيني",
+          "url": "https://www.pcbs.gov.ps/Downloads/book627.pdf",
+          "year": null,
+          "accessedOn": "2026-10-27",
+          "notes": "دليل تاريخي من سلسلة مسح التجمعات/تعداد التسعينيات؛ تاريخ إصدار دليل طولكرم والخليل غير محسوم هنا. ليست أرقام مساحة أو ارتفاع مسحًا جديدًا لعام 2026.",
+          "sha256": "2569913e46ffb8e2744e2aae9d840a52dfba303e3645b1dc2583238a88c33fb7"
+        },
+        "beitEinunHebronThesis": {
+          "title": "الجغرافية التاريخية لمدينة الخليل في الفترة الإسلامية (11–922هـ/634–1517م)",
+          "publisher": "جامعة الخليل — محمد هشام حجوج",
+          "url": "https://dspace.hebron.edu/jspui/bitstream/123456789/1302/1/%D8%A7%D9%84%D8%AC%D8%BA%D8%B1%D8%A7%D9%81%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%D9%8A%D8%A9%20%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D8%A7%D9%84%D8%AE%D9%84%D9%8A%D9%84%20%D9%81%D9%8A%20%D8%A7%D9%84%D9%81%D8%AA%D8%B1%D8%A9%20%D8%A7%D9%84%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D9%8A%D8%A9%2811-922%D9%87%D9%80634-1517%D9%85%29.pdf",
+          "year": null,
+          "accessedOn": "2026-10-27",
+          "notes": "Physical PDF p29, footnote 4: Beit Anun/Einun near Ash Shuyukh, Hebron; interprets name as house of Canaanite Anat, citing Muhammad Hasan Shurrab and Constantine Khammar. Exact publication year not verified. Locality identification and interpretation documented; continuity and ancient naming event remain unproved.",
+          "nameOriginCitations": [
+            {
+              "villageId": 31,
+              "pcbsCode": "502680",
+              "name_ar": "بيت عينون",
+              "value": "يُرجّح ارتباط اسم بيت عينون ببيت عنوت، الذي يُفسَّر بمعنى بيت الإلهة الكنعانية عناة.",
+              "category": "B",
+              "locator": "Physical PDF p29, footnote4",
+              "attribution": "Muhammad Hisham Hajouj, Hebron University thesis, citing Shurrab and Khammar: Beit Anun/Einun near Ash Shuyukh, Hebron, interpreted as house of Anat. Not Beit Anath in Galilee; ancient-modern continuity unproved."
+            }
+          ]
+        }
+      },
+      "dependentNames": [],
+      "dependentNeighbors": []
+    },
+    {
+      "databaseRecord": {
+        "id": 32,
+        "name_ar": "بيت مقدوم",
+        "name_en": "Beit Maqdum",
+        "latitude": 31.53537,
+        "elevation": 450,
+        "land_area": null,
+        "longitude": 34.97192,
+        "created_at": "2026-10-26T11:45:03.582",
+        "updated_at": "2026-10-26T11:45:03.582",
+        "description": "تقع بيت مقدوم في الضفة الغربية من فلسطين، وتتبع محافظة الخليل.",
+        "name_origin": "تربط رواية منشورة اسم بيت مقدوم بمدينة كنعانية قديمة تُدعى «مقيدة»، يُقال إن القرية قامت على أنقاضها.",
+        "local_administration": "بلدية الكوم المورق",
+        "administrative_area_id": 11
+      },
+      "pilotIdentity": {
+        "pcbsCode": "502765",
+        "governorate": "50",
+        "name_ar": "بيت مقدوم",
+        "name_en": "Beit Maqdum",
+        "englishAliases": [],
+        "type": 2,
+        "sourcePage": 56,
+        "directoryPage": 76
+      },
+      "idOrder": {
+        "pcbsCode": "502765",
+        "previousId": 32,
+        "villageId": 32,
+        "governorateId": 11,
+        "governorateKey": "50",
+        "governorate_ar": "الخليل",
+        "name_ar": "بيت مقدوم",
+        "storedNameEn": "Beit Maqdum"
+      },
+      "descriptionEvidence": {
+        "villageId": 32,
+        "pcbsCode": "502765",
+        "name_ar": "بيت مقدوم",
+        "governorateId": 11,
+        "governorate_ar": "الخليل",
+        "before": "تقع بيت مقدوم ضمن مجموعة الكوم والمورق وبيت مقدوم وحمصا غرب مدينة الخليل كما يتناولها ملف أريج المشترك.",
+        "after": "تقع بيت مقدوم في الضفة الغربية من فلسطين، وتتبع محافظة الخليل.",
+        "wordCount": 11,
+        "direction": null,
+        "referenceCity": null,
+        "evidence": [
+          {
+            "purpose": "original geographic reference retained",
+            "url": "http://vprofile.arij.org/hebron/pdfs/Al%20Kum-Al%20Muwaraq-Beit%20Maqdum-humsa_pr_en.pdf",
+            "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+            "year": 2009,
+            "locator": "PDF page 5, location paragraph"
+          },
+          {
+            "purpose": "governorate membership",
+            "url": "https://www.pcbs.gov.ps/Downloads/book2498.pdf",
+            "publisher": "PCBS",
+            "year": 2019,
+            "locator": "Physical PDF page 56, PCBS 2017 locality table"
+          }
+        ],
+        "omittedDetails": "The ARIJ geographic paragraph covers four incorporated settlements collectively; use locality-specific PCBS membership without assigning the group description to this locality."
+      },
+      "enrichmentManifestEntry": {
+        "pcbsCode": "502765",
+        "villageId": 32,
+        "governorateId": 11,
+        "name_ar": "بيت مقدوم",
+        "name_en": "Beit Maqdum",
+        "coordinates": {
+          "latitude": 31.53537,
+          "longitude": 34.97192,
+          "crs": "EPSG:4326",
+          "pointKind": "approximate gazetteer locality reference point; not surveyed center",
+          "source": "geonames",
+          "locator": "PS.txt geonameid=7890843",
+          "featureType": "P/PPL",
+          "referenceId": "7890843",
+          "modified": "2016-12-10"
+        },
+        "fields": {
+          "description": {
+            "value": "تقع بيت مقدوم في الضفة الغربية من فلسطين، وتتبع محافظة الخليل.",
+            "source": "arij-502765",
+            "locator": "PDF page 5, location paragraph",
+            "reliability": "institutional profile; Arabic paraphrase; historical boundaries"
+          },
+          "local_administration": {
+            "value": "بلدية الكوم المورق",
+            "source": "cec2025",
+            "locator": "Physical PDF page 39; Excel sheet المحافظات row 534; locality code 502765, authority code 502770; merged authority cells resolved.",
+            "reliability": "Official local-body directory 2025; locality membership, not inferred from the locality name or PCBS rural/urban class."
+          },
+          "elevation": {
+            "value": 450,
+            "source": "pcbsHebron",
+            "locator": "Physical PDF page 100, locality altitude paragraph",
+            "reliability": "Historical PCBS locality-reported meters relative to sea level; measurement position/vertical datum not specified; not a sampled coordinate elevation."
+          },
+          "name_origin": {
+            "value": "تربط رواية منشورة اسم بيت مقدوم بمدينة كنعانية قديمة تُدعى «مقيدة»، يُقال إن القرية قامت على أنقاضها.",
+            "source": "finalNameBeitMaqdum2008",
+            "locator": "First locality paragraph; contribution by Iyad al Rajoub, 2008-04-19",
+            "reliability": "Published explanation accepted under user decision; category B, historical certainty not asserted.",
+            "originEvidence": {
+              "category": "B",
+              "attribution": "Iyad al Rajoub’s published historical tradition explicitly derives Beit Maqdum from Maqida; locality west of Hebron / Dura vicinity. Not independently established etymology or archaeological identity."
+            }
+          }
+        },
+        "alternativeNames": [],
+        "nearbyResearchOnly": [],
+        "landAreaResearchOnly": {
+          "proposedDatabaseValue": null,
+          "reason": "No agreed application-wide land_area unit or unambiguous locality-only scope. Do not confuse total land with built-up area.",
+          "sourceStatementForReview": "rraq, Beit Maqdum, Humsa location and borders The total area of the villages is about 7,000 dunums, of which there are 400 dunums of Palestinian built-up areas, 5,600 dunums of agricultural land, and 1,000 dunums of fore",
+          "source": "arij-502765"
+        },
+        "limitations": [
+          "Profile area 7,000 dunums and approximate 400m altitude apply to four incorporated villages together; not attributed to Beit Maqdum alone."
+        ],
+        "withheldFacts": []
+      },
+      "sourceSpecifications": {
+        "geonames": {
+          "title": "GeoNames Palestine country gazetteer: selected populated places",
+          "publisher": "GeoNames",
+          "url": "https://download.geonames.org/export/dump/PS.zip",
+          "year": null,
+          "accessedOn": "2026-10-26",
+          "notes": "CC BY 4.0. WGS84 latitude then longitude; feature class P / PPL. Approximate gazetteer reference point, not surveyed center. Row modification dates are recorded separately; publication date unknown. https://download.geonames.org/export/dump/readme.txt",
+          "sha256": "cf8c714e2a54a61e418ef34bd5cd088efd6fd533c62db415bb89072444e2fb68"
+        },
+        "arij-502765": {
+          "title": "ARIJ Beit Maqdum locality profile",
+          "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+          "url": "http://vprofile.arij.org/hebron/pdfs/Al%20Kum-Al%20Muwaraq-Beit%20Maqdum-humsa_pr_en.pdf",
+          "year": 2009,
+          "accessedOn": "2026-10-26",
+          "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+          "sha256": "cfd6a586ebb93eaa347a6043728f8977e0dcfa5d584123f75e2f0ac4540f402c"
+        },
+        "cec2025": {
+          "title": "دليل الحدود الانتخابية للهيئات المحلية 2025",
+          "publisher": "لجنة الانتخابات المركزية بالتعاون مع وزارة الحكم المحلي والجهاز المركزي للإحصاء",
+          "url": "https://www.elections.ps/Portals/0/dalel2025.pdf",
+          "year": 2025,
+          "accessedOn": "2026-10-27",
+          "notes": "حالة الهيئات وفق إصدار 2025؛ لا يثبت عدم حدوث تعديل لاحق. تبعية التجمع لا تساوي تصنيفه الريفي/الحضري في تعداد 2017. Workbook: https://www.elections.ps/Portals/0/dalel2025ex.xlsx; sheet المحافظات; rows and resolved merged-cell mappings are in docs/data/west-bank-missing-geography-research.json.",
+          "sha256": "3669d7cb015a77086727a30f91f0eae3ea632b76adbc96857f7d303fa4956ea2"
+        },
+        "pcbsHebron": {
+          "title": "دليل التجمعات السكانية: محافظة الخليل",
+          "publisher": "الجهاز المركزي للإحصاء الفلسطيني",
+          "url": "https://www.pcbs.gov.ps/Downloads/book627.pdf",
+          "year": null,
+          "accessedOn": "2026-10-27",
+          "notes": "دليل تاريخي من سلسلة مسح التجمعات/تعداد التسعينيات؛ تاريخ إصدار دليل طولكرم والخليل غير محسوم هنا. ليست أرقام مساحة أو ارتفاع مسحًا جديدًا لعام 2026.",
+          "sha256": "2569913e46ffb8e2744e2aae9d840a52dfba303e3645b1dc2583238a88c33fb7"
+        },
+        "finalNameBeitMaqdum2008": {
+          "title": "عن بيت مقدوم",
+          "publisher": "فلسطين في الذاكرة — إياد الرجوب",
+          "url": "https://www.palestineremembered.com/GeoPoints/Kh__Bayt_Maqdum_3676/Article_9397.html",
+          "year": 2008,
+          "publicationDate": "2008-04-19",
+          "accessedOn": "2026-10-27",
+          "notes": "First locality paragraph explicitly links the name of Beit Maqdum west of Hebron, Dura vicinity, to ancient Maqida and says the village stands on its remains. Historical tradition in a named user contribution, not an independently established etymology or archaeological identification. The website disclaims author opinions. Biblical quotations are not treated as proof of modern-locality identity. No current administrative relationship changed.",
+          "nameOriginCitations": [
+            {
+              "villageId": 32,
+              "pcbsCode": "502765",
+              "name_ar": "بيت مقدوم",
+              "value": "تربط رواية منشورة اسم بيت مقدوم بمدينة كنعانية قديمة تُدعى «مقيدة»، يُقال إن القرية قامت على أنقاضها.",
+              "category": "B",
+              "locator": "First locality paragraph; contribution by Iyad al Rajoub, 2008-04-19",
+              "attribution": "Iyad al Rajoub’s published historical tradition explicitly derives Beit Maqdum from Maqida; locality west of Hebron / Dura vicinity. Not independently established etymology or archaeological identity."
+            }
+          ]
+        }
+      },
+      "dependentNames": [],
+      "dependentNeighbors": []
+    }
+  ],
+  "note": "السجلات الثلاثة ما زالت في PostgreSQL ولم تُحذف. لا تُحذف تقاريرها التاريخية أو مصادرها، ولا يُعاد نسبها للبدائل."
+}

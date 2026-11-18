@@ -4,11 +4,20 @@
   "description": "Qaryati is a backend platform for managing structured information about Palestinian villages, including geography, history, population, heritage, and agriculture.",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "tsx --test tests/villages/*.test.ts",
     "dev": "tsx watch src/server.ts",
     "build": "tsc",
     "start": "node dist/server.js",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test:integration": "node tests/run-integration.cjs",
+    "seed:pilot": "tsx prisma/seed-pilot.ts",
+    "seed:geography": "tsx prisma/seed-geography-enrichment.ts",
+    "test:typecheck": "tsc -p tests/tsconfig.json",
+    "docs:validate": "node tests/validate-openapi.cjs",
+    "perf:validate": "node --test tests/performance/foundation.test.cjs",
+    "perf:read": "node tests/performance/run-read.cjs",
+    "perf:smoke": "node tests/performance/run-read.cjs --smoke",
+    "perf:profile": "node tests/performance/profile-search.cjs"
   },
   "repository": {
     "type": "git",
@@ -32,6 +41,7 @@
   "pg": "^8.23.1"
 },
   "devDependencies": {
+    "@apidevtools/swagger-parser": "^13.1.0",
     "@types/bcrypt": "^6.0.0",
     "@types/express": "^5.0.6",
     "@types/jsonwebtoken": "^9.0.10",
@@ -39,6 +49,7 @@
     "@types/pg": "^8.23.1",
     "prisma": "^7.10.1",
     "tsx": "^4.23.15",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "yaml": "^2.9.1"
   }
 }

@@ -1,0 +1,428 @@
+{
+  "reviewedOn": "2026-10-28",
+  "applied": true,
+  "target": "127.0.0.1:5433/qaryati_db",
+  "backup": {
+    "verified": true,
+    "target": "127.0.0.1:5433/qaryati_db",
+    "createdAt": "2026-10-28T19:23:40.750Z",
+    "path": "backups/village-name-notes-20261028/qaryati_db-before-village-name-notes.dump",
+    "bytes": 82870,
+    "sha256": "47392acd495b8d0ba734a9a12e5a7d9dbd7589326ead7c1abb9f05de2b98c2ca",
+    "tables": 15,
+    "allTableDataInToc": true,
+    "fullArchiveDecoded": true,
+    "restoreTestPerformed": false
+  },
+  "scope": "Only notes of Village_Names IDs1-6; all other database values, Source rows, foreign keys and timestamps remain unchanged.",
+  "records": [
+    {
+      "villageId": 8,
+      "pcbsCode": "010005",
+      "villageName": "زبوبا",
+      "original": {
+        "id": 1,
+        "name": "زبوبة",
+        "notes": "تهجئة في دليل أقدم للتجمع نفسه؛ ليست إثباتًا لتغيير تاريخي للاسم. https://www.pcbs.gov.ps/Downloads/book608.pdf; عنوان التجمع; physical PDF page 21",
+        "language": "ar",
+        "name_type": "alternative_spelling",
+        "source_id": 36,
+        "created_at": "2026-10-27T11:56:50.301",
+        "updated_at": "2026-10-27T11:56:50.301",
+        "village_id": 8
+      },
+      "originalSeedEvidence": {
+        "name": "زبوبة",
+        "language": "ar",
+        "name_type": "alternative_spelling",
+        "source": "pcbsJenin",
+        "locator": "عنوان التجمع; physical PDF page 21",
+        "notes": "تهجئة في دليل أقدم للتجمع نفسه؛ ليست إثباتًا لتغيير تاريخي للاسم."
+      },
+      "proposedNotes": "تهجئة عربية بديلة لاسم زبوبا.",
+      "sources": [
+        {
+          "manifestKey": "pcbsJenin",
+          "specification": {
+            "title": "دليل التجمعات السكانية: محافظة جنين",
+            "publisher": "الجهاز المركزي للإحصاء الفلسطيني",
+            "url": "https://www.pcbs.gov.ps/Downloads/book608.pdf",
+            "year": 2000,
+            "accessedOn": "2026-10-27",
+            "notes": "دليل تاريخي من سلسلة مسح التجمعات/تعداد التسعينيات؛ تاريخ إصدار دليل طولكرم والخليل غير محسوم هنا. ليست أرقام مساحة أو ارتفاع مسحًا جديدًا لعام 2026.",
+            "sha256": "b82afd278576bbce1f9dc4ab0bd3d44deeb37a78a97f61b073c6c5031bb80731"
+          },
+          "databaseRecord": {
+            "id": 36,
+            "notes": "Publication year: 2000; exact publication date unavailable. Accessed 2026-10-27 (day precision; UTC midnight is a storage convention, not a known access time). دليل تاريخي من سلسلة مسح التجمعات/تعداد التسعينيات؛ تاريخ إصدار دليل طولكرم والخليل غير محسوم هنا. ليست أرقام مساحة أو ارتفاع مسحًا جديدًا لعام 2026.",
+            "title": "دليل التجمعات السكانية: محافظة جنين",
+            "publisher": "الجهاز المركزي للإحصاء الفلسطيني",
+            "created_at": "2026-10-27T11:56:50.216",
+            "source_url": "https://www.pcbs.gov.ps/Downloads/book608.pdf",
+            "updated_at": "2026-10-27T11:56:50.216",
+            "accessed_at": "2026-10-27T00:00:00",
+            "publication_date": null
+          }
+        }
+      ]
+    },
+    {
+      "villageId": 11,
+      "pcbsCode": "050450",
+      "villageName": "عين البيضا",
+      "original": {
+        "id": 2,
+        "name": "عين البيضاء",
+        "notes": "تهجئة عربية موثقة؛ لا تعني هيئة إدارية مختلفة. https://www.elections.ps/tabid/828/language/ar-PS/Default.aspx; جدول دائرة طوباس، عين البيضاء",
+        "language": "ar",
+        "name_type": "alternative_spelling",
+        "source_id": 41,
+        "created_at": "2026-10-27T11:56:50.304",
+        "updated_at": "2026-10-27T11:56:50.304",
+        "village_id": 11
+      },
+      "originalSeedEvidence": {
+        "name": "عين البيضاء",
+        "language": "ar",
+        "name_type": "alternative_spelling",
+        "source": "cec2007",
+        "locator": "جدول دائرة طوباس، عين البيضاء",
+        "notes": "تهجئة عربية موثقة؛ لا تعني هيئة إدارية مختلفة."
+      },
+      "proposedNotes": "صيغة كتابية بديلة لاسم عين البيضا.",
+      "sources": [
+        {
+          "manifestKey": "cec2007",
+          "specification": {
+            "title": "قائمة مراكز تحديث السجل 2007",
+            "publisher": "لجنة الانتخابات المركزية",
+            "url": "https://www.elections.ps/tabid/828/language/ar-PS/Default.aspx",
+            "year": 2007,
+            "accessedOn": "2026-10-27",
+            "notes": "دليل تهجئة فقط؛ لا يُستخدم لإثبات الإدارة الحالية. جدول دائرة طوباس؛ عين البيضاء"
+          },
+          "databaseRecord": {
+            "id": 41,
+            "notes": "Publication year: 2007; exact publication date unavailable. Accessed 2026-10-27 (day precision; UTC midnight is a storage convention, not a known access time). دليل تهجئة فقط؛ لا يُستخدم لإثبات الإدارة الحالية. جدول دائرة طوباس؛ عين البيضاء",
+            "title": "قائمة مراكز تحديث السجل 2007",
+            "publisher": "لجنة الانتخابات المركزية",
+            "created_at": "2026-10-27T11:56:50.226",
+            "source_url": "https://www.elections.ps/tabid/828/language/ar-PS/Default.aspx",
+            "updated_at": "2026-10-27T11:56:50.226",
+            "accessed_at": "2026-10-27T00:00:00",
+            "publication_date": null
+          }
+        }
+      ]
+    },
+    {
+      "villageId": 3,
+      "pcbsCode": "151185",
+      "villageName": "حوارة",
+      "original": {
+        "id": 3,
+        "name": "Huwwara",
+        "notes": "تهجئة إنجليزية للاسم الحالي، وليست اسمًا تاريخيًا. https://www.pcbs.gov.ps/Downloads/book2498.pdf; Table 5, PCBS locality 151185; physical PDF page 42",
+        "language": "en",
+        "name_type": "transliteration",
+        "source_id": 3,
+        "created_at": "2026-10-27T11:56:50.306",
+        "updated_at": "2026-10-27T11:56:50.306",
+        "village_id": 3
+      },
+      "originalSeedEvidence": {
+        "name": "Huwwara",
+        "language": "en",
+        "name_type": "transliteration",
+        "source": "pcbs",
+        "locator": "Table 5, PCBS locality 151185; physical PDF page 42",
+        "notes": "تهجئة إنجليزية للاسم الحالي، وليست اسمًا تاريخيًا."
+      },
+      "proposedNotes": "كتابة إنجليزية بديلة لاسم حوارة.",
+      "sources": [
+        {
+          "manifestKey": "pcbs",
+          "specification": {
+            "title": "PCBS PHC 2017 Main Indicators by Locality Type",
+            "publisher": "Palestinian Central Bureau of Statistics",
+            "url": "https://www.pcbs.gov.ps/Downloads/book2498.pdf",
+            "year": 2019,
+            "accessedOn": "2026-10-26",
+            "notes": "2017 membership only; basic governorate description does not assert an exact position within the governorate.",
+            "sha256": "0785a086c589a8f7c6d548812d508c00b59ce13f69032e9dba2f394990c54a57"
+          },
+          "databaseRecord": {
+            "id": 3,
+            "notes": "Publication year: 2019; exact publication date unavailable. Accessed 2026-10-26 (day precision; UTC midnight is a storage convention, not a known access time). 2017 membership only; basic governorate description does not assert an exact position within the governorate.",
+            "title": "PCBS PHC 2017 Main Indicators by Locality Type",
+            "publisher": "Palestinian Central Bureau of Statistics",
+            "created_at": "2026-10-26T16:12:15.119",
+            "source_url": "https://www.pcbs.gov.ps/Downloads/book2498.pdf",
+            "updated_at": "2026-10-26T16:12:15.119",
+            "accessed_at": "2026-10-26T00:00:00",
+            "publication_date": null
+          }
+        }
+      ]
+    },
+    {
+      "villageId": 29,
+      "pcbsCode": "452300",
+      "villageName": "إرطاس",
+      "original": {
+        "id": 4,
+        "name": "Ertas",
+        "notes": "نقل لاتيني في معجم جغرافي؛ ليس إثباتًا لاسم تاريخي. حقل الارتفاع فارغ و708 قيمة DEM، فلا تُستخدم لتعديل 732 مترًا. https://download.geonames.org/export/dump/PS.zip; PS.txt row geonameid 284868, alternate names column",
+        "language": "en",
+        "name_type": "transliteration",
+        "source_id": 2,
+        "created_at": "2026-10-27T11:56:50.309",
+        "updated_at": "2026-10-27T11:56:50.309",
+        "village_id": 29
+      },
+      "originalSeedEvidence": {
+        "name": "Ertas",
+        "language": "en",
+        "name_type": "transliteration",
+        "source": "geonames",
+        "locator": "PS.txt row geonameid 284868, alternate names column",
+        "notes": "نقل لاتيني في معجم جغرافي؛ ليس إثباتًا لاسم تاريخي. حقل الارتفاع فارغ و708 قيمة DEM، فلا تُستخدم لتعديل 732 مترًا."
+      },
+      "proposedNotes": "كتابة لاتينية بديلة لاسم إرطاس.",
+      "sources": [
+        {
+          "manifestKey": "geonames",
+          "specification": {
+            "title": "GeoNames Palestine country gazetteer: selected populated places",
+            "publisher": "GeoNames",
+            "url": "https://download.geonames.org/export/dump/PS.zip",
+            "year": null,
+            "accessedOn": "2026-10-26",
+            "notes": "CC BY 4.0. WGS84 latitude then longitude; feature class P / PPL. Approximate gazetteer reference point, not surveyed center. Row modification dates are recorded separately; publication date unknown. https://download.geonames.org/export/dump/readme.txt",
+            "sha256": "cf8c714e2a54a61e418ef34bd5cd088efd6fd533c62db415bb89072444e2fb68"
+          },
+          "databaseRecord": {
+            "id": 2,
+            "notes": "Publication year: unknown; exact publication date unavailable. Accessed 2026-10-26 (day precision; UTC midnight is a storage convention, not a known access time). CC BY 4.0. WGS84 latitude then longitude; feature class P / PPL. Approximate gazetteer reference point, not surveyed center. Row modification dates are recorded separately; publication date unknown. https://download.geonames.org/export/dump/readme.txt",
+            "title": "GeoNames Palestine country gazetteer: selected populated places",
+            "publisher": "GeoNames",
+            "created_at": "2026-10-26T16:12:15.114",
+            "source_url": "https://download.geonames.org/export/dump/PS.zip",
+            "updated_at": "2026-10-26T16:12:15.114",
+            "accessed_at": "2026-10-26T00:00:00",
+            "publication_date": null
+          }
+        }
+      ]
+    },
+    {
+      "villageId": 33,
+      "pcbsCode": "502855",
+      "villageName": "قلقس",
+      "original": {
+        "id": 5,
+        "name": "خربة قلقس",
+        "notes": "اسم مسجّل تاريخيًا للبلدة نفسها؛ لا يدل على سبب التسمية أو قرار رسمي بتغيير الاسم، ولا يثبت أن استعماله توقف. ورد بصيغة Khurbet Kilkis في المسح المنشور سنة1883؛ لم يُعتمد عام1882 المذكور في ويكيبيديا كتاريخ مسح موثق. Supporting historical source: https://archive.org/stream/surveyofwesternp03conduoft/surveyofwesternp03conduoft_djvu.txt ; PCBS502855; village33. https://ar.wikipedia.org/wiki/%D9%82%D9%84%D9%82%D8%B3; Wikipedia التاريخ / الدولة العثمانية, explicit Arabic recorded name; SWP III printed p358 Khurbet Kilkis (Kw)",
+        "language": "ar",
+        "name_type": "historical",
+        "source_id": 75,
+        "created_at": "2026-10-27T17:09:08.5",
+        "updated_at": "2026-10-27T17:09:08.5",
+        "village_id": 33
+      },
+      "originalSeedEvidence": {
+        "name": "خربة قلقس",
+        "language": "ar",
+        "name_type": "historical",
+        "source": "finalNameQalqasWiki",
+        "supportingSources": [
+          "finalNameQalqasSwp1883"
+        ],
+        "locator": "Wikipedia التاريخ / الدولة العثمانية, explicit Arabic recorded name; SWP III printed p358 Khurbet Kilkis (Kw)",
+        "notes": "اسم مسجّل تاريخيًا للبلدة نفسها؛ لا يدل على سبب التسمية أو قرار رسمي بتغيير الاسم، ولا يثبت أن استعماله توقف. ورد بصيغة Khurbet Kilkis في المسح المنشور سنة1883؛ لم يُعتمد عام1882 المذكور في ويكيبيديا كتاريخ مسح موثق. Supporting historical source: https://archive.org/stream/surveyofwesternp03conduoft/surveyofwesternp03conduoft_djvu.txt ; PCBS502855; village33.",
+        "recordedNameEvidence": {
+          "kind": "historical_recorded",
+          "recordedName": "خربة قلقس",
+          "recordedPeriod": "Nineteenth-century record published1883; exact survey date and official renaming date not established",
+          "pcbsCode": "502855"
+        }
+      },
+      "proposedNotes": "اسم تاريخي ورد في المصادر القديمة.",
+      "sources": [
+        {
+          "manifestKey": "finalNameQalqasWiki",
+          "specification": {
+            "title": "قلقس — التاريخ: الدولة العثمانية",
+            "publisher": "ويكيبيديا العربية — مساهمو الموسوعة",
+            "url": "https://ar.wikipedia.org/wiki/%D9%82%D9%84%D9%82%D8%B3",
+            "year": null,
+            "accessedOn": "2026-10-27",
+            "notes": "Village33; PCBS502855; historical recorded name خربة قلقس. Hebron locality matched by article introduction, map identity, PCBS population and linked ARIJ Qalqas profile. Article inspected as oldid71793343, permanent reference https://ar.wikipedia.org/w/index.php?title=%D9%82%D9%84%D9%82%D8%B3&oldid=71793343 . Ottoman-period section records the Arabic name and cites SWP III p358. Historical record classification only, not a name-origin claim, official former-name decree or assertion that the name ceased to be used. Wikipedia text says1882, while the cited volume was published1883; no exact survey year is approved. Conflicting elevation values in the infobox are outside this batch and are not imported."
+          },
+          "databaseRecord": {
+            "id": 75,
+            "notes": "Publication year: unknown; exact publication date unavailable. Accessed 2026-10-27 (day precision; UTC midnight is a storage convention, not a known access time). Village33; PCBS502855; historical recorded name خربة قلقس. Hebron locality matched by article introduction, map identity, PCBS population and linked ARIJ Qalqas profile. Article inspected as oldid71793343, permanent reference https://ar.wikipedia.org/w/index.php?title=%D9%82%D9%84%D9%82%D8%B3&oldid=71793343 . Ottoman-period section records the Arabic name and cites SWP III p358. Historical record classification only, not a name-origin claim, official former-name decree or assertion that the name ceased to be used. Wikipedia text says1882, while the cited volume was published1883; no exact survey year is approved. Conflicting elevation values in the infobox are outside this batch and are not imported.",
+            "title": "قلقس — التاريخ: الدولة العثمانية",
+            "publisher": "ويكيبيديا العربية — مساهمو الموسوعة",
+            "created_at": "2026-10-27T17:09:08.481",
+            "source_url": "https://ar.wikipedia.org/wiki/%D9%82%D9%84%D9%82%D8%B3",
+            "updated_at": "2026-10-27T17:09:08.481",
+            "accessed_at": "2026-10-27T00:00:00",
+            "publication_date": null
+          }
+        },
+        {
+          "manifestKey": "finalNameQalqasSwp1883",
+          "specification": {
+            "title": "The Survey of Western Palestine, Memoirs, Volume III — Khurbet Kilkis",
+            "publisher": "Palestine Exploration Fund — C. R. Conder and H. H. Kitchener",
+            "url": "https://archive.org/stream/surveyofwesternp03conduoft/surveyofwesternp03conduoft_djvu.txt",
+            "year": 1883,
+            "accessedOn": "2026-10-27",
+            "notes": "Village33; PCBS502855; supporting historical recorded-name evidence, printed p358 entry Khurbet Kilkis (Kw), in Hebron sheet XXI. OCR spaces/case vary; title page/preface identifies the 1883 edition. Read the entry itself: not the adjacent March1875 visit date for Khurbet Kila. Arabic form خربة قلقس follows the explicit Wikipedia rendering; primary record corroborates the Khurbet form without proving a naming event. Reference recordedPeriod: nineteenth-century publication, not a certified official renaming date."
+          },
+          "databaseRecord": {
+            "id": 76,
+            "notes": "Publication year: 1883; exact publication date unavailable. Accessed 2026-10-27 (day precision; UTC midnight is a storage convention, not a known access time). Village33; PCBS502855; supporting historical recorded-name evidence, printed p358 entry Khurbet Kilkis (Kw), in Hebron sheet XXI. OCR spaces/case vary; title page/preface identifies the 1883 edition. Read the entry itself: not the adjacent March1875 visit date for Khurbet Kila. Arabic form خربة قلقس follows the explicit Wikipedia rendering; primary record corroborates the Khurbet form without proving a naming event. Reference recordedPeriod: nineteenth-century publication, not a certified official renaming date.",
+            "title": "The Survey of Western Palestine, Memoirs, Volume III — Khurbet Kilkis",
+            "publisher": "Palestine Exploration Fund — C. R. Conder and H. H. Kitchener",
+            "created_at": "2026-10-27T17:09:08.483",
+            "source_url": "https://archive.org/stream/surveyofwesternp03conduoft/surveyofwesternp03conduoft_djvu.txt",
+            "updated_at": "2026-10-27T17:09:08.483",
+            "accessed_at": "2026-10-27T00:00:00",
+            "publication_date": null
+          }
+        }
+      ]
+    },
+    {
+      "villageId": 31,
+      "pcbsCode": "502640",
+      "villageName": "ترقوميا",
+      "original": {
+        "id": 6,
+        "name": "Tarqumiyah",
+        "notes": "Published English transliteration variant; not a historical name. http://download.geofabrik.de/asia/israel-and-palestine-261024.osm.pbf; node332951238 name:en",
+        "language": "en",
+        "name_type": "transliteration",
+        "source_id": 1,
+        "created_at": "2026-10-28T00:21:05.148",
+        "updated_at": "2026-10-28T00:21:05.148",
+        "village_id": 31
+      },
+      "originalSeedEvidence": {
+        "name": "Tarqumiyah",
+        "language": "en",
+        "name_type": "transliteration",
+        "source": "osm",
+        "locator": "node332951238 name:en",
+        "notes": "Published English transliteration variant; not a historical name."
+      },
+      "proposedNotes": "تهجئة إنجليزية بديلة لاسم ترقوميا.",
+      "sources": [
+        {
+          "manifestKey": "osm",
+          "specification": {
+            "title": "OpenStreetMap selected locality place nodes, Geofabrik 2026-10-24 extract",
+            "publisher": "OpenStreetMap contributors / Geofabrik",
+            "url": "http://download.geofabrik.de/asia/israel-and-palestine-261024.osm.pbf",
+            "year": 2026,
+            "accessedOn": "2026-10-26",
+            "notes": "© OpenStreetMap contributors, ODbL 1.0: https://www.openstreetmap.org/copyright . Approximate locality label points, not surveyed centers. Dataset timestamp 2026-10-24T20:20:51Z. HTTP download used; HTTPS certificate failed in this environment.",
+            "sha256": "62eac87387b85b55fb4e4ea8aac4bd7d3d1ed2d60c0c936f755c534c78bf1fbb"
+          },
+          "databaseRecord": {
+            "id": 1,
+            "notes": "Publication year: 2026; exact publication date unavailable. Accessed 2026-10-26 (day precision; UTC midnight is a storage convention, not a known access time). © OpenStreetMap contributors, ODbL 1.0: https://www.openstreetmap.org/copyright . Approximate locality label points, not surveyed centers. Dataset timestamp 2026-10-24T20:20:51Z. HTTP download used; HTTPS certificate failed in this environment.",
+            "title": "OpenStreetMap selected locality place nodes, Geofabrik 2026-10-24 extract",
+            "publisher": "OpenStreetMap contributors / Geofabrik",
+            "created_at": "2026-10-26T16:12:15.016",
+            "source_url": "http://download.geofabrik.de/asia/israel-and-palestine-261024.osm.pbf",
+            "updated_at": "2026-10-26T16:12:15.016",
+            "accessed_at": "2026-10-26T00:00:00",
+            "publication_date": null
+          }
+        }
+      ]
+    }
+  ],
+  "provenancePolicy": "Original notes preserved verbatim here. Detailed seed annotations retained as researchNotes, with existing source/locator/supportingSources fields. No Source rows are edited or deleted.",
+  "appliedAt": "2026-10-28T19:30:32.555Z",
+  "verification": {
+    "all15TablesCompared": true,
+    "onlySixNotesChanged": true,
+    "all92SourcesPreservedExactly": true,
+    "sourceIdsNamesTypesAndTimestampsPreserved": true,
+    "allSequencesUnchanged": true
+  },
+  "apiVerification": {
+    "passed": true,
+    "requests": 6,
+    "readOnly": true,
+    "allNotesAndSourceIdsMatched": true
+  },
+  "seedDryRun": {
+    "passed": true,
+    "allProposedWrites": 0,
+    "sourcesReused": 92
+  },
+  "finalDatabaseVerification": {
+    "passed": true,
+    "all15TablesCompared": true,
+    "all92SourcesPreservedExactly": true,
+    "allOtherFieldsPreserved": true,
+    "allSequencesUnchanged": true
+  },
+  "checks": {
+    "testTypecheck": {
+      "command": "npm.cmd run test:typecheck",
+      "passed": true
+    },
+    "targetedEnrichmentUnit": {
+      "passed": 19,
+      "failed": 0,
+      "skipped": 0
+    },
+    "isolatedFreshSeed": {
+      "passed": true,
+      "newDatabaseIsolated": true,
+      "createdNames": 6,
+      "allSixShortNotesReproduced": true,
+      "sourceForeignKeysValid": true,
+      "repeatedSeedChanges": 0,
+      "temporaryDatabaseDropped": true
+    },
+    "api": {
+      "passed": true,
+      "requests": 6,
+      "readOnly": true,
+      "allNotesAndSourceIdsMatched": true
+    },
+    "seedDryRun": {
+      "passed": true,
+      "allProposedWrites": 0,
+      "sourcesReused": 92
+    },
+    "database": {
+      "passed": true,
+      "all15TablesCompared": true,
+      "all92SourcesPreservedExactly": true,
+      "allOtherFieldsPreserved": true,
+      "allSequencesUnchanged": true
+    },
+    "gitDiffCheck": {
+      "passed": true
+    }
+  },
+  "workspacePreservation": {
+    "compared": 154,
+    "modifiedExistingFiles": [
+      "prisma/pilot/replace-localities.ts",
+      "prisma/data/west-bank-geography-enrichment.json",
+      "prisma/pilot/geography-enrichment.ts"
+    ],
+    "otherExistingFilesUnchanged": 151,
+    "allPriorReportsPreserved": true,
+    "schemaMigrationsAndTeammateModulesUnchanged": true
+  }
+}

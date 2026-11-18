@@ -1,0 +1,4449 @@
+{
+  "formatVersion": 1,
+  "note": "Actual collected observations. EXPLAIN plan JSON stores the first of five plans per SELECT; all five execution/planning times and statistics are retained. No application optimization was applied.",
+  "runs": [
+    {
+      "run": 1,
+      "artifactDirectory": "tests/performance/results/2026-10-25T20-24-02-664Z-cb81de",
+      "environment": {
+        "startedAt": "2026-10-25T20:24:02.676Z",
+        "mode": "k6-read-benchmark",
+        "benchmarkExecuted": true,
+        "gitCommit": "291de9eb1cf0686173101a43e9f49cb3b16f2a54",
+        "workingTreeDirty": false,
+        "node": "v24.18.0",
+        "platform": "win32 10.0.26300",
+        "cpu": "Intel(R) Core(TM) i7-10510U CPU @ 1.80GHz",
+        "logicalCpus": 8,
+        "totalMemoryBytes": 16985059328,
+        "k6Version": "k6.exe v2.2.0 (commit/00a9a1b7f5, go1.26.5, windows/amd64)",
+        "profile": {
+          "vus": 2,
+          "seconds": 30,
+          "pauseSeconds": 1
+        },
+        "cleanupComplete": true,
+        "fixture": {
+          "areas": 4,
+          "villages": 1000,
+          "names": 2000,
+          "relations": 999
+        },
+        "postgresVersion": "17.11 (Debian 17.11-1.pgdg13+2)",
+        "preflightReads": 4,
+        "k6ExitCode": 0,
+        "finishedAt": "2026-10-25T20:24:37.163Z"
+      },
+      "summarySha256": "bc5e938b201a16ef0337387f01f8cc0b12fafe62139ee38dd62cda348de6063e",
+      "timeseriesSha256": "10af2e790739f204e66dabb0db23dd1277210b614a0d124ccb6757fa481f3a01",
+      "durationMs": 30723.0826,
+      "overall": {
+        "avg": 13.815321551724137,
+        "min": 2.2984,
+        "med": 11.91975,
+        "max": 90.402,
+        "p(95)": 29.532044999999997,
+        "requests": 232,
+        "requestsPerSecond": 7.5513255951731875,
+        "httpErrorRate": 0,
+        "semanticErrorRate": 0,
+        "checks": {
+          "fails": 0,
+          "rate": 1,
+          "passes": 232
+        },
+        "thresholds": [
+          {
+            "metric": "read_requests{endpoint:search}",
+            "threshold": "count>0",
+            "ok": true
+          },
+          {
+            "metric": "read_errors{endpoint:search}",
+            "threshold": "rate==0",
+            "ok": true
+          },
+          {
+            "metric": "read_requests{endpoint:detail}",
+            "threshold": "count>0",
+            "ok": true
+          },
+          {
+            "metric": "read_requests{endpoint:geography}",
+            "threshold": "count>0",
+            "ok": true
+          },
+          {
+            "metric": "read_duration_ms{endpoint:search}",
+            "threshold": "p(95)<1000",
+            "ok": true
+          },
+          {
+            "metric": "read_errors{endpoint:list}",
+            "threshold": "rate==0",
+            "ok": true
+          },
+          {
+            "metric": "read_errors{endpoint:detail}",
+            "threshold": "rate==0",
+            "ok": true
+          },
+          {
+            "metric": "read_duration_ms{endpoint:detail}",
+            "threshold": "p(95)<1000",
+            "ok": true
+          },
+          {
+            "metric": "read_duration_ms{endpoint:list}",
+            "threshold": "p(95)<1000",
+            "ok": true
+          },
+          {
+            "metric": "read_errors{endpoint:geography}",
+            "threshold": "rate==0",
+            "ok": true
+          },
+          {
+            "metric": "read_duration_ms{endpoint:geography}",
+            "threshold": "p(95)<1000",
+            "ok": true
+          },
+          {
+            "metric": "read_requests{endpoint:list}",
+            "threshold": "count>0",
+            "ok": true
+          }
+        ]
+      },
+      "endpoints": {
+        "list": {
+          "avg_ms": 14.478087931034485,
+          "p95_ms": 22.231019999999997,
+          "requests": 58,
+          "requests_per_second": 1.8878313987932969,
+          "error_rate": 0
+        },
+        "search": {
+          "avg_ms": 19.23886896551724,
+          "p95_ms": 30.331339999999997,
+          "requests": 58,
+          "requests_per_second": 1.8878313987932969,
+          "error_rate": 0
+        },
+        "detail": {
+          "avg_ms": 4.575331034482759,
+          "p95_ms": 7.95576,
+          "requests": 58,
+          "requests_per_second": 1.8878313987932969,
+          "error_rate": 0
+        },
+        "geography": {
+          "avg_ms": 16.968998275862063,
+          "p95_ms": 52.66232499999999,
+          "requests": 58,
+          "requests_per_second": 1.8878313987932969,
+          "error_rate": 0
+        }
+      },
+      "transport": {
+        "http_req_blocked": {
+          "avg": 0.08897068965517242,
+          "min": 0,
+          "med": 0,
+          "max": 8.4446,
+          "p(95)": 0
+        },
+        "http_req_connecting": {
+          "avg": 0.029353448275862067,
+          "min": 0,
+          "med": 0,
+          "max": 3.405,
+          "p(95)": 0
+        },
+        "http_req_sending": {
+          "med": 0,
+          "max": 1.5238,
+          "p(95)": 0.5141749999999998,
+          "avg": 0.04288448275862069,
+          "min": 0
+        },
+        "http_req_waiting": {
+          "avg": 13.551142672413793,
+          "min": 2.1977,
+          "med": 11.688600000000001,
+          "max": 90.402,
+          "p(95)": 29.532044999999997
+        },
+        "http_req_receiving": {
+          "min": 0,
+          "med": 0,
+          "max": 9.206,
+          "p(95)": 0.6575549999999996,
+          "avg": 0.22129439655172414
+        }
+      },
+      "searchFirstSampleMs": 15.4528,
+      "searchLastSampleMs": 12.6578,
+      "rawSummaryCrossCheck": true
+    },
+    {
+      "run": 2,
+      "artifactDirectory": "tests/performance/results/2026-10-25T20-24-38-411Z-c1058e",
+      "environment": {
+        "startedAt": "2026-10-25T20:24:38.427Z",
+        "mode": "k6-read-benchmark",
+        "benchmarkExecuted": true,
+        "gitCommit": "291de9eb1cf0686173101a43e9f49cb3b16f2a54",
+        "workingTreeDirty": false,
+        "node": "v24.18.0",
+        "platform": "win32 10.0.26300",
+        "cpu": "Intel(R) Core(TM) i7-10510U CPU @ 1.80GHz",
+        "logicalCpus": 8,
+        "totalMemoryBytes": 16985059328,
+        "k6Version": "k6.exe v2.2.0 (commit/00a9a1b7f5, go1.26.5, windows/amd64)",
+        "profile": {
+          "vus": 2,
+          "seconds": 30,
+          "pauseSeconds": 1
+        },
+        "cleanupComplete": true,
+        "fixture": {
+          "areas": 4,
+          "villages": 1000,
+          "names": 2000,
+          "relations": 999
+        },
+        "postgresVersion": "17.11 (Debian 17.11-1.pgdg13+2)",
+        "preflightReads": 4,
+        "k6ExitCode": 0,
+        "finishedAt": "2026-10-25T20:25:10.597Z"
+      },
+      "summarySha256": "13268867d46c03e0fed9cb93fbbec67c013f152016ab9ecdcdb3e0e561303a4b",
+      "timeseriesSha256": "981056fd0bbfca77f3b87619fb3d3da3dba3d5f13ac59454ae28fdc840313456",
+      "durationMs": 30598.7516,
+      "overall": {
+        "max": 76.1075,
+        "p(95)": 30.132955,
+        "avg": 13.21240603448275,
+        "min": 2.1621,
+        "med": 11.700099999999999,
+        "requests": 232,
+        "requestsPerSecond": 7.582008672536824,
+        "httpErrorRate": 0,
+        "semanticErrorRate": 0,
+        "checks": {
+          "fails": 0,
+          "rate": 1,
+          "passes": 232
+        },
+        "thresholds": [
+          {
+            "metric": "read_requests{endpoint:detail}",
+            "threshold": "count>0",
+            "ok": true
+          },
+          {
+            "metric": "read_errors{endpoint:search}",
+            "threshold": "rate==0",
+            "ok": true
+          },
+          {
+            "metric": "read_requests{endpoint:geography}",
+            "threshold": "count>0",
+            "ok": true
+          },
+          {
+            "metric": "read_requests{endpoint:search}",
+            "threshold": "count>0",
+            "ok": true
+          },
+          {
+            "metric": "read_requests{endpoint:list}",
+            "threshold": "count>0",
+            "ok": true
+          },
+          {
+            "metric": "read_duration_ms{endpoint:list}",
+            "threshold": "p(95)<1000",
+            "ok": true
+          },
+          {
+            "metric": "read_duration_ms{endpoint:detail}",
+            "threshold": "p(95)<1000",
+            "ok": true
+          },
+          {
+            "metric": "read_errors{endpoint:geography}",
+            "threshold": "rate==0",
+            "ok": true
+          },
+          {
+            "metric": "read_duration_ms{endpoint:geography}",
+            "threshold": "p(95)<1000",
+            "ok": true
+          },
+          {
+            "metric": "read_duration_ms{endpoint:search}",
+            "threshold": "p(95)<1000",
+            "ok": true
+          },
+          {
+            "metric": "read_errors{endpoint:detail}",
+            "threshold": "rate==0",
+            "ok": true
+          },
+          {
+            "metric": "read_errors{endpoint:list}",
+            "threshold": "rate==0",
+            "ok": true
+          }
+        ]
+      },
+      "endpoints": {
+        "list": {
+          "avg_ms": 14.756389655172411,
+          "p95_ms": 22.78146,
+          "requests": 58,
+          "requests_per_second": 1.895502168134206,
+          "error_rate": 0
+        },
+        "search": {
+          "avg_ms": 19.146531034482756,
+          "p95_ms": 36.755885,
+          "requests": 58,
+          "requests_per_second": 1.895502168134206,
+          "error_rate": 0
+        },
+        "detail": {
+          "avg_ms": 4.603112068965517,
+          "p95_ms": 8.298905,
+          "requests": 58,
+          "requests_per_second": 1.895502168134206,
+          "error_rate": 0
+        },
+        "geography": {
+          "avg_ms": 14.343591379310345,
+          "p95_ms": 30.915614999999995,
+          "requests": 58,
+          "requests_per_second": 1.895502168134206,
+          "error_rate": 0
+        }
+      },
+      "transport": {
+        "http_req_blocked": {
+          "avg": 0.045837931034482755,
+          "min": 0,
+          "med": 0,
+          "max": 5.0543,
+          "p(95)": 0
+        },
+        "http_req_connecting": {
+          "avg": 0.03885172413793104,
+          "min": 0,
+          "med": 0,
+          "max": 4.5068,
+          "p(95)": 0
+        },
+        "http_req_sending": {
+          "avg": 0.02606853448275862,
+          "min": 0,
+          "med": 0,
+          "max": 0.7359,
+          "p(95)": 0
+        },
+        "http_req_waiting": {
+          "p(95)": 30.132955,
+          "avg": 13.063413362068959,
+          "min": 2.1602,
+          "med": 11.700099999999999,
+          "max": 76.1075
+        },
+        "http_req_receiving": {
+          "p(95)": 0.5863900000000001,
+          "avg": 0.12292413793103452,
+          "min": 0,
+          "med": 0,
+          "max": 2.2328
+        }
+      },
+      "searchFirstSampleMs": 36.6362,
+      "searchLastSampleMs": 12.4931,
+      "rawSummaryCrossCheck": true
+    },
+    {
+      "run": 3,
+      "artifactDirectory": "tests/performance/results/2026-10-25T20-25-11-991Z-7c3dae",
+      "environment": {
+        "startedAt": "2026-10-25T20:25:11.998Z",
+        "mode": "k6-read-benchmark",
+        "benchmarkExecuted": true,
+        "gitCommit": "291de9eb1cf0686173101a43e9f49cb3b16f2a54",
+        "workingTreeDirty": false,
+        "node": "v24.18.0",
+        "platform": "win32 10.0.26300",
+        "cpu": "Intel(R) Core(TM) i7-10510U CPU @ 1.80GHz",
+        "logicalCpus": 8,
+        "totalMemoryBytes": 16985059328,
+        "k6Version": "k6.exe v2.2.0 (commit/00a9a1b7f5, go1.26.5, windows/amd64)",
+        "profile": {
+          "vus": 2,
+          "seconds": 30,
+          "pauseSeconds": 1
+        },
+        "cleanupComplete": true,
+        "fixture": {
+          "areas": 4,
+          "villages": 1000,
+          "names": 2000,
+          "relations": 999
+        },
+        "postgresVersion": "17.11 (Debian 17.11-1.pgdg13+2)",
+        "preflightReads": 4,
+        "k6ExitCode": 0,
+        "finishedAt": "2026-10-25T20:25:44.317Z"
+      },
+      "summarySha256": "e21faabd79af5a348afa6a9e33db2687bc8634a330d23774db407962757f12dd",
+      "timeseriesSha256": "07ae50ca443938230c3e36856342ce89f25644e3ff150b274b9f91a45ab283cf",
+      "durationMs": 30945.7614,
+      "overall": {
+        "avg": 15.92378620689655,
+        "min": 2.6603,
+        "med": 15.2812,
+        "max": 54.6068,
+        "p(95)": 34.685404999999996,
+        "requests": 232,
+        "requestsPerSecond": 7.49698793967952,
+        "httpErrorRate": 0,
+        "semanticErrorRate": 0,
+        "checks": {
+          "rate": 1,
+          "passes": 232,
+          "fails": 0
+        },
+        "thresholds": [
+          {
+            "metric": "read_requests{endpoint:detail}",
+            "threshold": "count>0",
+            "ok": true
+          },
+          {
+            "metric": "read_errors{endpoint:search}",
+            "threshold": "rate==0",
+            "ok": true
+          },
+          {
+            "metric": "read_errors{endpoint:geography}",
+            "threshold": "rate==0",
+            "ok": true
+          },
+          {
+            "metric": "read_duration_ms{endpoint:search}",
+            "threshold": "p(95)<1000",
+            "ok": true
+          },
+          {
+            "metric": "read_errors{endpoint:list}",
+            "threshold": "rate==0",
+            "ok": true
+          },
+          {
+            "metric": "read_duration_ms{endpoint:list}",
+            "threshold": "p(95)<1000",
+            "ok": true
+          },
+          {
+            "metric": "read_requests{endpoint:geography}",
+            "threshold": "count>0",
+            "ok": true
+          },
+          {
+            "metric": "read_duration_ms{endpoint:detail}",
+            "threshold": "p(95)<1000",
+            "ok": true
+          },
+          {
+            "metric": "read_duration_ms{endpoint:geography}",
+            "threshold": "p(95)<1000",
+            "ok": true
+          },
+          {
+            "metric": "read_requests{endpoint:search}",
+            "threshold": "count>0",
+            "ok": true
+          },
+          {
+            "metric": "read_requests{endpoint:list}",
+            "threshold": "count>0",
+            "ok": true
+          },
+          {
+            "metric": "read_errors{endpoint:detail}",
+            "threshold": "rate==0",
+            "ok": true
+          }
+        ]
+      },
+      "endpoints": {
+        "list": {
+          "avg_ms": 17.395044827586208,
+          "p95_ms": 42.07284,
+          "requests": 58,
+          "requests_per_second": 1.87424698491988,
+          "error_rate": 0
+        },
+        "search": {
+          "avg_ms": 24.326731034482766,
+          "p95_ms": 38.643249999999995,
+          "requests": 58,
+          "requests_per_second": 1.87424698491988,
+          "error_rate": 0
+        },
+        "detail": {
+          "avg_ms": 5.553010344827586,
+          "p95_ms": 11.220039999999997,
+          "requests": 58,
+          "requests_per_second": 1.87424698491988,
+          "error_rate": 0
+        },
+        "geography": {
+          "avg_ms": 16.420358620689655,
+          "p95_ms": 32.701499999999996,
+          "requests": 58,
+          "requests_per_second": 1.87424698491988,
+          "error_rate": 0
+        }
+      },
+      "transport": {
+        "http_req_blocked": {
+          "avg": 0.010237931034482759,
+          "min": 0,
+          "med": 0,
+          "max": 0.6917,
+          "p(95)": 0
+        },
+        "http_req_connecting": {
+          "max": 0,
+          "p(95)": 0,
+          "avg": 0,
+          "min": 0,
+          "med": 0
+        },
+        "http_req_sending": {
+          "min": 0,
+          "med": 0,
+          "max": 2.2681,
+          "p(95)": 0,
+          "avg": 0.03493318965517241
+        },
+        "http_req_waiting": {
+          "avg": 15.64812629310345,
+          "min": 2.1355,
+          "med": 15.16815,
+          "max": 52.3387,
+          "p(95)": 33.56179499999999
+        },
+        "http_req_receiving": {
+          "avg": 0.2407267241379311,
+          "min": 0,
+          "med": 0,
+          "max": 8.043,
+          "p(95)": 0.7505049999999999
+        }
+      },
+      "searchFirstSampleMs": 17.2826,
+      "searchLastSampleMs": 16.7581,
+      "rawSummaryCrossCheck": true
+    }
+  ],
+  "variation": {
+    "overallAverageMs": {
+      "count": 3,
+      "min": 13.21240603448275,
+      "max": 15.92378620689655,
+      "mean": 14.317171264367813,
+      "sampleStandardDeviation": 1.423652155689751,
+      "coefficientOfVariationPercent": 9.943669244447035
+    },
+    "overallP95Ms": {
+      "count": 3,
+      "min": 29.532044999999997,
+      "max": 34.685404999999996,
+      "mean": 31.450135,
+      "sampleStandardDeviation": 2.8178896690076414,
+      "coefficientOfVariationPercent": 8.959865097582702
+    },
+    "throughput": {
+      "count": 3,
+      "min": 7.49698793967952,
+      "max": 7.582008672536824,
+      "mean": 7.543440735796511,
+      "sampleStandardDeviation": 0.043055307564117296,
+      "coefficientOfVariationPercent": 0.5707648415636567
+    },
+    "searchAverageMs": {
+      "count": 3,
+      "min": 19.146531034482756,
+      "max": 24.326731034482766,
+      "mean": 20.90404367816092,
+      "sampleStandardDeviation": 2.964493738856771,
+      "coefficientOfVariationPercent": 14.18143678083617
+    },
+    "searchP95Ms": {
+      "count": 3,
+      "min": 30.331339999999997,
+      "max": 38.643249999999995,
+      "mean": 35.243491666666664,
+      "sampleStandardDeviation": 4.357460517096894,
+      "coefficientOfVariationPercent": 12.363872905414151
+    }
+  },
+  "profile": {
+    "artifactDirectory": "tests/performance/results/profile-2026-10-25T20-27-02-096Z",
+    "artifactSha256": "045ba68e2f5a6175c5109f8c8be042dc45956af72c084dde59870f99d4e8fd33",
+    "sourceCommit": "291de9eb1cf0686173101a43e9f49cb3b16f2a54",
+    "startedAt": "2026-10-25T20:27:02.151Z",
+    "finishedAt": "2026-10-25T20:27:07.572Z",
+    "node": "v24.18.0",
+    "postgresVersion": "17.11 (Debian 17.11-1.pgdg13+2)",
+    "database": {
+      "host": "127.0.0.1",
+      "port": "55437",
+      "admin": "postgres",
+      "owned": "qaryati_perf_d567fcca315cda93"
+    },
+    "fixture": {
+      "areas": 4,
+      "villages": 1000,
+      "names": 2000,
+      "relations": 999
+    },
+    "indexes": [
+      {
+        "tablename": "Administrative_Areas",
+        "indexname": "Administrative_Areas_parent_id_idx",
+        "indexdef": "CREATE INDEX \"Administrative_Areas_parent_id_idx\" ON public.\"Administrative_Areas\" USING btree (parent_id)"
+      },
+      {
+        "tablename": "Administrative_Areas",
+        "indexname": "Administrative_Areas_pkey",
+        "indexdef": "CREATE UNIQUE INDEX \"Administrative_Areas_pkey\" ON public.\"Administrative_Areas\" USING btree (id)"
+      },
+      {
+        "tablename": "Village_Names",
+        "indexname": "Village_Names_pkey",
+        "indexdef": "CREATE UNIQUE INDEX \"Village_Names_pkey\" ON public.\"Village_Names\" USING btree (id)"
+      },
+      {
+        "tablename": "Village_Names",
+        "indexname": "Village_Names_source_id_idx",
+        "indexdef": "CREATE INDEX \"Village_Names_source_id_idx\" ON public.\"Village_Names\" USING btree (source_id)"
+      },
+      {
+        "tablename": "Village_Names",
+        "indexname": "Village_Names_village_id_idx",
+        "indexdef": "CREATE INDEX \"Village_Names_village_id_idx\" ON public.\"Village_Names\" USING btree (village_id)"
+      },
+      {
+        "tablename": "Village_Relations",
+        "indexname": "Village_Relations_pkey",
+        "indexdef": "CREATE UNIQUE INDEX \"Village_Relations_pkey\" ON public.\"Village_Relations\" USING btree (id)"
+      },
+      {
+        "tablename": "Village_Relations",
+        "indexname": "Village_Relations_related_village_id_idx",
+        "indexdef": "CREATE INDEX \"Village_Relations_related_village_id_idx\" ON public.\"Village_Relations\" USING btree (related_village_id)"
+      },
+      {
+        "tablename": "Village_Relations",
+        "indexname": "Village_Relations_village_id_related_village_id_key",
+        "indexdef": "CREATE UNIQUE INDEX \"Village_Relations_village_id_related_village_id_key\" ON public.\"Village_Relations\" USING btree (village_id, related_village_id)"
+      },
+      {
+        "tablename": "Village_Relations",
+        "indexname": "village_unordered_pair_unique",
+        "indexdef": "CREATE UNIQUE INDEX village_unordered_pair_unique ON public.\"Village_Relations\" USING btree (LEAST(village_id, related_village_id), GREATEST(village_id, related_village_id))"
+      },
+      {
+        "tablename": "Villages",
+        "indexname": "Villages_administrative_area_id_idx",
+        "indexdef": "CREATE INDEX \"Villages_administrative_area_id_idx\" ON public.\"Villages\" USING btree (administrative_area_id)"
+      },
+      {
+        "tablename": "Villages",
+        "indexname": "Villages_pkey",
+        "indexdef": "CREATE UNIQUE INDEX \"Villages_pkey\" ON public.\"Villages\" USING btree (id)"
+      }
+    ],
+    "status": "passed",
+    "cleanupComplete": true,
+    "httpRequestCount": 131,
+    "applicationImportMs": 196.68579999999997,
+    "coldFirstRequest": {
+      "case": "english",
+      "phase": "cold-application-and-pool-not-cold-db",
+      "queries": [
+        {
+          "sql": "BEGIN",
+          "params": [],
+          "driverWallMs": 3.061999999999898
+        },
+        {
+          "sql": "SELECT \"public\".\"Villages\".\"id\", \"public\".\"Villages\".\"name_ar\", \"public\".\"Villages\".\"name_en\", \"public\".\"Villages\".\"name_origin\", \"public\".\"Villages\".\"administrative_area_id\", \"public\".\"Villages\".\"description\", \"public\".\"Villages\".\"local_administration\", \"public\".\"Villages\".\"latitude\", \"public\".\"Villages\".\"longitude\", \"public\".\"Villages\".\"elevation\", \"public\".\"Villages\".\"land_area\", \"public\".\"Villages\".\"created_at\", \"public\".\"Villages\".\"updated_at\" FROM \"public\".\"Villages\" WHERE (\"public\".\"Villages\".\"name_ar\" ILIKE ('%' || $1 || '%') OR \"public\".\"Villages\".\"name_en\" ILIKE ('%' || $2 || '%')) ORDER BY \"public\".\"Villages\".\"name_en\" ASC, \"public\".\"Villages\".\"id\" ASC LIMIT $3 OFFSET $4",
+          "params": [
+            "Synthetic Village 00",
+            "Synthetic Village 00",
+            "10",
+            "0"
+          ],
+          "driverWallMs": 7.395600000000059
+        },
+        {
+          "sql": "SELECT COUNT(*) AS \"_count$_all\" FROM (SELECT \"public\".\"Villages\".\"id\" FROM \"public\".\"Villages\" WHERE (\"public\".\"Villages\".\"name_ar\" ILIKE ('%' || $1 || '%') OR \"public\".\"Villages\".\"name_en\" ILIKE ('%' || $2 || '%')) OFFSET $3) AS \"sub\"",
+          "params": [
+            "Synthetic Village 00",
+            "Synthetic Village 00",
+            "0"
+          ],
+          "driverWallMs": 6.130800000000136
+        },
+        {
+          "sql": "COMMIT",
+          "params": [],
+          "driverWallMs": 1.5132000000000971
+        }
+      ],
+      "acquisitions": [
+        {
+          "acquireWallMs": 18.092599999999948,
+          "before": {
+            "total": 0,
+            "idle": 0,
+            "waiting": 0
+          }
+        }
+      ],
+      "responseRows": 10,
+      "total": 99,
+      "httpIncludingJsonMs": 269.1408,
+      "driverQuerySumMs": 18.10160000000019,
+      "poolAcquireSumMs": 18.092599999999948
+    },
+    "connectionProbes": [
+      {
+        "connectMs": 19.23319999999967,
+        "firstSelect1Ms": 2.4759000000003653
+      },
+      {
+        "connectMs": 21.994299999999384,
+        "firstSelect1Ms": 2.6408000000001266
+      },
+      {
+        "connectMs": 18.64099999999962,
+        "firstSelect1Ms": 2.352400000000671
+      },
+      {
+        "connectMs": 23.41309999999976,
+        "firstSelect1Ms": 3.2105000000001382
+      },
+      {
+        "connectMs": 29.651700000000346,
+        "firstSelect1Ms": 2.8055999999996857
+      }
+    ],
+    "persistentConnectionSelect1Ms": {
+      "count": 20,
+      "avg": 2.091080000000102,
+      "min": 1.6853000000000975,
+      "max": 3.1531000000004497,
+      "p95": 2.4763200000001238
+    },
+    "cases": [
+      {
+        "name": "english",
+        "search": "Synthetic Village 00",
+        "sort": "name_en",
+        "total": 99,
+        "requests": 10,
+        "httpIncludingJsonMs": {
+          "count": 10,
+          "avg": 24.115390000000026,
+          "min": 13.966900000000123,
+          "max": 42.952999999999975,
+          "p95": 38.12085499999995
+        },
+        "driverQuerySumMs": {
+          "count": 10,
+          "avg": 13.832279999999901,
+          "min": 10.993600000000015,
+          "max": 20.60699999999997,
+          "p95": 18.823064999999925
+        },
+        "poolAcquireSumMs": {
+          "count": 10,
+          "avg": 0.11544000000001234,
+          "min": 0.060899999999946886,
+          "max": 0.19519999999988613,
+          "p95": 0.1708999999999491
+        },
+        "sqlStatementsPerRequest": [
+          "BEGIN",
+          "SELECT \"public\".\"Villages\".\"id\", \"public\".\"Villages\".\"name_ar\", \"public\".\"Villages\".\"name_en\", \"public\".\"Villages\".\"name_origin\", \"public\".\"Villages\".\"administrative_area_id\", \"public\".\"Villages\".\"description\", \"public\".\"Villages\".\"local_administration\", \"public\".\"Villages\".\"latitude\", \"public\".\"Villages\".\"longitude\", \"public\".\"Villages\".\"elevation\", \"public\".\"Villages\".\"land_area\", \"public\".\"Villages\".\"created_at\", \"public\".\"Villages\".\"updated_at\" FROM \"public\".\"Villages\" WHERE (\"public\".\"Villages\".\"name_ar\" ILIKE ('%' || $1 || '%') OR \"public\".\"Villages\".\"name_en\" ILIKE ('%' || $2 || '%')) ORDER BY \"public\".\"Villages\".\"name_en\" ASC, \"public\".\"Villages\".\"id\" ASC LIMIT $3 OFFSET $4",
+          "SELECT COUNT(*) AS \"_count$_all\" FROM (SELECT \"public\".\"Villages\".\"id\" FROM \"public\".\"Villages\" WHERE (\"public\".\"Villages\".\"name_ar\" ILIKE ('%' || $1 || '%') OR \"public\".\"Villages\".\"name_en\" ILIKE ('%' || $2 || '%')) OFFSET $3) AS \"sub\"",
+          "COMMIT"
+        ],
+        "capturedSelects": [
+          {
+            "sql": "SELECT \"public\".\"Villages\".\"id\", \"public\".\"Villages\".\"name_ar\", \"public\".\"Villages\".\"name_en\", \"public\".\"Villages\".\"name_origin\", \"public\".\"Villages\".\"administrative_area_id\", \"public\".\"Villages\".\"description\", \"public\".\"Villages\".\"local_administration\", \"public\".\"Villages\".\"latitude\", \"public\".\"Villages\".\"longitude\", \"public\".\"Villages\".\"elevation\", \"public\".\"Villages\".\"land_area\", \"public\".\"Villages\".\"created_at\", \"public\".\"Villages\".\"updated_at\" FROM \"public\".\"Villages\" WHERE (\"public\".\"Villages\".\"name_ar\" ILIKE ('%' || $1 || '%') OR \"public\".\"Villages\".\"name_en\" ILIKE ('%' || $2 || '%')) ORDER BY \"public\".\"Villages\".\"name_en\" ASC, \"public\".\"Villages\".\"id\" ASC LIMIT $3 OFFSET $4",
+            "params": [
+              "Synthetic Village 00",
+              "Synthetic Village 00",
+              "10",
+              "0"
+            ],
+            "driverWallMs": 5.29729999999995
+          },
+          {
+            "sql": "SELECT COUNT(*) AS \"_count$_all\" FROM (SELECT \"public\".\"Villages\".\"id\" FROM \"public\".\"Villages\" WHERE (\"public\".\"Villages\".\"name_ar\" ILIKE ('%' || $1 || '%') OR \"public\".\"Villages\".\"name_en\" ILIKE ('%' || $2 || '%')) OFFSET $3) AS \"sub\"",
+            "params": [
+              "Synthetic Village 00",
+              "Synthetic Village 00",
+              "0"
+            ],
+            "driverWallMs": 4.880799999999908
+          }
+        ],
+        "explains": [
+          {
+            "sql": "SELECT \"public\".\"Villages\".\"id\", \"public\".\"Villages\".\"name_ar\", \"public\".\"Villages\".\"name_en\", \"public\".\"Villages\".\"name_origin\", \"public\".\"Villages\".\"administrative_area_id\", \"public\".\"Villages\".\"description\", \"public\".\"Villages\".\"local_administration\", \"public\".\"Villages\".\"latitude\", \"public\".\"Villages\".\"longitude\", \"public\".\"Villages\".\"elevation\", \"public\".\"Villages\".\"land_area\", \"public\".\"Villages\".\"created_at\", \"public\".\"Villages\".\"updated_at\" FROM \"public\".\"Villages\" WHERE (\"public\".\"Villages\".\"name_ar\" ILIKE ('%' || $1 || '%') OR \"public\".\"Villages\".\"name_en\" ILIKE ('%' || $2 || '%')) ORDER BY \"public\".\"Villages\".\"name_en\" ASC, \"public\".\"Villages\".\"id\" ASC LIMIT $3 OFFSET $4",
+            "params": [
+              "Synthetic Village 00",
+              "Synthetic Village 00",
+              "10",
+              "0"
+            ],
+            "executionMs": {
+              "count": 5,
+              "avg": 4.2936,
+              "min": 3.489,
+              "max": 5.367,
+              "p95": 5.282
+            },
+            "planningMs": {
+              "count": 5,
+              "avg": 0.7962,
+              "min": 0.526,
+              "max": 1.693,
+              "p95": 1.4933999999999998
+            },
+            "plans": [
+              {
+                "Plan": {
+                  "Node Type": "Limit",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Startup Cost": 31.97,
+                  "Total Cost": 31.99,
+                  "Plan Rows": 10,
+                  "Plan Width": 216,
+                  "Actual Startup Time": 4.093,
+                  "Actual Total Time": 4.099,
+                  "Actual Rows": 10,
+                  "Actual Loops": 1,
+                  "Output": [
+                    "id",
+                    "name_ar",
+                    "name_en",
+                    "name_origin",
+                    "administrative_area_id",
+                    "description",
+                    "local_administration",
+                    "latitude",
+                    "longitude",
+                    "elevation",
+                    "land_area",
+                    "created_at",
+                    "updated_at"
+                  ],
+                  "Shared Hit Blocks": 21,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0,
+                  "Plans": [
+                    {
+                      "Node Type": "Sort",
+                      "Parent Relationship": "Outer",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Startup Cost": 31.97,
+                      "Total Cost": 32.19,
+                      "Plan Rows": 91,
+                      "Plan Width": 216,
+                      "Actual Startup Time": 4.09,
+                      "Actual Total Time": 4.094,
+                      "Actual Rows": 10,
+                      "Actual Loops": 1,
+                      "Output": [
+                        "id",
+                        "name_ar",
+                        "name_en",
+                        "name_origin",
+                        "administrative_area_id",
+                        "description",
+                        "local_administration",
+                        "latitude",
+                        "longitude",
+                        "elevation",
+                        "land_area",
+                        "created_at",
+                        "updated_at"
+                      ],
+                      "Sort Key": [
+                        "\"Villages\".name_en",
+                        "\"Villages\".id"
+                      ],
+                      "Sort Method": "top-N heapsort",
+                      "Sort Space Used": 26,
+                      "Sort Space Type": "Memory",
+                      "Shared Hit Blocks": 21,
+                      "Shared Read Blocks": 0,
+                      "Shared Dirtied Blocks": 0,
+                      "Shared Written Blocks": 0,
+                      "Local Hit Blocks": 0,
+                      "Local Read Blocks": 0,
+                      "Local Dirtied Blocks": 0,
+                      "Local Written Blocks": 0,
+                      "Temp Read Blocks": 0,
+                      "Temp Written Blocks": 0,
+                      "Plans": [
+                        {
+                          "Node Type": "Seq Scan",
+                          "Parent Relationship": "Outer",
+                          "Parallel Aware": false,
+                          "Async Capable": false,
+                          "Relation Name": "Villages",
+                          "Schema": "public",
+                          "Alias": "Villages",
+                          "Startup Cost": 0,
+                          "Total Cost": 30,
+                          "Plan Rows": 91,
+                          "Plan Width": 216,
+                          "Actual Startup Time": 0.04,
+                          "Actual Total Time": 3.805,
+                          "Actual Rows": 99,
+                          "Actual Loops": 1,
+                          "Output": [
+                            "id",
+                            "name_ar",
+                            "name_en",
+                            "name_origin",
+                            "administrative_area_id",
+                            "description",
+                            "local_administration",
+                            "latitude",
+                            "longitude",
+                            "elevation",
+                            "land_area",
+                            "created_at",
+                            "updated_at"
+                          ],
+                          "Filter": "((\"Villages\".name_ar ~~* '%Synthetic Village 00%'::text) OR (\"Villages\".name_en ~~* '%Synthetic Village 00%'::text))",
+                          "Rows Removed by Filter": 901,
+                          "Shared Hit Blocks": 15,
+                          "Shared Read Blocks": 0,
+                          "Shared Dirtied Blocks": 0,
+                          "Shared Written Blocks": 0,
+                          "Local Hit Blocks": 0,
+                          "Local Read Blocks": 0,
+                          "Local Dirtied Blocks": 0,
+                          "Local Written Blocks": 0,
+                          "Temp Read Blocks": 0,
+                          "Temp Written Blocks": 0
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "Settings": {},
+                "Planning": {
+                  "Shared Hit Blocks": 126,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0
+                },
+                "Planning Time": 1.693,
+                "Triggers": [],
+                "Execution Time": 4.164
+              }
+            ],
+            "executionSamplesMs": [
+              4.164,
+              4.942,
+              5.367,
+              3.506,
+              3.489
+            ],
+            "planningSamplesMs": [
+              1.693,
+              0.529,
+              0.695,
+              0.538,
+              0.526
+            ]
+          },
+          {
+            "sql": "SELECT COUNT(*) AS \"_count$_all\" FROM (SELECT \"public\".\"Villages\".\"id\" FROM \"public\".\"Villages\" WHERE (\"public\".\"Villages\".\"name_ar\" ILIKE ('%' || $1 || '%') OR \"public\".\"Villages\".\"name_en\" ILIKE ('%' || $2 || '%')) OFFSET $3) AS \"sub\"",
+            "params": [
+              "Synthetic Village 00",
+              "Synthetic Village 00",
+              "0"
+            ],
+            "executionMs": {
+              "count": 5,
+              "avg": 3.7402,
+              "min": 3.258,
+              "max": 4.79,
+              "p95": 4.5672
+            },
+            "planningMs": {
+              "count": 5,
+              "avg": 0.6434,
+              "min": 0.426,
+              "max": 1.065,
+              "p95": 0.9869999999999999
+            },
+            "plans": [
+              {
+                "Plan": {
+                  "Node Type": "Aggregate",
+                  "Strategy": "Plain",
+                  "Partial Mode": "Simple",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Startup Cost": 31.14,
+                  "Total Cost": 31.15,
+                  "Plan Rows": 1,
+                  "Plan Width": 8,
+                  "Actual Startup Time": 3.221,
+                  "Actual Total Time": 3.223,
+                  "Actual Rows": 1,
+                  "Actual Loops": 1,
+                  "Output": [
+                    "count(*)"
+                  ],
+                  "Shared Hit Blocks": 15,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0,
+                  "Plans": [
+                    {
+                      "Node Type": "Seq Scan",
+                      "Parent Relationship": "Outer",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Relation Name": "Villages",
+                      "Schema": "public",
+                      "Alias": "Villages",
+                      "Startup Cost": 0,
+                      "Total Cost": 30,
+                      "Plan Rows": 91,
+                      "Plan Width": 4,
+                      "Actual Startup Time": 0.021,
+                      "Actual Total Time": 3.204,
+                      "Actual Rows": 99,
+                      "Actual Loops": 1,
+                      "Output": [
+                        "NULL::integer"
+                      ],
+                      "Filter": "((\"Villages\".name_ar ~~* '%Synthetic Village 00%'::text) OR (\"Villages\".name_en ~~* '%Synthetic Village 00%'::text))",
+                      "Rows Removed by Filter": 901,
+                      "Shared Hit Blocks": 15,
+                      "Shared Read Blocks": 0,
+                      "Shared Dirtied Blocks": 0,
+                      "Shared Written Blocks": 0,
+                      "Local Hit Blocks": 0,
+                      "Local Read Blocks": 0,
+                      "Local Dirtied Blocks": 0,
+                      "Local Written Blocks": 0,
+                      "Temp Read Blocks": 0,
+                      "Temp Written Blocks": 0
+                    }
+                  ]
+                },
+                "Settings": {},
+                "Planning": {
+                  "Shared Hit Blocks": 3,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0
+                },
+                "Planning Time": 0.533,
+                "Triggers": [],
+                "Execution Time": 3.258
+              }
+            ],
+            "executionSamplesMs": [
+              3.258,
+              4.79,
+              3.354,
+              3.623,
+              3.676
+            ],
+            "planningSamplesMs": [
+              0.533,
+              1.065,
+              0.426,
+              0.518,
+              0.675
+            ]
+          }
+        ]
+      },
+      {
+        "name": "english_lowercase",
+        "search": "synthetic village 00",
+        "sort": "name_en",
+        "total": 99,
+        "requests": 10,
+        "httpIncludingJsonMs": {
+          "count": 10,
+          "avg": 17.752700000000026,
+          "min": 11.87220000000002,
+          "max": 24.99459999999999,
+          "p95": 24.26816500000001
+        },
+        "driverQuerySumMs": {
+          "count": 10,
+          "avg": 10.401239999999916,
+          "min": 8.789999999999736,
+          "max": 12.996600000000171,
+          "p95": 12.402510000000222
+        },
+        "poolAcquireSumMs": {
+          "count": 10,
+          "avg": 0.05884999999998399,
+          "min": 0.03350000000000364,
+          "max": 0.12159999999994398,
+          "p95": 0.09905499999997568
+        },
+        "sqlStatementsPerRequest": [
+          "BEGIN",
+          "SELECT \"public\".\"Villages\".\"id\", \"public\".\"Villages\".\"name_ar\", \"public\".\"Villages\".\"name_en\", \"public\".\"Villages\".\"name_origin\", \"public\".\"Villages\".\"administrative_area_id\", \"public\".\"Villages\".\"description\", \"public\".\"Villages\".\"local_administration\", \"public\".\"Villages\".\"latitude\", \"public\".\"Villages\".\"longitude\", \"public\".\"Villages\".\"elevation\", \"public\".\"Villages\".\"land_area\", \"public\".\"Villages\".\"created_at\", \"public\".\"Villages\".\"updated_at\" FROM \"public\".\"Villages\" WHERE (\"public\".\"Villages\".\"name_ar\" ILIKE ('%' || $1 || '%') OR \"public\".\"Villages\".\"name_en\" ILIKE ('%' || $2 || '%')) ORDER BY \"public\".\"Villages\".\"name_en\" ASC, \"public\".\"Villages\".\"id\" ASC LIMIT $3 OFFSET $4",
+          "SELECT COUNT(*) AS \"_count$_all\" FROM (SELECT \"public\".\"Villages\".\"id\" FROM \"public\".\"Villages\" WHERE (\"public\".\"Villages\".\"name_ar\" ILIKE ('%' || $1 || '%') OR \"public\".\"Villages\".\"name_en\" ILIKE ('%' || $2 || '%')) OFFSET $3) AS \"sub\"",
+          "COMMIT"
+        ],
+        "capturedSelects": [
+          {
+            "sql": "SELECT \"public\".\"Villages\".\"id\", \"public\".\"Villages\".\"name_ar\", \"public\".\"Villages\".\"name_en\", \"public\".\"Villages\".\"name_origin\", \"public\".\"Villages\".\"administrative_area_id\", \"public\".\"Villages\".\"description\", \"public\".\"Villages\".\"local_administration\", \"public\".\"Villages\".\"latitude\", \"public\".\"Villages\".\"longitude\", \"public\".\"Villages\".\"elevation\", \"public\".\"Villages\".\"land_area\", \"public\".\"Villages\".\"created_at\", \"public\".\"Villages\".\"updated_at\" FROM \"public\".\"Villages\" WHERE (\"public\".\"Villages\".\"name_ar\" ILIKE ('%' || $1 || '%') OR \"public\".\"Villages\".\"name_en\" ILIKE ('%' || $2 || '%')) ORDER BY \"public\".\"Villages\".\"name_en\" ASC, \"public\".\"Villages\".\"id\" ASC LIMIT $3 OFFSET $4",
+            "params": [
+              "synthetic village 00",
+              "synthetic village 00",
+              "10",
+              "0"
+            ],
+            "driverWallMs": 6.086999999999989
+          },
+          {
+            "sql": "SELECT COUNT(*) AS \"_count$_all\" FROM (SELECT \"public\".\"Villages\".\"id\" FROM \"public\".\"Villages\" WHERE (\"public\".\"Villages\".\"name_ar\" ILIKE ('%' || $1 || '%') OR \"public\".\"Villages\".\"name_en\" ILIKE ('%' || $2 || '%')) OFFSET $3) AS \"sub\"",
+            "params": [
+              "synthetic village 00",
+              "synthetic village 00",
+              "0"
+            ],
+            "driverWallMs": 3.719000000000051
+          }
+        ],
+        "explains": [
+          {
+            "sql": "SELECT \"public\".\"Villages\".\"id\", \"public\".\"Villages\".\"name_ar\", \"public\".\"Villages\".\"name_en\", \"public\".\"Villages\".\"name_origin\", \"public\".\"Villages\".\"administrative_area_id\", \"public\".\"Villages\".\"description\", \"public\".\"Villages\".\"local_administration\", \"public\".\"Villages\".\"latitude\", \"public\".\"Villages\".\"longitude\", \"public\".\"Villages\".\"elevation\", \"public\".\"Villages\".\"land_area\", \"public\".\"Villages\".\"created_at\", \"public\".\"Villages\".\"updated_at\" FROM \"public\".\"Villages\" WHERE (\"public\".\"Villages\".\"name_ar\" ILIKE ('%' || $1 || '%') OR \"public\".\"Villages\".\"name_en\" ILIKE ('%' || $2 || '%')) ORDER BY \"public\".\"Villages\".\"name_en\" ASC, \"public\".\"Villages\".\"id\" ASC LIMIT $3 OFFSET $4",
+            "params": [
+              "synthetic village 00",
+              "synthetic village 00",
+              "10",
+              "0"
+            ],
+            "executionMs": {
+              "count": 5,
+              "avg": 3.7732,
+              "min": 2.982,
+              "max": 4.283,
+              "p95": 4.2264
+            },
+            "planningMs": {
+              "count": 5,
+              "avg": 0.4928,
+              "min": 0.342,
+              "max": 0.589,
+              "p95": 0.586
+            },
+            "plans": [
+              {
+                "Plan": {
+                  "Node Type": "Limit",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Startup Cost": 31.97,
+                  "Total Cost": 31.99,
+                  "Plan Rows": 10,
+                  "Plan Width": 216,
+                  "Actual Startup Time": 3.842,
+                  "Actual Total Time": 3.849,
+                  "Actual Rows": 10,
+                  "Actual Loops": 1,
+                  "Output": [
+                    "id",
+                    "name_ar",
+                    "name_en",
+                    "name_origin",
+                    "administrative_area_id",
+                    "description",
+                    "local_administration",
+                    "latitude",
+                    "longitude",
+                    "elevation",
+                    "land_area",
+                    "created_at",
+                    "updated_at"
+                  ],
+                  "Shared Hit Blocks": 15,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0,
+                  "Plans": [
+                    {
+                      "Node Type": "Sort",
+                      "Parent Relationship": "Outer",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Startup Cost": 31.97,
+                      "Total Cost": 32.19,
+                      "Plan Rows": 91,
+                      "Plan Width": 216,
+                      "Actual Startup Time": 3.84,
+                      "Actual Total Time": 3.842,
+                      "Actual Rows": 10,
+                      "Actual Loops": 1,
+                      "Output": [
+                        "id",
+                        "name_ar",
+                        "name_en",
+                        "name_origin",
+                        "administrative_area_id",
+                        "description",
+                        "local_administration",
+                        "latitude",
+                        "longitude",
+                        "elevation",
+                        "land_area",
+                        "created_at",
+                        "updated_at"
+                      ],
+                      "Sort Key": [
+                        "\"Villages\".name_en",
+                        "\"Villages\".id"
+                      ],
+                      "Sort Method": "top-N heapsort",
+                      "Sort Space Used": 26,
+                      "Sort Space Type": "Memory",
+                      "Shared Hit Blocks": 15,
+                      "Shared Read Blocks": 0,
+                      "Shared Dirtied Blocks": 0,
+                      "Shared Written Blocks": 0,
+                      "Local Hit Blocks": 0,
+                      "Local Read Blocks": 0,
+                      "Local Dirtied Blocks": 0,
+                      "Local Written Blocks": 0,
+                      "Temp Read Blocks": 0,
+                      "Temp Written Blocks": 0,
+                      "Plans": [
+                        {
+                          "Node Type": "Seq Scan",
+                          "Parent Relationship": "Outer",
+                          "Parallel Aware": false,
+                          "Async Capable": false,
+                          "Relation Name": "Villages",
+                          "Schema": "public",
+                          "Alias": "Villages",
+                          "Startup Cost": 0,
+                          "Total Cost": 30,
+                          "Plan Rows": 91,
+                          "Plan Width": 216,
+                          "Actual Startup Time": 0.026,
+                          "Actual Total Time": 3.669,
+                          "Actual Rows": 99,
+                          "Actual Loops": 1,
+                          "Output": [
+                            "id",
+                            "name_ar",
+                            "name_en",
+                            "name_origin",
+                            "administrative_area_id",
+                            "description",
+                            "local_administration",
+                            "latitude",
+                            "longitude",
+                            "elevation",
+                            "land_area",
+                            "created_at",
+                            "updated_at"
+                          ],
+                          "Filter": "((\"Villages\".name_ar ~~* '%synthetic village 00%'::text) OR (\"Villages\".name_en ~~* '%synthetic village 00%'::text))",
+                          "Rows Removed by Filter": 901,
+                          "Shared Hit Blocks": 15,
+                          "Shared Read Blocks": 0,
+                          "Shared Dirtied Blocks": 0,
+                          "Shared Written Blocks": 0,
+                          "Local Hit Blocks": 0,
+                          "Local Read Blocks": 0,
+                          "Local Dirtied Blocks": 0,
+                          "Local Written Blocks": 0,
+                          "Temp Read Blocks": 0,
+                          "Temp Written Blocks": 0
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "Settings": {},
+                "Planning": {
+                  "Shared Hit Blocks": 0,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0
+                },
+                "Planning Time": 0.518,
+                "Triggers": [],
+                "Execution Time": 3.882
+              }
+            ],
+            "executionSamplesMs": [
+              3.882,
+              4,
+              3.719,
+              2.982,
+              4.283
+            ],
+            "planningSamplesMs": [
+              0.518,
+              0.441,
+              0.574,
+              0.589,
+              0.342
+            ]
+          },
+          {
+            "sql": "SELECT COUNT(*) AS \"_count$_all\" FROM (SELECT \"public\".\"Villages\".\"id\" FROM \"public\".\"Villages\" WHERE (\"public\".\"Villages\".\"name_ar\" ILIKE ('%' || $1 || '%') OR \"public\".\"Villages\".\"name_en\" ILIKE ('%' || $2 || '%')) OFFSET $3) AS \"sub\"",
+            "params": [
+              "synthetic village 00",
+              "synthetic village 00",
+              "0"
+            ],
+            "executionMs": {
+              "count": 5,
+              "avg": 3.2583999999999995,
+              "min": 2.63,
+              "max": 4.093,
+              "p95": 4.0902
+            },
+            "planningMs": {
+              "count": 5,
+              "avg": 0.466,
+              "min": 0.333,
+              "max": 0.639,
+              "p95": 0.6376000000000001
+            },
+            "plans": [
+              {
+                "Plan": {
+                  "Node Type": "Aggregate",
+                  "Strategy": "Plain",
+                  "Partial Mode": "Simple",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Startup Cost": 31.14,
+                  "Total Cost": 31.15,
+                  "Plan Rows": 1,
+                  "Plan Width": 8,
+                  "Actual Startup Time": 2.613,
+                  "Actual Total Time": 2.615,
+                  "Actual Rows": 1,
+                  "Actual Loops": 1,
+                  "Output": [
+                    "count(*)"
+                  ],
+                  "Shared Hit Blocks": 15,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0,
+                  "Plans": [
+                    {
+                      "Node Type": "Seq Scan",
+                      "Parent Relationship": "Outer",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Relation Name": "Villages",
+                      "Schema": "public",
+                      "Alias": "Villages",
+                      "Startup Cost": 0,
+                      "Total Cost": 30,
+                      "Plan Rows": 91,
+                      "Plan Width": 4,
+                      "Actual Startup Time": 0.02,
+                      "Actual Total Time": 2.581,
+                      "Actual Rows": 99,
+                      "Actual Loops": 1,
+                      "Output": [
+                        "NULL::integer"
+                      ],
+                      "Filter": "((\"Villages\".name_ar ~~* '%synthetic village 00%'::text) OR (\"Villages\".name_en ~~* '%synthetic village 00%'::text))",
+                      "Rows Removed by Filter": 901,
+                      "Shared Hit Blocks": 15,
+                      "Shared Read Blocks": 0,
+                      "Shared Dirtied Blocks": 0,
+                      "Shared Written Blocks": 0,
+                      "Local Hit Blocks": 0,
+                      "Local Read Blocks": 0,
+                      "Local Dirtied Blocks": 0,
+                      "Local Written Blocks": 0,
+                      "Temp Read Blocks": 0,
+                      "Temp Written Blocks": 0
+                    }
+                  ]
+                },
+                "Settings": {},
+                "Planning": {
+                  "Shared Hit Blocks": 0,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0
+                },
+                "Planning Time": 0.382,
+                "Triggers": [],
+                "Execution Time": 2.637
+              }
+            ],
+            "executionSamplesMs": [
+              2.637,
+              2.63,
+              4.093,
+              2.853,
+              4.079
+            ],
+            "planningSamplesMs": [
+              0.382,
+              0.333,
+              0.632,
+              0.344,
+              0.639
+            ]
+          }
+        ]
+      },
+      {
+        "name": "english_area",
+        "search": "Synthetic Village 00",
+        "sort": "name_en",
+        "governorate_id": 1,
+        "total": 25,
+        "requests": 10,
+        "httpIncludingJsonMs": {
+          "count": 10,
+          "avg": 26.820979999999984,
+          "min": 19.996200000000044,
+          "max": 31.65639999999985,
+          "p95": 31.447239999999862
+        },
+        "driverQuerySumMs": {
+          "count": 10,
+          "avg": 15.554170000000159,
+          "min": 13.815300000000207,
+          "max": 17.253200000000334,
+          "p95": 16.83312500000029
+        },
+        "poolAcquireSumMs": {
+          "count": 10,
+          "avg": 0.09132999999999356,
+          "min": 0.07629999999994652,
+          "max": 0.14980000000014115,
+          "p95": 0.12874000000010705
+        },
+        "sqlStatementsPerRequest": [
+          "BEGIN",
+          "SELECT \"public\".\"Villages\".\"id\", \"public\".\"Villages\".\"name_ar\", \"public\".\"Villages\".\"name_en\", \"public\".\"Villages\".\"name_origin\", \"public\".\"Villages\".\"administrative_area_id\", \"public\".\"Villages\".\"description\", \"public\".\"Villages\".\"local_administration\", \"public\".\"Villages\".\"latitude\", \"public\".\"Villages\".\"longitude\", \"public\".\"Villages\".\"elevation\", \"public\".\"Villages\".\"land_area\", \"public\".\"Villages\".\"created_at\", \"public\".\"Villages\".\"updated_at\" FROM \"public\".\"Villages\" WHERE ((\"public\".\"Villages\".\"name_ar\" ILIKE ('%' || $1 || '%') OR \"public\".\"Villages\".\"name_en\" ILIKE ('%' || $2 || '%')) AND \"public\".\"Villages\".\"administrative_area_id\" = $3) ORDER BY \"public\".\"Villages\".\"name_en\" ASC, \"public\".\"Villages\".\"id\" ASC LIMIT $4 OFFSET $5",
+          "SELECT COUNT(*) AS \"_count$_all\" FROM (SELECT \"public\".\"Villages\".\"id\" FROM \"public\".\"Villages\" WHERE ((\"public\".\"Villages\".\"name_ar\" ILIKE ('%' || $1 || '%') OR \"public\".\"Villages\".\"name_en\" ILIKE ('%' || $2 || '%')) AND \"public\".\"Villages\".\"administrative_area_id\" = $3) OFFSET $4) AS \"sub\"",
+          "COMMIT"
+        ],
+        "capturedSelects": [
+          {
+            "sql": "SELECT \"public\".\"Villages\".\"id\", \"public\".\"Villages\".\"name_ar\", \"public\".\"Villages\".\"name_en\", \"public\".\"Villages\".\"name_origin\", \"public\".\"Villages\".\"administrative_area_id\", \"public\".\"Villages\".\"description\", \"public\".\"Villages\".\"local_administration\", \"public\".\"Villages\".\"latitude\", \"public\".\"Villages\".\"longitude\", \"public\".\"Villages\".\"elevation\", \"public\".\"Villages\".\"land_area\", \"public\".\"Villages\".\"created_at\", \"public\".\"Villages\".\"updated_at\" FROM \"public\".\"Villages\" WHERE ((\"public\".\"Villages\".\"name_ar\" ILIKE ('%' || $1 || '%') OR \"public\".\"Villages\".\"name_en\" ILIKE ('%' || $2 || '%')) AND \"public\".\"Villages\".\"administrative_area_id\" = $3) ORDER BY \"public\".\"Villages\".\"name_en\" ASC, \"public\".\"Villages\".\"id\" ASC LIMIT $4 OFFSET $5",
+            "params": [
+              "Synthetic Village 00",
+              "Synthetic Village 00",
+              1,
+              "10",
+              "0"
+            ],
+            "driverWallMs": 4.576900000000023
+          },
+          {
+            "sql": "SELECT COUNT(*) AS \"_count$_all\" FROM (SELECT \"public\".\"Villages\".\"id\" FROM \"public\".\"Villages\" WHERE ((\"public\".\"Villages\".\"name_ar\" ILIKE ('%' || $1 || '%') OR \"public\".\"Villages\".\"name_en\" ILIKE ('%' || $2 || '%')) AND \"public\".\"Villages\".\"administrative_area_id\" = $3) OFFSET $4) AS \"sub\"",
+            "params": [
+              "Synthetic Village 00",
+              "Synthetic Village 00",
+              1,
+              "0"
+            ],
+            "driverWallMs": 5.671100000000024
+          }
+        ],
+        "explains": [
+          {
+            "sql": "SELECT \"public\".\"Villages\".\"id\", \"public\".\"Villages\".\"name_ar\", \"public\".\"Villages\".\"name_en\", \"public\".\"Villages\".\"name_origin\", \"public\".\"Villages\".\"administrative_area_id\", \"public\".\"Villages\".\"description\", \"public\".\"Villages\".\"local_administration\", \"public\".\"Villages\".\"latitude\", \"public\".\"Villages\".\"longitude\", \"public\".\"Villages\".\"elevation\", \"public\".\"Villages\".\"land_area\", \"public\".\"Villages\".\"created_at\", \"public\".\"Villages\".\"updated_at\" FROM \"public\".\"Villages\" WHERE ((\"public\".\"Villages\".\"name_ar\" ILIKE ('%' || $1 || '%') OR \"public\".\"Villages\".\"name_en\" ILIKE ('%' || $2 || '%')) AND \"public\".\"Villages\".\"administrative_area_id\" = $3) ORDER BY \"public\".\"Villages\".\"name_en\" ASC, \"public\".\"Villages\".\"id\" ASC LIMIT $4 OFFSET $5",
+            "params": [
+              "Synthetic Village 00",
+              "Synthetic Village 00",
+              1,
+              "10",
+              "0"
+            ],
+            "executionMs": {
+              "count": 5,
+              "avg": 1.2958000000000003,
+              "min": 0.837,
+              "max": 1.56,
+              "p95": 1.5350000000000001
+            },
+            "planningMs": {
+              "count": 5,
+              "avg": 0.6123999999999999,
+              "min": 0.511,
+              "max": 0.669,
+              "p95": 0.6668000000000001
+            },
+            "plans": [
+              {
+                "Plan": {
+                  "Node Type": "Limit",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Startup Cost": 25.9,
+                  "Total Cost": 25.93,
+                  "Plan Rows": 10,
+                  "Plan Width": 216,
+                  "Actual Startup Time": 1.508,
+                  "Actual Total Time": 1.516,
+                  "Actual Rows": 10,
+                  "Actual Loops": 1,
+                  "Output": [
+                    "id",
+                    "name_ar",
+                    "name_en",
+                    "name_origin",
+                    "administrative_area_id",
+                    "description",
+                    "local_administration",
+                    "latitude",
+                    "longitude",
+                    "elevation",
+                    "land_area",
+                    "created_at",
+                    "updated_at"
+                  ],
+                  "Shared Hit Blocks": 16,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0,
+                  "Plans": [
+                    {
+                      "Node Type": "Sort",
+                      "Parent Relationship": "Outer",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Startup Cost": 25.9,
+                      "Total Cost": 25.96,
+                      "Plan Rows": 23,
+                      "Plan Width": 216,
+                      "Actual Startup Time": 1.506,
+                      "Actual Total Time": 1.509,
+                      "Actual Rows": 10,
+                      "Actual Loops": 1,
+                      "Output": [
+                        "id",
+                        "name_ar",
+                        "name_en",
+                        "name_origin",
+                        "administrative_area_id",
+                        "description",
+                        "local_administration",
+                        "latitude",
+                        "longitude",
+                        "elevation",
+                        "land_area",
+                        "created_at",
+                        "updated_at"
+                      ],
+                      "Sort Key": [
+                        "\"Villages\".name_en",
+                        "\"Villages\".id"
+                      ],
+                      "Sort Method": "top-N heapsort",
+                      "Sort Space Used": 26,
+                      "Sort Space Type": "Memory",
+                      "Shared Hit Blocks": 16,
+                      "Shared Read Blocks": 0,
+                      "Shared Dirtied Blocks": 0,
+                      "Shared Written Blocks": 0,
+                      "Local Hit Blocks": 0,
+                      "Local Read Blocks": 0,
+                      "Local Dirtied Blocks": 0,
+                      "Local Written Blocks": 0,
+                      "Temp Read Blocks": 0,
+                      "Temp Written Blocks": 0,
+                      "Plans": [
+                        {
+                          "Node Type": "Bitmap Heap Scan",
+                          "Parent Relationship": "Outer",
+                          "Parallel Aware": false,
+                          "Async Capable": false,
+                          "Relation Name": "Villages",
+                          "Schema": "public",
+                          "Alias": "Villages",
+                          "Startup Cost": 6.03,
+                          "Total Cost": 25.41,
+                          "Plan Rows": 23,
+                          "Plan Width": 216,
+                          "Actual Startup Time": 0.083,
+                          "Actual Total Time": 1.397,
+                          "Actual Rows": 25,
+                          "Actual Loops": 1,
+                          "Output": [
+                            "id",
+                            "name_ar",
+                            "name_en",
+                            "name_origin",
+                            "administrative_area_id",
+                            "description",
+                            "local_administration",
+                            "latitude",
+                            "longitude",
+                            "elevation",
+                            "land_area",
+                            "created_at",
+                            "updated_at"
+                          ],
+                          "Recheck Cond": "(\"Villages\".administrative_area_id = 1)",
+                          "Rows Removed by Index Recheck": 0,
+                          "Filter": "((\"Villages\".name_ar ~~* '%Synthetic Village 00%'::text) OR (\"Villages\".name_en ~~* '%Synthetic Village 00%'::text))",
+                          "Rows Removed by Filter": 225,
+                          "Exact Heap Blocks": 15,
+                          "Lossy Heap Blocks": 0,
+                          "Shared Hit Blocks": 16,
+                          "Shared Read Blocks": 0,
+                          "Shared Dirtied Blocks": 0,
+                          "Shared Written Blocks": 0,
+                          "Local Hit Blocks": 0,
+                          "Local Read Blocks": 0,
+                          "Local Dirtied Blocks": 0,
+                          "Local Written Blocks": 0,
+                          "Temp Read Blocks": 0,
+                          "Temp Written Blocks": 0,
+                          "Plans": [
+                            {
+                              "Node Type": "Bitmap Index Scan",
+                              "Parent Relationship": "Outer",
+                              "Parallel Aware": false,
+                              "Async Capable": false,
+                              "Index Name": "Villages_administrative_area_id_idx",
+                              "Startup Cost": 0,
+                              "Total Cost": 6.03,
+                              "Plan Rows": 250,
+                              "Plan Width": 0,
+                              "Actual Startup Time": 0.055,
+                              "Actual Total Time": 0.055,
+                              "Actual Rows": 250,
+                              "Actual Loops": 1,
+                              "Index Cond": "(\"Villages\".administrative_area_id = 1)",
+                              "Shared Hit Blocks": 1,
+                              "Shared Read Blocks": 0,
+                              "Shared Dirtied Blocks": 0,
+                              "Shared Written Blocks": 0,
+                              "Local Hit Blocks": 0,
+                              "Local Read Blocks": 0,
+                              "Local Dirtied Blocks": 0,
+                              "Local Written Blocks": 0,
+                              "Temp Read Blocks": 0,
+                              "Temp Written Blocks": 0
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "Settings": {},
+                "Planning": {
+                  "Shared Hit Blocks": 0,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0
+                },
+                "Planning Time": 0.636,
+                "Triggers": [],
+                "Execution Time": 1.56
+              }
+            ],
+            "executionSamplesMs": [
+              1.56,
+              1.317,
+              1.33,
+              0.837,
+              1.435
+            ],
+            "planningSamplesMs": [
+              0.636,
+              0.588,
+              0.669,
+              0.511,
+              0.658
+            ]
+          },
+          {
+            "sql": "SELECT COUNT(*) AS \"_count$_all\" FROM (SELECT \"public\".\"Villages\".\"id\" FROM \"public\".\"Villages\" WHERE ((\"public\".\"Villages\".\"name_ar\" ILIKE ('%' || $1 || '%') OR \"public\".\"Villages\".\"name_en\" ILIKE ('%' || $2 || '%')) AND \"public\".\"Villages\".\"administrative_area_id\" = $3) OFFSET $4) AS \"sub\"",
+            "params": [
+              "Synthetic Village 00",
+              "Synthetic Village 00",
+              1,
+              "0"
+            ],
+            "executionMs": {
+              "count": 5,
+              "avg": 0.8528,
+              "min": 0.757,
+              "max": 1.081,
+              "p95": 1.0275999999999998
+            },
+            "planningMs": {
+              "count": 5,
+              "avg": 0.43879999999999997,
+              "min": 0.364,
+              "max": 0.629,
+              "p95": 0.5906
+            },
+            "plans": [
+              {
+                "Plan": {
+                  "Node Type": "Aggregate",
+                  "Strategy": "Plain",
+                  "Partial Mode": "Simple",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Startup Cost": 25.69,
+                  "Total Cost": 25.7,
+                  "Plan Rows": 1,
+                  "Plan Width": 8,
+                  "Actual Startup Time": 1.044,
+                  "Actual Total Time": 1.047,
+                  "Actual Rows": 1,
+                  "Actual Loops": 1,
+                  "Output": [
+                    "count(*)"
+                  ],
+                  "Shared Hit Blocks": 16,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0,
+                  "Plans": [
+                    {
+                      "Node Type": "Bitmap Heap Scan",
+                      "Parent Relationship": "Outer",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Relation Name": "Villages",
+                      "Schema": "public",
+                      "Alias": "Villages",
+                      "Startup Cost": 6.03,
+                      "Total Cost": 25.41,
+                      "Plan Rows": 23,
+                      "Plan Width": 4,
+                      "Actual Startup Time": 0.04,
+                      "Actual Total Time": 1.038,
+                      "Actual Rows": 25,
+                      "Actual Loops": 1,
+                      "Output": [
+                        "NULL::integer"
+                      ],
+                      "Recheck Cond": "(\"Villages\".administrative_area_id = 1)",
+                      "Rows Removed by Index Recheck": 0,
+                      "Filter": "((\"Villages\".name_ar ~~* '%Synthetic Village 00%'::text) OR (\"Villages\".name_en ~~* '%Synthetic Village 00%'::text))",
+                      "Rows Removed by Filter": 225,
+                      "Exact Heap Blocks": 15,
+                      "Lossy Heap Blocks": 0,
+                      "Shared Hit Blocks": 16,
+                      "Shared Read Blocks": 0,
+                      "Shared Dirtied Blocks": 0,
+                      "Shared Written Blocks": 0,
+                      "Local Hit Blocks": 0,
+                      "Local Read Blocks": 0,
+                      "Local Dirtied Blocks": 0,
+                      "Local Written Blocks": 0,
+                      "Temp Read Blocks": 0,
+                      "Temp Written Blocks": 0,
+                      "Plans": [
+                        {
+                          "Node Type": "Bitmap Index Scan",
+                          "Parent Relationship": "Outer",
+                          "Parallel Aware": false,
+                          "Async Capable": false,
+                          "Index Name": "Villages_administrative_area_id_idx",
+                          "Startup Cost": 0,
+                          "Total Cost": 6.03,
+                          "Plan Rows": 250,
+                          "Plan Width": 0,
+                          "Actual Startup Time": 0.022,
+                          "Actual Total Time": 0.023,
+                          "Actual Rows": 250,
+                          "Actual Loops": 1,
+                          "Index Cond": "(\"Villages\".administrative_area_id = 1)",
+                          "Shared Hit Blocks": 1,
+                          "Shared Read Blocks": 0,
+                          "Shared Dirtied Blocks": 0,
+                          "Shared Written Blocks": 0,
+                          "Local Hit Blocks": 0,
+                          "Local Read Blocks": 0,
+                          "Local Dirtied Blocks": 0,
+                          "Local Written Blocks": 0,
+                          "Temp Read Blocks": 0,
+                          "Temp Written Blocks": 0
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "Settings": {},
+                "Planning": {
+                  "Shared Hit Blocks": 0,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0
+                },
+                "Planning Time": 0.364,
+                "Triggers": [],
+                "Execution Time": 1.081
+              }
+            ],
+            "executionSamplesMs": [
+              1.081,
+              0.757,
+              0.814,
+              0.811,
+              0.801
+            ],
+            "planningSamplesMs": [
+              0.364,
+              0.4,
+              0.629,
+              0.364,
+              0.437
+            ]
+          }
+        ]
+      },
+      {
+        "name": "english_page10",
+        "search": "Synthetic Village 00",
+        "sort": "name_en",
+        "page": 10,
+        "total": 99,
+        "requests": 10,
+        "httpIncludingJsonMs": {
+          "count": 10,
+          "avg": 20.649220000000106,
+          "min": 11.269199999999728,
+          "max": 32.40930000000026,
+          "p95": 30.874755000000228
+        },
+        "driverQuerySumMs": {
+          "count": 10,
+          "avg": 14.39371000000001,
+          "min": 9.12310000000025,
+          "max": 22.56560000000036,
+          "p95": 21.940279999999756
+        },
+        "poolAcquireSumMs": {
+          "count": 10,
+          "avg": 0.07757000000005973,
+          "min": 0.03960000000006403,
+          "max": 0.20879999999988286,
+          "p95": 0.15907499999998423
+        },
+        "sqlStatementsPerRequest": [
+          "BEGIN",
+          "SELECT \"public\".\"Villages\".\"id\", \"public\".\"Villages\".\"name_ar\", \"public\".\"Villages\".\"name_en\", \"public\".\"Villages\".\"name_origin\", \"public\".\"Villages\".\"administrative_area_id\", \"public\".\"Villages\".\"description\", \"public\".\"Villages\".\"local_administration\", \"public\".\"Villages\".\"latitude\", \"public\".\"Villages\".\"longitude\", \"public\".\"Villages\".\"elevation\", \"public\".\"Villages\".\"land_area\", \"public\".\"Villages\".\"created_at\", \"public\".\"Villages\".\"updated_at\" FROM \"public\".\"Villages\" WHERE (\"public\".\"Villages\".\"name_ar\" ILIKE ('%' || $1 || '%') OR \"public\".\"Villages\".\"name_en\" ILIKE ('%' || $2 || '%')) ORDER BY \"public\".\"Villages\".\"name_en\" ASC, \"public\".\"Villages\".\"id\" ASC LIMIT $3 OFFSET $4",
+          "SELECT COUNT(*) AS \"_count$_all\" FROM (SELECT \"public\".\"Villages\".\"id\" FROM \"public\".\"Villages\" WHERE (\"public\".\"Villages\".\"name_ar\" ILIKE ('%' || $1 || '%') OR \"public\".\"Villages\".\"name_en\" ILIKE ('%' || $2 || '%')) OFFSET $3) AS \"sub\"",
+          "COMMIT"
+        ],
+        "capturedSelects": [
+          {
+            "sql": "SELECT \"public\".\"Villages\".\"id\", \"public\".\"Villages\".\"name_ar\", \"public\".\"Villages\".\"name_en\", \"public\".\"Villages\".\"name_origin\", \"public\".\"Villages\".\"administrative_area_id\", \"public\".\"Villages\".\"description\", \"public\".\"Villages\".\"local_administration\", \"public\".\"Villages\".\"latitude\", \"public\".\"Villages\".\"longitude\", \"public\".\"Villages\".\"elevation\", \"public\".\"Villages\".\"land_area\", \"public\".\"Villages\".\"created_at\", \"public\".\"Villages\".\"updated_at\" FROM \"public\".\"Villages\" WHERE (\"public\".\"Villages\".\"name_ar\" ILIKE ('%' || $1 || '%') OR \"public\".\"Villages\".\"name_en\" ILIKE ('%' || $2 || '%')) ORDER BY \"public\".\"Villages\".\"name_en\" ASC, \"public\".\"Villages\".\"id\" ASC LIMIT $3 OFFSET $4",
+            "params": [
+              "Synthetic Village 00",
+              "Synthetic Village 00",
+              "10",
+              "90"
+            ],
+            "driverWallMs": 3.8184000000001106
+          },
+          {
+            "sql": "SELECT COUNT(*) AS \"_count$_all\" FROM (SELECT \"public\".\"Villages\".\"id\" FROM \"public\".\"Villages\" WHERE (\"public\".\"Villages\".\"name_ar\" ILIKE ('%' || $1 || '%') OR \"public\".\"Villages\".\"name_en\" ILIKE ('%' || $2 || '%')) OFFSET $3) AS \"sub\"",
+            "params": [
+              "Synthetic Village 00",
+              "Synthetic Village 00",
+              "0"
+            ],
+            "driverWallMs": 4.700600000000122
+          }
+        ],
+        "explains": [
+          {
+            "sql": "SELECT \"public\".\"Villages\".\"id\", \"public\".\"Villages\".\"name_ar\", \"public\".\"Villages\".\"name_en\", \"public\".\"Villages\".\"name_origin\", \"public\".\"Villages\".\"administrative_area_id\", \"public\".\"Villages\".\"description\", \"public\".\"Villages\".\"local_administration\", \"public\".\"Villages\".\"latitude\", \"public\".\"Villages\".\"longitude\", \"public\".\"Villages\".\"elevation\", \"public\".\"Villages\".\"land_area\", \"public\".\"Villages\".\"created_at\", \"public\".\"Villages\".\"updated_at\" FROM \"public\".\"Villages\" WHERE (\"public\".\"Villages\".\"name_ar\" ILIKE ('%' || $1 || '%') OR \"public\".\"Villages\".\"name_en\" ILIKE ('%' || $2 || '%')) ORDER BY \"public\".\"Villages\".\"name_en\" ASC, \"public\".\"Villages\".\"id\" ASC LIMIT $3 OFFSET $4",
+            "params": [
+              "Synthetic Village 00",
+              "Synthetic Village 00",
+              "10",
+              "90"
+            ],
+            "executionMs": {
+              "count": 5,
+              "avg": 3.5686,
+              "min": 2.708,
+              "max": 5.273,
+              "p95": 4.9216
+            },
+            "planningMs": {
+              "count": 5,
+              "avg": 0.501,
+              "min": 0.343,
+              "max": 0.623,
+              "p95": 0.6172
+            },
+            "plans": [
+              {
+                "Plan": {
+                  "Node Type": "Limit",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Startup Cost": 33.19,
+                  "Total Cost": 33.19,
+                  "Plan Rows": 1,
+                  "Plan Width": 216,
+                  "Actual Startup Time": 5.231,
+                  "Actual Total Time": 5.235,
+                  "Actual Rows": 9,
+                  "Actual Loops": 1,
+                  "Output": [
+                    "id",
+                    "name_ar",
+                    "name_en",
+                    "name_origin",
+                    "administrative_area_id",
+                    "description",
+                    "local_administration",
+                    "latitude",
+                    "longitude",
+                    "elevation",
+                    "land_area",
+                    "created_at",
+                    "updated_at"
+                  ],
+                  "Shared Hit Blocks": 15,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0,
+                  "Plans": [
+                    {
+                      "Node Type": "Sort",
+                      "Parent Relationship": "Outer",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Startup Cost": 32.96,
+                      "Total Cost": 33.19,
+                      "Plan Rows": 91,
+                      "Plan Width": 216,
+                      "Actual Startup Time": 5.216,
+                      "Actual Total Time": 5.225,
+                      "Actual Rows": 99,
+                      "Actual Loops": 1,
+                      "Output": [
+                        "id",
+                        "name_ar",
+                        "name_en",
+                        "name_origin",
+                        "administrative_area_id",
+                        "description",
+                        "local_administration",
+                        "latitude",
+                        "longitude",
+                        "elevation",
+                        "land_area",
+                        "created_at",
+                        "updated_at"
+                      ],
+                      "Sort Key": [
+                        "\"Villages\".name_en",
+                        "\"Villages\".id"
+                      ],
+                      "Sort Method": "quicksort",
+                      "Sort Space Used": 38,
+                      "Sort Space Type": "Memory",
+                      "Shared Hit Blocks": 15,
+                      "Shared Read Blocks": 0,
+                      "Shared Dirtied Blocks": 0,
+                      "Shared Written Blocks": 0,
+                      "Local Hit Blocks": 0,
+                      "Local Read Blocks": 0,
+                      "Local Dirtied Blocks": 0,
+                      "Local Written Blocks": 0,
+                      "Temp Read Blocks": 0,
+                      "Temp Written Blocks": 0,
+                      "Plans": [
+                        {
+                          "Node Type": "Seq Scan",
+                          "Parent Relationship": "Outer",
+                          "Parallel Aware": false,
+                          "Async Capable": false,
+                          "Relation Name": "Villages",
+                          "Schema": "public",
+                          "Alias": "Villages",
+                          "Startup Cost": 0,
+                          "Total Cost": 30,
+                          "Plan Rows": 91,
+                          "Plan Width": 216,
+                          "Actual Startup Time": 0.033,
+                          "Actual Total Time": 5.081,
+                          "Actual Rows": 99,
+                          "Actual Loops": 1,
+                          "Output": [
+                            "id",
+                            "name_ar",
+                            "name_en",
+                            "name_origin",
+                            "administrative_area_id",
+                            "description",
+                            "local_administration",
+                            "latitude",
+                            "longitude",
+                            "elevation",
+                            "land_area",
+                            "created_at",
+                            "updated_at"
+                          ],
+                          "Filter": "((\"Villages\".name_ar ~~* '%Synthetic Village 00%'::text) OR (\"Villages\".name_en ~~* '%Synthetic Village 00%'::text))",
+                          "Rows Removed by Filter": 901,
+                          "Shared Hit Blocks": 15,
+                          "Shared Read Blocks": 0,
+                          "Shared Dirtied Blocks": 0,
+                          "Shared Written Blocks": 0,
+                          "Local Hit Blocks": 0,
+                          "Local Read Blocks": 0,
+                          "Local Dirtied Blocks": 0,
+                          "Local Written Blocks": 0,
+                          "Temp Read Blocks": 0,
+                          "Temp Written Blocks": 0
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "Settings": {},
+                "Planning": {
+                  "Shared Hit Blocks": 0,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0
+                },
+                "Planning Time": 0.594,
+                "Triggers": [],
+                "Execution Time": 5.273
+              }
+            ],
+            "executionSamplesMs": [
+              5.273,
+              3.471,
+              2.875,
+              2.708,
+              3.516
+            ],
+            "planningSamplesMs": [
+              0.594,
+              0.623,
+              0.483,
+              0.462,
+              0.343
+            ]
+          },
+          {
+            "sql": "SELECT COUNT(*) AS \"_count$_all\" FROM (SELECT \"public\".\"Villages\".\"id\" FROM \"public\".\"Villages\" WHERE (\"public\".\"Villages\".\"name_ar\" ILIKE ('%' || $1 || '%') OR \"public\".\"Villages\".\"name_en\" ILIKE ('%' || $2 || '%')) OFFSET $3) AS \"sub\"",
+            "params": [
+              "Synthetic Village 00",
+              "Synthetic Village 00",
+              "0"
+            ],
+            "executionMs": {
+              "count": 5,
+              "avg": 2.9544,
+              "min": 2.632,
+              "max": 3.18,
+              "p95": 3.1684
+            },
+            "planningMs": {
+              "count": 5,
+              "avg": 0.4124,
+              "min": 0.355,
+              "max": 0.574,
+              "p95": 0.5357999999999999
+            },
+            "plans": [
+              {
+                "Plan": {
+                  "Node Type": "Aggregate",
+                  "Strategy": "Plain",
+                  "Partial Mode": "Simple",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Startup Cost": 31.14,
+                  "Total Cost": 31.15,
+                  "Plan Rows": 1,
+                  "Plan Width": 8,
+                  "Actual Startup Time": 3.151,
+                  "Actual Total Time": 3.153,
+                  "Actual Rows": 1,
+                  "Actual Loops": 1,
+                  "Output": [
+                    "count(*)"
+                  ],
+                  "Shared Hit Blocks": 15,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0,
+                  "Plans": [
+                    {
+                      "Node Type": "Seq Scan",
+                      "Parent Relationship": "Outer",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Relation Name": "Villages",
+                      "Schema": "public",
+                      "Alias": "Villages",
+                      "Startup Cost": 0,
+                      "Total Cost": 30,
+                      "Plan Rows": 91,
+                      "Plan Width": 4,
+                      "Actual Startup Time": 0.027,
+                      "Actual Total Time": 3.13,
+                      "Actual Rows": 99,
+                      "Actual Loops": 1,
+                      "Output": [
+                        "NULL::integer"
+                      ],
+                      "Filter": "((\"Villages\".name_ar ~~* '%Synthetic Village 00%'::text) OR (\"Villages\".name_en ~~* '%Synthetic Village 00%'::text))",
+                      "Rows Removed by Filter": 901,
+                      "Shared Hit Blocks": 15,
+                      "Shared Read Blocks": 0,
+                      "Shared Dirtied Blocks": 0,
+                      "Shared Written Blocks": 0,
+                      "Local Hit Blocks": 0,
+                      "Local Read Blocks": 0,
+                      "Local Dirtied Blocks": 0,
+                      "Local Written Blocks": 0,
+                      "Temp Read Blocks": 0,
+                      "Temp Written Blocks": 0
+                    }
+                  ]
+                },
+                "Settings": {},
+                "Planning": {
+                  "Shared Hit Blocks": 0,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0
+                },
+                "Planning Time": 0.377,
+                "Triggers": [],
+                "Execution Time": 3.18
+              }
+            ],
+            "executionSamplesMs": [
+              3.18,
+              2.815,
+              3.122,
+              2.632,
+              3.023
+            ],
+            "planningSamplesMs": [
+              0.377,
+              0.373,
+              0.574,
+              0.383,
+              0.355
+            ]
+          }
+        ]
+      },
+      {
+        "name": "english_id_sort",
+        "search": "Synthetic Village 00",
+        "sort": "id",
+        "total": 99,
+        "requests": 10,
+        "httpIncludingJsonMs": {
+          "count": 10,
+          "avg": 27.868520000000082,
+          "min": 22.277799999999843,
+          "max": 34.94880000000012,
+          "p95": 33.78078000000007
+        },
+        "driverQuerySumMs": {
+          "count": 10,
+          "avg": 17.299980000000005,
+          "min": 14.259800000000268,
+          "max": 20.55079999999998,
+          "p95": 19.252640000000063
+        },
+        "poolAcquireSumMs": {
+          "count": 10,
+          "avg": 0.08432999999995446,
+          "min": 0.07200000000011642,
+          "max": 0.11380000000008295,
+          "p95": 0.10925499999989369
+        },
+        "sqlStatementsPerRequest": [
+          "BEGIN",
+          "SELECT \"public\".\"Villages\".\"id\", \"public\".\"Villages\".\"name_ar\", \"public\".\"Villages\".\"name_en\", \"public\".\"Villages\".\"name_origin\", \"public\".\"Villages\".\"administrative_area_id\", \"public\".\"Villages\".\"description\", \"public\".\"Villages\".\"local_administration\", \"public\".\"Villages\".\"latitude\", \"public\".\"Villages\".\"longitude\", \"public\".\"Villages\".\"elevation\", \"public\".\"Villages\".\"land_area\", \"public\".\"Villages\".\"created_at\", \"public\".\"Villages\".\"updated_at\" FROM \"public\".\"Villages\" WHERE (\"public\".\"Villages\".\"name_ar\" ILIKE ('%' || $1 || '%') OR \"public\".\"Villages\".\"name_en\" ILIKE ('%' || $2 || '%')) ORDER BY \"public\".\"Villages\".\"id\" ASC LIMIT $3 OFFSET $4",
+          "SELECT COUNT(*) AS \"_count$_all\" FROM (SELECT \"public\".\"Villages\".\"id\" FROM \"public\".\"Villages\" WHERE (\"public\".\"Villages\".\"name_ar\" ILIKE ('%' || $1 || '%') OR \"public\".\"Villages\".\"name_en\" ILIKE ('%' || $2 || '%')) OFFSET $3) AS \"sub\"",
+          "COMMIT"
+        ],
+        "capturedSelects": [
+          {
+            "sql": "SELECT \"public\".\"Villages\".\"id\", \"public\".\"Villages\".\"name_ar\", \"public\".\"Villages\".\"name_en\", \"public\".\"Villages\".\"name_origin\", \"public\".\"Villages\".\"administrative_area_id\", \"public\".\"Villages\".\"description\", \"public\".\"Villages\".\"local_administration\", \"public\".\"Villages\".\"latitude\", \"public\".\"Villages\".\"longitude\", \"public\".\"Villages\".\"elevation\", \"public\".\"Villages\".\"land_area\", \"public\".\"Villages\".\"created_at\", \"public\".\"Villages\".\"updated_at\" FROM \"public\".\"Villages\" WHERE (\"public\".\"Villages\".\"name_ar\" ILIKE ('%' || $1 || '%') OR \"public\".\"Villages\".\"name_en\" ILIKE ('%' || $2 || '%')) ORDER BY \"public\".\"Villages\".\"id\" ASC LIMIT $3 OFFSET $4",
+            "params": [
+              "Synthetic Village 00",
+              "Synthetic Village 00",
+              "10",
+              "0"
+            ],
+            "driverWallMs": 4.204099999999926
+          },
+          {
+            "sql": "SELECT COUNT(*) AS \"_count$_all\" FROM (SELECT \"public\".\"Villages\".\"id\" FROM \"public\".\"Villages\" WHERE (\"public\".\"Villages\".\"name_ar\" ILIKE ('%' || $1 || '%') OR \"public\".\"Villages\".\"name_en\" ILIKE ('%' || $2 || '%')) OFFSET $3) AS \"sub\"",
+            "params": [
+              "Synthetic Village 00",
+              "Synthetic Village 00",
+              "0"
+            ],
+            "driverWallMs": 7.391700000000128
+          }
+        ],
+        "explains": [
+          {
+            "sql": "SELECT \"public\".\"Villages\".\"id\", \"public\".\"Villages\".\"name_ar\", \"public\".\"Villages\".\"name_en\", \"public\".\"Villages\".\"name_origin\", \"public\".\"Villages\".\"administrative_area_id\", \"public\".\"Villages\".\"description\", \"public\".\"Villages\".\"local_administration\", \"public\".\"Villages\".\"latitude\", \"public\".\"Villages\".\"longitude\", \"public\".\"Villages\".\"elevation\", \"public\".\"Villages\".\"land_area\", \"public\".\"Villages\".\"created_at\", \"public\".\"Villages\".\"updated_at\" FROM \"public\".\"Villages\" WHERE (\"public\".\"Villages\".\"name_ar\" ILIKE ('%' || $1 || '%') OR \"public\".\"Villages\".\"name_en\" ILIKE ('%' || $2 || '%')) ORDER BY \"public\".\"Villages\".\"id\" ASC LIMIT $3 OFFSET $4",
+            "params": [
+              "Synthetic Village 00",
+              "Synthetic Village 00",
+              "10",
+              "0"
+            ],
+            "executionMs": {
+              "count": 5,
+              "avg": 0.10300000000000001,
+              "min": 0.072,
+              "max": 0.217,
+              "p95": 0.189
+            },
+            "planningMs": {
+              "count": 5,
+              "avg": 0.4104,
+              "min": 0.362,
+              "max": 0.557,
+              "p95": 0.5248
+            },
+            "plans": [
+              {
+                "Plan": {
+                  "Node Type": "Limit",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Startup Cost": 0.28,
+                  "Total Cost": 6.65,
+                  "Plan Rows": 10,
+                  "Plan Width": 216,
+                  "Actual Startup Time": 0.141,
+                  "Actual Total Time": 0.182,
+                  "Actual Rows": 10,
+                  "Actual Loops": 1,
+                  "Output": [
+                    "id",
+                    "name_ar",
+                    "name_en",
+                    "name_origin",
+                    "administrative_area_id",
+                    "description",
+                    "local_administration",
+                    "latitude",
+                    "longitude",
+                    "elevation",
+                    "land_area",
+                    "created_at",
+                    "updated_at"
+                  ],
+                  "Shared Hit Blocks": 3,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0,
+                  "Plans": [
+                    {
+                      "Node Type": "Index Scan",
+                      "Parent Relationship": "Outer",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Scan Direction": "Forward",
+                      "Index Name": "Villages_pkey",
+                      "Relation Name": "Villages",
+                      "Schema": "public",
+                      "Alias": "Villages",
+                      "Startup Cost": 0.28,
+                      "Total Cost": 58.27,
+                      "Plan Rows": 91,
+                      "Plan Width": 216,
+                      "Actual Startup Time": 0.139,
+                      "Actual Total Time": 0.177,
+                      "Actual Rows": 10,
+                      "Actual Loops": 1,
+                      "Output": [
+                        "id",
+                        "name_ar",
+                        "name_en",
+                        "name_origin",
+                        "administrative_area_id",
+                        "description",
+                        "local_administration",
+                        "latitude",
+                        "longitude",
+                        "elevation",
+                        "land_area",
+                        "created_at",
+                        "updated_at"
+                      ],
+                      "Filter": "((\"Villages\".name_ar ~~* '%Synthetic Village 00%'::text) OR (\"Villages\".name_en ~~* '%Synthetic Village 00%'::text))",
+                      "Rows Removed by Filter": 0,
+                      "Shared Hit Blocks": 3,
+                      "Shared Read Blocks": 0,
+                      "Shared Dirtied Blocks": 0,
+                      "Shared Written Blocks": 0,
+                      "Local Hit Blocks": 0,
+                      "Local Read Blocks": 0,
+                      "Local Dirtied Blocks": 0,
+                      "Local Written Blocks": 0,
+                      "Temp Read Blocks": 0,
+                      "Temp Written Blocks": 0
+                    }
+                  ]
+                },
+                "Settings": {},
+                "Planning": {
+                  "Shared Hit Blocks": 0,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0
+                },
+                "Planning Time": 0.557,
+                "Triggers": [],
+                "Execution Time": 0.217
+              }
+            ],
+            "executionSamplesMs": [
+              0.217,
+              0.077,
+              0.073,
+              0.076,
+              0.072
+            ],
+            "planningSamplesMs": [
+              0.557,
+              0.396,
+              0.362,
+              0.37,
+              0.367
+            ]
+          },
+          {
+            "sql": "SELECT COUNT(*) AS \"_count$_all\" FROM (SELECT \"public\".\"Villages\".\"id\" FROM \"public\".\"Villages\" WHERE (\"public\".\"Villages\".\"name_ar\" ILIKE ('%' || $1 || '%') OR \"public\".\"Villages\".\"name_en\" ILIKE ('%' || $2 || '%')) OFFSET $3) AS \"sub\"",
+            "params": [
+              "Synthetic Village 00",
+              "Synthetic Village 00",
+              "0"
+            ],
+            "executionMs": {
+              "count": 5,
+              "avg": 2.8522000000000003,
+              "min": 2.566,
+              "max": 2.938,
+              "p95": 2.9372000000000003
+            },
+            "planningMs": {
+              "count": 5,
+              "avg": 0.36019999999999996,
+              "min": 0.341,
+              "max": 0.38,
+              "p95": 0.3792
+            },
+            "plans": [
+              {
+                "Plan": {
+                  "Node Type": "Aggregate",
+                  "Strategy": "Plain",
+                  "Partial Mode": "Simple",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Startup Cost": 31.14,
+                  "Total Cost": 31.15,
+                  "Plan Rows": 1,
+                  "Plan Width": 8,
+                  "Actual Startup Time": 2.91,
+                  "Actual Total Time": 2.912,
+                  "Actual Rows": 1,
+                  "Actual Loops": 1,
+                  "Output": [
+                    "count(*)"
+                  ],
+                  "Shared Hit Blocks": 15,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0,
+                  "Plans": [
+                    {
+                      "Node Type": "Seq Scan",
+                      "Parent Relationship": "Outer",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Relation Name": "Villages",
+                      "Schema": "public",
+                      "Alias": "Villages",
+                      "Startup Cost": 0,
+                      "Total Cost": 30,
+                      "Plan Rows": 91,
+                      "Plan Width": 4,
+                      "Actual Startup Time": 0.02,
+                      "Actual Total Time": 2.895,
+                      "Actual Rows": 99,
+                      "Actual Loops": 1,
+                      "Output": [
+                        "NULL::integer"
+                      ],
+                      "Filter": "((\"Villages\".name_ar ~~* '%Synthetic Village 00%'::text) OR (\"Villages\".name_en ~~* '%Synthetic Village 00%'::text))",
+                      "Rows Removed by Filter": 901,
+                      "Shared Hit Blocks": 15,
+                      "Shared Read Blocks": 0,
+                      "Shared Dirtied Blocks": 0,
+                      "Shared Written Blocks": 0,
+                      "Local Hit Blocks": 0,
+                      "Local Read Blocks": 0,
+                      "Local Dirtied Blocks": 0,
+                      "Local Written Blocks": 0,
+                      "Temp Read Blocks": 0,
+                      "Temp Written Blocks": 0
+                    }
+                  ]
+                },
+                "Settings": {},
+                "Planning": {
+                  "Shared Hit Blocks": 0,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0
+                },
+                "Planning Time": 0.376,
+                "Triggers": [],
+                "Execution Time": 2.938
+              }
+            ],
+            "executionSamplesMs": [
+              2.938,
+              2.894,
+              2.934,
+              2.929,
+              2.566
+            ],
+            "planningSamplesMs": [
+              0.376,
+              0.38,
+              0.341,
+              0.344,
+              0.36
+            ]
+          }
+        ]
+      },
+      {
+        "name": "arabic",
+        "search": "قرية اختبار 1",
+        "sort": "name_ar",
+        "total": 112,
+        "requests": 10,
+        "httpIncludingJsonMs": {
+          "count": 10,
+          "avg": 19.645289999999886,
+          "min": 13.967200000000048,
+          "max": 40.59439999999995,
+          "p95": 36.43117999999992
+        },
+        "driverQuerySumMs": {
+          "count": 10,
+          "avg": 11.63290000000011,
+          "min": 8.52769999999964,
+          "max": 21.9387999999999,
+          "p95": 21.43840000000027
+        },
+        "poolAcquireSumMs": {
+          "count": 10,
+          "avg": 0.052829999999903524,
+          "min": 0.03499999999985448,
+          "max": 0.1133999999997286,
+          "p95": 0.09814499999977211
+        },
+        "sqlStatementsPerRequest": [
+          "BEGIN",
+          "SELECT \"public\".\"Villages\".\"id\", \"public\".\"Villages\".\"name_ar\", \"public\".\"Villages\".\"name_en\", \"public\".\"Villages\".\"name_origin\", \"public\".\"Villages\".\"administrative_area_id\", \"public\".\"Villages\".\"description\", \"public\".\"Villages\".\"local_administration\", \"public\".\"Villages\".\"latitude\", \"public\".\"Villages\".\"longitude\", \"public\".\"Villages\".\"elevation\", \"public\".\"Villages\".\"land_area\", \"public\".\"Villages\".\"created_at\", \"public\".\"Villages\".\"updated_at\" FROM \"public\".\"Villages\" WHERE (\"public\".\"Villages\".\"name_ar\" ILIKE ('%' || $1 || '%') OR \"public\".\"Villages\".\"name_en\" ILIKE ('%' || $2 || '%')) ORDER BY \"public\".\"Villages\".\"name_ar\" ASC, \"public\".\"Villages\".\"id\" ASC LIMIT $3 OFFSET $4",
+          "SELECT COUNT(*) AS \"_count$_all\" FROM (SELECT \"public\".\"Villages\".\"id\" FROM \"public\".\"Villages\" WHERE (\"public\".\"Villages\".\"name_ar\" ILIKE ('%' || $1 || '%') OR \"public\".\"Villages\".\"name_en\" ILIKE ('%' || $2 || '%')) OFFSET $3) AS \"sub\"",
+          "COMMIT"
+        ],
+        "capturedSelects": [
+          {
+            "sql": "SELECT \"public\".\"Villages\".\"id\", \"public\".\"Villages\".\"name_ar\", \"public\".\"Villages\".\"name_en\", \"public\".\"Villages\".\"name_origin\", \"public\".\"Villages\".\"administrative_area_id\", \"public\".\"Villages\".\"description\", \"public\".\"Villages\".\"local_administration\", \"public\".\"Villages\".\"latitude\", \"public\".\"Villages\".\"longitude\", \"public\".\"Villages\".\"elevation\", \"public\".\"Villages\".\"land_area\", \"public\".\"Villages\".\"created_at\", \"public\".\"Villages\".\"updated_at\" FROM \"public\".\"Villages\" WHERE (\"public\".\"Villages\".\"name_ar\" ILIKE ('%' || $1 || '%') OR \"public\".\"Villages\".\"name_en\" ILIKE ('%' || $2 || '%')) ORDER BY \"public\".\"Villages\".\"name_ar\" ASC, \"public\".\"Villages\".\"id\" ASC LIMIT $3 OFFSET $4",
+            "params": [
+              "قرية اختبار 1",
+              "قرية اختبار 1",
+              "10",
+              "0"
+            ],
+            "driverWallMs": 3.9483000000000175
+          },
+          {
+            "sql": "SELECT COUNT(*) AS \"_count$_all\" FROM (SELECT \"public\".\"Villages\".\"id\" FROM \"public\".\"Villages\" WHERE (\"public\".\"Villages\".\"name_ar\" ILIKE ('%' || $1 || '%') OR \"public\".\"Villages\".\"name_en\" ILIKE ('%' || $2 || '%')) OFFSET $3) AS \"sub\"",
+            "params": [
+              "قرية اختبار 1",
+              "قرية اختبار 1",
+              "0"
+            ],
+            "driverWallMs": 3.1646999999998116
+          }
+        ],
+        "explains": [
+          {
+            "sql": "SELECT \"public\".\"Villages\".\"id\", \"public\".\"Villages\".\"name_ar\", \"public\".\"Villages\".\"name_en\", \"public\".\"Villages\".\"name_origin\", \"public\".\"Villages\".\"administrative_area_id\", \"public\".\"Villages\".\"description\", \"public\".\"Villages\".\"local_administration\", \"public\".\"Villages\".\"latitude\", \"public\".\"Villages\".\"longitude\", \"public\".\"Villages\".\"elevation\", \"public\".\"Villages\".\"land_area\", \"public\".\"Villages\".\"created_at\", \"public\".\"Villages\".\"updated_at\" FROM \"public\".\"Villages\" WHERE (\"public\".\"Villages\".\"name_ar\" ILIKE ('%' || $1 || '%') OR \"public\".\"Villages\".\"name_en\" ILIKE ('%' || $2 || '%')) ORDER BY \"public\".\"Villages\".\"name_ar\" ASC, \"public\".\"Villages\".\"id\" ASC LIMIT $3 OFFSET $4",
+            "params": [
+              "قرية اختبار 1",
+              "قرية اختبار 1",
+              "10",
+              "0"
+            ],
+            "executionMs": {
+              "count": 5,
+              "avg": 3.0644,
+              "min": 2.656,
+              "max": 3.456,
+              "p95": 3.4492
+            },
+            "planningMs": {
+              "count": 5,
+              "avg": 0.4382,
+              "min": 0.328,
+              "max": 0.662,
+              "p95": 0.6268
+            },
+            "plans": [
+              {
+                "Plan": {
+                  "Node Type": "Limit",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Startup Cost": 32.4,
+                  "Total Cost": 32.42,
+                  "Plan Rows": 10,
+                  "Plan Width": 216,
+                  "Actual Startup Time": 3.38,
+                  "Actual Total Time": 3.385,
+                  "Actual Rows": 10,
+                  "Actual Loops": 1,
+                  "Output": [
+                    "id",
+                    "name_ar",
+                    "name_en",
+                    "name_origin",
+                    "administrative_area_id",
+                    "description",
+                    "local_administration",
+                    "latitude",
+                    "longitude",
+                    "elevation",
+                    "land_area",
+                    "created_at",
+                    "updated_at"
+                  ],
+                  "Shared Hit Blocks": 15,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0,
+                  "Plans": [
+                    {
+                      "Node Type": "Sort",
+                      "Parent Relationship": "Outer",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Startup Cost": 32.4,
+                      "Total Cost": 32.68,
+                      "Plan Rows": 111,
+                      "Plan Width": 216,
+                      "Actual Startup Time": 3.378,
+                      "Actual Total Time": 3.38,
+                      "Actual Rows": 10,
+                      "Actual Loops": 1,
+                      "Output": [
+                        "id",
+                        "name_ar",
+                        "name_en",
+                        "name_origin",
+                        "administrative_area_id",
+                        "description",
+                        "local_administration",
+                        "latitude",
+                        "longitude",
+                        "elevation",
+                        "land_area",
+                        "created_at",
+                        "updated_at"
+                      ],
+                      "Sort Key": [
+                        "\"Villages\".name_ar",
+                        "\"Villages\".id"
+                      ],
+                      "Sort Method": "top-N heapsort",
+                      "Sort Space Used": 27,
+                      "Sort Space Type": "Memory",
+                      "Shared Hit Blocks": 15,
+                      "Shared Read Blocks": 0,
+                      "Shared Dirtied Blocks": 0,
+                      "Shared Written Blocks": 0,
+                      "Local Hit Blocks": 0,
+                      "Local Read Blocks": 0,
+                      "Local Dirtied Blocks": 0,
+                      "Local Written Blocks": 0,
+                      "Temp Read Blocks": 0,
+                      "Temp Written Blocks": 0,
+                      "Plans": [
+                        {
+                          "Node Type": "Seq Scan",
+                          "Parent Relationship": "Outer",
+                          "Parallel Aware": false,
+                          "Async Capable": false,
+                          "Relation Name": "Villages",
+                          "Schema": "public",
+                          "Alias": "Villages",
+                          "Startup Cost": 0,
+                          "Total Cost": 30,
+                          "Plan Rows": 111,
+                          "Plan Width": 216,
+                          "Actual Startup Time": 0.019,
+                          "Actual Total Time": 3.094,
+                          "Actual Rows": 112,
+                          "Actual Loops": 1,
+                          "Output": [
+                            "id",
+                            "name_ar",
+                            "name_en",
+                            "name_origin",
+                            "administrative_area_id",
+                            "description",
+                            "local_administration",
+                            "latitude",
+                            "longitude",
+                            "elevation",
+                            "land_area",
+                            "created_at",
+                            "updated_at"
+                          ],
+                          "Filter": "((\"Villages\".name_ar ~~* '%قرية اختبار 1%'::text) OR (\"Villages\".name_en ~~* '%قرية اختبار 1%'::text))",
+                          "Rows Removed by Filter": 888,
+                          "Shared Hit Blocks": 15,
+                          "Shared Read Blocks": 0,
+                          "Shared Dirtied Blocks": 0,
+                          "Shared Written Blocks": 0,
+                          "Local Hit Blocks": 0,
+                          "Local Read Blocks": 0,
+                          "Local Dirtied Blocks": 0,
+                          "Local Written Blocks": 0,
+                          "Temp Read Blocks": 0,
+                          "Temp Written Blocks": 0
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "Settings": {},
+                "Planning": {
+                  "Shared Hit Blocks": 0,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0
+                },
+                "Planning Time": 0.328,
+                "Triggers": [],
+                "Execution Time": 3.456
+              }
+            ],
+            "executionSamplesMs": [
+              3.456,
+              2.679,
+              2.656,
+              3.422,
+              3.109
+            ],
+            "planningSamplesMs": [
+              0.328,
+              0.344,
+              0.371,
+              0.486,
+              0.662
+            ]
+          },
+          {
+            "sql": "SELECT COUNT(*) AS \"_count$_all\" FROM (SELECT \"public\".\"Villages\".\"id\" FROM \"public\".\"Villages\" WHERE (\"public\".\"Villages\".\"name_ar\" ILIKE ('%' || $1 || '%') OR \"public\".\"Villages\".\"name_en\" ILIKE ('%' || $2 || '%')) OFFSET $3) AS \"sub\"",
+            "params": [
+              "قرية اختبار 1",
+              "قرية اختبار 1",
+              "0"
+            ],
+            "executionMs": {
+              "count": 5,
+              "avg": 3.6492000000000004,
+              "min": 2.952,
+              "max": 4.591,
+              "p95": 4.5328
+            },
+            "planningMs": {
+              "count": 5,
+              "avg": 0.5107999999999999,
+              "min": 0.335,
+              "max": 0.599,
+              "p95": 0.5946
+            },
+            "plans": [
+              {
+                "Plan": {
+                  "Node Type": "Aggregate",
+                  "Strategy": "Plain",
+                  "Partial Mode": "Simple",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Startup Cost": 31.39,
+                  "Total Cost": 31.4,
+                  "Plan Rows": 1,
+                  "Plan Width": 8,
+                  "Actual Startup Time": 3.291,
+                  "Actual Total Time": 3.293,
+                  "Actual Rows": 1,
+                  "Actual Loops": 1,
+                  "Output": [
+                    "count(*)"
+                  ],
+                  "Shared Hit Blocks": 15,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0,
+                  "Plans": [
+                    {
+                      "Node Type": "Seq Scan",
+                      "Parent Relationship": "Outer",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Relation Name": "Villages",
+                      "Schema": "public",
+                      "Alias": "Villages",
+                      "Startup Cost": 0,
+                      "Total Cost": 30,
+                      "Plan Rows": 111,
+                      "Plan Width": 4,
+                      "Actual Startup Time": 0.023,
+                      "Actual Total Time": 3.267,
+                      "Actual Rows": 112,
+                      "Actual Loops": 1,
+                      "Output": [
+                        "NULL::integer"
+                      ],
+                      "Filter": "((\"Villages\".name_ar ~~* '%قرية اختبار 1%'::text) OR (\"Villages\".name_en ~~* '%قرية اختبار 1%'::text))",
+                      "Rows Removed by Filter": 888,
+                      "Shared Hit Blocks": 15,
+                      "Shared Read Blocks": 0,
+                      "Shared Dirtied Blocks": 0,
+                      "Shared Written Blocks": 0,
+                      "Local Hit Blocks": 0,
+                      "Local Read Blocks": 0,
+                      "Local Dirtied Blocks": 0,
+                      "Local Written Blocks": 0,
+                      "Temp Read Blocks": 0,
+                      "Temp Written Blocks": 0
+                    }
+                  ]
+                },
+                "Settings": {},
+                "Planning": {
+                  "Shared Hit Blocks": 0,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0
+                },
+                "Planning Time": 0.599,
+                "Triggers": [],
+                "Execution Time": 3.322
+              }
+            ],
+            "executionSamplesMs": [
+              3.322,
+              3.081,
+              2.952,
+              4.3,
+              4.591
+            ],
+            "planningSamplesMs": [
+              0.599,
+              0.577,
+              0.335,
+              0.472,
+              0.571
+            ]
+          }
+        ]
+      },
+      {
+        "name": "arabic_all",
+        "search": "قرية اختبار",
+        "sort": "name_ar",
+        "total": 1000,
+        "requests": 10,
+        "httpIncludingJsonMs": {
+          "count": 10,
+          "avg": 31.74551999999985,
+          "min": 25.64619999999968,
+          "max": 39.42679999999973,
+          "p95": 37.7084299999999
+        },
+        "driverQuerySumMs": {
+          "count": 10,
+          "avg": 17.577409999999965,
+          "min": 11.25630000000001,
+          "max": 26.579899999999725,
+          "p95": 23.69467999999976
+        },
+        "poolAcquireSumMs": {
+          "count": 10,
+          "avg": 0.10455999999999221,
+          "min": 0.0739000000003216,
+          "max": 0.1534999999998945,
+          "p95": 0.15304999999980282
+        },
+        "sqlStatementsPerRequest": [
+          "BEGIN",
+          "SELECT \"public\".\"Villages\".\"id\", \"public\".\"Villages\".\"name_ar\", \"public\".\"Villages\".\"name_en\", \"public\".\"Villages\".\"name_origin\", \"public\".\"Villages\".\"administrative_area_id\", \"public\".\"Villages\".\"description\", \"public\".\"Villages\".\"local_administration\", \"public\".\"Villages\".\"latitude\", \"public\".\"Villages\".\"longitude\", \"public\".\"Villages\".\"elevation\", \"public\".\"Villages\".\"land_area\", \"public\".\"Villages\".\"created_at\", \"public\".\"Villages\".\"updated_at\" FROM \"public\".\"Villages\" WHERE (\"public\".\"Villages\".\"name_ar\" ILIKE ('%' || $1 || '%') OR \"public\".\"Villages\".\"name_en\" ILIKE ('%' || $2 || '%')) ORDER BY \"public\".\"Villages\".\"name_ar\" ASC, \"public\".\"Villages\".\"id\" ASC LIMIT $3 OFFSET $4",
+          "SELECT COUNT(*) AS \"_count$_all\" FROM (SELECT \"public\".\"Villages\".\"id\" FROM \"public\".\"Villages\" WHERE (\"public\".\"Villages\".\"name_ar\" ILIKE ('%' || $1 || '%') OR \"public\".\"Villages\".\"name_en\" ILIKE ('%' || $2 || '%')) OFFSET $3) AS \"sub\"",
+          "COMMIT"
+        ],
+        "capturedSelects": [
+          {
+            "sql": "SELECT \"public\".\"Villages\".\"id\", \"public\".\"Villages\".\"name_ar\", \"public\".\"Villages\".\"name_en\", \"public\".\"Villages\".\"name_origin\", \"public\".\"Villages\".\"administrative_area_id\", \"public\".\"Villages\".\"description\", \"public\".\"Villages\".\"local_administration\", \"public\".\"Villages\".\"latitude\", \"public\".\"Villages\".\"longitude\", \"public\".\"Villages\".\"elevation\", \"public\".\"Villages\".\"land_area\", \"public\".\"Villages\".\"created_at\", \"public\".\"Villages\".\"updated_at\" FROM \"public\".\"Villages\" WHERE (\"public\".\"Villages\".\"name_ar\" ILIKE ('%' || $1 || '%') OR \"public\".\"Villages\".\"name_en\" ILIKE ('%' || $2 || '%')) ORDER BY \"public\".\"Villages\".\"name_ar\" ASC, \"public\".\"Villages\".\"id\" ASC LIMIT $3 OFFSET $4",
+            "params": [
+              "قرية اختبار",
+              "قرية اختبار",
+              "10",
+              "0"
+            ],
+            "driverWallMs": 7.155099999999948
+          },
+          {
+            "sql": "SELECT COUNT(*) AS \"_count$_all\" FROM (SELECT \"public\".\"Villages\".\"id\" FROM \"public\".\"Villages\" WHERE (\"public\".\"Villages\".\"name_ar\" ILIKE ('%' || $1 || '%') OR \"public\".\"Villages\".\"name_en\" ILIKE ('%' || $2 || '%')) OFFSET $3) AS \"sub\"",
+            "params": [
+              "قرية اختبار",
+              "قرية اختبار",
+              "0"
+            ],
+            "driverWallMs": 7.027900000000045
+          }
+        ],
+        "explains": [
+          {
+            "sql": "SELECT \"public\".\"Villages\".\"id\", \"public\".\"Villages\".\"name_ar\", \"public\".\"Villages\".\"name_en\", \"public\".\"Villages\".\"name_origin\", \"public\".\"Villages\".\"administrative_area_id\", \"public\".\"Villages\".\"description\", \"public\".\"Villages\".\"local_administration\", \"public\".\"Villages\".\"latitude\", \"public\".\"Villages\".\"longitude\", \"public\".\"Villages\".\"elevation\", \"public\".\"Villages\".\"land_area\", \"public\".\"Villages\".\"created_at\", \"public\".\"Villages\".\"updated_at\" FROM \"public\".\"Villages\" WHERE (\"public\".\"Villages\".\"name_ar\" ILIKE ('%' || $1 || '%') OR \"public\".\"Villages\".\"name_en\" ILIKE ('%' || $2 || '%')) ORDER BY \"public\".\"Villages\".\"name_ar\" ASC, \"public\".\"Villages\".\"id\" ASC LIMIT $3 OFFSET $4",
+            "params": [
+              "قرية اختبار",
+              "قرية اختبار",
+              "10",
+              "0"
+            ],
+            "executionMs": {
+              "count": 5,
+              "avg": 2.947,
+              "min": 2.502,
+              "max": 3.509,
+              "p95": 3.433
+            },
+            "planningMs": {
+              "count": 5,
+              "avg": 0.4013999999999999,
+              "min": 0.316,
+              "max": 0.605,
+              "p95": 0.568
+            },
+            "plans": [
+              {
+                "Plan": {
+                  "Node Type": "Limit",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Startup Cost": 51.61,
+                  "Total Cost": 51.63,
+                  "Plan Rows": 10,
+                  "Plan Width": 216,
+                  "Actual Startup Time": 2.628,
+                  "Actual Total Time": 2.633,
+                  "Actual Rows": 10,
+                  "Actual Loops": 1,
+                  "Output": [
+                    "id",
+                    "name_ar",
+                    "name_en",
+                    "name_origin",
+                    "administrative_area_id",
+                    "description",
+                    "local_administration",
+                    "latitude",
+                    "longitude",
+                    "elevation",
+                    "land_area",
+                    "created_at",
+                    "updated_at"
+                  ],
+                  "Shared Hit Blocks": 15,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0,
+                  "Plans": [
+                    {
+                      "Node Type": "Sort",
+                      "Parent Relationship": "Outer",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Startup Cost": 51.61,
+                      "Total Cost": 54.11,
+                      "Plan Rows": 1000,
+                      "Plan Width": 216,
+                      "Actual Startup Time": 2.626,
+                      "Actual Total Time": 2.628,
+                      "Actual Rows": 10,
+                      "Actual Loops": 1,
+                      "Output": [
+                        "id",
+                        "name_ar",
+                        "name_en",
+                        "name_origin",
+                        "administrative_area_id",
+                        "description",
+                        "local_administration",
+                        "latitude",
+                        "longitude",
+                        "elevation",
+                        "land_area",
+                        "created_at",
+                        "updated_at"
+                      ],
+                      "Sort Key": [
+                        "\"Villages\".name_ar",
+                        "\"Villages\".id"
+                      ],
+                      "Sort Method": "top-N heapsort",
+                      "Sort Space Used": 27,
+                      "Sort Space Type": "Memory",
+                      "Shared Hit Blocks": 15,
+                      "Shared Read Blocks": 0,
+                      "Shared Dirtied Blocks": 0,
+                      "Shared Written Blocks": 0,
+                      "Local Hit Blocks": 0,
+                      "Local Read Blocks": 0,
+                      "Local Dirtied Blocks": 0,
+                      "Local Written Blocks": 0,
+                      "Temp Read Blocks": 0,
+                      "Temp Written Blocks": 0,
+                      "Plans": [
+                        {
+                          "Node Type": "Seq Scan",
+                          "Parent Relationship": "Outer",
+                          "Parallel Aware": false,
+                          "Async Capable": false,
+                          "Relation Name": "Villages",
+                          "Schema": "public",
+                          "Alias": "Villages",
+                          "Startup Cost": 0,
+                          "Total Cost": 30,
+                          "Plan Rows": 1000,
+                          "Plan Width": 216,
+                          "Actual Startup Time": 0.018,
+                          "Actual Total Time": 1.506,
+                          "Actual Rows": 1000,
+                          "Actual Loops": 1,
+                          "Output": [
+                            "id",
+                            "name_ar",
+                            "name_en",
+                            "name_origin",
+                            "administrative_area_id",
+                            "description",
+                            "local_administration",
+                            "latitude",
+                            "longitude",
+                            "elevation",
+                            "land_area",
+                            "created_at",
+                            "updated_at"
+                          ],
+                          "Filter": "((\"Villages\".name_ar ~~* '%قرية اختبار%'::text) OR (\"Villages\".name_en ~~* '%قرية اختبار%'::text))",
+                          "Rows Removed by Filter": 0,
+                          "Shared Hit Blocks": 15,
+                          "Shared Read Blocks": 0,
+                          "Shared Dirtied Blocks": 0,
+                          "Shared Written Blocks": 0,
+                          "Local Hit Blocks": 0,
+                          "Local Read Blocks": 0,
+                          "Local Dirtied Blocks": 0,
+                          "Local Written Blocks": 0,
+                          "Temp Read Blocks": 0,
+                          "Temp Written Blocks": 0
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "Settings": {},
+                "Planning": {
+                  "Shared Hit Blocks": 0,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0
+                },
+                "Planning Time": 0.332,
+                "Triggers": [],
+                "Execution Time": 2.657
+              }
+            ],
+            "executionSamplesMs": [
+              2.657,
+              2.938,
+              3.509,
+              2.502,
+              3.129
+            ],
+            "planningSamplesMs": [
+              0.332,
+              0.42,
+              0.605,
+              0.334,
+              0.316
+            ]
+          },
+          {
+            "sql": "SELECT COUNT(*) AS \"_count$_all\" FROM (SELECT \"public\".\"Villages\".\"id\" FROM \"public\".\"Villages\" WHERE (\"public\".\"Villages\".\"name_ar\" ILIKE ('%' || $1 || '%') OR \"public\".\"Villages\".\"name_en\" ILIKE ('%' || $2 || '%')) OFFSET $3) AS \"sub\"",
+            "params": [
+              "قرية اختبار",
+              "قرية اختبار",
+              "0"
+            ],
+            "executionMs": {
+              "count": 5,
+              "avg": 1.6012,
+              "min": 1.482,
+              "max": 1.775,
+              "p95": 1.7409999999999999
+            },
+            "planningMs": {
+              "count": 5,
+              "avg": 0.3488,
+              "min": 0.314,
+              "max": 0.417,
+              "p95": 0.4048
+            },
+            "plans": [
+              {
+                "Plan": {
+                  "Node Type": "Aggregate",
+                  "Strategy": "Plain",
+                  "Partial Mode": "Simple",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Startup Cost": 42.5,
+                  "Total Cost": 42.51,
+                  "Plan Rows": 1,
+                  "Plan Width": 8,
+                  "Actual Startup Time": 1.518,
+                  "Actual Total Time": 1.519,
+                  "Actual Rows": 1,
+                  "Actual Loops": 1,
+                  "Output": [
+                    "count(*)"
+                  ],
+                  "Shared Hit Blocks": 15,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0,
+                  "Plans": [
+                    {
+                      "Node Type": "Seq Scan",
+                      "Parent Relationship": "Outer",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Relation Name": "Villages",
+                      "Schema": "public",
+                      "Alias": "Villages",
+                      "Startup Cost": 0,
+                      "Total Cost": 30,
+                      "Plan Rows": 1000,
+                      "Plan Width": 4,
+                      "Actual Startup Time": 0.024,
+                      "Actual Total Time": 1.418,
+                      "Actual Rows": 1000,
+                      "Actual Loops": 1,
+                      "Output": [
+                        "NULL::integer"
+                      ],
+                      "Filter": "((\"Villages\".name_ar ~~* '%قرية اختبار%'::text) OR (\"Villages\".name_en ~~* '%قرية اختبار%'::text))",
+                      "Rows Removed by Filter": 0,
+                      "Shared Hit Blocks": 15,
+                      "Shared Read Blocks": 0,
+                      "Shared Dirtied Blocks": 0,
+                      "Shared Written Blocks": 0,
+                      "Local Hit Blocks": 0,
+                      "Local Read Blocks": 0,
+                      "Local Dirtied Blocks": 0,
+                      "Local Written Blocks": 0,
+                      "Temp Read Blocks": 0,
+                      "Temp Written Blocks": 0
+                    }
+                  ]
+                },
+                "Settings": {},
+                "Planning": {
+                  "Shared Hit Blocks": 0,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0
+                },
+                "Planning Time": 0.417,
+                "Triggers": [],
+                "Execution Time": 1.548
+              }
+            ],
+            "executionSamplesMs": [
+              1.548,
+              1.482,
+              1.596,
+              1.605,
+              1.775
+            ],
+            "planningSamplesMs": [
+              0.417,
+              0.314,
+              0.318,
+              0.339,
+              0.356
+            ]
+          }
+        ]
+      },
+      {
+        "name": "arabic_page100",
+        "search": "قرية اختبار",
+        "sort": "name_ar",
+        "page": 100,
+        "total": 1000,
+        "requests": 10,
+        "httpIncludingJsonMs": {
+          "count": 10,
+          "avg": 37.3592900000001,
+          "min": 24.25720000000001,
+          "max": 51.79210000000012,
+          "p95": 50.1812800000001
+        },
+        "driverQuerySumMs": {
+          "count": 10,
+          "avg": 23.574889999999915,
+          "min": 18.845299999999952,
+          "max": 30.5653999999995,
+          "p95": 30.29296999999974
+        },
+        "poolAcquireSumMs": {
+          "count": 10,
+          "avg": 0.08963000000003377,
+          "min": 0.05749999999989086,
+          "max": 0.1311000000000604,
+          "p95": 0.12588000000014288
+        },
+        "sqlStatementsPerRequest": [
+          "BEGIN",
+          "SELECT \"public\".\"Villages\".\"id\", \"public\".\"Villages\".\"name_ar\", \"public\".\"Villages\".\"name_en\", \"public\".\"Villages\".\"name_origin\", \"public\".\"Villages\".\"administrative_area_id\", \"public\".\"Villages\".\"description\", \"public\".\"Villages\".\"local_administration\", \"public\".\"Villages\".\"latitude\", \"public\".\"Villages\".\"longitude\", \"public\".\"Villages\".\"elevation\", \"public\".\"Villages\".\"land_area\", \"public\".\"Villages\".\"created_at\", \"public\".\"Villages\".\"updated_at\" FROM \"public\".\"Villages\" WHERE (\"public\".\"Villages\".\"name_ar\" ILIKE ('%' || $1 || '%') OR \"public\".\"Villages\".\"name_en\" ILIKE ('%' || $2 || '%')) ORDER BY \"public\".\"Villages\".\"name_ar\" ASC, \"public\".\"Villages\".\"id\" ASC LIMIT $3 OFFSET $4",
+          "SELECT COUNT(*) AS \"_count$_all\" FROM (SELECT \"public\".\"Villages\".\"id\" FROM \"public\".\"Villages\" WHERE (\"public\".\"Villages\".\"name_ar\" ILIKE ('%' || $1 || '%') OR \"public\".\"Villages\".\"name_en\" ILIKE ('%' || $2 || '%')) OFFSET $3) AS \"sub\"",
+          "COMMIT"
+        ],
+        "capturedSelects": [
+          {
+            "sql": "SELECT \"public\".\"Villages\".\"id\", \"public\".\"Villages\".\"name_ar\", \"public\".\"Villages\".\"name_en\", \"public\".\"Villages\".\"name_origin\", \"public\".\"Villages\".\"administrative_area_id\", \"public\".\"Villages\".\"description\", \"public\".\"Villages\".\"local_administration\", \"public\".\"Villages\".\"latitude\", \"public\".\"Villages\".\"longitude\", \"public\".\"Villages\".\"elevation\", \"public\".\"Villages\".\"land_area\", \"public\".\"Villages\".\"created_at\", \"public\".\"Villages\".\"updated_at\" FROM \"public\".\"Villages\" WHERE (\"public\".\"Villages\".\"name_ar\" ILIKE ('%' || $1 || '%') OR \"public\".\"Villages\".\"name_en\" ILIKE ('%' || $2 || '%')) ORDER BY \"public\".\"Villages\".\"name_ar\" ASC, \"public\".\"Villages\".\"id\" ASC LIMIT $3 OFFSET $4",
+            "params": [
+              "قرية اختبار",
+              "قرية اختبار",
+              "10",
+              "990"
+            ],
+            "driverWallMs": 20.949999999999818
+          },
+          {
+            "sql": "SELECT COUNT(*) AS \"_count$_all\" FROM (SELECT \"public\".\"Villages\".\"id\" FROM \"public\".\"Villages\" WHERE (\"public\".\"Villages\".\"name_ar\" ILIKE ('%' || $1 || '%') OR \"public\".\"Villages\".\"name_en\" ILIKE ('%' || $2 || '%')) OFFSET $3) AS \"sub\"",
+            "params": [
+              "قرية اختبار",
+              "قرية اختبار",
+              "0"
+            ],
+            "driverWallMs": 5.241199999999935
+          }
+        ],
+        "explains": [
+          {
+            "sql": "SELECT \"public\".\"Villages\".\"id\", \"public\".\"Villages\".\"name_ar\", \"public\".\"Villages\".\"name_en\", \"public\".\"Villages\".\"name_origin\", \"public\".\"Villages\".\"administrative_area_id\", \"public\".\"Villages\".\"description\", \"public\".\"Villages\".\"local_administration\", \"public\".\"Villages\".\"latitude\", \"public\".\"Villages\".\"longitude\", \"public\".\"Villages\".\"elevation\", \"public\".\"Villages\".\"land_area\", \"public\".\"Villages\".\"created_at\", \"public\".\"Villages\".\"updated_at\" FROM \"public\".\"Villages\" WHERE (\"public\".\"Villages\".\"name_ar\" ILIKE ('%' || $1 || '%') OR \"public\".\"Villages\".\"name_en\" ILIKE ('%' || $2 || '%')) ORDER BY \"public\".\"Villages\".\"name_ar\" ASC, \"public\".\"Villages\".\"id\" ASC LIMIT $3 OFFSET $4",
+            "params": [
+              "قرية اختبار",
+              "قرية اختبار",
+              "10",
+              "990"
+            ],
+            "executionMs": {
+              "count": 5,
+              "avg": 11.9576,
+              "min": 10.694,
+              "max": 12.906,
+              "p95": 12.8054
+            },
+            "planningMs": {
+              "count": 5,
+              "avg": 0.3566,
+              "min": 0.326,
+              "max": 0.435,
+              "p95": 0.4204
+            },
+            "plans": [
+              {
+                "Plan": {
+                  "Node Type": "Limit",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Startup Cost": 82.3,
+                  "Total Cost": 82.33,
+                  "Plan Rows": 10,
+                  "Plan Width": 216,
+                  "Actual Startup Time": 12.362,
+                  "Actual Total Time": 12.369,
+                  "Actual Rows": 10,
+                  "Actual Loops": 1,
+                  "Output": [
+                    "id",
+                    "name_ar",
+                    "name_en",
+                    "name_origin",
+                    "administrative_area_id",
+                    "description",
+                    "local_administration",
+                    "latitude",
+                    "longitude",
+                    "elevation",
+                    "land_area",
+                    "created_at",
+                    "updated_at"
+                  ],
+                  "Shared Hit Blocks": 15,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0,
+                  "Plans": [
+                    {
+                      "Node Type": "Sort",
+                      "Parent Relationship": "Outer",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Startup Cost": 79.83,
+                      "Total Cost": 82.33,
+                      "Plan Rows": 1000,
+                      "Plan Width": 216,
+                      "Actual Startup Time": 11.417,
+                      "Actual Total Time": 12.27,
+                      "Actual Rows": 1000,
+                      "Actual Loops": 1,
+                      "Output": [
+                        "id",
+                        "name_ar",
+                        "name_en",
+                        "name_origin",
+                        "administrative_area_id",
+                        "description",
+                        "local_administration",
+                        "latitude",
+                        "longitude",
+                        "elevation",
+                        "land_area",
+                        "created_at",
+                        "updated_at"
+                      ],
+                      "Sort Key": [
+                        "\"Villages\".name_ar",
+                        "\"Villages\".id"
+                      ],
+                      "Sort Method": "quicksort",
+                      "Sort Space Used": 157,
+                      "Sort Space Type": "Memory",
+                      "Shared Hit Blocks": 15,
+                      "Shared Read Blocks": 0,
+                      "Shared Dirtied Blocks": 0,
+                      "Shared Written Blocks": 0,
+                      "Local Hit Blocks": 0,
+                      "Local Read Blocks": 0,
+                      "Local Dirtied Blocks": 0,
+                      "Local Written Blocks": 0,
+                      "Temp Read Blocks": 0,
+                      "Temp Written Blocks": 0,
+                      "Plans": [
+                        {
+                          "Node Type": "Seq Scan",
+                          "Parent Relationship": "Outer",
+                          "Parallel Aware": false,
+                          "Async Capable": false,
+                          "Relation Name": "Villages",
+                          "Schema": "public",
+                          "Alias": "Villages",
+                          "Startup Cost": 0,
+                          "Total Cost": 30,
+                          "Plan Rows": 1000,
+                          "Plan Width": 216,
+                          "Actual Startup Time": 0.016,
+                          "Actual Total Time": 1.393,
+                          "Actual Rows": 1000,
+                          "Actual Loops": 1,
+                          "Output": [
+                            "id",
+                            "name_ar",
+                            "name_en",
+                            "name_origin",
+                            "administrative_area_id",
+                            "description",
+                            "local_administration",
+                            "latitude",
+                            "longitude",
+                            "elevation",
+                            "land_area",
+                            "created_at",
+                            "updated_at"
+                          ],
+                          "Filter": "((\"Villages\".name_ar ~~* '%قرية اختبار%'::text) OR (\"Villages\".name_en ~~* '%قرية اختبار%'::text))",
+                          "Rows Removed by Filter": 0,
+                          "Shared Hit Blocks": 15,
+                          "Shared Read Blocks": 0,
+                          "Shared Dirtied Blocks": 0,
+                          "Shared Written Blocks": 0,
+                          "Local Hit Blocks": 0,
+                          "Local Read Blocks": 0,
+                          "Local Dirtied Blocks": 0,
+                          "Local Written Blocks": 0,
+                          "Temp Read Blocks": 0,
+                          "Temp Written Blocks": 0
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "Settings": {},
+                "Planning": {
+                  "Shared Hit Blocks": 0,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0
+                },
+                "Planning Time": 0.326,
+                "Triggers": [],
+                "Execution Time": 12.403
+              }
+            ],
+            "executionSamplesMs": [
+              12.403,
+              11.724,
+              12.061,
+              12.906,
+              10.694
+            ],
+            "planningSamplesMs": [
+              0.326,
+              0.329,
+              0.362,
+              0.331,
+              0.435
+            ]
+          },
+          {
+            "sql": "SELECT COUNT(*) AS \"_count$_all\" FROM (SELECT \"public\".\"Villages\".\"id\" FROM \"public\".\"Villages\" WHERE (\"public\".\"Villages\".\"name_ar\" ILIKE ('%' || $1 || '%') OR \"public\".\"Villages\".\"name_en\" ILIKE ('%' || $2 || '%')) OFFSET $3) AS \"sub\"",
+            "params": [
+              "قرية اختبار",
+              "قرية اختبار",
+              "0"
+            ],
+            "executionMs": {
+              "count": 5,
+              "avg": 1.6381999999999999,
+              "min": 1.451,
+              "max": 2.13,
+              "p95": 2.0174
+            },
+            "planningMs": {
+              "count": 5,
+              "avg": 0.42940000000000006,
+              "min": 0.318,
+              "max": 0.681,
+              "p95": 0.6262
+            },
+            "plans": [
+              {
+                "Plan": {
+                  "Node Type": "Aggregate",
+                  "Strategy": "Plain",
+                  "Partial Mode": "Simple",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Startup Cost": 42.5,
+                  "Total Cost": 42.51,
+                  "Plan Rows": 1,
+                  "Plan Width": 8,
+                  "Actual Startup Time": 2.099,
+                  "Actual Total Time": 2.101,
+                  "Actual Rows": 1,
+                  "Actual Loops": 1,
+                  "Output": [
+                    "count(*)"
+                  ],
+                  "Shared Hit Blocks": 15,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0,
+                  "Plans": [
+                    {
+                      "Node Type": "Seq Scan",
+                      "Parent Relationship": "Outer",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Relation Name": "Villages",
+                      "Schema": "public",
+                      "Alias": "Villages",
+                      "Startup Cost": 0,
+                      "Total Cost": 30,
+                      "Plan Rows": 1000,
+                      "Plan Width": 4,
+                      "Actual Startup Time": 0.026,
+                      "Actual Total Time": 1.974,
+                      "Actual Rows": 1000,
+                      "Actual Loops": 1,
+                      "Output": [
+                        "NULL::integer"
+                      ],
+                      "Filter": "((\"Villages\".name_ar ~~* '%قرية اختبار%'::text) OR (\"Villages\".name_en ~~* '%قرية اختبار%'::text))",
+                      "Rows Removed by Filter": 0,
+                      "Shared Hit Blocks": 15,
+                      "Shared Read Blocks": 0,
+                      "Shared Dirtied Blocks": 0,
+                      "Shared Written Blocks": 0,
+                      "Local Hit Blocks": 0,
+                      "Local Read Blocks": 0,
+                      "Local Dirtied Blocks": 0,
+                      "Local Written Blocks": 0,
+                      "Temp Read Blocks": 0,
+                      "Temp Written Blocks": 0
+                    }
+                  ]
+                },
+                "Settings": {},
+                "Planning": {
+                  "Shared Hit Blocks": 0,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0
+                },
+                "Planning Time": 0.681,
+                "Triggers": [],
+                "Execution Time": 2.13
+              }
+            ],
+            "executionSamplesMs": [
+              2.13,
+              1.451,
+              1.55,
+              1.567,
+              1.493
+            ],
+            "planningSamplesMs": [
+              0.681,
+              0.35,
+              0.318,
+              0.407,
+              0.391
+            ]
+          }
+        ]
+      },
+      {
+        "name": "unmatched",
+        "search": "NO_SYNTHETIC_MATCH_ZZ",
+        "sort": "name_en",
+        "total": 0,
+        "requests": 10,
+        "httpIncludingJsonMs": {
+          "count": 10,
+          "avg": 29.7349499999998,
+          "min": 24.988499999999476,
+          "max": 40.70339999999942,
+          "p95": 38.392424999999676
+        },
+        "driverQuerySumMs": {
+          "count": 10,
+          "avg": 21.05620999999969,
+          "min": 19.970099999998638,
+          "max": 22.577299999999923,
+          "p95": 22.13283499999966
+        },
+        "poolAcquireSumMs": {
+          "count": 10,
+          "avg": 0.09508000000005268,
+          "min": 0.07080000000041764,
+          "max": 0.12930000000005748,
+          "p95": 0.12164999999993141
+        },
+        "sqlStatementsPerRequest": [
+          "BEGIN",
+          "SELECT \"public\".\"Villages\".\"id\", \"public\".\"Villages\".\"name_ar\", \"public\".\"Villages\".\"name_en\", \"public\".\"Villages\".\"name_origin\", \"public\".\"Villages\".\"administrative_area_id\", \"public\".\"Villages\".\"description\", \"public\".\"Villages\".\"local_administration\", \"public\".\"Villages\".\"latitude\", \"public\".\"Villages\".\"longitude\", \"public\".\"Villages\".\"elevation\", \"public\".\"Villages\".\"land_area\", \"public\".\"Villages\".\"created_at\", \"public\".\"Villages\".\"updated_at\" FROM \"public\".\"Villages\" WHERE (\"public\".\"Villages\".\"name_ar\" ILIKE ('%' || $1 || '%') OR \"public\".\"Villages\".\"name_en\" ILIKE ('%' || $2 || '%')) ORDER BY \"public\".\"Villages\".\"name_en\" ASC, \"public\".\"Villages\".\"id\" ASC LIMIT $3 OFFSET $4",
+          "SELECT COUNT(*) AS \"_count$_all\" FROM (SELECT \"public\".\"Villages\".\"id\" FROM \"public\".\"Villages\" WHERE (\"public\".\"Villages\".\"name_ar\" ILIKE ('%' || $1 || '%') OR \"public\".\"Villages\".\"name_en\" ILIKE ('%' || $2 || '%')) OFFSET $3) AS \"sub\"",
+          "COMMIT"
+        ],
+        "capturedSelects": [
+          {
+            "sql": "SELECT \"public\".\"Villages\".\"id\", \"public\".\"Villages\".\"name_ar\", \"public\".\"Villages\".\"name_en\", \"public\".\"Villages\".\"name_origin\", \"public\".\"Villages\".\"administrative_area_id\", \"public\".\"Villages\".\"description\", \"public\".\"Villages\".\"local_administration\", \"public\".\"Villages\".\"latitude\", \"public\".\"Villages\".\"longitude\", \"public\".\"Villages\".\"elevation\", \"public\".\"Villages\".\"land_area\", \"public\".\"Villages\".\"created_at\", \"public\".\"Villages\".\"updated_at\" FROM \"public\".\"Villages\" WHERE (\"public\".\"Villages\".\"name_ar\" ILIKE ('%' || $1 || '%') OR \"public\".\"Villages\".\"name_en\" ILIKE ('%' || $2 || '%')) ORDER BY \"public\".\"Villages\".\"name_en\" ASC, \"public\".\"Villages\".\"id\" ASC LIMIT $3 OFFSET $4",
+            "params": [
+              "NO_SYNTHETIC_MATCH_ZZ",
+              "NO_SYNTHETIC_MATCH_ZZ",
+              "10",
+              "0"
+            ],
+            "driverWallMs": 8.1567
+          },
+          {
+            "sql": "SELECT COUNT(*) AS \"_count$_all\" FROM (SELECT \"public\".\"Villages\".\"id\" FROM \"public\".\"Villages\" WHERE (\"public\".\"Villages\".\"name_ar\" ILIKE ('%' || $1 || '%') OR \"public\".\"Villages\".\"name_en\" ILIKE ('%' || $2 || '%')) OFFSET $3) AS \"sub\"",
+            "params": [
+              "NO_SYNTHETIC_MATCH_ZZ",
+              "NO_SYNTHETIC_MATCH_ZZ",
+              "0"
+            ],
+            "driverWallMs": 7.154399999999896
+          }
+        ],
+        "explains": [
+          {
+            "sql": "SELECT \"public\".\"Villages\".\"id\", \"public\".\"Villages\".\"name_ar\", \"public\".\"Villages\".\"name_en\", \"public\".\"Villages\".\"name_origin\", \"public\".\"Villages\".\"administrative_area_id\", \"public\".\"Villages\".\"description\", \"public\".\"Villages\".\"local_administration\", \"public\".\"Villages\".\"latitude\", \"public\".\"Villages\".\"longitude\", \"public\".\"Villages\".\"elevation\", \"public\".\"Villages\".\"land_area\", \"public\".\"Villages\".\"created_at\", \"public\".\"Villages\".\"updated_at\" FROM \"public\".\"Villages\" WHERE (\"public\".\"Villages\".\"name_ar\" ILIKE ('%' || $1 || '%') OR \"public\".\"Villages\".\"name_en\" ILIKE ('%' || $2 || '%')) ORDER BY \"public\".\"Villages\".\"name_en\" ASC, \"public\".\"Villages\".\"id\" ASC LIMIT $3 OFFSET $4",
+            "params": [
+              "NO_SYNTHETIC_MATCH_ZZ",
+              "NO_SYNTHETIC_MATCH_ZZ",
+              "10",
+              "0"
+            ],
+            "executionMs": {
+              "count": 5,
+              "avg": 2.9128,
+              "min": 2.624,
+              "max": 3.321,
+              "p95": 3.2446
+            },
+            "planningMs": {
+              "count": 5,
+              "avg": 0.41559999999999997,
+              "min": 0.353,
+              "max": 0.546,
+              "p95": 0.5244
+            },
+            "plans": [
+              {
+                "Plan": {
+                  "Node Type": "Limit",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Startup Cost": 30.01,
+                  "Total Cost": 30.02,
+                  "Plan Rows": 1,
+                  "Plan Width": 216,
+                  "Actual Startup Time": 2.913,
+                  "Actual Total Time": 2.915,
+                  "Actual Rows": 0,
+                  "Actual Loops": 1,
+                  "Output": [
+                    "id",
+                    "name_ar",
+                    "name_en",
+                    "name_origin",
+                    "administrative_area_id",
+                    "description",
+                    "local_administration",
+                    "latitude",
+                    "longitude",
+                    "elevation",
+                    "land_area",
+                    "created_at",
+                    "updated_at"
+                  ],
+                  "Shared Hit Blocks": 15,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0,
+                  "Plans": [
+                    {
+                      "Node Type": "Sort",
+                      "Parent Relationship": "Outer",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Startup Cost": 30.01,
+                      "Total Cost": 30.02,
+                      "Plan Rows": 1,
+                      "Plan Width": 216,
+                      "Actual Startup Time": 2.912,
+                      "Actual Total Time": 2.913,
+                      "Actual Rows": 0,
+                      "Actual Loops": 1,
+                      "Output": [
+                        "id",
+                        "name_ar",
+                        "name_en",
+                        "name_origin",
+                        "administrative_area_id",
+                        "description",
+                        "local_administration",
+                        "latitude",
+                        "longitude",
+                        "elevation",
+                        "land_area",
+                        "created_at",
+                        "updated_at"
+                      ],
+                      "Sort Key": [
+                        "\"Villages\".name_en",
+                        "\"Villages\".id"
+                      ],
+                      "Sort Method": "quicksort",
+                      "Sort Space Used": 25,
+                      "Sort Space Type": "Memory",
+                      "Shared Hit Blocks": 15,
+                      "Shared Read Blocks": 0,
+                      "Shared Dirtied Blocks": 0,
+                      "Shared Written Blocks": 0,
+                      "Local Hit Blocks": 0,
+                      "Local Read Blocks": 0,
+                      "Local Dirtied Blocks": 0,
+                      "Local Written Blocks": 0,
+                      "Temp Read Blocks": 0,
+                      "Temp Written Blocks": 0,
+                      "Plans": [
+                        {
+                          "Node Type": "Seq Scan",
+                          "Parent Relationship": "Outer",
+                          "Parallel Aware": false,
+                          "Async Capable": false,
+                          "Relation Name": "Villages",
+                          "Schema": "public",
+                          "Alias": "Villages",
+                          "Startup Cost": 0,
+                          "Total Cost": 30,
+                          "Plan Rows": 1,
+                          "Plan Width": 216,
+                          "Actual Startup Time": 2.905,
+                          "Actual Total Time": 2.906,
+                          "Actual Rows": 0,
+                          "Actual Loops": 1,
+                          "Output": [
+                            "id",
+                            "name_ar",
+                            "name_en",
+                            "name_origin",
+                            "administrative_area_id",
+                            "description",
+                            "local_administration",
+                            "latitude",
+                            "longitude",
+                            "elevation",
+                            "land_area",
+                            "created_at",
+                            "updated_at"
+                          ],
+                          "Filter": "((\"Villages\".name_ar ~~* '%NO_SYNTHETIC_MATCH_ZZ%'::text) OR (\"Villages\".name_en ~~* '%NO_SYNTHETIC_MATCH_ZZ%'::text))",
+                          "Rows Removed by Filter": 1000,
+                          "Shared Hit Blocks": 15,
+                          "Shared Read Blocks": 0,
+                          "Shared Dirtied Blocks": 0,
+                          "Shared Written Blocks": 0,
+                          "Local Hit Blocks": 0,
+                          "Local Read Blocks": 0,
+                          "Local Dirtied Blocks": 0,
+                          "Local Written Blocks": 0,
+                          "Temp Read Blocks": 0,
+                          "Temp Written Blocks": 0
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "Settings": {},
+                "Planning": {
+                  "Shared Hit Blocks": 0,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0
+                },
+                "Planning Time": 0.377,
+                "Triggers": [],
+                "Execution Time": 2.939
+              }
+            ],
+            "executionSamplesMs": [
+              2.939,
+              2.859,
+              2.821,
+              3.321,
+              2.624
+            ],
+            "planningSamplesMs": [
+              0.377,
+              0.438,
+              0.364,
+              0.546,
+              0.353
+            ]
+          },
+          {
+            "sql": "SELECT COUNT(*) AS \"_count$_all\" FROM (SELECT \"public\".\"Villages\".\"id\" FROM \"public\".\"Villages\" WHERE (\"public\".\"Villages\".\"name_ar\" ILIKE ('%' || $1 || '%') OR \"public\".\"Villages\".\"name_en\" ILIKE ('%' || $2 || '%')) OFFSET $3) AS \"sub\"",
+            "params": [
+              "NO_SYNTHETIC_MATCH_ZZ",
+              "NO_SYNTHETIC_MATCH_ZZ",
+              "0"
+            ],
+            "executionMs": {
+              "count": 5,
+              "avg": 2.993,
+              "min": 2.563,
+              "max": 3.278,
+              "p95": 3.2718
+            },
+            "planningMs": {
+              "count": 5,
+              "avg": 0.403,
+              "min": 0.33,
+              "max": 0.58,
+              "p95": 0.5473999999999999
+            },
+            "plans": [
+              {
+                "Plan": {
+                  "Node Type": "Aggregate",
+                  "Strategy": "Plain",
+                  "Partial Mode": "Simple",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Startup Cost": 30.01,
+                  "Total Cost": 30.02,
+                  "Plan Rows": 1,
+                  "Plan Width": 8,
+                  "Actual Startup Time": 2.958,
+                  "Actual Total Time": 2.959,
+                  "Actual Rows": 1,
+                  "Actual Loops": 1,
+                  "Output": [
+                    "count(*)"
+                  ],
+                  "Shared Hit Blocks": 15,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0,
+                  "Plans": [
+                    {
+                      "Node Type": "Seq Scan",
+                      "Parent Relationship": "Outer",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Relation Name": "Villages",
+                      "Schema": "public",
+                      "Alias": "Villages",
+                      "Startup Cost": 0,
+                      "Total Cost": 30,
+                      "Plan Rows": 1,
+                      "Plan Width": 4,
+                      "Actual Startup Time": 2.954,
+                      "Actual Total Time": 2.954,
+                      "Actual Rows": 0,
+                      "Actual Loops": 1,
+                      "Output": [
+                        "NULL::integer"
+                      ],
+                      "Filter": "((\"Villages\".name_ar ~~* '%NO_SYNTHETIC_MATCH_ZZ%'::text) OR (\"Villages\".name_en ~~* '%NO_SYNTHETIC_MATCH_ZZ%'::text))",
+                      "Rows Removed by Filter": 1000,
+                      "Shared Hit Blocks": 15,
+                      "Shared Read Blocks": 0,
+                      "Shared Dirtied Blocks": 0,
+                      "Shared Written Blocks": 0,
+                      "Local Hit Blocks": 0,
+                      "Local Read Blocks": 0,
+                      "Local Dirtied Blocks": 0,
+                      "Local Written Blocks": 0,
+                      "Temp Read Blocks": 0,
+                      "Temp Written Blocks": 0
+                    }
+                  ]
+                },
+                "Settings": {},
+                "Planning": {
+                  "Shared Hit Blocks": 0,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0
+                },
+                "Planning Time": 0.33,
+                "Triggers": [],
+                "Execution Time": 2.98
+              }
+            ],
+            "executionSamplesMs": [
+              2.98,
+              3.278,
+              2.563,
+              2.897,
+              3.247
+            ],
+            "planningSamplesMs": [
+              0.33,
+              0.58,
+              0.341,
+              0.417,
+              0.347
+            ]
+          }
+        ]
+      },
+      {
+        "name": "additional_name_not_searched",
+        "search": "Synthetic Alias 1-1",
+        "sort": "name_en",
+        "total": 0,
+        "requests": 10,
+        "httpIncludingJsonMs": {
+          "count": 10,
+          "avg": 30.873629999999956,
+          "min": 21.0612000000001,
+          "max": 44.08890000000065,
+          "p95": 43.375380000000085
+        },
+        "driverQuerySumMs": {
+          "count": 10,
+          "avg": 19.91330000000007,
+          "min": 14.225000000000364,
+          "max": 24.528199999999742,
+          "p95": 23.87489000000023
+        },
+        "poolAcquireSumMs": {
+          "count": 10,
+          "avg": 0.10876999999982218,
+          "min": 0.056599999999889405,
+          "max": 0.15790000000015425,
+          "p95": 0.15034000000000558
+        },
+        "sqlStatementsPerRequest": [
+          "BEGIN",
+          "SELECT \"public\".\"Villages\".\"id\", \"public\".\"Villages\".\"name_ar\", \"public\".\"Villages\".\"name_en\", \"public\".\"Villages\".\"name_origin\", \"public\".\"Villages\".\"administrative_area_id\", \"public\".\"Villages\".\"description\", \"public\".\"Villages\".\"local_administration\", \"public\".\"Villages\".\"latitude\", \"public\".\"Villages\".\"longitude\", \"public\".\"Villages\".\"elevation\", \"public\".\"Villages\".\"land_area\", \"public\".\"Villages\".\"created_at\", \"public\".\"Villages\".\"updated_at\" FROM \"public\".\"Villages\" WHERE (\"public\".\"Villages\".\"name_ar\" ILIKE ('%' || $1 || '%') OR \"public\".\"Villages\".\"name_en\" ILIKE ('%' || $2 || '%')) ORDER BY \"public\".\"Villages\".\"name_en\" ASC, \"public\".\"Villages\".\"id\" ASC LIMIT $3 OFFSET $4",
+          "SELECT COUNT(*) AS \"_count$_all\" FROM (SELECT \"public\".\"Villages\".\"id\" FROM \"public\".\"Villages\" WHERE (\"public\".\"Villages\".\"name_ar\" ILIKE ('%' || $1 || '%') OR \"public\".\"Villages\".\"name_en\" ILIKE ('%' || $2 || '%')) OFFSET $3) AS \"sub\"",
+          "COMMIT"
+        ],
+        "capturedSelects": [
+          {
+            "sql": "SELECT \"public\".\"Villages\".\"id\", \"public\".\"Villages\".\"name_ar\", \"public\".\"Villages\".\"name_en\", \"public\".\"Villages\".\"name_origin\", \"public\".\"Villages\".\"administrative_area_id\", \"public\".\"Villages\".\"description\", \"public\".\"Villages\".\"local_administration\", \"public\".\"Villages\".\"latitude\", \"public\".\"Villages\".\"longitude\", \"public\".\"Villages\".\"elevation\", \"public\".\"Villages\".\"land_area\", \"public\".\"Villages\".\"created_at\", \"public\".\"Villages\".\"updated_at\" FROM \"public\".\"Villages\" WHERE (\"public\".\"Villages\".\"name_ar\" ILIKE ('%' || $1 || '%') OR \"public\".\"Villages\".\"name_en\" ILIKE ('%' || $2 || '%')) ORDER BY \"public\".\"Villages\".\"name_en\" ASC, \"public\".\"Villages\".\"id\" ASC LIMIT $3 OFFSET $4",
+            "params": [
+              "Synthetic Alias 1-1",
+              "Synthetic Alias 1-1",
+              "10",
+              "0"
+            ],
+            "driverWallMs": 8.815299999999297
+          },
+          {
+            "sql": "SELECT COUNT(*) AS \"_count$_all\" FROM (SELECT \"public\".\"Villages\".\"id\" FROM \"public\".\"Villages\" WHERE (\"public\".\"Villages\".\"name_ar\" ILIKE ('%' || $1 || '%') OR \"public\".\"Villages\".\"name_en\" ILIKE ('%' || $2 || '%')) OFFSET $3) AS \"sub\"",
+            "params": [
+              "Synthetic Alias 1-1",
+              "Synthetic Alias 1-1",
+              "0"
+            ],
+            "driverWallMs": 8.664500000000771
+          }
+        ],
+        "explains": [
+          {
+            "sql": "SELECT \"public\".\"Villages\".\"id\", \"public\".\"Villages\".\"name_ar\", \"public\".\"Villages\".\"name_en\", \"public\".\"Villages\".\"name_origin\", \"public\".\"Villages\".\"administrative_area_id\", \"public\".\"Villages\".\"description\", \"public\".\"Villages\".\"local_administration\", \"public\".\"Villages\".\"latitude\", \"public\".\"Villages\".\"longitude\", \"public\".\"Villages\".\"elevation\", \"public\".\"Villages\".\"land_area\", \"public\".\"Villages\".\"created_at\", \"public\".\"Villages\".\"updated_at\" FROM \"public\".\"Villages\" WHERE (\"public\".\"Villages\".\"name_ar\" ILIKE ('%' || $1 || '%') OR \"public\".\"Villages\".\"name_en\" ILIKE ('%' || $2 || '%')) ORDER BY \"public\".\"Villages\".\"name_en\" ASC, \"public\".\"Villages\".\"id\" ASC LIMIT $3 OFFSET $4",
+            "params": [
+              "Synthetic Alias 1-1",
+              "Synthetic Alias 1-1",
+              "10",
+              "0"
+            ],
+            "executionMs": {
+              "count": 5,
+              "avg": 3.4118000000000004,
+              "min": 2.852,
+              "max": 4.317,
+              "p95": 4.1702
+            },
+            "planningMs": {
+              "count": 5,
+              "avg": 0.4758000000000001,
+              "min": 0.34,
+              "max": 0.76,
+              "p95": 0.7208
+            },
+            "plans": [
+              {
+                "Plan": {
+                  "Node Type": "Limit",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Startup Cost": 30.01,
+                  "Total Cost": 30.02,
+                  "Plan Rows": 1,
+                  "Plan Width": 216,
+                  "Actual Startup Time": 3.371,
+                  "Actual Total Time": 3.373,
+                  "Actual Rows": 0,
+                  "Actual Loops": 1,
+                  "Output": [
+                    "id",
+                    "name_ar",
+                    "name_en",
+                    "name_origin",
+                    "administrative_area_id",
+                    "description",
+                    "local_administration",
+                    "latitude",
+                    "longitude",
+                    "elevation",
+                    "land_area",
+                    "created_at",
+                    "updated_at"
+                  ],
+                  "Shared Hit Blocks": 15,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0,
+                  "Plans": [
+                    {
+                      "Node Type": "Sort",
+                      "Parent Relationship": "Outer",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Startup Cost": 30.01,
+                      "Total Cost": 30.02,
+                      "Plan Rows": 1,
+                      "Plan Width": 216,
+                      "Actual Startup Time": 3.37,
+                      "Actual Total Time": 3.371,
+                      "Actual Rows": 0,
+                      "Actual Loops": 1,
+                      "Output": [
+                        "id",
+                        "name_ar",
+                        "name_en",
+                        "name_origin",
+                        "administrative_area_id",
+                        "description",
+                        "local_administration",
+                        "latitude",
+                        "longitude",
+                        "elevation",
+                        "land_area",
+                        "created_at",
+                        "updated_at"
+                      ],
+                      "Sort Key": [
+                        "\"Villages\".name_en",
+                        "\"Villages\".id"
+                      ],
+                      "Sort Method": "quicksort",
+                      "Sort Space Used": 25,
+                      "Sort Space Type": "Memory",
+                      "Shared Hit Blocks": 15,
+                      "Shared Read Blocks": 0,
+                      "Shared Dirtied Blocks": 0,
+                      "Shared Written Blocks": 0,
+                      "Local Hit Blocks": 0,
+                      "Local Read Blocks": 0,
+                      "Local Dirtied Blocks": 0,
+                      "Local Written Blocks": 0,
+                      "Temp Read Blocks": 0,
+                      "Temp Written Blocks": 0,
+                      "Plans": [
+                        {
+                          "Node Type": "Seq Scan",
+                          "Parent Relationship": "Outer",
+                          "Parallel Aware": false,
+                          "Async Capable": false,
+                          "Relation Name": "Villages",
+                          "Schema": "public",
+                          "Alias": "Villages",
+                          "Startup Cost": 0,
+                          "Total Cost": 30,
+                          "Plan Rows": 1,
+                          "Plan Width": 216,
+                          "Actual Startup Time": 3.362,
+                          "Actual Total Time": 3.363,
+                          "Actual Rows": 0,
+                          "Actual Loops": 1,
+                          "Output": [
+                            "id",
+                            "name_ar",
+                            "name_en",
+                            "name_origin",
+                            "administrative_area_id",
+                            "description",
+                            "local_administration",
+                            "latitude",
+                            "longitude",
+                            "elevation",
+                            "land_area",
+                            "created_at",
+                            "updated_at"
+                          ],
+                          "Filter": "((\"Villages\".name_ar ~~* '%Synthetic Alias 1-1%'::text) OR (\"Villages\".name_en ~~* '%Synthetic Alias 1-1%'::text))",
+                          "Rows Removed by Filter": 1000,
+                          "Shared Hit Blocks": 15,
+                          "Shared Read Blocks": 0,
+                          "Shared Dirtied Blocks": 0,
+                          "Shared Written Blocks": 0,
+                          "Local Hit Blocks": 0,
+                          "Local Read Blocks": 0,
+                          "Local Dirtied Blocks": 0,
+                          "Local Written Blocks": 0,
+                          "Temp Read Blocks": 0,
+                          "Temp Written Blocks": 0
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "Settings": {},
+                "Planning": {
+                  "Shared Hit Blocks": 0,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0
+                },
+                "Planning Time": 0.564,
+                "Triggers": [],
+                "Execution Time": 3.403
+              }
+            ],
+            "executionSamplesMs": [
+              3.403,
+              3.583,
+              2.904,
+              2.852,
+              4.317
+            ],
+            "planningSamplesMs": [
+              0.564,
+              0.368,
+              0.347,
+              0.34,
+              0.76
+            ]
+          },
+          {
+            "sql": "SELECT COUNT(*) AS \"_count$_all\" FROM (SELECT \"public\".\"Villages\".\"id\" FROM \"public\".\"Villages\" WHERE (\"public\".\"Villages\".\"name_ar\" ILIKE ('%' || $1 || '%') OR \"public\".\"Villages\".\"name_en\" ILIKE ('%' || $2 || '%')) OFFSET $3) AS \"sub\"",
+            "params": [
+              "Synthetic Alias 1-1",
+              "Synthetic Alias 1-1",
+              "0"
+            ],
+            "executionMs": {
+              "count": 5,
+              "avg": 2.7652,
+              "min": 2.563,
+              "max": 3.018,
+              "p95": 2.9757999999999996
+            },
+            "planningMs": {
+              "count": 5,
+              "avg": 0.35839999999999994,
+              "min": 0.332,
+              "max": 0.384,
+              "p95": 0.3812
+            },
+            "plans": [
+              {
+                "Plan": {
+                  "Node Type": "Aggregate",
+                  "Strategy": "Plain",
+                  "Partial Mode": "Simple",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Startup Cost": 30.01,
+                  "Total Cost": 30.02,
+                  "Plan Rows": 1,
+                  "Plan Width": 8,
+                  "Actual Startup Time": 2.783,
+                  "Actual Total Time": 2.784,
+                  "Actual Rows": 1,
+                  "Actual Loops": 1,
+                  "Output": [
+                    "count(*)"
+                  ],
+                  "Shared Hit Blocks": 15,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0,
+                  "Plans": [
+                    {
+                      "Node Type": "Seq Scan",
+                      "Parent Relationship": "Outer",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Relation Name": "Villages",
+                      "Schema": "public",
+                      "Alias": "Villages",
+                      "Startup Cost": 0,
+                      "Total Cost": 30,
+                      "Plan Rows": 1,
+                      "Plan Width": 4,
+                      "Actual Startup Time": 2.779,
+                      "Actual Total Time": 2.779,
+                      "Actual Rows": 0,
+                      "Actual Loops": 1,
+                      "Output": [
+                        "NULL::integer"
+                      ],
+                      "Filter": "((\"Villages\".name_ar ~~* '%Synthetic Alias 1-1%'::text) OR (\"Villages\".name_en ~~* '%Synthetic Alias 1-1%'::text))",
+                      "Rows Removed by Filter": 1000,
+                      "Shared Hit Blocks": 15,
+                      "Shared Read Blocks": 0,
+                      "Shared Dirtied Blocks": 0,
+                      "Shared Written Blocks": 0,
+                      "Local Hit Blocks": 0,
+                      "Local Read Blocks": 0,
+                      "Local Dirtied Blocks": 0,
+                      "Local Written Blocks": 0,
+                      "Temp Read Blocks": 0,
+                      "Temp Written Blocks": 0
+                    }
+                  ]
+                },
+                "Settings": {},
+                "Planning": {
+                  "Shared Hit Blocks": 0,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0
+                },
+                "Planning Time": 0.342,
+                "Triggers": [],
+                "Execution Time": 2.807
+              }
+            ],
+            "executionSamplesMs": [
+              2.807,
+              2.563,
+              2.805,
+              2.633,
+              3.018
+            ],
+            "planningSamplesMs": [
+              0.342,
+              0.332,
+              0.37,
+              0.384,
+              0.364
+            ]
+          }
+        ]
+      }
+    ],
+    "englishStatementDriverAveragesMs": [
+      1.9741099999999734,
+      5.433599999999956,
+      4.732949999999983,
+      1.691619999999989
+    ]
+  },
+  "dedicatedContainer": {
+    "project": "qaryati-perf-investigate-20261025-f4c8",
+    "host": "127.0.0.1",
+    "port": 55437,
+    "image": "postgres:17",
+    "cpus": 1,
+    "memoryBytes": 805306368,
+    "templateDefaultsCheckedAfterProfile": {
+      "collation": "en_US.utf8",
+      "ctype": "en_US.utf8",
+      "encoding": "UTF8"
+    },
+    "remainingTestDatabasesAfterRegressionTests": 0,
+    "containerAndNetworkRemoved": true
+  }
+}

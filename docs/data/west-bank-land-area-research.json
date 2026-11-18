@@ -1,0 +1,1654 @@
+{
+  "reviewedOn": "2026-10-27",
+  "phase": "verified-prepared-for-backed-up-apply",
+  "contract": {
+    "unit": "metric_dunum",
+    "squareMetersPerUnit": 1000,
+    "kind": "total_locality_land",
+    "scope": "single_locality",
+    "meaning": "Source-reported total geographical land extent of one named locality, including all land-use classes, for its recorded reference period. Not built-up area, a structural plan, agricultural holdings only, a combined-locality/municipal service extent or a cadastral ownership certificate. Source boundaries and dates are not assumed identical across localities.",
+    "precision": "Decimal(10,2); 0.01 dunum = 10 m² storage resolution, not measurement accuracy.",
+    "unknownPolicy": "Unknown or incompatible land totals remain NULL. Unknown measurement year remains null in evidence; publication/reference year is never labeled a survey year."
+  },
+  "counts": {
+    "localitiesReviewed": 33,
+    "verifiedForApplication": 26,
+    "remainingNull": 7
+  },
+  "sources": {
+    "lrcImmatinLand": {
+      "title": "Immatin individual-locality total area, separate from Farata",
+      "publisher": "Land Research Center (LRC), published by POICA",
+      "url": "https://poica.org/2020/07/%D8%A5%D8%AE%D8%B7%D8%A7%D8%B1-%D8%A8%D8%A5%D8%AE%D9%84%D8%A7%D8%A1-%D8%A8%D9%88%D8%AC%D9%88%D8%A8-%D8%A7%D9%84%D8%A7%D8%AE%D9%84%D8%A7%D8%A1-%D9%84%D9%80-10-%D8%AF%D9%88%D9%86%D9%85/",
+      "year": 2020,
+      "publicationDate": "2020-07-30",
+      "accessedOn": "2026-10-27",
+      "notes": "Locality background attributed to LRC GIS: Immatin total 7346 dunums, built-up 306, B=3940 and C=3406. Farata is named as an eastern neighbor, not included in a combined locality. Census population 2755 refers to Immatin itself. Older ARIJ 9003 combined-area figure and older 7155 historical total are not substituted or subtracted. Measurement year not stated."
+    },
+    "arij-200945": {
+      "title": "ARIJ Jit locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/qalqiliya/pdfs/vprofile/jit_vp_en.pdf",
+      "year": 2013,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "1f8ec164d50285876b9e3cb59843a21f3ef7434a66aca869788f7ded8fc55c43"
+    },
+    "arij-200925": {
+      "title": "ARIJ Kafr Qaddum locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/qalqiliya/pdfs/vprofile/kafqaddum-vp-en.pdf",
+      "year": 2013,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "6d508eab565f870fec2042fb5cea2e715d34885d9e868407447e82e366b0d16c"
+    },
+    "pcbsJenin": {
+      "title": "دليل التجمعات السكانية: محافظة جنين",
+      "publisher": "الجهاز المركزي للإحصاء الفلسطيني",
+      "url": "https://www.pcbs.gov.ps/Downloads/book608.pdf",
+      "year": 2000,
+      "accessedOn": "2026-10-27",
+      "notes": "دليل تاريخي من سلسلة مسح التجمعات/تعداد التسعينيات؛ تاريخ إصدار دليل طولكرم والخليل غير محسوم هنا. ليست أرقام مساحة أو ارتفاع مسحًا جديدًا لعام 2026.",
+      "sha256": "b82afd278576bbce1f9dc4ab0bd3d44deeb37a78a97f61b073c6c5031bb80731"
+    },
+    "arij-050420": {
+      "title": "ARIJ Bardala locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=97",
+      "year": 2006,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "18ed716992d3f8236b592adf75c62f8343a28b5802a1747ea4dd1edf5f4f8d69"
+    },
+    "arij-050450": {
+      "title": "ARIJ 'Ein el Beida locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=98",
+      "year": 2006,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "54f0fc19e15574ac955aff7b76074759629168e0c653b18c67674e4143a27cea"
+    },
+    "arij-050550": {
+      "title": "ARIJ Tayasir locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=104",
+      "year": 2006,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "0e4024063b30a20bdd2919c6df5bac2d4061e7f72ad9b89367ee5d6363960d4c"
+    },
+    "lrcKafaLand": {
+      "title": "Kafa locality total land, separately from Tulkarm and Shufa cadastral registration",
+      "publisher": "Land Research Center (LRC), published by POICA",
+      "url": "https://poica.org/2011/04/%D8%A5%D8%AE%D8%B7%D8%A7%D8%B1-5-%D8%B9%D8%A7%D8%A6%D9%84%D8%A7%D8%AA-%D9%85%D9%86-%D8%AE%D8%B1%D8%A8%D8%A9-%D9%83%D9%81%D8%A7-%D8%A8%D8%A5%D8%AE%D9%84%D8%A7%D8%A1-%D8%A3%D8%B1%D8%A7%D8%B6%D9%8A%D9%87/",
+      "year": 2011,
+      "publicationDate": "2011-04-19",
+      "accessedOn": "2026-10-27",
+      "notes": "Final locality-background paragraph: Kafa total 2000 dunums, not the 76 dunums subject to notices. Locality lands are registered under Shufa cadastral basins; not Tulkarm municipal area and not a separate cadastral village claim. Measurement year not stated."
+    },
+    "arij-251250": {
+      "title": "ARIJ Deir Istiya locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/salfit/pdfs/vprofile/Deir.pdf",
+      "year": 2013,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "751cf578ed99af77cdb49c228a3f26ef28af4976ea9a88d27270fd5557764f87"
+    },
+    "arij-251300": {
+      "title": "ARIJ Marda locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/salfit/pdfs/vprofile/Marda_vp_en.pdf",
+      "year": 2013,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "9033beb17fdc08d2b08da984de6d0da82d6a4fd4385000eb6eb14a9afaad886b"
+    },
+    "arij-251425": {
+      "title": "ARIJ Kafr ad Dik locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/salfit/pdfs/vprofile/Kafr%20ad%20Dik_tp_en.pdf",
+      "year": 2013,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "26e9f1f2e2b1f04dfdf2ceb85706426d8aaaf3f93119952980046b4c91c4ce6c"
+    },
+    "arij-301760": {
+      "title": "ARIJ Bil'in locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/ramallah/pdfs/vprofile/Bi%27lin.pdf",
+      "year": 2012,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "9030d436e8b010c2c3962e5fa9cb82080004af75e7cff27257992f3fc4a37826"
+    },
+    "arij-301755": {
+      "title": "ARIJ Kafr Ni'ma locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/ramallah/pdfs/vprofile/Kafr%20Ni%27ma_vp_en.pdf",
+      "year": 2012,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "4f647472060e85248cea52c5333a0e20501f5da78219fe6c5b18ae528849188a"
+    },
+    "arij-301850": {
+      "title": "ARIJ Beit Sira locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/ramallah/pdfs/vprofile/Beit_Sira_vp_en.pdf",
+      "year": 2012,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "794c6b8bfe6e6ea3492f4d9a0461824dd0150ec360c87369b43aba2583eaa0c3"
+    },
+    "arij-351140": {
+      "title": "ARIJ Al Jiftlik locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/jericho/pdfs/vprofile/Al%20Jiftlik_en_FINAL.pdf",
+      "year": 2012,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "3df6f4e3149229d61fd623d6d794ebcde8c479f865746c967251b563d238e515"
+    },
+    "arij-351510": {
+      "title": "ARIJ Fasayil locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/jericho/pdfs/vprofile/Fasayil_vp_Final.pdf",
+      "year": 2012,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "9af67799a6ac1f4ffa4a01eb3bf78cebafc15829c7a2ec8e0c20afdf134b4554"
+    },
+    "arij-351110": {
+      "title": "ARIJ Az Zubeidat locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/jericho/pdfs/vprofile/Az%20Zubeidat_en_Final.pdf",
+      "year": 2012,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "e08a41f1add9983ec1abaa82cf3c8c356feea25634ab777728ad1f428f0d640e"
+    },
+    "arij-401930": {
+      "title": "ARIJ Beit Duqqu locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/jerusalem/pdfs/vprofile/Beit%20Duqqu_EN.pdf",
+      "year": 2012,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "63d66fdfe2210ed35f20251493a390767c440b333e06359df57e5f7bdbf7539f"
+    },
+    "arij-401980": {
+      "title": "ARIJ Al Qubeiba locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/jerusalem/pdfs/vprofile/Al%20Qubeiba_EN.pdf",
+      "year": 2012,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "bce1d5c688c7db76c6cf3e4369f5cefbceba68bb1ceaf822d5f8dde7e73e16e6"
+    },
+    "arij-402020": {
+      "title": "ARIJ Beit Surik locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/jerusalem/pdfs/vprofile/Beit%20Surik_Tp_En.pdf",
+      "year": 2012,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "a41c66aabe5549bc1ae8dcac092e07c89247d4ae7f1ed557ec7996caef773d40"
+    },
+    "arij-452175": {
+      "title": "ARIJ Battir locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/bethlehem/pdfs/VP/Battir_vp_en.pdf",
+      "year": 2010,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "438c656fa385d57d8d72779c333ecb8d853c77b5f0bb438e044425f889f195fd"
+    },
+    "qaderBattirLand": {
+      "title": "Battir Town Community Profile: Children’s Situation and Needs",
+      "publisher": "QADER for Community Development",
+      "url": "https://www.qader.org/cached_uploads/download/2022/08/29/battir-community-profile-1661775977.pdf",
+      "year": null,
+      "accessedOn": "2026-10-27",
+      "sha256": "5505fa7f154cc8c91864e4ccf64e7e746447b9b1fd7566667c6772fe677e6263",
+      "notes": "Physical PDF page 18 (printed 18), section 2.1: total town area 6795 metric dunums, structural plan 952, urban area 663 are distinct. Chapter footnote: most information from interview with local authority. Project 2019–2020 (PDF page 15); URL upload 2022 is not an established publication or measurement date. Used for area corroboration only; other fields are not imported."
+    },
+    "arij-452300": {
+      "title": "ARIJ Artas locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/bethlehem/pdfs/VP/Artas_vp_en.pdf",
+      "year": 2010,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "8429be8d2aa3ab2f0e15ad8f79de3c894299a71e479c2cfdad5101ad59151bda"
+    },
+    "arij-452235": {
+      "title": "ARIJ Wadi Fukin locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/bethlehem/pdfs/VP/Wadi%20Fukin_vp_en.pdf",
+      "year": 2010,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "d6de44d39cd8a687d01c3c79ef90798851043abe655f76106e0edabd5da99fac"
+    },
+    "arij-502855": {
+      "title": "ARIJ Qalqas locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/hebron/pdfs/Qalqas.pdf",
+      "year": 2009,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "5d146fb0d47d6ecc8d28816f52f6b7e45ed522ef7a2bd3c4975bd9a26f1c7c89"
+    }
+  },
+  "localities": [
+    {
+      "id": 1,
+      "pcbsCode": "151090",
+      "governorateId": 1,
+      "name_ar": "بيت فوريك",
+      "proposedLandArea": null,
+      "unit": "metric_dunum",
+      "measurementYear": null,
+      "referenceYear": null,
+      "yearBasis": "سنة القياس غير مذكورة؛ سنة نشر الملف ليست سنة مسح مثبتة.",
+      "coverage": "إجمالي أرض بيت فوريك وحدها ضمن النطاق الجغرافي الذي يورده ملف التجمع، مع جميع استعمالات الأرض؛ ليس مساحة البناء أو نطاق الهيئة متعددة التجمعات.",
+      "status": "withheld",
+      "decisionReason": "28,552 في أريج ضمن حدود هيئات انتخابية 2011، مقابل 36,663 لدى البلدية و34,910 في LRC؛ لم تتوحد الحدود، فلا يُختار رقم تلقائيًا.",
+      "primaryEvidence": {
+        "sourceKey": "arij-151090",
+        "url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Beit%20Furik_vp_en.pdf#page=5",
+        "physicalPdfPage": 5,
+        "reportedTotal": 28552,
+        "builtUp": null,
+        "unit": "metric dunum",
+        "scope": "حدود الهيئات المحلية 2011؛ ملف أريج 2014",
+        "status": "historical-reported-total",
+        "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+        "publicationYear": 2014
+      },
+      "supportingEvidence": [],
+      "reviewedCandidates": [
+        {
+          "sourceKey": "arij-151090",
+          "url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Beit%20Furik_vp_en.pdf#page=5",
+          "physicalPdfPage": 5,
+          "reportedTotal": 28552,
+          "builtUp": null,
+          "unit": "metric dunum",
+          "scope": "حدود الهيئات المحلية 2011؛ ملف أريج 2014",
+          "status": "historical-reported-total"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "id": 2,
+      "pcbsCode": "151245",
+      "governorateId": 1,
+      "name_ar": "جماعين",
+      "proposedLandArea": null,
+      "unit": "metric_dunum",
+      "measurementYear": null,
+      "referenceYear": null,
+      "yearBasis": "سنة القياس غير مذكورة؛ سنة نشر الملف ليست سنة مسح مثبتة.",
+      "coverage": "إجمالي أرض جماعين وحدها ضمن النطاق الجغرافي الذي يورده ملف التجمع، مع جميع استعمالات الأرض؛ ليس مساحة البناء أو نطاق الهيئة متعددة التجمعات.",
+      "status": "withheld",
+      "decisionReason": "19,420 يصف حدود الهيئة المحلية الانتخابية 2011؛ لم يثبت أنه إجمالي أراضي التجمع بالنطاق المعتمد، فلا يُخلط النطاق الإداري بمساحة الأرض.",
+      "primaryEvidence": {
+        "sourceKey": "arij-151245",
+        "url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Jamma%27in_vp_en.pdf#page=5",
+        "physicalPdfPage": 5,
+        "reportedTotal": 19420,
+        "builtUp": null,
+        "unit": "metric dunum",
+        "scope": "حدود الهيئات المحلية 2011؛ ملف أريج 2014",
+        "status": "historical-reported-total",
+        "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+        "publicationYear": 2014
+      },
+      "supportingEvidence": [],
+      "reviewedCandidates": [
+        {
+          "sourceKey": "arij-151245",
+          "url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Jamma%27in_vp_en.pdf#page=5",
+          "physicalPdfPage": 5,
+          "reportedTotal": 19420,
+          "builtUp": null,
+          "unit": "metric dunum",
+          "scope": "حدود الهيئات المحلية 2011؛ ملف أريج 2014",
+          "status": "historical-reported-total"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "id": 3,
+      "pcbsCode": "151185",
+      "governorateId": 1,
+      "name_ar": "حوارة",
+      "proposedLandArea": null,
+      "unit": "metric_dunum",
+      "measurementYear": null,
+      "referenceYear": null,
+      "yearBasis": "سنة القياس غير مذكورة؛ سنة نشر الملف ليست سنة مسح مثبتة.",
+      "coverage": "إجمالي أرض حوارة وحدها ضمن النطاق الجغرافي الذي يورده ملف التجمع، مع جميع استعمالات الأرض؛ ليس مساحة البناء أو نطاق الهيئة متعددة التجمعات.",
+      "status": "withheld",
+      "decisionReason": "8,398 يصف حدود الهيئة المحلية الانتخابية 2011؛ لا دليل مستقل يحسم إجمالي أراضي حوارة ضمن النطاق المعتمد.",
+      "primaryEvidence": {
+        "sourceKey": "arij-151185",
+        "url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Huwwara_tp_en.pdf#page=5",
+        "physicalPdfPage": 5,
+        "reportedTotal": 8398,
+        "builtUp": null,
+        "unit": "metric dunum",
+        "scope": "حدود الهيئات المحلية 2011؛ ملف أريج 2014",
+        "status": "historical-reported-total",
+        "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+        "publicationYear": 2014
+      },
+      "supportingEvidence": [],
+      "reviewedCandidates": [
+        {
+          "sourceKey": "arij-151185",
+          "url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Huwwara_tp_en.pdf#page=5",
+          "physicalPdfPage": 5,
+          "reportedTotal": 8398,
+          "builtUp": null,
+          "unit": "metric dunum",
+          "scope": "حدود الهيئات المحلية 2011؛ ملف أريج 2014",
+          "status": "historical-reported-total"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "id": 4,
+      "pcbsCode": "201020",
+      "governorateId": 2,
+      "name_ar": "إماتين",
+      "proposedLandArea": 7346,
+      "unit": "metric_dunum",
+      "measurementYear": null,
+      "referenceYear": 2020,
+      "yearBasis": "2020 سنة نشر مرجع LRC؛ سنة قياس المساحة غير مذكورة.",
+      "coverage": "إماتين منفردة؛ فرعتا مذكورة جارًا شرقيًا، والسكان 2755 للتجمع نفسه، و3940+3406=7346. ليس الإجمالي المجمّع القديم 9003.",
+      "status": "verified-source-reported-total",
+      "decisionReason": "مصدر GIS يحدد إماتين منفردة، خلاف نطاق ملف إماتين/فرعتا القديم؛ لا طرح حسابي لتقدير حصة إماتين. رقم 7155 التاريخي لا تُفترض مطابقة حدوده لهذا المرجع.",
+      "primaryEvidence": {
+        "sourceKey": "lrcImmatinLand",
+        "url": "https://poica.org/2020/07/%D8%A5%D8%AE%D8%B7%D8%A7%D8%B1-%D8%A8%D8%A5%D8%AE%D9%84%D8%A7%D8%A1-%D8%A8%D9%88%D8%AC%D9%88%D8%A8-%D8%A7%D9%84%D8%A7%D8%AE%D9%84%D8%A7%D8%A1-%D9%84%D9%80-10-%D8%AF%D9%88%D9%86%D9%85/",
+        "locator": "معلومات عامة عن قرية إماتين؛ فقرة الإجمالي ثم تقسيم B وC",
+        "builtUp": 306,
+        "publisher": "Land Research Center (LRC), published by POICA",
+        "publicationYear": 2020
+      },
+      "supportingEvidence": [],
+      "reviewedCandidates": [
+        {
+          "sourceKey": "arij-201020",
+          "url": "http://vprofile.arij.org/qalqiliya/pdfs/vprofile/immatin_vp_en.pdf#page=12",
+          "physicalPdfPage": 12,
+          "reportedTotal": 9003,
+          "builtUp": 360,
+          "unit": "metric dunum",
+          "scope": "Immatin and Farata combined; excluded for current locality"
+        }
+      ],
+      "limitations": [
+        "القيمة مبلغ عنها في مرجع زمني؛ ليست شهادة حدود أو ضمان مساحة حالية ممسوحة."
+      ]
+    },
+    {
+      "id": 5,
+      "pcbsCode": "200945",
+      "governorateId": 2,
+      "name_ar": "جيت",
+      "proposedLandArea": 6354,
+      "unit": "metric_dunum",
+      "measurementYear": null,
+      "referenceYear": 2013,
+      "yearBasis": "سنة مجموعة GIS المذكورة في هامش الجدول؛ لا يوجد تاريخ مستقل لمسح ميداني.",
+      "coverage": "إجمالي أرض جيت وحدها ضمن النطاق الجغرافي الذي يورده ملف التجمع، مع جميع استعمالات الأرض؛ ليس مساحة البناء أو نطاق الهيئة متعددة التجمعات.",
+      "status": "verified-source-reported-total",
+      "decisionReason": "إجمالي فردي صريح في فقرة التجمع وجدول المصدر؛ يُحفظ كما نُشر دون استبداله بمساحة مبنية أو زراعية.",
+      "primaryEvidence": {
+        "sourceKey": "arij-200945",
+        "url": "http://vprofile.arij.org/qalqiliya/pdfs/vprofile/jit_vp_en.pdf#page=11",
+        "physicalPdfPage": 11,
+        "reportedTotal": 6354,
+        "builtUp": 222,
+        "unit": "metric dunum",
+        "scope": "ARIJ GIS 2013",
+        "status": "historical-reported-total",
+        "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+        "publicationYear": 2013
+      },
+      "supportingEvidence": [],
+      "reviewedCandidates": [
+        {
+          "sourceKey": "arij-200945",
+          "url": "http://vprofile.arij.org/qalqiliya/pdfs/vprofile/jit_vp_en.pdf#page=11",
+          "physicalPdfPage": 11,
+          "reportedTotal": 6354,
+          "builtUp": 222,
+          "unit": "metric dunum",
+          "scope": "ARIJ GIS 2013",
+          "status": "historical-reported-total"
+        }
+      ],
+      "limitations": [
+        "القيمة مبلغ عنها في مرجع زمني؛ ليست شهادة حدود أو ضمان مساحة حالية ممسوحة."
+      ]
+    },
+    {
+      "id": 6,
+      "pcbsCode": "200925",
+      "governorateId": 2,
+      "name_ar": "كفر قدوم",
+      "proposedLandArea": 18783,
+      "unit": "metric_dunum",
+      "measurementYear": null,
+      "referenceYear": 2013,
+      "yearBasis": "سنة مجموعة GIS المذكورة في هامش الجدول؛ لا يوجد تاريخ مستقل لمسح ميداني.",
+      "coverage": "إجمالي أرض كفر قدوم وحدها ضمن النطاق الجغرافي الذي يورده ملف التجمع، مع جميع استعمالات الأرض؛ ليس مساحة البناء أو نطاق الهيئة متعددة التجمعات.",
+      "status": "verified-source-reported-total",
+      "decisionReason": "إجمالي فردي صريح في فقرة التجمع وجدول المصدر؛ يُحفظ كما نُشر دون استبداله بمساحة مبنية أو زراعية.",
+      "primaryEvidence": {
+        "sourceKey": "arij-200925",
+        "url": "http://vprofile.arij.org/qalqiliya/pdfs/vprofile/kafqaddum-vp-en.pdf#page=11",
+        "physicalPdfPage": 11,
+        "reportedTotal": 18783,
+        "builtUp": 396,
+        "unit": "metric dunum",
+        "scope": "ARIJ GIS 2013",
+        "status": "historical-reported-total",
+        "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+        "publicationYear": 2013
+      },
+      "supportingEvidence": [],
+      "reviewedCandidates": [
+        {
+          "sourceKey": "arij-200925",
+          "url": "http://vprofile.arij.org/qalqiliya/pdfs/vprofile/kafqaddum-vp-en.pdf#page=11",
+          "physicalPdfPage": 11,
+          "reportedTotal": 18783,
+          "builtUp": 396,
+          "unit": "metric dunum",
+          "scope": "ARIJ GIS 2013",
+          "status": "historical-reported-total"
+        }
+      ],
+      "limitations": [
+        "القيمة مبلغ عنها في مرجع زمني؛ ليست شهادة حدود أو ضمان مساحة حالية ممسوحة."
+      ]
+    },
+    {
+      "id": 7,
+      "pcbsCode": "010010",
+      "governorateId": 3,
+      "name_ar": "رمانة",
+      "proposedLandArea": 9650,
+      "unit": "metric_dunum",
+      "measurementYear": null,
+      "referenceYear": 1998,
+      "yearBasis": "السياق مسح التجمعات 1998؛ دليل جنين صادر مايو 2000. لم تحدد الفقرة سنة قياس مساحة الأرض منفردة.",
+      "coverage": "إجمالي أرض رمانة وحدها ضمن النطاق الجغرافي الذي يورده ملف التجمع، مع جميع استعمالات الأرض؛ ليس مساحة البناء أو نطاق الهيئة متعددة التجمعات.",
+      "status": "verified-source-reported-total",
+      "decisionReason": "إجمالي فردي صريح في فقرة التجمع وجدول المصدر؛ يُحفظ كما نُشر دون استبداله بمساحة مبنية أو زراعية.",
+      "primaryEvidence": {
+        "sourceKey": "pcbsJenin",
+        "url": "https://www.pcbs.gov.ps/Downloads/book608.pdf#page=23",
+        "physicalPdfPage": 23,
+        "reportedTotal": 9650,
+        "builtUp": 224.2,
+        "unit": "metric dunum",
+        "scope": "دليل PCBS التاريخي؛ ليست مساحة ما قبل 1949",
+        "status": "historical-reported-total",
+        "publisher": "الجهاز المركزي للإحصاء الفلسطيني",
+        "publicationYear": 2000
+      },
+      "supportingEvidence": [],
+      "reviewedCandidates": [
+        {
+          "sourceKey": "pcbsJenin",
+          "url": "https://www.pcbs.gov.ps/Downloads/book608.pdf#page=23",
+          "physicalPdfPage": 23,
+          "reportedTotal": 9650,
+          "builtUp": 224.2,
+          "unit": "metric dunum",
+          "scope": "دليل PCBS التاريخي؛ ليست مساحة ما قبل 1949",
+          "status": "historical-reported-total"
+        }
+      ],
+      "limitations": [
+        "القيمة مبلغ عنها في مرجع زمني؛ ليست شهادة حدود أو ضمان مساحة حالية ممسوحة."
+      ]
+    },
+    {
+      "id": 8,
+      "pcbsCode": "010005",
+      "governorateId": 3,
+      "name_ar": "زبوبا",
+      "proposedLandArea": 1750,
+      "unit": "metric_dunum",
+      "measurementYear": null,
+      "referenceYear": 1998,
+      "yearBasis": "السياق مسح التجمعات 1998؛ دليل جنين صادر مايو 2000. لم تحدد الفقرة سنة قياس مساحة الأرض منفردة.",
+      "coverage": "إجمالي أرض زبوبا وحدها ضمن النطاق الجغرافي الذي يورده ملف التجمع، مع جميع استعمالات الأرض؛ ليس مساحة البناء أو نطاق الهيئة متعددة التجمعات.",
+      "status": "verified-source-reported-total",
+      "decisionReason": "إجمالي فردي صريح في فقرة التجمع وجدول المصدر؛ يُحفظ كما نُشر دون استبداله بمساحة مبنية أو زراعية.",
+      "primaryEvidence": {
+        "sourceKey": "pcbsJenin",
+        "url": "https://www.pcbs.gov.ps/Downloads/book608.pdf#page=21",
+        "physicalPdfPage": 21,
+        "reportedTotal": 1750,
+        "builtUp": 253,
+        "unit": "metric dunum",
+        "scope": "دليل PCBS التاريخي",
+        "status": "historical-reported-total",
+        "publisher": "الجهاز المركزي للإحصاء الفلسطيني",
+        "publicationYear": 2000
+      },
+      "supportingEvidence": [],
+      "reviewedCandidates": [
+        {
+          "sourceKey": "pcbsJenin",
+          "url": "https://www.pcbs.gov.ps/Downloads/book608.pdf#page=21",
+          "physicalPdfPage": 21,
+          "reportedTotal": 1750,
+          "builtUp": 253,
+          "unit": "metric dunum",
+          "scope": "دليل PCBS التاريخي",
+          "status": "historical-reported-total"
+        }
+      ],
+      "limitations": [
+        "القيمة مبلغ عنها في مرجع زمني؛ ليست شهادة حدود أو ضمان مساحة حالية ممسوحة."
+      ]
+    },
+    {
+      "id": 9,
+      "pcbsCode": "010030",
+      "governorateId": 3,
+      "name_ar": "الجلمة",
+      "proposedLandArea": 3700,
+      "unit": "metric_dunum",
+      "measurementYear": null,
+      "referenceYear": 1998,
+      "yearBasis": "السياق مسح التجمعات 1998؛ دليل جنين صادر مايو 2000. لم تحدد الفقرة سنة قياس مساحة الأرض منفردة.",
+      "coverage": "إجمالي أرض الجلمة وحدها ضمن النطاق الجغرافي الذي يورده ملف التجمع، مع جميع استعمالات الأرض؛ ليس مساحة البناء أو نطاق الهيئة متعددة التجمعات.",
+      "status": "verified-source-reported-total",
+      "decisionReason": "إجمالي فردي صريح في فقرة التجمع وجدول المصدر؛ يُحفظ كما نُشر دون استبداله بمساحة مبنية أو زراعية.",
+      "primaryEvidence": {
+        "sourceKey": "pcbsJenin",
+        "url": "https://www.pcbs.gov.ps/Downloads/book608.pdf#page=31",
+        "physicalPdfPage": 31,
+        "reportedTotal": 3700,
+        "builtUp": 353,
+        "unit": "metric dunum",
+        "scope": "دليل PCBS التاريخي",
+        "status": "historical-reported-total",
+        "publisher": "الجهاز المركزي للإحصاء الفلسطيني",
+        "publicationYear": 2000
+      },
+      "supportingEvidence": [],
+      "reviewedCandidates": [
+        {
+          "sourceKey": "pcbsJenin",
+          "url": "https://www.pcbs.gov.ps/Downloads/book608.pdf#page=31",
+          "physicalPdfPage": 31,
+          "reportedTotal": 3700,
+          "builtUp": 353,
+          "unit": "metric dunum",
+          "scope": "دليل PCBS التاريخي",
+          "status": "historical-reported-total"
+        }
+      ],
+      "limitations": [
+        "القيمة مبلغ عنها في مرجع زمني؛ ليست شهادة حدود أو ضمان مساحة حالية ممسوحة."
+      ]
+    },
+    {
+      "id": 10,
+      "pcbsCode": "050420",
+      "governorateId": 4,
+      "name_ar": "بردلة",
+      "proposedLandArea": 20000,
+      "unit": "metric_dunum",
+      "measurementYear": null,
+      "referenceYear": null,
+      "yearBasis": "سنة القياس غير مذكورة؛ سنة نشر الملف ليست سنة مسح مثبتة.",
+      "coverage": "إجمالي أرض بردلة وحدها ضمن النطاق الجغرافي الذي يورده ملف التجمع، مع جميع استعمالات الأرض؛ ليس مساحة البناء أو نطاق الهيئة متعددة التجمعات.",
+      "status": "verified-source-reported-total",
+      "decisionReason": "إجمالي فردي صريح في فقرة التجمع وجدول المصدر؛ يُحفظ كما نُشر دون استبداله بمساحة مبنية أو زراعية.",
+      "primaryEvidence": {
+        "sourceKey": "arij-050420",
+        "url": "http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=97#page=3",
+        "physicalPdfPage": 3,
+        "reportedTotal": 20000,
+        "builtUp": 480,
+        "unit": "metric dunum",
+        "scope": "أريج 2006",
+        "status": "historical-reported-total",
+        "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+        "publicationYear": 2006
+      },
+      "supportingEvidence": [],
+      "reviewedCandidates": [
+        {
+          "sourceKey": "arij-050420",
+          "url": "http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=97#page=3",
+          "physicalPdfPage": 3,
+          "reportedTotal": 20000,
+          "builtUp": 480,
+          "unit": "metric dunum",
+          "scope": "أريج 2006",
+          "status": "historical-reported-total"
+        }
+      ],
+      "limitations": [
+        "القيمة مبلغ عنها في مرجع زمني؛ ليست شهادة حدود أو ضمان مساحة حالية ممسوحة."
+      ]
+    },
+    {
+      "id": 11,
+      "pcbsCode": "050450",
+      "governorateId": 4,
+      "name_ar": "عين البيضا",
+      "proposedLandArea": 15000,
+      "unit": "metric_dunum",
+      "measurementYear": null,
+      "referenceYear": null,
+      "yearBasis": "سنة القياس غير مذكورة؛ سنة نشر الملف ليست سنة مسح مثبتة.",
+      "coverage": "إجمالي أرض عين البيضا وحدها ضمن النطاق الجغرافي الذي يورده ملف التجمع، مع جميع استعمالات الأرض؛ ليس مساحة البناء أو نطاق الهيئة متعددة التجمعات.",
+      "status": "verified-source-reported-total",
+      "decisionReason": "إجمالي فردي صريح في فقرة التجمع وجدول المصدر؛ يُحفظ كما نُشر دون استبداله بمساحة مبنية أو زراعية.",
+      "primaryEvidence": {
+        "sourceKey": "arij-050450",
+        "url": "http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=98#page=3",
+        "physicalPdfPage": 3,
+        "reportedTotal": 15000,
+        "builtUp": 480,
+        "unit": "metric dunum",
+        "scope": "أريج 2006",
+        "status": "historical-reported-total",
+        "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+        "publicationYear": 2006
+      },
+      "supportingEvidence": [],
+      "reviewedCandidates": [
+        {
+          "sourceKey": "arij-050450",
+          "url": "http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=98#page=3",
+          "physicalPdfPage": 3,
+          "reportedTotal": 15000,
+          "builtUp": 480,
+          "unit": "metric dunum",
+          "scope": "أريج 2006",
+          "status": "historical-reported-total"
+        }
+      ],
+      "limitations": [
+        "القيمة مبلغ عنها في مرجع زمني؛ ليست شهادة حدود أو ضمان مساحة حالية ممسوحة."
+      ]
+    },
+    {
+      "id": 12,
+      "pcbsCode": "050550",
+      "governorateId": 4,
+      "name_ar": "تياسير",
+      "proposedLandArea": 26000,
+      "unit": "metric_dunum",
+      "measurementYear": null,
+      "referenceYear": null,
+      "yearBasis": "سنة القياس غير مذكورة؛ سنة نشر الملف ليست سنة مسح مثبتة.",
+      "coverage": "إجمالي أرض تياسير وحدها ضمن النطاق الجغرافي الذي يورده ملف التجمع، مع جميع استعمالات الأرض؛ ليس مساحة البناء أو نطاق الهيئة متعددة التجمعات.",
+      "status": "verified-source-reported-total",
+      "decisionReason": "إجمالي فردي صريح في فقرة التجمع وجدول المصدر؛ يُحفظ كما نُشر دون استبداله بمساحة مبنية أو زراعية.",
+      "primaryEvidence": {
+        "sourceKey": "arij-050550",
+        "url": "http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=104#page=3",
+        "physicalPdfPage": 3,
+        "reportedTotal": 26000,
+        "builtUp": 500,
+        "unit": "metric dunum",
+        "scope": "أريج 2006",
+        "status": "historical-reported-total",
+        "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+        "publicationYear": 2006
+      },
+      "supportingEvidence": [],
+      "reviewedCandidates": [
+        {
+          "sourceKey": "arij-050550",
+          "url": "http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=104#page=3",
+          "physicalPdfPage": 3,
+          "reportedTotal": 26000,
+          "builtUp": 500,
+          "unit": "metric dunum",
+          "scope": "أريج 2006",
+          "status": "historical-reported-total"
+        }
+      ],
+      "limitations": [
+        "القيمة مبلغ عنها في مرجع زمني؛ ليست شهادة حدود أو ضمان مساحة حالية ممسوحة."
+      ]
+    },
+    {
+      "id": 13,
+      "pcbsCode": "100690",
+      "governorateId": 5,
+      "name_ar": "كفر اللبد",
+      "proposedLandArea": null,
+      "unit": "metric_dunum",
+      "measurementYear": null,
+      "referenceYear": null,
+      "yearBasis": "سنة القياس غير مذكورة؛ سنة نشر الملف ليست سنة مسح مثبتة.",
+      "coverage": "إجمالي أرض كفر اللبد وحدها ضمن النطاق الجغرافي الذي يورده ملف التجمع، مع جميع استعمالات الأرض؛ ليس مساحة البناء أو نطاق الهيئة متعددة التجمعات.",
+      "status": "withheld",
+      "decisionReason": "14,757 في PCBS مقابل 11,917 في LRC؛ حدود القياسين غير محسومة. 14,876 يظهر في فهرس بوابة سلطة الأراضي لكن الصفحة الكاملة محجوبة بفحص المتصفح، فلا يعتمد من مقتطف وحده.",
+      "primaryEvidence": {
+        "sourceKey": "pcbsTulkarm",
+        "url": "https://www.pcbs.gov.ps/Downloads/book619.pdf#page=73",
+        "physicalPdfPage": 73,
+        "reportedTotal": 14757,
+        "builtUp": 368,
+        "unit": "metric dunum",
+        "publisher": "الجهاز المركزي للإحصاء الفلسطيني",
+        "publicationYear": null
+      },
+      "supportingEvidence": [],
+      "reviewedCandidates": [
+        {
+          "sourceKey": "pcbsTulkarm",
+          "url": "https://www.pcbs.gov.ps/Downloads/book619.pdf#page=73",
+          "physicalPdfPage": 73,
+          "reportedTotal": 14757,
+          "builtUp": 368,
+          "unit": "metric dunum"
+        },
+        {
+          "sourceKey": "labadLrc",
+          "url": "https://poica.org/2009/08/%D8%A3%D8%B9%D9%85%D8%A7%D9%84-%D8%AA%D9%88%D8%B3%D9%8A%D8%B9-%D9%81%D9%8A-%D9%85%D8%B3%D8%AA%D8%B9%D9%85%D8%B1%D8%A9-%D8%A3%D9%81%D9%86%D9%8A-%D8%AD%D9%8A%D9%81%D8%AA%D8%B3-%D8%B9%D9%84%D9%89/",
+          "reportedTotal": 11917,
+          "builtUp": 732,
+          "unit": "metric dunum",
+          "locator": "فقرة نبذة عن كفر اللبد"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "id": 14,
+      "pcbsCode": "100710",
+      "governorateId": 5,
+      "name_ar": "كفا",
+      "proposedLandArea": 2000,
+      "unit": "metric_dunum",
+      "measurementYear": null,
+      "referenceYear": 2011,
+      "yearBasis": "2011 سنة نشر التقرير؛ سنة القياس غير مذكورة.",
+      "coverage": "ضاحية كفا وحدها جغرافيًا؛ ليست إجمالي طولكرم أو شوفة. تسجيل أراضيها ضمن أحواض شوفة لا يجعلها ملكية مساحية مستقلة.",
+      "status": "verified-source-reported-total",
+      "decisionReason": "إجمالي جغرافي صريح للتجمع نفسه بعد إلحاقه إداريًا بطولكرم؛ 76 دونم للواقعة ليست المساحة الإجمالية.",
+      "primaryEvidence": {
+        "sourceKey": "lrcKafaLand",
+        "url": "https://poica.org/2011/04/%D8%A5%D8%AE%D8%B7%D8%A7%D8%B1-5-%D8%B9%D8%A7%D8%A6%D9%84%D8%A7%D8%AA-%D9%85%D9%86-%D8%AE%D8%B1%D8%A8%D8%A9-%D9%83%D9%81%D8%A7-%D8%A8%D8%A5%D8%AE%D9%84%D8%A7%D8%A1-%D8%A3%D8%B1%D8%A7%D8%B6%D9%8A%D9%87/",
+        "locator": "فقرة يذكر أن ضاحية كفا؛ تبلغ مساحتها الإجمالية 2 ألف دونم",
+        "builtUp": null,
+        "publisher": "Land Research Center (LRC), published by POICA",
+        "publicationYear": 2011
+      },
+      "supportingEvidence": [],
+      "reviewedCandidates": [
+        {
+          "sourceKey": "pcbsTulkarm",
+          "url": "https://www.pcbs.gov.ps/Downloads/book619.pdf#page=76",
+          "physicalPdfPage": 76,
+          "reportedTotal": null,
+          "builtUp": null,
+          "unit": "metric dunum"
+        }
+      ],
+      "limitations": [
+        "القيمة مبلغ عنها في مرجع زمني؛ ليست شهادة حدود أو ضمان مساحة حالية ممسوحة."
+      ]
+    },
+    {
+      "id": 15,
+      "pcbsCode": "100595",
+      "governorateId": 5,
+      "name_ar": "إكتابا",
+      "proposedLandArea": null,
+      "unit": "metric_dunum",
+      "measurementYear": null,
+      "referenceYear": null,
+      "yearBasis": "سنة القياس غير مذكورة؛ سنة نشر الملف ليست سنة مسح مثبتة.",
+      "coverage": "إجمالي أرض إكتابا وحدها ضمن النطاق الجغرافي الذي يورده ملف التجمع، مع جميع استعمالات الأرض؛ ليس مساحة البناء أو نطاق الهيئة متعددة التجمعات.",
+      "status": "withheld",
+      "decisionReason": "177 دونم في PCBS مساحة مبنية فقط؛ لم يثبت إجمالي منفرد للتجمع.",
+      "primaryEvidence": {
+        "sourceKey": "pcbsTulkarm",
+        "url": "https://www.pcbs.gov.ps/Downloads/book619.pdf#page=52",
+        "physicalPdfPage": 52,
+        "reportedTotal": null,
+        "builtUp": 177,
+        "unit": "metric dunum",
+        "publisher": "الجهاز المركزي للإحصاء الفلسطيني",
+        "publicationYear": null
+      },
+      "supportingEvidence": [],
+      "reviewedCandidates": [
+        {
+          "sourceKey": "pcbsTulkarm",
+          "url": "https://www.pcbs.gov.ps/Downloads/book619.pdf#page=52",
+          "physicalPdfPage": 52,
+          "reportedTotal": null,
+          "builtUp": 177,
+          "unit": "metric dunum"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "id": 16,
+      "pcbsCode": "251250",
+      "governorateId": 6,
+      "name_ar": "دير إستيا",
+      "proposedLandArea": 34129,
+      "unit": "metric_dunum",
+      "measurementYear": null,
+      "referenceYear": 2012,
+      "yearBasis": "سنة مجموعة GIS المذكورة في هامش الجدول؛ لا يوجد تاريخ مستقل لمسح ميداني.",
+      "coverage": "إجمالي أرض دير إستيا وحدها ضمن النطاق الجغرافي الذي يورده ملف التجمع، مع جميع استعمالات الأرض؛ ليس مساحة البناء أو نطاق الهيئة متعددة التجمعات.",
+      "status": "verified-source-reported-total",
+      "decisionReason": "إجمالي فردي صريح في فقرة التجمع وجدول المصدر؛ يُحفظ كما نُشر دون استبداله بمساحة مبنية أو زراعية.",
+      "primaryEvidence": {
+        "sourceKey": "arij-251250",
+        "url": "http://vprofile.arij.org/salfit/pdfs/vprofile/Deir.pdf#page=11",
+        "physicalPdfPage": 11,
+        "reportedTotal": 34129,
+        "builtUp": 492,
+        "unit": "metric dunum",
+        "scope": "ARIJ GIS 2012",
+        "status": "historical-reported-total",
+        "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+        "publicationYear": 2013
+      },
+      "supportingEvidence": [
+        {
+          "sourceKey": "arij-251250",
+          "url": "http://vprofile.arij.org/salfit/pdfs/vprofile/Deir.pdf#page=18",
+          "physicalPdfPage": 18,
+          "locator": "مجموع أصناف جدول الاستعمالات 34026 مقابل إجمالي منشور 34129؛ يؤيد الإجمالي تقسيم B+C في ص18 (5848+28281). لم تُعدّل فئة أو يُحسب إجمالي بديل."
+        }
+      ],
+      "reviewedCandidates": [
+        {
+          "sourceKey": "arij-251250",
+          "url": "http://vprofile.arij.org/salfit/pdfs/vprofile/Deir.pdf#page=11",
+          "physicalPdfPage": 11,
+          "reportedTotal": 34129,
+          "builtUp": 492,
+          "unit": "metric dunum",
+          "scope": "ARIJ GIS 2012",
+          "status": "historical-reported-total"
+        }
+      ],
+      "limitations": [
+        "القيمة مبلغ عنها في مرجع زمني؛ ليست شهادة حدود أو ضمان مساحة حالية ممسوحة.",
+        "مجموع أصناف جدول الاستعمالات 34026 مقابل إجمالي منشور 34129؛ يؤيد الإجمالي تقسيم B+C في ص18 (5848+28281). لم تُعدّل فئة أو يُحسب إجمالي بديل."
+      ]
+    },
+    {
+      "id": 17,
+      "pcbsCode": "251300",
+      "governorateId": 6,
+      "name_ar": "مردا",
+      "proposedLandArea": 8816,
+      "unit": "metric_dunum",
+      "measurementYear": null,
+      "referenceYear": 2012,
+      "yearBasis": "سنة مجموعة GIS المذكورة في هامش الجدول؛ لا يوجد تاريخ مستقل لمسح ميداني.",
+      "coverage": "إجمالي أرض مردا وحدها ضمن النطاق الجغرافي الذي يورده ملف التجمع، مع جميع استعمالات الأرض؛ ليس مساحة البناء أو نطاق الهيئة متعددة التجمعات.",
+      "status": "verified-source-reported-total",
+      "decisionReason": "إجمالي فردي صريح في فقرة التجمع وجدول المصدر؛ يُحفظ كما نُشر دون استبداله بمساحة مبنية أو زراعية.",
+      "primaryEvidence": {
+        "sourceKey": "arij-251300",
+        "url": "http://vprofile.arij.org/salfit/pdfs/vprofile/Marda_vp_en.pdf#page=12",
+        "physicalPdfPage": 12,
+        "reportedTotal": 8816,
+        "builtUp": 279,
+        "unit": "metric dunum",
+        "scope": "ARIJ GIS 2012",
+        "status": "historical-reported-total",
+        "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+        "publicationYear": 2013
+      },
+      "supportingEvidence": [
+        {
+          "sourceKey": "arij-251300",
+          "url": "http://vprofile.arij.org/salfit/pdfs/vprofile/Marda_vp_en.pdf#page=18",
+          "physicalPdfPage": 18,
+          "locator": "مجموع أصناف الاستعمالات 8817 مقابل إجمالي منشور 8816؛ يؤيد الإجمالي تقسيم B+C في ص18 (1398+7418). لا تعديل تلقائي للفئات."
+        }
+      ],
+      "reviewedCandidates": [
+        {
+          "sourceKey": "arij-251300",
+          "url": "http://vprofile.arij.org/salfit/pdfs/vprofile/Marda_vp_en.pdf#page=12",
+          "physicalPdfPage": 12,
+          "reportedTotal": 8816,
+          "builtUp": 279,
+          "unit": "metric dunum",
+          "scope": "ARIJ GIS 2012",
+          "status": "historical-reported-total"
+        }
+      ],
+      "limitations": [
+        "القيمة مبلغ عنها في مرجع زمني؛ ليست شهادة حدود أو ضمان مساحة حالية ممسوحة.",
+        "مجموع أصناف الاستعمالات 8817 مقابل إجمالي منشور 8816؛ يؤيد الإجمالي تقسيم B+C في ص18 (1398+7418). لا تعديل تلقائي للفئات."
+      ]
+    },
+    {
+      "id": 18,
+      "pcbsCode": "251425",
+      "governorateId": 6,
+      "name_ar": "كفر الديك",
+      "proposedLandArea": 15529,
+      "unit": "metric_dunum",
+      "measurementYear": null,
+      "referenceYear": 2012,
+      "yearBasis": "سنة مجموعة GIS المذكورة في هامش الجدول؛ لا يوجد تاريخ مستقل لمسح ميداني.",
+      "coverage": "إجمالي أرض كفر الديك وحدها ضمن النطاق الجغرافي الذي يورده ملف التجمع، مع جميع استعمالات الأرض؛ ليس مساحة البناء أو نطاق الهيئة متعددة التجمعات.",
+      "status": "verified-source-reported-total",
+      "decisionReason": "إجمالي فردي صريح في فقرة التجمع وجدول المصدر؛ يُحفظ كما نُشر دون استبداله بمساحة مبنية أو زراعية.",
+      "primaryEvidence": {
+        "sourceKey": "arij-251425",
+        "url": "http://vprofile.arij.org/salfit/pdfs/vprofile/Kafr%20ad%20Dik_tp_en.pdf#page=11",
+        "physicalPdfPage": 11,
+        "reportedTotal": 15529,
+        "builtUp": 621,
+        "unit": "metric dunum",
+        "scope": "ARIJ GIS 2012",
+        "status": "historical-reported-total",
+        "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+        "publicationYear": 2013
+      },
+      "supportingEvidence": [],
+      "reviewedCandidates": [
+        {
+          "sourceKey": "arij-251425",
+          "url": "http://vprofile.arij.org/salfit/pdfs/vprofile/Kafr%20ad%20Dik_tp_en.pdf#page=11",
+          "physicalPdfPage": 11,
+          "reportedTotal": 15529,
+          "builtUp": 621,
+          "unit": "metric dunum",
+          "scope": "ARIJ GIS 2012",
+          "status": "historical-reported-total"
+        }
+      ],
+      "limitations": [
+        "القيمة مبلغ عنها في مرجع زمني؛ ليست شهادة حدود أو ضمان مساحة حالية ممسوحة."
+      ]
+    },
+    {
+      "id": 19,
+      "pcbsCode": "301760",
+      "governorateId": 7,
+      "name_ar": "بلعين",
+      "proposedLandArea": 4659,
+      "unit": "metric_dunum",
+      "measurementYear": null,
+      "referenceYear": 2010,
+      "yearBasis": "عنوان جدول استعمالات الأرض لسنة 2010؛ سنة إعداد GIS في الهامش مختلفة، وليست تاريخ مسح مفترضًا.",
+      "coverage": "إجمالي أرض بلعين وحدها ضمن النطاق الجغرافي الذي يورده ملف التجمع، مع جميع استعمالات الأرض؛ ليس مساحة البناء أو نطاق الهيئة متعددة التجمعات.",
+      "status": "verified-source-reported-total",
+      "decisionReason": "إجمالي فردي صريح في فقرة التجمع وجدول المصدر؛ يُحفظ كما نُشر دون استبداله بمساحة مبنية أو زراعية.",
+      "primaryEvidence": {
+        "sourceKey": "arij-301760",
+        "url": "http://vprofile.arij.org/ramallah/pdfs/vprofile/Bi%27lin.pdf#page=11",
+        "physicalPdfPage": 11,
+        "reportedTotal": 4659,
+        "builtUp": 390,
+        "unit": "metric dunum",
+        "scope": "ARIJ GIS 2012",
+        "status": "historical-reported-total",
+        "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+        "publicationYear": 2012
+      },
+      "supportingEvidence": [],
+      "reviewedCandidates": [
+        {
+          "sourceKey": "arij-301760",
+          "url": "http://vprofile.arij.org/ramallah/pdfs/vprofile/Bi%27lin.pdf#page=11",
+          "physicalPdfPage": 11,
+          "reportedTotal": 4659,
+          "builtUp": 390,
+          "unit": "metric dunum",
+          "scope": "ARIJ GIS 2012",
+          "status": "historical-reported-total"
+        }
+      ],
+      "limitations": [
+        "القيمة مبلغ عنها في مرجع زمني؛ ليست شهادة حدود أو ضمان مساحة حالية ممسوحة."
+      ]
+    },
+    {
+      "id": 20,
+      "pcbsCode": "301755",
+      "governorateId": 7,
+      "name_ar": "كفر نعمة",
+      "proposedLandArea": 8191,
+      "unit": "metric_dunum",
+      "measurementYear": null,
+      "referenceYear": 2010,
+      "yearBasis": "عنوان جدول استعمالات الأرض لسنة 2010؛ سنة إعداد GIS في الهامش مختلفة، وليست تاريخ مسح مفترضًا.",
+      "coverage": "إجمالي أرض كفر نعمة وحدها ضمن النطاق الجغرافي الذي يورده ملف التجمع، مع جميع استعمالات الأرض؛ ليس مساحة البناء أو نطاق الهيئة متعددة التجمعات.",
+      "status": "verified-source-reported-total",
+      "decisionReason": "إجمالي فردي صريح في فقرة التجمع وجدول المصدر؛ يُحفظ كما نُشر دون استبداله بمساحة مبنية أو زراعية.",
+      "primaryEvidence": {
+        "sourceKey": "arij-301755",
+        "url": "http://vprofile.arij.org/ramallah/pdfs/vprofile/Kafr%20Ni%27ma_vp_en.pdf#page=11",
+        "physicalPdfPage": 11,
+        "reportedTotal": 8191,
+        "builtUp": 860,
+        "unit": "metric dunum",
+        "scope": "ARIJ GIS 2012",
+        "status": "historical-reported-total",
+        "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+        "publicationYear": 2012
+      },
+      "supportingEvidence": [
+        {
+          "sourceKey": "arij-301755",
+          "url": "http://vprofile.arij.org/ramallah/pdfs/vprofile/Kafr%20Ni%27ma_vp_en.pdf#page=17",
+          "physicalPdfPage": 17,
+          "locator": "مجموع أصناف الاستعمالات 8193 مقابل الإجمالي المنشور 8191؛ يؤيد الإجمالي تقسيم B+C في ص17 (5749+2442). لا يُستنتج سبب فرق الفئات من التخمين."
+        }
+      ],
+      "reviewedCandidates": [
+        {
+          "sourceKey": "arij-301755",
+          "url": "http://vprofile.arij.org/ramallah/pdfs/vprofile/Kafr%20Ni%27ma_vp_en.pdf#page=11",
+          "physicalPdfPage": 11,
+          "reportedTotal": 8191,
+          "builtUp": 860,
+          "unit": "metric dunum",
+          "scope": "ARIJ GIS 2012",
+          "status": "historical-reported-total"
+        }
+      ],
+      "limitations": [
+        "القيمة مبلغ عنها في مرجع زمني؛ ليست شهادة حدود أو ضمان مساحة حالية ممسوحة.",
+        "مجموع أصناف الاستعمالات 8193 مقابل الإجمالي المنشور 8191؛ يؤيد الإجمالي تقسيم B+C في ص17 (5749+2442). لا يُستنتج سبب فرق الفئات من التخمين."
+      ]
+    },
+    {
+      "id": 21,
+      "pcbsCode": "301850",
+      "governorateId": 7,
+      "name_ar": "بيت سيرا",
+      "proposedLandArea": 5614,
+      "unit": "metric_dunum",
+      "measurementYear": null,
+      "referenceYear": 2010,
+      "yearBasis": "عنوان جدول استعمالات الأرض لسنة 2010؛ سنة إعداد GIS في الهامش مختلفة، وليست تاريخ مسح مفترضًا.",
+      "coverage": "إجمالي أرض بيت سيرا وحدها ضمن النطاق الجغرافي الذي يورده ملف التجمع، مع جميع استعمالات الأرض؛ ليس مساحة البناء أو نطاق الهيئة متعددة التجمعات.",
+      "status": "verified-source-reported-total",
+      "decisionReason": "إجمالي فردي صريح في فقرة التجمع وجدول المصدر؛ يُحفظ كما نُشر دون استبداله بمساحة مبنية أو زراعية.",
+      "primaryEvidence": {
+        "sourceKey": "arij-301850",
+        "url": "http://vprofile.arij.org/ramallah/pdfs/vprofile/Beit_Sira_vp_en.pdf#page=11",
+        "physicalPdfPage": 11,
+        "reportedTotal": 5614,
+        "builtUp": 357,
+        "unit": "metric dunum",
+        "scope": "ARIJ GIS 2012",
+        "status": "historical-reported-total",
+        "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+        "publicationYear": 2012
+      },
+      "supportingEvidence": [],
+      "reviewedCandidates": [
+        {
+          "sourceKey": "arij-301850",
+          "url": "http://vprofile.arij.org/ramallah/pdfs/vprofile/Beit_Sira_vp_en.pdf#page=11",
+          "physicalPdfPage": 11,
+          "reportedTotal": 5614,
+          "builtUp": 357,
+          "unit": "metric dunum",
+          "scope": "ARIJ GIS 2012",
+          "status": "historical-reported-total"
+        }
+      ],
+      "limitations": [
+        "القيمة مبلغ عنها في مرجع زمني؛ ليست شهادة حدود أو ضمان مساحة حالية ممسوحة."
+      ]
+    },
+    {
+      "id": 22,
+      "pcbsCode": "351140",
+      "governorateId": 8,
+      "name_ar": "الجفتلك",
+      "proposedLandArea": 185032,
+      "unit": "metric_dunum",
+      "measurementYear": null,
+      "referenceYear": 2010,
+      "yearBasis": "عنوان جدول استعمالات الأرض لسنة 2010؛ سنة إعداد GIS في الهامش مختلفة، وليست تاريخ مسح مفترضًا.",
+      "coverage": "إجمالي أرض الجفتلك وحدها ضمن النطاق الجغرافي الذي يورده ملف التجمع، مع جميع استعمالات الأرض؛ ليس مساحة البناء أو نطاق الهيئة متعددة التجمعات.",
+      "status": "verified-source-reported-total",
+      "decisionReason": "إجمالي فردي صريح في فقرة التجمع وجدول المصدر؛ يُحفظ كما نُشر دون استبداله بمساحة مبنية أو زراعية.",
+      "primaryEvidence": {
+        "sourceKey": "arij-351140",
+        "url": "http://vprofile.arij.org/jericho/pdfs/vprofile/Al%20Jiftlik_en_FINAL.pdf#page=11",
+        "physicalPdfPage": 11,
+        "reportedTotal": 185032,
+        "builtUp": 972,
+        "unit": "metric dunum",
+        "scope": "ARIJ GIS 2011",
+        "status": "historical-reported-total",
+        "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+        "publicationYear": 2012
+      },
+      "supportingEvidence": [],
+      "reviewedCandidates": [
+        {
+          "sourceKey": "arij-351140",
+          "url": "http://vprofile.arij.org/jericho/pdfs/vprofile/Al%20Jiftlik_en_FINAL.pdf#page=11",
+          "physicalPdfPage": 11,
+          "reportedTotal": 185032,
+          "builtUp": 972,
+          "unit": "metric dunum",
+          "scope": "ARIJ GIS 2011",
+          "status": "historical-reported-total"
+        }
+      ],
+      "limitations": [
+        "القيمة مبلغ عنها في مرجع زمني؛ ليست شهادة حدود أو ضمان مساحة حالية ممسوحة."
+      ]
+    },
+    {
+      "id": 23,
+      "pcbsCode": "351510",
+      "governorateId": 8,
+      "name_ar": "فصايل",
+      "proposedLandArea": 46826,
+      "unit": "metric_dunum",
+      "measurementYear": null,
+      "referenceYear": 2010,
+      "yearBasis": "عنوان جدول استعمالات الأرض لسنة 2010؛ سنة إعداد GIS في الهامش مختلفة، وليست تاريخ مسح مفترضًا.",
+      "coverage": "إجمالي أرض فصايل وحدها ضمن النطاق الجغرافي الذي يورده ملف التجمع، مع جميع استعمالات الأرض؛ ليس مساحة البناء أو نطاق الهيئة متعددة التجمعات.",
+      "status": "verified-source-reported-total",
+      "decisionReason": "إجمالي فردي صريح في فقرة التجمع وجدول المصدر؛ يُحفظ كما نُشر دون استبداله بمساحة مبنية أو زراعية.",
+      "primaryEvidence": {
+        "sourceKey": "arij-351510",
+        "url": "http://vprofile.arij.org/jericho/pdfs/vprofile/Fasayil_vp_Final.pdf#page=11",
+        "physicalPdfPage": 11,
+        "reportedTotal": 46826,
+        "builtUp": 322,
+        "unit": "metric dunum",
+        "scope": "ARIJ GIS 2011؛ خطأ فرعي في عنوان مجموع الأراضي الصالحة للزراعة لا يغيّر الإجمالي المتطابق مع الفقرة",
+        "status": "historical-reported-total",
+        "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+        "publicationYear": 2012
+      },
+      "supportingEvidence": [],
+      "reviewedCandidates": [
+        {
+          "sourceKey": "arij-351510",
+          "url": "http://vprofile.arij.org/jericho/pdfs/vprofile/Fasayil_vp_Final.pdf#page=11",
+          "physicalPdfPage": 11,
+          "reportedTotal": 46826,
+          "builtUp": 322,
+          "unit": "metric dunum",
+          "scope": "ARIJ GIS 2011؛ خطأ فرعي في عنوان مجموع الأراضي الصالحة للزراعة لا يغيّر الإجمالي المتطابق مع الفقرة",
+          "status": "historical-reported-total"
+        }
+      ],
+      "limitations": [
+        "القيمة مبلغ عنها في مرجع زمني؛ ليست شهادة حدود أو ضمان مساحة حالية ممسوحة.",
+        "عنوان المجموع الزراعي الجزئي خاطئ؛ مجموع الفئات والإجمالي والفقرة متفقة على 46826."
+      ]
+    },
+    {
+      "id": 24,
+      "pcbsCode": "351110",
+      "governorateId": 8,
+      "name_ar": "الزبيدات",
+      "proposedLandArea": 4123,
+      "unit": "metric_dunum",
+      "measurementYear": null,
+      "referenceYear": 2010,
+      "yearBasis": "عنوان جدول استعمالات الأرض لسنة 2010؛ سنة إعداد GIS في الهامش مختلفة، وليست تاريخ مسح مفترضًا.",
+      "coverage": "إجمالي أرض الزبيدات وحدها ضمن النطاق الجغرافي الذي يورده ملف التجمع، مع جميع استعمالات الأرض؛ ليس مساحة البناء أو نطاق الهيئة متعددة التجمعات.",
+      "status": "verified-source-reported-total",
+      "decisionReason": "إجمالي فردي صريح في فقرة التجمع وجدول المصدر؛ يُحفظ كما نُشر دون استبداله بمساحة مبنية أو زراعية.",
+      "primaryEvidence": {
+        "sourceKey": "arij-351110",
+        "url": "http://vprofile.arij.org/jericho/pdfs/vprofile/Az%20Zubeidat_en_Final.pdf#page=11",
+        "physicalPdfPage": 11,
+        "reportedTotal": 4123,
+        "builtUp": 131,
+        "unit": "metric dunum",
+        "scope": "ARIJ GIS 2011",
+        "status": "historical-reported-total",
+        "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+        "publicationYear": 2012
+      },
+      "supportingEvidence": [],
+      "reviewedCandidates": [
+        {
+          "sourceKey": "arij-351110",
+          "url": "http://vprofile.arij.org/jericho/pdfs/vprofile/Az%20Zubeidat_en_Final.pdf#page=11",
+          "physicalPdfPage": 11,
+          "reportedTotal": 4123,
+          "builtUp": 131,
+          "unit": "metric dunum",
+          "scope": "ARIJ GIS 2011",
+          "status": "historical-reported-total"
+        }
+      ],
+      "limitations": [
+        "القيمة مبلغ عنها في مرجع زمني؛ ليست شهادة حدود أو ضمان مساحة حالية ممسوحة."
+      ]
+    },
+    {
+      "id": 25,
+      "pcbsCode": "401930",
+      "governorateId": 9,
+      "name_ar": "بيت دقو",
+      "proposedLandArea": 5512,
+      "unit": "metric_dunum",
+      "measurementYear": null,
+      "referenceYear": 2010,
+      "yearBasis": "عنوان جدول استعمالات الأرض لسنة 2010؛ سنة إعداد GIS في الهامش مختلفة، وليست تاريخ مسح مفترضًا.",
+      "coverage": "إجمالي أرض بيت دقو وحدها ضمن النطاق الجغرافي الذي يورده ملف التجمع، مع جميع استعمالات الأرض؛ ليس مساحة البناء أو نطاق الهيئة متعددة التجمعات.",
+      "status": "verified-source-reported-total",
+      "decisionReason": "إجمالي فردي صريح في فقرة التجمع وجدول المصدر؛ يُحفظ كما نُشر دون استبداله بمساحة مبنية أو زراعية.",
+      "primaryEvidence": {
+        "sourceKey": "arij-401930",
+        "url": "http://vprofile.arij.org/jerusalem/pdfs/vprofile/Beit%20Duqqu_EN.pdf#page=11",
+        "physicalPdfPage": 11,
+        "reportedTotal": 5512,
+        "builtUp": 206,
+        "unit": "metric dunum",
+        "scope": "ARIJ GIS 2012",
+        "status": "historical-reported-total",
+        "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+        "publicationYear": 2012
+      },
+      "supportingEvidence": [],
+      "reviewedCandidates": [
+        {
+          "sourceKey": "arij-401930",
+          "url": "http://vprofile.arij.org/jerusalem/pdfs/vprofile/Beit%20Duqqu_EN.pdf#page=11",
+          "physicalPdfPage": 11,
+          "reportedTotal": 5512,
+          "builtUp": 206,
+          "unit": "metric dunum",
+          "scope": "ARIJ GIS 2012",
+          "status": "historical-reported-total"
+        }
+      ],
+      "limitations": [
+        "القيمة مبلغ عنها في مرجع زمني؛ ليست شهادة حدود أو ضمان مساحة حالية ممسوحة."
+      ]
+    },
+    {
+      "id": 26,
+      "pcbsCode": "401980",
+      "governorateId": 9,
+      "name_ar": "القبيبة",
+      "proposedLandArea": 2160,
+      "unit": "metric_dunum",
+      "measurementYear": null,
+      "referenceYear": 2010,
+      "yearBasis": "عنوان جدول استعمالات الأرض لسنة 2010؛ سنة إعداد GIS في الهامش مختلفة، وليست تاريخ مسح مفترضًا.",
+      "coverage": "إجمالي أرض القبيبة وحدها ضمن النطاق الجغرافي الذي يورده ملف التجمع، مع جميع استعمالات الأرض؛ ليس مساحة البناء أو نطاق الهيئة متعددة التجمعات.",
+      "status": "verified-source-reported-total",
+      "decisionReason": "إجمالي فردي صريح في فقرة التجمع وجدول المصدر؛ يُحفظ كما نُشر دون استبداله بمساحة مبنية أو زراعية.",
+      "primaryEvidence": {
+        "sourceKey": "arij-401980",
+        "url": "http://vprofile.arij.org/jerusalem/pdfs/vprofile/Al%20Qubeiba_EN.pdf#page=11",
+        "physicalPdfPage": 11,
+        "reportedTotal": 2160,
+        "builtUp": 535,
+        "unit": "metric dunum",
+        "scope": "ARIJ GIS 2012",
+        "status": "historical-reported-total",
+        "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+        "publicationYear": 2012
+      },
+      "supportingEvidence": [],
+      "reviewedCandidates": [
+        {
+          "sourceKey": "arij-401980",
+          "url": "http://vprofile.arij.org/jerusalem/pdfs/vprofile/Al%20Qubeiba_EN.pdf#page=11",
+          "physicalPdfPage": 11,
+          "reportedTotal": 2160,
+          "builtUp": 535,
+          "unit": "metric dunum",
+          "scope": "ARIJ GIS 2012",
+          "status": "historical-reported-total"
+        }
+      ],
+      "limitations": [
+        "القيمة مبلغ عنها في مرجع زمني؛ ليست شهادة حدود أو ضمان مساحة حالية ممسوحة."
+      ]
+    },
+    {
+      "id": 27,
+      "pcbsCode": "402020",
+      "governorateId": 9,
+      "name_ar": "بيت سوريك",
+      "proposedLandArea": 5778,
+      "unit": "metric_dunum",
+      "measurementYear": null,
+      "referenceYear": 2010,
+      "yearBasis": "عنوان جدول استعمالات الأرض لسنة 2010؛ سنة إعداد GIS في الهامش مختلفة، وليست تاريخ مسح مفترضًا.",
+      "coverage": "إجمالي أرض بيت سوريك وحدها ضمن النطاق الجغرافي الذي يورده ملف التجمع، مع جميع استعمالات الأرض؛ ليس مساحة البناء أو نطاق الهيئة متعددة التجمعات.",
+      "status": "verified-source-reported-total",
+      "decisionReason": "إجمالي فردي صريح في فقرة التجمع وجدول المصدر؛ يُحفظ كما نُشر دون استبداله بمساحة مبنية أو زراعية.",
+      "primaryEvidence": {
+        "sourceKey": "arij-402020",
+        "url": "http://vprofile.arij.org/jerusalem/pdfs/vprofile/Beit%20Surik_Tp_En.pdf#page=11",
+        "physicalPdfPage": 11,
+        "reportedTotal": 5778,
+        "builtUp": 315,
+        "unit": "metric dunum",
+        "scope": "ARIJ GIS 2012",
+        "status": "historical-reported-total",
+        "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+        "publicationYear": 2012
+      },
+      "supportingEvidence": [],
+      "reviewedCandidates": [
+        {
+          "sourceKey": "arij-402020",
+          "url": "http://vprofile.arij.org/jerusalem/pdfs/vprofile/Beit%20Surik_Tp_En.pdf#page=11",
+          "physicalPdfPage": 11,
+          "reportedTotal": 5778,
+          "builtUp": 315,
+          "unit": "metric dunum",
+          "scope": "ARIJ GIS 2012",
+          "status": "historical-reported-total"
+        }
+      ],
+      "limitations": [
+        "القيمة مبلغ عنها في مرجع زمني؛ ليست شهادة حدود أو ضمان مساحة حالية ممسوحة."
+      ]
+    },
+    {
+      "id": 28,
+      "pcbsCode": "452175",
+      "governorateId": 10,
+      "name_ar": "بتير",
+      "proposedLandArea": 6795,
+      "unit": "metric_dunum",
+      "measurementYear": null,
+      "referenceYear": 2009,
+      "yearBasis": "سنة مجموعة GIS المذكورة في هامش الجدول؛ لا يوجد تاريخ مستقل لمسح ميداني.",
+      "coverage": "إجمالي أرض بتير وحدها ضمن النطاق الجغرافي الذي يورده ملف التجمع، مع جميع استعمالات الأرض؛ ليس مساحة البناء أو نطاق الهيئة متعددة التجمعات.",
+      "status": "verified-source-reported-total",
+      "decisionReason": "حُسم عنوان الجدول الخاطئ بجدول 9 الصحيح في الملف نفسه وبملف قادر المستند لمقابلة الهيئة المحلية، الذي يفصل الإجمالي عن العمران والمخطط.",
+      "primaryEvidence": {
+        "sourceKey": "arij-452175",
+        "url": "http://vprofile.arij.org/bethlehem/pdfs/VP/Battir_vp_en.pdf#page=20",
+        "physicalPdfPage": 20,
+        "reportedTotal": 6795,
+        "builtUp": 159,
+        "unit": "metric dunum",
+        "scope": "ARIJ GIS 2008؛ فقرة بتير صريحة لكن عنوان جدول الاستعمالات يسمي وادي رحال خطأً؛ رقم مشروط بتأييد إضافي",
+        "status": "qualified-table-caption-conflict",
+        "locator": "Table 9, Battir total = B 1610 + C 5185 = 6795; GIS 2009",
+        "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+        "publicationYear": 2010
+      },
+      "supportingEvidence": [
+        {
+          "sourceKey": "qaderBattirLand",
+          "url": "https://www.qader.org/cached_uploads/download/2022/08/29/battir-community-profile-1661775977.pdf#page=18",
+          "physicalPdfPage": 18,
+          "locator": "Section 2.1: total 6795; structural 952; urban 663"
+        }
+      ],
+      "reviewedCandidates": [
+        {
+          "sourceKey": "arij-452175",
+          "url": "http://vprofile.arij.org/bethlehem/pdfs/VP/Battir_vp_en.pdf#page=11",
+          "physicalPdfPage": 11,
+          "reportedTotal": 6795,
+          "builtUp": 159,
+          "unit": "metric dunum",
+          "scope": "ARIJ GIS 2008؛ فقرة بتير صريحة لكن عنوان جدول الاستعمالات يسمي وادي رحال خطأً؛ رقم مشروط بتأييد إضافي",
+          "status": "qualified-table-caption-conflict"
+        }
+      ],
+      "limitations": [
+        "القيمة مبلغ عنها في مرجع زمني؛ ليست شهادة حدود أو ضمان مساحة حالية ممسوحة."
+      ]
+    },
+    {
+      "id": 29,
+      "pcbsCode": "452300",
+      "governorateId": 10,
+      "name_ar": "إرطاس",
+      "proposedLandArea": 3514,
+      "unit": "metric_dunum",
+      "measurementYear": null,
+      "referenceYear": 2008,
+      "yearBasis": "سنة مجموعة GIS المذكورة في هامش الجدول؛ لا يوجد تاريخ مستقل لمسح ميداني.",
+      "coverage": "إجمالي أرض إرطاس وحدها ضمن النطاق الجغرافي الذي يورده ملف التجمع، مع جميع استعمالات الأرض؛ ليس مساحة البناء أو نطاق الهيئة متعددة التجمعات.",
+      "status": "verified-source-reported-total",
+      "decisionReason": "إجمالي فردي صريح في فقرة التجمع وجدول المصدر؛ يُحفظ كما نُشر دون استبداله بمساحة مبنية أو زراعية.",
+      "primaryEvidence": {
+        "sourceKey": "arij-452300",
+        "url": "http://vprofile.arij.org/bethlehem/pdfs/VP/Artas_vp_en.pdf#page=11",
+        "physicalPdfPage": 11,
+        "reportedTotal": 3514,
+        "builtUp": 180,
+        "unit": "metric dunum",
+        "scope": "ARIJ GIS 2008",
+        "status": "historical-reported-total",
+        "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+        "publicationYear": 2010
+      },
+      "supportingEvidence": [],
+      "reviewedCandidates": [
+        {
+          "sourceKey": "arij-452300",
+          "url": "http://vprofile.arij.org/bethlehem/pdfs/VP/Artas_vp_en.pdf#page=11",
+          "physicalPdfPage": 11,
+          "reportedTotal": 3514,
+          "builtUp": 180,
+          "unit": "metric dunum",
+          "scope": "ARIJ GIS 2008",
+          "status": "historical-reported-total"
+        }
+      ],
+      "limitations": [
+        "القيمة مبلغ عنها في مرجع زمني؛ ليست شهادة حدود أو ضمان مساحة حالية ممسوحة."
+      ]
+    },
+    {
+      "id": 30,
+      "pcbsCode": "452235",
+      "governorateId": 10,
+      "name_ar": "وادي فوكين",
+      "proposedLandArea": 3262,
+      "unit": "metric_dunum",
+      "measurementYear": null,
+      "referenceYear": 2009,
+      "yearBasis": "سنة مجموعة GIS المذكورة في هامش الجدول؛ لا يوجد تاريخ مستقل لمسح ميداني.",
+      "coverage": "إجمالي أرض وادي فوكين وحدها ضمن النطاق الجغرافي الذي يورده ملف التجمع، مع جميع استعمالات الأرض؛ ليس مساحة البناء أو نطاق الهيئة متعددة التجمعات.",
+      "status": "verified-source-reported-total",
+      "decisionReason": "إجمالي فردي صريح في فقرة التجمع وجدول المصدر؛ يُحفظ كما نُشر دون استبداله بمساحة مبنية أو زراعية.",
+      "primaryEvidence": {
+        "sourceKey": "arij-452235",
+        "url": "http://vprofile.arij.org/bethlehem/pdfs/VP/Wadi%20Fukin_vp_en.pdf#page=11",
+        "physicalPdfPage": 11,
+        "reportedTotal": 3262,
+        "builtUp": 51,
+        "unit": "metric dunum",
+        "scope": "ARIJ GIS 2009",
+        "status": "historical-reported-total",
+        "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+        "publicationYear": 2010
+      },
+      "supportingEvidence": [],
+      "reviewedCandidates": [
+        {
+          "sourceKey": "arij-452235",
+          "url": "http://vprofile.arij.org/bethlehem/pdfs/VP/Wadi%20Fukin_vp_en.pdf#page=11",
+          "physicalPdfPage": 11,
+          "reportedTotal": 3262,
+          "builtUp": 51,
+          "unit": "metric dunum",
+          "scope": "ARIJ GIS 2009",
+          "status": "historical-reported-total"
+        }
+      ],
+      "limitations": [
+        "القيمة مبلغ عنها في مرجع زمني؛ ليست شهادة حدود أو ضمان مساحة حالية ممسوحة."
+      ]
+    },
+    {
+      "id": 31,
+      "pcbsCode": "502680",
+      "governorateId": 11,
+      "name_ar": "بيت عينون",
+      "proposedLandArea": null,
+      "unit": "metric_dunum",
+      "measurementYear": null,
+      "referenceYear": null,
+      "yearBasis": "سنة القياس غير مذكورة؛ سنة نشر الملف ليست سنة مسح مثبتة.",
+      "coverage": "إجمالي أرض بيت عينون وحدها ضمن النطاق الجغرافي الذي يورده ملف التجمع، مع جميع استعمالات الأرض؛ ليس مساحة البناء أو نطاق الهيئة متعددة التجمعات.",
+      "status": "withheld",
+      "decisionReason": "225 دونم في PCBS مساحة مبنية فقط؛ لا تُنسب مساحة بلدية سعير إلى بيت عينون.",
+      "primaryEvidence": {
+        "sourceKey": "pcbsHebron",
+        "url": "https://www.pcbs.gov.ps/Downloads/book627.pdf#page=82",
+        "physicalPdfPage": 82,
+        "reportedTotal": null,
+        "builtUp": 225,
+        "unit": "metric dunum",
+        "publisher": "الجهاز المركزي للإحصاء الفلسطيني",
+        "publicationYear": null
+      },
+      "supportingEvidence": [],
+      "reviewedCandidates": [
+        {
+          "sourceKey": "pcbsHebron",
+          "url": "https://www.pcbs.gov.ps/Downloads/book627.pdf#page=82",
+          "physicalPdfPage": 82,
+          "reportedTotal": null,
+          "builtUp": 225,
+          "unit": "metric dunum"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "id": 32,
+      "pcbsCode": "502765",
+      "governorateId": 11,
+      "name_ar": "بيت مقدوم",
+      "proposedLandArea": null,
+      "unit": "metric_dunum",
+      "measurementYear": null,
+      "referenceYear": null,
+      "yearBasis": "سنة القياس غير مذكورة؛ سنة نشر الملف ليست سنة مسح مثبتة.",
+      "coverage": "إجمالي أرض بيت مقدوم وحدها ضمن النطاق الجغرافي الذي يورده ملف التجمع، مع جميع استعمالات الأرض؛ ليس مساحة البناء أو نطاق الهيئة متعددة التجمعات.",
+      "status": "withheld",
+      "decisionReason": "7,000 دونم في أريج لمجموعة الكوم والمورق وبيت مقدوم وحمصة؛ 133 في PCBS مساحة مبنية، ولا إجمالي مستقل موثق.",
+      "primaryEvidence": {
+        "sourceKey": "pcbsHebron",
+        "url": "https://www.pcbs.gov.ps/Downloads/book627.pdf#page=100",
+        "physicalPdfPage": 100,
+        "reportedTotal": null,
+        "builtUp": 133,
+        "unit": "metric dunum",
+        "publisher": "الجهاز المركزي للإحصاء الفلسطيني",
+        "publicationYear": null
+      },
+      "supportingEvidence": [],
+      "reviewedCandidates": [
+        {
+          "sourceKey": "pcbsHebron",
+          "url": "https://www.pcbs.gov.ps/Downloads/book627.pdf#page=100",
+          "physicalPdfPage": 100,
+          "reportedTotal": null,
+          "builtUp": 133,
+          "unit": "metric dunum"
+        },
+        {
+          "sourceKey": "arij-502765",
+          "url": "http://vprofile.arij.org/hebron/pdfs/Al%20Kum-Al%20Muwaraq-Beit%20Maqdum-humsa_pr_en.pdf#page=5",
+          "physicalPdfPage": 5,
+          "reportedTotal": 7000,
+          "builtUp": 400,
+          "unit": "metric dunum",
+          "scope": "Al Kum, Al Muwarraq, Beit Maqdum and Humsa combined; excluded"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "id": 33,
+      "pcbsCode": "502855",
+      "governorateId": 11,
+      "name_ar": "قلقس",
+      "proposedLandArea": 7000,
+      "unit": "metric_dunum",
+      "measurementYear": null,
+      "referenceYear": null,
+      "yearBasis": "سنة القياس غير مذكورة؛ سنة نشر الملف ليست سنة مسح مثبتة.",
+      "coverage": "إجمالي أرض قلقس وحدها ضمن النطاق الجغرافي الذي يورده ملف التجمع، مع جميع استعمالات الأرض؛ ليس مساحة البناء أو نطاق الهيئة متعددة التجمعات.",
+      "status": "verified-source-reported-total",
+      "decisionReason": "إجمالي فردي صريح في فقرة التجمع وجدول المصدر؛ يُحفظ كما نُشر دون استبداله بمساحة مبنية أو زراعية.",
+      "primaryEvidence": {
+        "sourceKey": "arij-502855",
+        "url": "http://vprofile.arij.org/hebron/pdfs/Qalqas.pdf#page=5",
+        "physicalPdfPage": 5,
+        "reportedTotal": 7000,
+        "builtUp": 300,
+        "unit": "metric dunum",
+        "scope": "أريج 2009",
+        "status": "historical-reported-total",
+        "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+        "publicationYear": 2009
+      },
+      "supportingEvidence": [],
+      "reviewedCandidates": [
+        {
+          "sourceKey": "arij-502855",
+          "url": "http://vprofile.arij.org/hebron/pdfs/Qalqas.pdf#page=5",
+          "physicalPdfPage": 5,
+          "reportedTotal": 7000,
+          "builtUp": 300,
+          "unit": "metric dunum",
+          "scope": "أريج 2009",
+          "status": "historical-reported-total"
+        }
+      ],
+      "limitations": [
+        "القيمة مبلغ عنها في مرجع زمني؛ ليست شهادة حدود أو ضمان مساحة حالية ممسوحة."
+      ]
+    }
+  ],
+  "conflictReferences": {
+    "beitFurikMunicipality": "https://beitfurik.ps/town/about",
+    "beitFurikLrc2010": "https://poica.org/2010/08/%D9%85%D8%B3%D8%AA%D9%88%D8%B7%D9%86%D9%88-%D9%85%D8%B3%D8%AA%D9%88%D8%B7%D9%86%D8%A9-%D8%A7%D9%8A%D8%AA%D9%85%D8%A7%D8%B1-%D9%8A%D8%AD%D8%B1%D9%82%D9%88%D9%86-%D9%85%D8%A6%D8%A7%D8%AA-%D8%A7%D9%84/",
+    "labadUnverifiedIndexOnly": "https://www.pla.pna.ps/ar/Village/49/%25D9%2583%25D9%2581%25D8%25B1-%25D8%25A7%25D9%2584%25D9%2584%25D8%25A8%25D8%25AF"
+  },
+  "notes": [
+    "All 26 original ARIJ PDF hashes verified against existing manifest. Numeric glyphs inspected visually, not trusted from text extraction.",
+    "No common survey date or cadastral precision is claimed. Unknown measurement years are null; reference years are explicitly labeled.",
+    "Scope excludes explicit electoral-authority boundaries (Nablus 1–3) until independently compatible locality-land coverage is established.",
+    "Newly verified Immatin 7346 and Kafa 2000 use individual-locality sources; no combined-area subtraction.",
+    "Research index-only claims and agricultural holding totals are not approved."
+  ]
+}

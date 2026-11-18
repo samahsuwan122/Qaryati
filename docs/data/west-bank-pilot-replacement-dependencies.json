@@ -1,0 +1,668 @@
+{
+  "reviewedAt": "2026-10-27T19:05:47.087Z",
+  "target": "127.0.0.1:5433/qaryati_db",
+  "readOnly": true,
+  "applied": false,
+  "backup": {
+    "verified": true,
+    "target": "127.0.0.1:5433/qaryati_db",
+    "createdAt": "2026-10-27T19:05:47.074Z",
+    "path": "backups/pilot-replacement-review-20261027/qaryati_db-before-pilot-replacement-review.dump",
+    "bytes": 80176,
+    "sha256": "5e8e75a96b6a4cb23c4ebf8a39052e80441e8d768804e981ceaf79bba3b04877",
+    "tables": 15,
+    "fullArchiveDecoded": true,
+    "allTableDataInToc": true,
+    "restoreTestPerformed": false,
+    "databaseUnchanged": true
+  },
+  "tableCounts": {
+    "public.Administrative_Areas": 11,
+    "public.Agriculture": 0,
+    "public.Audit_Logs": 0,
+    "public.Facilities": 0,
+    "public.Heritage_Items": 0,
+    "public.Historical_Events": 0,
+    "public.Landmarks": 0,
+    "public.Population_Records": 0,
+    "public.Roles": 0,
+    "public.Sources": 80,
+    "public.Users": 0,
+    "public.Village_Names": 5,
+    "public.Village_Relations": 12,
+    "public.Villages": 33,
+    "public._prisma_migrations": 1
+  },
+  "allForeignKeysToVillages": [
+    {
+      "constraint_name": "Agriculture_village_id_fkey",
+      "schema": "public",
+      "table_name": "Agriculture",
+      "column_name": "village_id",
+      "target_schema": "public",
+      "target_table": "Villages",
+      "target_column": "id",
+      "update_action": "c",
+      "delete_action": "r",
+      "deferrable": false,
+      "initially_deferred": false,
+      "definition": "FOREIGN KEY (village_id) REFERENCES \"Villages\"(id) ON UPDATE CASCADE ON DELETE RESTRICT",
+      "totalRows": 0,
+      "affectedRows": []
+    },
+    {
+      "constraint_name": "Facilities_village_id_fkey",
+      "schema": "public",
+      "table_name": "Facilities",
+      "column_name": "village_id",
+      "target_schema": "public",
+      "target_table": "Villages",
+      "target_column": "id",
+      "update_action": "c",
+      "delete_action": "r",
+      "deferrable": false,
+      "initially_deferred": false,
+      "definition": "FOREIGN KEY (village_id) REFERENCES \"Villages\"(id) ON UPDATE CASCADE ON DELETE RESTRICT",
+      "totalRows": 0,
+      "affectedRows": []
+    },
+    {
+      "constraint_name": "Heritage_Items_village_id_fkey",
+      "schema": "public",
+      "table_name": "Heritage_Items",
+      "column_name": "village_id",
+      "target_schema": "public",
+      "target_table": "Villages",
+      "target_column": "id",
+      "update_action": "c",
+      "delete_action": "r",
+      "deferrable": false,
+      "initially_deferred": false,
+      "definition": "FOREIGN KEY (village_id) REFERENCES \"Villages\"(id) ON UPDATE CASCADE ON DELETE RESTRICT",
+      "totalRows": 0,
+      "affectedRows": []
+    },
+    {
+      "constraint_name": "Historical_Events_village_id_fkey",
+      "schema": "public",
+      "table_name": "Historical_Events",
+      "column_name": "village_id",
+      "target_schema": "public",
+      "target_table": "Villages",
+      "target_column": "id",
+      "update_action": "c",
+      "delete_action": "r",
+      "deferrable": false,
+      "initially_deferred": false,
+      "definition": "FOREIGN KEY (village_id) REFERENCES \"Villages\"(id) ON UPDATE CASCADE ON DELETE RESTRICT",
+      "totalRows": 0,
+      "affectedRows": []
+    },
+    {
+      "constraint_name": "Landmarks_village_id_fkey",
+      "schema": "public",
+      "table_name": "Landmarks",
+      "column_name": "village_id",
+      "target_schema": "public",
+      "target_table": "Villages",
+      "target_column": "id",
+      "update_action": "c",
+      "delete_action": "r",
+      "deferrable": false,
+      "initially_deferred": false,
+      "definition": "FOREIGN KEY (village_id) REFERENCES \"Villages\"(id) ON UPDATE CASCADE ON DELETE RESTRICT",
+      "totalRows": 0,
+      "affectedRows": []
+    },
+    {
+      "constraint_name": "Population_Records_village_id_fkey",
+      "schema": "public",
+      "table_name": "Population_Records",
+      "column_name": "village_id",
+      "target_schema": "public",
+      "target_table": "Villages",
+      "target_column": "id",
+      "update_action": "c",
+      "delete_action": "r",
+      "deferrable": false,
+      "initially_deferred": false,
+      "definition": "FOREIGN KEY (village_id) REFERENCES \"Villages\"(id) ON UPDATE CASCADE ON DELETE RESTRICT",
+      "totalRows": 0,
+      "affectedRows": []
+    },
+    {
+      "constraint_name": "Village_Names_village_id_fkey",
+      "schema": "public",
+      "table_name": "Village_Names",
+      "column_name": "village_id",
+      "target_schema": "public",
+      "target_table": "Villages",
+      "target_column": "id",
+      "update_action": "c",
+      "delete_action": "r",
+      "deferrable": false,
+      "initially_deferred": false,
+      "definition": "FOREIGN KEY (village_id) REFERENCES \"Villages\"(id) ON UPDATE CASCADE ON DELETE RESTRICT",
+      "totalRows": 5,
+      "affectedRows": []
+    },
+    {
+      "constraint_name": "Village_Relations_related_village_id_fkey",
+      "schema": "public",
+      "table_name": "Village_Relations",
+      "column_name": "related_village_id",
+      "target_schema": "public",
+      "target_table": "Villages",
+      "target_column": "id",
+      "update_action": "c",
+      "delete_action": "r",
+      "deferrable": false,
+      "initially_deferred": false,
+      "definition": "FOREIGN KEY (related_village_id) REFERENCES \"Villages\"(id) ON UPDATE CASCADE ON DELETE RESTRICT",
+      "totalRows": 12,
+      "affectedRows": []
+    },
+    {
+      "constraint_name": "Village_Relations_village_id_fkey",
+      "schema": "public",
+      "table_name": "Village_Relations",
+      "column_name": "village_id",
+      "target_schema": "public",
+      "target_table": "Villages",
+      "target_column": "id",
+      "update_action": "c",
+      "delete_action": "r",
+      "deferrable": false,
+      "initially_deferred": false,
+      "definition": "FOREIGN KEY (village_id) REFERENCES \"Villages\"(id) ON UPDATE CASCADE ON DELETE RESTRICT",
+      "totalRows": 12,
+      "affectedRows": []
+    }
+  ],
+  "possibleNonFkReferenceColumns": [
+    {
+      "table_schema": "public",
+      "table_name": "Agriculture",
+      "column_name": "village_id",
+      "data_type": "integer"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Audit_Logs",
+      "column_name": "entity_id",
+      "data_type": "integer"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Audit_Logs",
+      "column_name": "new_values",
+      "data_type": "jsonb"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Audit_Logs",
+      "column_name": "old_values",
+      "data_type": "jsonb"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Facilities",
+      "column_name": "village_id",
+      "data_type": "integer"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Heritage_Items",
+      "column_name": "village_id",
+      "data_type": "integer"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Historical_Events",
+      "column_name": "village_id",
+      "data_type": "integer"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Landmarks",
+      "column_name": "village_id",
+      "data_type": "integer"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Population_Records",
+      "column_name": "village_id",
+      "data_type": "integer"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Village_Names",
+      "column_name": "village_id",
+      "data_type": "integer"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Village_Relations",
+      "column_name": "related_village_id",
+      "data_type": "integer"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "Village_Relations",
+      "column_name": "village_id",
+      "data_type": "integer"
+    }
+  ],
+  "audit": {
+    "totalRows": 0,
+    "entityTypes": [],
+    "matchingEntityIds": [],
+    "snapshotMatches": []
+  },
+  "affectedVillages": [
+    {
+      "id": 15,
+      "name_ar": "إكتابا",
+      "name_en": "Iktaba",
+      "latitude": 32.323715,
+      "elevation": 170,
+      "land_area": null,
+      "longitude": 35.04732,
+      "created_at": "2026-10-26T11:45:03.544",
+      "updated_at": "2026-10-26T11:45:03.544",
+      "description": "تقع إكتابا في الضفة الغربية من فلسطين، وتتبع محافظة طولكرم.",
+      "name_origin": "يُرجّح اشتقاق إكتابا من «قتابا» السريانية بمعنى الميل للخصام، وتربطها رواية أخرى بعين ماء اسمها عين تابا.",
+      "local_administration": "مجلس قروي إكتابا",
+      "administrative_area_id": 5
+    },
+    {
+      "id": 31,
+      "name_ar": "بيت عينون",
+      "name_en": "Beit E’inun",
+      "latitude": 31.5587,
+      "elevation": 960,
+      "land_area": null,
+      "longitude": 35.1244,
+      "created_at": "2026-10-26T11:45:03.579",
+      "updated_at": "2026-10-26T11:45:03.579",
+      "description": "تقع بيت عينون في الضفة الغربية من فلسطين، وتتبع محافظة الخليل.",
+      "name_origin": "يُرجّح ارتباط اسم بيت عينون ببيت عنوت، الذي يُفسَّر بمعنى بيت الإلهة الكنعانية عناة.",
+      "local_administration": "بلدية سعير",
+      "administrative_area_id": 11
+    },
+    {
+      "id": 32,
+      "name_ar": "بيت مقدوم",
+      "name_en": "Beit Maqdum",
+      "latitude": 31.53537,
+      "elevation": 450,
+      "land_area": null,
+      "longitude": 34.97192,
+      "created_at": "2026-10-26T11:45:03.582",
+      "updated_at": "2026-10-26T11:45:03.582",
+      "description": "تقع بيت مقدوم في الضفة الغربية من فلسطين، وتتبع محافظة الخليل.",
+      "name_origin": "تربط رواية منشورة اسم بيت مقدوم بمدينة كنعانية قديمة تُدعى «مقيدة»، يُقال إن القرية قامت على أنقاضها.",
+      "local_administration": "بلدية الكوم المورق",
+      "administrative_area_id": 11
+    }
+  ],
+  "allGovernorates": [
+    {
+      "id": 10,
+      "name_ar": "بيت لحم",
+      "area_type": "governorate"
+    },
+    {
+      "id": 11,
+      "name_ar": "الخليل",
+      "area_type": "governorate"
+    },
+    {
+      "id": 1,
+      "name_ar": "نابلس",
+      "area_type": "governorate"
+    },
+    {
+      "id": 2,
+      "name_ar": "قلقيلية",
+      "area_type": "governorate"
+    },
+    {
+      "id": 3,
+      "name_ar": "جنين",
+      "area_type": "governorate"
+    },
+    {
+      "id": 4,
+      "name_ar": "طوباس والأغوار الشمالية",
+      "area_type": "governorate"
+    },
+    {
+      "id": 5,
+      "name_ar": "طولكرم",
+      "area_type": "governorate"
+    },
+    {
+      "id": 6,
+      "name_ar": "سلفيت",
+      "area_type": "governorate"
+    },
+    {
+      "id": 7,
+      "name_ar": "رام الله والبيرة",
+      "area_type": "governorate"
+    },
+    {
+      "id": 8,
+      "name_ar": "أريحا والأغوار",
+      "area_type": "governorate"
+    },
+    {
+      "id": 9,
+      "name_ar": "القدس",
+      "area_type": "governorate"
+    }
+  ],
+  "allNeighbors": [
+    {
+      "id": 10,
+      "notes": "جوار أراضٍ/حدود كما يورده المصدر؛ ليس قياس مسافة بين المركزين ولا إثباتًا لحدود قانونية حالية. http://vprofile.arij.org/jericho/pdfs/vprofile/Al%20Jiftlik_en_FINAL.pdf http://vprofile.arij.org/jericho/pdfs/vprofile/Fasayil_vp_Final.pdf; PDF page 5, location/borders paragraph",
+      "created_at": "2026-10-26T16:12:15.496",
+      "updated_at": "2026-10-26T16:12:15.496",
+      "village_id": 22,
+      "distance_km": null,
+      "relation_type": "neighbor",
+      "related_village_id": 23
+    },
+    {
+      "id": 11,
+      "notes": "جوار أراضٍ/حدود كما يورده المصدر؛ ليس قياس مسافة بين المركزين ولا إثباتًا لحدود قانونية حالية. http://vprofile.arij.org/jerusalem/pdfs/vprofile/Beit%20Duqqu_EN.pdf http://vprofile.arij.org/jerusalem/pdfs/vprofile/Al%20Qubeiba_EN.pdf; PDF page 5, location/borders paragraph",
+      "created_at": "2026-10-26T16:12:15.501",
+      "updated_at": "2026-10-26T16:12:15.501",
+      "village_id": 25,
+      "distance_km": null,
+      "relation_type": "neighbor",
+      "related_village_id": 26
+    },
+    {
+      "id": 12,
+      "notes": "جوار أراضٍ موثق تاريخيًا؛ ليس مسافة بين المركزين أو إثباتًا لحدود قانونية حالية. https://www.pcbs.gov.ps/Downloads/book608.pdf; Physical PDF page 21, Zububa locality paragraph: surrounded by Rummana lands.",
+      "created_at": "2026-10-27T11:56:50.296",
+      "updated_at": "2026-10-27T11:56:50.296",
+      "village_id": 7,
+      "distance_km": null,
+      "relation_type": "neighbor",
+      "related_village_id": 8
+    },
+    {
+      "id": 1,
+      "notes": "جوار أراضٍ/حدود كما يورده المصدر؛ ليس قياس مسافة بين المركزين ولا إثباتًا لحدود قانونية حالية. http://vprofile.arij.org/nablus/pdfs/vprofile/Beit%20Furik_vp_en.pdf; PDF page 5, location/borders paragraph",
+      "created_at": "2026-10-26T16:12:15.376",
+      "updated_at": "2026-10-26T16:12:15.376",
+      "village_id": 1,
+      "distance_km": null,
+      "relation_type": "neighbor",
+      "related_village_id": 22
+    },
+    {
+      "id": 2,
+      "notes": "جوار أراضٍ/حدود كما يورده المصدر؛ ليس قياس مسافة بين المركزين ولا إثباتًا لحدود قانونية حالية. http://vprofile.arij.org/nablus/pdfs/vprofile/Jamma%27in_vp_en.pdf http://vprofile.arij.org/nablus/pdfs/vprofile/Huwwara_tp_en.pdf; PDF page 5, location/borders paragraph",
+      "created_at": "2026-10-26T16:12:15.445",
+      "updated_at": "2026-10-26T16:12:15.445",
+      "village_id": 2,
+      "distance_km": null,
+      "relation_type": "neighbor",
+      "related_village_id": 3
+    },
+    {
+      "id": 3,
+      "notes": "جوار أراضٍ/حدود كما يورده المصدر؛ ليس قياس مسافة بين المركزين ولا إثباتًا لحدود قانونية حالية. http://vprofile.arij.org/nablus/pdfs/vprofile/Jamma%27in_vp_en.pdf http://vprofile.arij.org/salfit/pdfs/vprofile/Marda_vp_en.pdf; PDF page 5, location/borders paragraph",
+      "created_at": "2026-10-26T16:12:15.452",
+      "updated_at": "2026-10-26T16:12:15.452",
+      "village_id": 2,
+      "distance_km": null,
+      "relation_type": "neighbor",
+      "related_village_id": 17
+    },
+    {
+      "id": 4,
+      "notes": "جوار أراضٍ/حدود كما يورده المصدر؛ ليس قياس مسافة بين المركزين ولا إثباتًا لحدود قانونية حالية. http://vprofile.arij.org/qalqiliya/pdfs/vprofile/jit_vp_en.pdf; PDF page 5, location/borders paragraph",
+      "created_at": "2026-10-26T16:12:15.458",
+      "updated_at": "2026-10-26T16:12:15.458",
+      "village_id": 4,
+      "distance_km": null,
+      "relation_type": "neighbor",
+      "related_village_id": 5
+    },
+    {
+      "id": 5,
+      "notes": "جوار أراضٍ/حدود كما يورده المصدر؛ ليس قياس مسافة بين المركزين ولا إثباتًا لحدود قانونية حالية. http://vprofile.arij.org/qalqiliya/pdfs/vprofile/kafqaddum-vp-en.pdf; PDF page 5, location/borders paragraph",
+      "created_at": "2026-10-26T16:12:15.465",
+      "updated_at": "2026-10-26T16:12:15.465",
+      "village_id": 4,
+      "distance_km": null,
+      "relation_type": "neighbor",
+      "related_village_id": 6
+    },
+    {
+      "id": 6,
+      "notes": "جوار أراضٍ/حدود كما يورده المصدر؛ ليس قياس مسافة بين المركزين ولا إثباتًا لحدود قانونية حالية. http://vprofile.arij.org/salfit/pdfs/vprofile/Deir.pdf; PDF page 5, location/borders paragraph",
+      "created_at": "2026-10-26T16:12:15.471",
+      "updated_at": "2026-10-26T16:12:15.471",
+      "village_id": 4,
+      "distance_km": null,
+      "relation_type": "neighbor",
+      "related_village_id": 16
+    },
+    {
+      "id": 7,
+      "notes": "جوار أراضٍ/حدود كما يورده المصدر؛ ليس قياس مسافة بين المركزين ولا إثباتًا لحدود قانونية حالية. http://vprofile.arij.org/qalqiliya/pdfs/vprofile/jit_vp_en.pdf http://vprofile.arij.org/qalqiliya/pdfs/vprofile/kafqaddum-vp-en.pdf; PDF page 5, location/borders paragraph",
+      "created_at": "2026-10-26T16:12:15.477",
+      "updated_at": "2026-10-26T16:12:15.477",
+      "village_id": 5,
+      "distance_km": null,
+      "relation_type": "neighbor",
+      "related_village_id": 6
+    },
+    {
+      "id": 8,
+      "notes": "جوار أراضٍ/حدود كما يورده المصدر؛ ليس قياس مسافة بين المركزين ولا إثباتًا لحدود قانونية حالية. http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=97 http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=98; PDF page 3, location/borders paragraph",
+      "created_at": "2026-10-26T16:12:15.482",
+      "updated_at": "2026-10-26T16:12:15.482",
+      "village_id": 10,
+      "distance_km": null,
+      "relation_type": "neighbor",
+      "related_village_id": 11
+    },
+    {
+      "id": 9,
+      "notes": "جوار أراضٍ/حدود كما يورده المصدر؛ ليس قياس مسافة بين المركزين ولا إثباتًا لحدود قانونية حالية. http://vprofile.arij.org/ramallah/pdfs/vprofile/Bi%27lin.pdf http://vprofile.arij.org/ramallah/pdfs/vprofile/Kafr%20Ni%27ma_vp_en.pdf; PDF page 5, location/borders paragraph",
+      "created_at": "2026-10-26T16:12:15.489",
+      "updated_at": "2026-10-26T16:12:15.489",
+      "village_id": 19,
+      "distance_km": null,
+      "relation_type": "neighbor",
+      "related_village_id": 20
+    }
+  ],
+  "affectedNames": [],
+  "affectedNeighbors": [],
+  "candidateDuplicates": [],
+  "triggers": [],
+  "views": [],
+  "materializedViews": [],
+  "repositoryReview": {
+    "modulesPresent": [
+      "villages"
+    ],
+    "workingTreeIdentityReferenceFiles": [
+      "docs/villages-id-correction.md",
+      "docs/locality-descriptions.md",
+      "docs/villages-geography-pilot-dataset.md",
+      "docs/villages-geography-design.md",
+      "docs/data/village-id-correction.json",
+      "docs/village-governorate-id-order.md",
+      "docs/data/village-governorate-id-order.json",
+      "docs/data/locality-description-rewrite.json",
+      "tests/villages/geography-enrichment.test.ts",
+      "docs/data/west-bank-final-village-names-evidence.json",
+      "docs/data/west-bank-final-village-names-apply.md",
+      "docs/data/west-bank-final-village-names-apply.json",
+      "docs/sql/verify-west-bank-name-origins.sql",
+      "docs/data/west-bank-geography-enrichment-dry-run.json",
+      "docs/data/west-bank-geography-elevation-audit.json",
+      "docs/data/west-bank-geography-coordinate-evidence.json",
+      "docs/data/west-bank-land-area-research.json",
+      "prisma/data/west-bank-village-id-order.json",
+      "docs/data/west-bank-land-area-apply.md",
+      "docs/data/west-bank-pilot-dry-run.json",
+      "tests/fixtures/pcbs-west-bank-selected.csv",
+      "docs/data/west-bank-land-area-apply.json",
+      "docs/data/west-bank-numeric-completion.md",
+      "docs/data/west-bank-geography-final-review.json",
+      "docs/data/west-bank-numeric-completion-research.json",
+      "prisma/data/west-bank-pilot.json",
+      "docs/data/west-bank-numeric-completion-apply.json",
+      "prisma/data/west-bank-geography-enrichment.json",
+      "prisma/data/west-bank-locality-descriptions.json",
+      "docs/data/west-bank-missing-geography-apply.json",
+      "docs/data/west-bank-name-origin-published.json",
+      "docs/data/west-bank-missing-geography-apply.md",
+      "docs/data/west-bank-land-area-research.md",
+      "docs/data/west-bank-missing-geography-research.json",
+      "docs/data/west-bank-name-origin-palqura-review.md",
+      "docs/data/west-bank-name-origin-apply.md",
+      "docs/data/west-bank-missing-geography-research.md",
+      "docs/data/west-bank-name-origin-apply.json",
+      "docs/sql/verify-village-governorate-id-order.sql",
+      "docs/data/west-bank-geography-enrichment.md",
+      "docs/data/west-bank-name-origin-palqura-review.json"
+    ],
+    "locallyAvailableRefs": [
+      {
+        "ref": "refs/heads/feature/database-schema",
+        "matches": [],
+        "remoteFetchPerformed": false
+      },
+      {
+        "ref": "refs/heads/feature/villages-geography",
+        "matches": [
+          "refs/heads/feature/villages-geography:docs/data/locality-description-rewrite.json",
+          "refs/heads/feature/villages-geography:docs/data/village-governorate-id-order.json",
+          "refs/heads/feature/villages-geography:docs/data/village-id-correction.json",
+          "refs/heads/feature/villages-geography:docs/data/west-bank-geography-coordinate-evidence.json",
+          "refs/heads/feature/villages-geography:docs/data/west-bank-geography-elevation-audit.json",
+          "refs/heads/feature/villages-geography:docs/data/west-bank-geography-enrichment-dry-run.json",
+          "refs/heads/feature/villages-geography:docs/data/west-bank-geography-enrichment.md",
+          "refs/heads/feature/villages-geography:docs/data/west-bank-geography-final-review.json",
+          "refs/heads/feature/villages-geography:docs/data/west-bank-missing-geography-apply.json",
+          "refs/heads/feature/villages-geography:docs/data/west-bank-missing-geography-apply.md",
+          "refs/heads/feature/villages-geography:docs/data/west-bank-missing-geography-research.json",
+          "refs/heads/feature/villages-geography:docs/data/west-bank-missing-geography-research.md",
+          "refs/heads/feature/villages-geography:docs/data/west-bank-pilot-dry-run.json",
+          "refs/heads/feature/villages-geography:docs/locality-descriptions.md",
+          "refs/heads/feature/villages-geography:docs/sql/verify-village-governorate-id-order.sql",
+          "refs/heads/feature/villages-geography:docs/village-governorate-id-order.md",
+          "refs/heads/feature/villages-geography:docs/villages-geography-design.md",
+          "refs/heads/feature/villages-geography:docs/villages-geography-pilot-dataset.md",
+          "refs/heads/feature/villages-geography:docs/villages-id-correction.md",
+          "refs/heads/feature/villages-geography:prisma/data/west-bank-geography-enrichment.json",
+          "refs/heads/feature/villages-geography:prisma/data/west-bank-locality-descriptions.json",
+          "refs/heads/feature/villages-geography:prisma/data/west-bank-pilot.json",
+          "refs/heads/feature/villages-geography:prisma/data/west-bank-village-id-order.json",
+          "refs/heads/feature/villages-geography:tests/fixtures/pcbs-west-bank-selected.csv",
+          "refs/heads/feature/villages-geography:tests/villages/geography-enrichment.test.ts"
+        ],
+        "remoteFetchPerformed": false
+      },
+      {
+        "ref": "refs/heads/main",
+        "matches": [],
+        "remoteFetchPerformed": false
+      },
+      {
+        "ref": "refs/heads/setup/backend-initialization",
+        "matches": [],
+        "remoteFetchPerformed": false
+      },
+      {
+        "ref": "refs/heads/setup/project-architecture",
+        "matches": [],
+        "remoteFetchPerformed": false
+      },
+      {
+        "ref": "refs/remotes/origin/HEAD",
+        "matches": [],
+        "remoteFetchPerformed": false
+      },
+      {
+        "ref": "refs/remotes/origin/feature/database-schema",
+        "matches": [],
+        "remoteFetchPerformed": false
+      },
+      {
+        "ref": "refs/remotes/origin/feature/villages-geography",
+        "matches": [
+          "refs/remotes/origin/feature/villages-geography:docs/data/locality-description-rewrite.json",
+          "refs/remotes/origin/feature/villages-geography:docs/data/village-governorate-id-order.json",
+          "refs/remotes/origin/feature/villages-geography:docs/data/village-id-correction.json",
+          "refs/remotes/origin/feature/villages-geography:docs/data/west-bank-geography-coordinate-evidence.json",
+          "refs/remotes/origin/feature/villages-geography:docs/data/west-bank-geography-elevation-audit.json",
+          "refs/remotes/origin/feature/villages-geography:docs/data/west-bank-geography-enrichment-dry-run.json",
+          "refs/remotes/origin/feature/villages-geography:docs/data/west-bank-geography-enrichment.md",
+          "refs/remotes/origin/feature/villages-geography:docs/data/west-bank-geography-final-review.json",
+          "refs/remotes/origin/feature/villages-geography:docs/data/west-bank-missing-geography-apply.json",
+          "refs/remotes/origin/feature/villages-geography:docs/data/west-bank-missing-geography-apply.md",
+          "refs/remotes/origin/feature/villages-geography:docs/data/west-bank-missing-geography-research.json",
+          "refs/remotes/origin/feature/villages-geography:docs/data/west-bank-missing-geography-research.md",
+          "refs/remotes/origin/feature/villages-geography:docs/data/west-bank-pilot-dry-run.json",
+          "refs/remotes/origin/feature/villages-geography:docs/locality-descriptions.md",
+          "refs/remotes/origin/feature/villages-geography:docs/sql/verify-village-governorate-id-order.sql",
+          "refs/remotes/origin/feature/villages-geography:docs/village-governorate-id-order.md",
+          "refs/remotes/origin/feature/villages-geography:docs/villages-geography-design.md",
+          "refs/remotes/origin/feature/villages-geography:docs/villages-geography-pilot-dataset.md",
+          "refs/remotes/origin/feature/villages-geography:docs/villages-id-correction.md",
+          "refs/remotes/origin/feature/villages-geography:prisma/data/west-bank-geography-enrichment.json",
+          "refs/remotes/origin/feature/villages-geography:prisma/data/west-bank-locality-descriptions.json",
+          "refs/remotes/origin/feature/villages-geography:prisma/data/west-bank-pilot.json",
+          "refs/remotes/origin/feature/villages-geography:prisma/data/west-bank-village-id-order.json",
+          "refs/remotes/origin/feature/villages-geography:tests/fixtures/pcbs-west-bank-selected.csv",
+          "refs/remotes/origin/feature/villages-geography:tests/villages/geography-enrichment.test.ts"
+        ],
+        "remoteFetchPerformed": false
+      },
+      {
+        "ref": "refs/remotes/origin/main",
+        "matches": [],
+        "remoteFetchPerformed": false
+      },
+      {
+        "ref": "refs/remotes/origin/setup/backend-initialization",
+        "matches": [],
+        "remoteFetchPerformed": false
+      },
+      {
+        "ref": "refs/remotes/origin/setup/project-architecture",
+        "matches": [],
+        "remoteFetchPerformed": false
+      }
+    ],
+    "externalBranchesAndDatabasesVerified": false,
+    "limitations": "لا توجد نسخ وحدات الزميلات المنفذة هنا، ولم يُجر fetch أو تواصل. خلو القاعدة المحلية لا يثبت خلو فروعهن أو روابط العملاء أو الكاش.",
+    "owners": {
+      "Alaa": [
+        "Population_Records",
+        "Historical_Events",
+        "Heritage_Items",
+        "Landmarks"
+      ],
+      "Zakia": [
+        "Agriculture",
+        "Facilities"
+      ],
+      "Aya": [
+        "Audit_Logs entity_type/entity_id and JSON snapshots; client/auth caches"
+      ]
+    }
+  }
+}

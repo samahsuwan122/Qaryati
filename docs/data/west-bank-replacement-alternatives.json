@@ -1,0 +1,1384 @@
+{
+  "version": 1,
+  "reviewedOn": "2026-10-27",
+  "status": "research_only_no_replacement_authorized",
+  "recommendationBasis": "Required fields complete as source-reported reference values for the named locality/cadastral extent and stated period. Not a guarantee of a unified current PCBS polygon, surveyed center or independently proven etymology.",
+  "measurementUnitPolicy": {
+    "land_area": "metric_dunum",
+    "squareMetersPerDunum": 1000,
+    "elevation": "meters above sea level; source-reported locality reference",
+    "coordinateSystem": "EPSG:4326",
+    "coordinateOrder": "latitude,longitude"
+  },
+  "sources": {
+    "pcbs2017": {
+      "url": "https://www.pcbs.gov.ps/Downloads/book2498.pdf",
+      "publisher": "الجهاز المركزي للإحصاء الفلسطيني",
+      "publicationYear": 2019,
+      "referenceYear": 2017,
+      "locator": "Table4 PDF40 Ramin; Table12 PDF55 Tarqumiya and Surif; original downloaded PDF and images inspected",
+      "accessedOn": "2026-10-27"
+    },
+    "directory2017": {
+      "url": "https://www.pcbs.gov.ps/Portals/_PCBS/Class/English/Geography/localities-2017-class.pdf",
+      "publisher": "الجهاز المركزي للإحصاء الفلسطيني",
+      "publicationYear": 2019,
+      "referenceYear": 2017,
+      "locator": "Hebron PDF76: Tarqumiya/Surif have no combined-locality annotation; Taffuh/Kharas/Idhna explicitly have included localities",
+      "accessedOn": "2026-10-27"
+    },
+    "cec2025": {
+      "url": "https://www.elections.ps/Portals/0/dalel2025ex.xlsx",
+      "publisher": "لجنة الانتخابات المركزية",
+      "publicationYear": 2025,
+      "referenceYear": 2025,
+      "locator": "sheet3 rows133 Ramin,558 Tarqumiya,600 Surif; authority code equals the sole listed locality code in each row",
+      "accessedOn": "2026-10-27"
+    },
+    "pcbsTulkarm": {
+      "url": "https://www.pcbs.gov.ps/Downloads/book619.pdf#page=82",
+      "publisher": "الجهاز المركزي للإحصاء الفلسطيني",
+      "publicationYear": 2000,
+      "publicationMonth": 7,
+      "measurementYear": null,
+      "locator": "Physical/printed p82; existing PDF and page image visually inspected; Ramin340m,total8868,builtup177",
+      "accessedOn": "2026-10-27"
+    },
+    "pcbsHebron": {
+      "url": "https://www.pcbs.gov.ps/Downloads/book627.pdf",
+      "publisher": "الجهاز المركزي للإحصاء الفلسطيني",
+      "publicationYear": 2000,
+      "publicationMonth": 8,
+      "measurementYear": null,
+      "locator": "Physical/printedp70 Tarqumiya500m,total21188,builtup650; p27 Surif570m,total32150,builtup1505; images visually inspected",
+      "accessedOn": "2026-10-27"
+    },
+    "raminOrigin": {
+      "url": "https://www.palestineremembered.com/GeoPoints/Ramin_1508/Article_2939.html",
+      "publisher": "فلسطين في الذاكرة؛ مادة منقولة عن طولكرم نت",
+      "publicationDate": "2007-08-05",
+      "publicationYear": 2007,
+      "attribution": "مساهمة alramene، قسم أصل التسمية؛ تفسير سرياني ورواية رابن؛ ليست دراسة لغوية مستقلة",
+      "accessedOn": "2026-10-27"
+    },
+    "tarqumiyaOrigin": {
+      "url": "https://palqura.com/ar/article/725/تَرْقُومّيا",
+      "publisher": "موسوعة القرى الفلسطينية",
+      "publicationYear": null,
+      "attribution": "قسم سبب التسمية يحيل إلى يونس عمرو ونجاح أبو سارة، الزوايا والمقامات في خليل الرحمن ص156. الأصل لم يقرأ مباشرة، ولا نثبت التطابق الأثري مع يفتاح",
+      "accessedOn": "2026-10-27"
+    },
+    "surifOrigin": {
+      "url": "https://palqura.com/ar/article/721/صوريف",
+      "publisher": "موسوعة القرى الفلسطينية",
+      "publicationYear": null,
+      "attribution": "تفسير سريفا/سك الدراهم أو سور/سوار الريف. القائمة تذكر الباحث فيدال شبير وبلدية صوريف والدباغ1972 دون تعيين دقيق لكل فقرة. إحالة عارف العارف إلى أوائل القرن19 تبدو مضطربة زمنيًا، فلا تُنقل ولا يُدّعى تحقق مستقل.",
+      "accessedOn": "2026-10-27"
+    },
+    "tarqumiyaLand": {
+      "url": "https://www.pla.pna.ps/ar/Village/34/ترقوميا",
+      "publisher": "سلطة الأراضي الفلسطينية — مكتب تسوية ترقوميا",
+      "publicationYear": null,
+      "referenceDate": "2019-12-30",
+      "measurementYear": null,
+      "locator": "المساحة الاجمالية23440دونم،86حوضًا؛ المنجز3662دونم و15حوضًا مختلف؛ حالة المعلومات مؤرخة صراحة",
+      "accessedOn": "2026-10-27"
+    },
+    "surifLand": {
+      "url": "https://www.pla.pna.ps/ar/Village/171/صوريف",
+      "publisher": "سلطة الأراضي الفلسطينية — مكتب تسوية صوريف",
+      "publicationYear": null,
+      "referenceDate": "2019-12-30",
+      "measurementYear": null,
+      "locator": "المساحة الاجمالية31133دونم؛122حوضًا:100خارج الجدار و22داخله؛ المنجز2104دونم و13حوضًا ليس الإجمالي",
+      "accessedOn": "2026-10-27"
+    },
+    "surifAdministration2026": {
+      "url": "https://www.molg.pna.ps/EN/articles/30098/",
+      "publisher": "وزارة الحكم المحلي",
+      "publicationDate": "2026-10-18",
+      "publicationYear": 2026,
+      "locator": "اتفاقية مديرية الحكم المحلي في محافظة الخليل مع بلدية صوريف",
+      "accessedOn": "2026-10-27"
+    },
+    "osm": {
+      "url": "https://download.geofabrik.de/asia/israel-and-palestine-261024.osm.pbf",
+      "publisher": "مساهمو OpenStreetMap؛ توزيع Geofabrik",
+      "license": "ODbL",
+      "referenceDate": "2026-10-24",
+      "locator": "Local retained PBF and extracted place nodes; no live edit or geocoding guess",
+      "sha256": "62eac87387b85b55fb4e4ea8aac4bd7d3d1ed2d60c0c936f755c534c78bf1fbb",
+      "accessedOn": "2026-10-27"
+    },
+    "geonames": {
+      "url": "https://download.geonames.org/export/dump/PS.zip",
+      "publisher": "GeoNames",
+      "license": "CC BY4.0",
+      "publicationYear": null,
+      "locator": "Retained PS.txt, P/PPL name matches; DEM is NOT a surveyed locality elevation",
+      "accessedOn": "2026-10-27"
+    },
+    "taffuhAbout": {
+      "url": "https://www.taffouh.org/ar/taffouh/about",
+      "publisher": "بلدية تفوح",
+      "publicationYear": null,
+      "locator": "20300dunum after municipal expansion2007–2008, builtup628 separate; not selected as individual-locality total",
+      "accessedOn": "2026-10-27"
+    },
+    "taffuhNaming": {
+      "url": "https://www.taffouh.org/ar/taffouh/naming",
+      "publisher": "بلدية تفوح",
+      "publicationYear": null,
+      "locator": "Published apple/tuffaha traditions; no independent proof",
+      "accessedOn": "2026-10-27"
+    },
+    "taffuhLand": {
+      "url": "https://www.pla.pna.ps/ar/Village/57/تفوح",
+      "publisher": "سلطة الأراضي الفلسطينية",
+      "referenceDate": "2019-12-30",
+      "locator": "11818dunum,50basins; retained as differing scope rather than substituted into a combined municipality",
+      "accessedOn": "2026-10-27"
+    },
+    "beitLidOrigin": {
+      "url": "https://palqura.com/ar/article/1153/تاريخ-القرية",
+      "publisher": "موسوعة القرى الفلسطينية",
+      "publicationYear": null,
+      "locator": "Lod/house of leader tradition; potential conflation with al-Ludd/Dajjal passage not independently resolved; not recommended in this batch",
+      "accessedOn": "2026-10-27"
+    },
+    "raminPalqura": {
+      "url": "https://palqura.com/ar/article/1167/السكان",
+      "publisher": "موسوعة القرى الفلسطينية",
+      "publicationYear": null,
+      "locator": "Ramin area8868 separated from builtup300; bordering localities; lacks naming paragraph, supplied from actual PR2939 instead",
+      "accessedOn": "2026-10-27"
+    },
+    "tarqumiyaAgreementStudy": {
+      "url": "https://dspace.alquds.edu/server/api/core/bitstreams/da89c821-02cc-43f8-9551-44d630d29832/content",
+      "publisher": "جامعة القدس — دراسة تسوية الأراضي",
+      "publicationYear": null,
+      "locator": "printed100 table5.3, source2016 land-settlement annual report: Surif31133, Tarqumiya20853. Agreement areas, not a fresh independent village survey.",
+      "accessedOn": "2026-10-27"
+    }
+  },
+  "recommendedCandidates": [
+    {
+      "candidateKey": "ramin",
+      "replacesCurrentId": 15,
+      "newIdProposed": 34,
+      "pcbsCode": "100730",
+      "governorateId": 5,
+      "classification2017": {
+        "type": 2,
+        "label": "Rural"
+      },
+      "requiredFieldsComplete": true,
+      "replacementApplied": false,
+      "fields": {
+        "name_ar": {
+          "value": "رامين",
+          "sources": [
+            "pcbs2017"
+          ],
+          "locator": "PDF40/Table4",
+          "scope": "التجمع نفسه 100730"
+        },
+        "name_en": {
+          "value": "Ramin",
+          "sources": [
+            "pcbs2017",
+            "cec2025"
+          ],
+          "locator": "PCBS40; CEC row133",
+          "scope": "الاسم الإنجليزي الإحصائي"
+        },
+        "governorate": {
+          "value": "طولكرم",
+          "sources": [
+            "pcbs2017"
+          ],
+          "locator": "Table4",
+          "scope": "معرف المحافظة الحالي5؛ لا يتغير"
+        },
+        "local_administration": {
+          "value": "مجلس قروي رامين",
+          "sources": [
+            "cec2025"
+          ],
+          "locator": "sheet3 row133; authority100730",
+          "scope": "هيئة قروية مستقلة في دليل2025؛ لا تُستعار مساحة بلدية عنبتا"
+        },
+        "description": {
+          "value": "تقع رامين شرق مدينة طولكرم، وتتبع محافظة طولكرم في الضفة الغربية.",
+          "sources": [
+            "pcbsTulkarm"
+          ],
+          "locator": "p82",
+          "scope": "اتجاه موثق؛ المسافات المتعارضة حُذفت"
+        },
+        "coordinates": {
+          "value": {
+            "latitude": 32.285655,
+            "longitude": 35.149944
+          },
+          "sources": [
+            "osm"
+          ],
+          "locator": "https://www.openstreetmap.org/node/432422093",
+          "scope": "WGS84 EPSG:4326; latitude then longitude; approximate locality label node, not a surveyed official center",
+          "nodeId": 432422093,
+          "nodeVersion": 5,
+          "nodeModifiedAt": "2021-06-26 20:21:01+00:00",
+          "originalLatitude": 32.2856551,
+          "originalLongitude": 35.1499442,
+          "approximate": true
+        },
+        "elevation": {
+          "value": 340,
+          "sources": [
+            "pcbsTulkarm"
+          ],
+          "locator": "p82 locality paragraph",
+          "scope": "متر فوق البحر؛ ارتفاع مرجعي منشور للتجمع في2000، لا قياس عند نقطةOSM",
+          "unit": "m",
+          "measurementYear": null,
+          "referenceYear": 2000
+        },
+        "land_area": {
+          "value": 8868,
+          "sources": [
+            "pcbsTulkarm",
+            "raminPalqura"
+          ],
+          "locator": "p82: total8868 versus builtup177",
+          "scope": "إجمالي أرض رامين وحدها في دليلPCBS2000؛ لا مبني177/300 ولا نطاق بلدية عنبتا",
+          "unit": "metric_dunum",
+          "squareMetersPerDunum": 1000,
+          "kind": "total_locality_land",
+          "scopeKind": "single_named_locality_source_extent",
+          "referenceYear": 2000,
+          "measurementYear": null
+        },
+        "name_origin": {
+          "value": "يُفسَّر الاسم بالسريانية بمعنى الأماكن العالية والمشرفة، وتربطه رواية أخرى بشخص يُدعى رابن، دون حسم تاريخي.",
+          "sources": [
+            "raminOrigin"
+          ],
+          "locator": "قسم أصل التسمية",
+          "scope": "C؛ تفسير لغوي ورواية منشوران، لا اشتقاق مستقل مثبت",
+          "evidenceClass": "C",
+          "independentlyEstablished": false
+        }
+      },
+      "nearbyLocalities": [
+        {
+          "name_ar": "كفر اللبد",
+          "currentVillageId": 13,
+          "relation_type": "neighbor",
+          "distance_km": null,
+          "sources": [
+            "pcbsTulkarm"
+          ],
+          "locator": "p82 surrounding lands paragraph"
+        },
+        {
+          "name_ar": "عنبتا",
+          "currentVillageId": null,
+          "sources": [
+            "pcbsTulkarm"
+          ]
+        },
+        {
+          "name_ar": "بزاريا",
+          "currentVillageId": null,
+          "sources": [
+            "pcbsTulkarm"
+          ]
+        },
+        {
+          "name_ar": "برقة",
+          "currentVillageId": null,
+          "sources": [
+            "pcbsTulkarm"
+          ]
+        },
+        {
+          "name_ar": "دير شرف",
+          "currentVillageId": null,
+          "sources": [
+            "pcbsTulkarm"
+          ]
+        },
+        {
+          "name_ar": "بيت ليد",
+          "currentVillageId": null,
+          "sources": [
+            "pcbsTulkarm"
+          ]
+        }
+      ],
+      "alternativeNamesProposed": [],
+      "limitations": [
+        "Source publication2000 is not measurement year; no current boundary polygon or official center promised.",
+        "Older generic web summaries suggesting dependence on Anabta do not override the explicit CEC2025 independent Ramin authority.",
+        "PalQura8.868 is read as8868 from the explicit original PCBS numeral, not guessed decimal conversion."
+      ]
+    },
+    {
+      "candidateKey": "tarqumiya",
+      "replacesCurrentId": 31,
+      "newIdProposed": 35,
+      "pcbsCode": "502640",
+      "governorateId": 11,
+      "classification2017": {
+        "type": 1,
+        "label": "Urban"
+      },
+      "requiredFieldsComplete": true,
+      "replacementApplied": false,
+      "fields": {
+        "name_ar": {
+          "value": "ترقوميا",
+          "sources": [
+            "pcbs2017"
+          ],
+          "locator": "PDF55/Table12",
+          "scope": "التجمع502640، لا تجميع لقرى متعددة"
+        },
+        "name_en": {
+          "value": "Tarqumiya",
+          "sources": [
+            "pcbs2017",
+            "cec2025"
+          ],
+          "locator": "PCBS55; CEC row558",
+          "scope": "اسم إحصائي؛ OSM يستعملTarqumiyah كصيغة نقل"
+        },
+        "governorate": {
+          "value": "الخليل",
+          "sources": [
+            "pcbs2017"
+          ],
+          "locator": "Table12",
+          "scope": "معرف المحافظة الحالي11"
+        },
+        "local_administration": {
+          "value": "بلدية ترقوميا",
+          "sources": [
+            "cec2025"
+          ],
+          "locator": "sheet3 row558; authority502640",
+          "scope": "الدليل لا يسرد تجمعات أخرى ضمن الهيئة؛ المحافظة لا البلدية هيFK"
+        },
+        "description": {
+          "value": "تقع ترقوميا شمال غرب مدينة الخليل، وتتبع محافظة الخليل في الضفة الغربية.",
+          "sources": [
+            "pcbsHebron"
+          ],
+          "locator": "p70",
+          "scope": "لا مسافة مختارة بين9و12و15كم"
+        },
+        "coordinates": {
+          "value": {
+            "latitude": 31.575325,
+            "longitude": 35.008919
+          },
+          "sources": [
+            "osm"
+          ],
+          "locator": "https://www.openstreetmap.org/node/332951238",
+          "scope": "WGS84 EPSG:4326; latitude then longitude; approximate locality label node, not a surveyed official center",
+          "nodeId": 332951238,
+          "nodeVersion": 11,
+          "nodeModifiedAt": "2026-09-30 12:58:47+00:00",
+          "originalLatitude": 31.575325,
+          "originalLongitude": 35.0089188,
+          "approximate": true
+        },
+        "elevation": {
+          "value": 500,
+          "sources": [
+            "pcbsHebron"
+          ],
+          "locator": "p70 locality paragraph",
+          "scope": "متر فوق البحر؛ مرجع التجمع فيPCBS2000، لا منسوب قمة أو متوسط محسوب",
+          "unit": "m",
+          "measurementYear": null,
+          "referenceYear": 2000
+        },
+        "land_area": {
+          "value": 23440,
+          "sources": [
+            "tarqumiyaLand"
+          ],
+          "locator": "total field;86basins; explicit information as-of2019-12-30",
+          "scope": "إجمالي نطاق تسوية أرض ترقوميا المسمى،86حوضًا، وليس3662المنجز أو حدود الهيئة الانتخابية أو مجموع قرى. الرقم مقيد بنطاق المكتب وزمنه، لا ضمان تماثله مع مضلعPCBS2000.",
+          "unit": "metric_dunum",
+          "squareMetersPerDunum": 1000,
+          "kind": "total_locality_land",
+          "scopeKind": "single_named_cadastral_locality_source_extent",
+          "referenceDate": "2019-12-30",
+          "measurementYear": null
+        },
+        "name_origin": {
+          "value": "يُرجّح ارتباط الاسم بـ«تريكومياس» بمعنى القرى الثلاث، وهو تفسير منشور لم يُحسم تاريخيًا.",
+          "sources": [
+            "tarqumiyaOrigin"
+          ],
+          "locator": "قسم سبب التسمية؛ إحالة عمرو وأبو سارة ص156",
+          "scope": "B؛ لا إثبات للتطابق مع يفتاح أو استمرار اسم تاريخي محدد",
+          "evidenceClass": "B",
+          "independentlyEstablished": false
+        }
+      },
+      "nearbyLocalities": [
+        {
+          "name_ar": "بيت أولا",
+          "currentVillageId": null,
+          "sources": [
+            "tarqumiyaLand"
+          ]
+        },
+        {
+          "name_ar": "بيت كاحل",
+          "currentVillageId": null,
+          "sources": [
+            "tarqumiyaLand"
+          ]
+        },
+        {
+          "name_ar": "تفوح",
+          "currentVillageId": null,
+          "sources": [
+            "tarqumiyaLand"
+          ]
+        },
+        {
+          "name_ar": "إذنا",
+          "currentVillageId": null,
+          "sources": [
+            "tarqumiyaLand"
+          ]
+        },
+        {
+          "name_ar": "سوبا",
+          "currentVillageId": null,
+          "sources": [
+            "tarqumiyaLand"
+          ]
+        }
+      ],
+      "alternativeNamesProposed": [
+        {
+          "name": "Tarqumiyah",
+          "language": "en",
+          "name_type": "transliteration",
+          "sources": [
+            "osm"
+          ],
+          "locator": "node332951238 name:en"
+        }
+      ],
+      "otherPublishedMeasurements": [
+        {
+          "value": 21188,
+          "unit": "metric_dunum",
+          "source": "pcbsHebron",
+          "referenceYear": 2000,
+          "scope": "Named locality historical total, builtup650 separate"
+        },
+        {
+          "value": 20853,
+          "unit": "metric_dunum",
+          "source": "tarqumiyaAgreementStudy",
+          "referenceYear": 2016,
+          "scope": "Cooperation agreement extent; not necessarily final/2019 surveyed coverage"
+        },
+        {
+          "value": 21000,
+          "unit": "metric_dunum",
+          "source": "tarqumiyaOrigin",
+          "scope": "Approximate unnamed-year total"
+        },
+        {
+          "value": 490,
+          "unit": "m",
+          "source": "tarqumiyaOrigin",
+          "scope": "Descriptive altitude not a matched surveyed point"
+        }
+      ],
+      "limitations": [
+        "Selected land value is the dated official FULL named settlement extent; all86basins, not15completed. No reconstructed equivalence of historical/municipal polygons.",
+        "No independently established etymology or dated elevation survey.",
+        "Tarqumiya naming means three villages in a published interpretation; it does not turn the present cadastral total into a sum of three modern municipalities."
+      ]
+    },
+    {
+      "candidateKey": "surif",
+      "replacesCurrentId": 32,
+      "newIdProposed": 36,
+      "pcbsCode": "502450",
+      "governorateId": 11,
+      "classification2017": {
+        "type": 1,
+        "label": "Urban"
+      },
+      "requiredFieldsComplete": true,
+      "replacementApplied": false,
+      "fields": {
+        "name_ar": {
+          "value": "صوريف",
+          "sources": [
+            "pcbs2017"
+          ],
+          "locator": "PDF55/Table12",
+          "scope": "التجمع502450"
+        },
+        "name_en": {
+          "value": "Surif",
+          "sources": [
+            "pcbs2017",
+            "cec2025"
+          ],
+          "locator": "PCBS55; CEC row600",
+          "scope": "الاسم الإنجليزي الإحصائي"
+        },
+        "governorate": {
+          "value": "الخليل",
+          "sources": [
+            "pcbs2017"
+          ],
+          "locator": "Table12",
+          "scope": "معرف المحافظة الحالي11"
+        },
+        "local_administration": {
+          "value": "بلدية صوريف",
+          "sources": [
+            "cec2025",
+            "surifAdministration2026"
+          ],
+          "locator": "CEC row600; MOLG2026-10-18",
+          "scope": "هيئة صوريف المسماة؛ لا خلط بين الخدمات البلدية ومجموع مساحة تجمعات تابعة"
+        },
+        "description": {
+          "value": "تقع صوريف شمال مدينة الخليل، وتتبع محافظة الخليل في الضفة الغربية.",
+          "sources": [
+            "pcbsHebron"
+          ],
+          "locator": "p27",
+          "scope": "الشمال موثق فيPCBS؛ لا مسافات غير متجانسة"
+        },
+        "coordinates": {
+          "value": {
+            "latitude": 31.650401,
+            "longitude": 35.064113
+          },
+          "sources": [
+            "osm"
+          ],
+          "locator": "https://www.openstreetmap.org/node/332951399",
+          "scope": "WGS84 EPSG:4326; latitude then longitude; approximate locality label node, not a surveyed official center",
+          "nodeId": 332951399,
+          "nodeVersion": 24,
+          "nodeModifiedAt": "2026-09-30 12:58:47+00:00",
+          "originalLatitude": 31.6504009,
+          "originalLongitude": 35.0641131,
+          "approximate": true
+        },
+        "elevation": {
+          "value": 570,
+          "sources": [
+            "pcbsHebron"
+          ],
+          "locator": "p27 locality paragraph",
+          "scope": "متر فوق البحر؛ ارتفاع مرجعي للتجمع في2000، لا متوسط575–600 ولا ارتفاع عقدةOSM",
+          "unit": "m",
+          "measurementYear": null,
+          "referenceYear": 2000
+        },
+        "land_area": {
+          "value": 31133,
+          "sources": [
+            "surifLand",
+            "tarqumiyaAgreementStudy"
+          ],
+          "locator": "full total;122basins=100outside+22inside wall; asof2019-12-30",
+          "scope": "إجمالي أرض نطاق تسوية صوريف المسمى بجميع أحواضه122، داخل الجدار وخارجه؛ ليس2104المنجز أو15034في وصف بلدي آخر، ولا مجموع مساحات قرى تابعة إداريًا.",
+          "unit": "metric_dunum",
+          "squareMetersPerDunum": 1000,
+          "kind": "total_locality_land",
+          "scopeKind": "single_named_cadastral_locality_source_extent",
+          "referenceDate": "2019-12-30",
+          "measurementYear": null
+        },
+        "name_origin": {
+          "value": "توجد تفسيرات تربط الاسم بـ«سريفا» بمعنى سكّ الدراهم، أو بـ«سور الريف»؛ ولم يُحسم أصله.",
+          "sources": [
+            "surifOrigin"
+          ],
+          "locator": "قسم سبب التسمية",
+          "scope": "C؛ تفسيران منشوران؛ لا إثبات معمل سك أو تأريخ الرواية المضطرب",
+          "evidenceClass": "C",
+          "independentlyEstablished": false
+        }
+      },
+      "nearbyLocalities": [
+        {
+          "name_ar": "بيت أمر",
+          "currentVillageId": null,
+          "sources": [
+            "surifLand",
+            "pcbsHebron"
+          ]
+        },
+        {
+          "name_ar": "حلحول",
+          "currentVillageId": null,
+          "sources": [
+            "surifLand",
+            "pcbsHebron"
+          ]
+        },
+        {
+          "name_ar": "الجبعة",
+          "currentVillageId": null,
+          "sources": [
+            "surifLand",
+            "pcbsHebron"
+          ]
+        },
+        {
+          "name_ar": "خاراس",
+          "currentVillageId": null,
+          "sources": [
+            "surifLand",
+            "pcbsHebron"
+          ]
+        }
+      ],
+      "alternativeNamesProposed": [],
+      "otherPublishedMeasurements": [
+        {
+          "value": 32150,
+          "unit": "metric_dunum",
+          "source": "pcbsHebron",
+          "referenceYear": 2000,
+          "scope": "Historical locality total, builtup1505 separate"
+        },
+        {
+          "value": 37876,
+          "unit": "metric_dunum",
+          "source": "surifOrigin",
+          "referenceYear": null,
+          "scope": "Historical land description; lost parts after1948 discussed"
+        },
+        {
+          "value": 15034,
+          "unit": "metric_dunum",
+          "source": "surifOrigin",
+          "referenceYear": null,
+          "scope": "Another town description; do not substitute its extent for full settlement total"
+        },
+        {
+          "value": "575–600",
+          "unit": "m",
+          "source": "surifOrigin",
+          "scope": "Topographic range, not one surveyed locality point"
+        }
+      ],
+      "limitations": [
+        "Full31133is corroborated in the settlement-agreement table citing2016report; not an independent new survey or proof all legacy boundaries match.",
+        "Municipal service to surrounding khirab does not justify adding their land; selected value is the explicitly named Surif cadastral settlement total, not an arithmetic aggregation.",
+        "No elevation measurement date, exact vertical datum, official surveyed center or independent proof of naming traditions."
+      ]
+    }
+  ],
+  "screenedNotRecommended": [
+    {
+      "name_ar": "بيت ليد",
+      "name_en": "Beit Lid",
+      "governorate": "طولكرم",
+      "pcbsCode": "100800",
+      "recommended": false,
+      "verified": {
+        "elevation": 420,
+        "land_area": 16752,
+        "local_administration": "بلدية بيت ليد",
+        "source": "https://www.pcbs.gov.ps/Downloads/book619.pdf#page=92"
+      },
+      "remaining": "إحداثيات لم تُختر بعد، وتفسيرLod/الدجال قد يخلطها باللد؛ ليست ضمن توصية مكتملة.",
+      "sources": [
+        "beitLidOrigin",
+        "cec2025"
+      ]
+    },
+    {
+      "name_ar": "تفوح",
+      "name_en": "Taffuh",
+      "governorate": "الخليل",
+      "pcbsCode": "502750",
+      "recommended": false,
+      "verified": {
+        "elevation": 850,
+        "historicalIndividualArea": 12103,
+        "municipalExpandedArea": 20300,
+        "settlementArea": 11818,
+        "local_administration": "بلدية تفوح"
+      },
+      "remaining": "دليل2017يضم الخمجات وCEC2025يضم عدة تجمعات؛ توسعة2007–2008بنسبة600% في الموقع البلدي. لم نحسم فصل مضلع الإجمالي بين الفردي والموسع، فلا نوصي بها بدلNULL.",
+      "sources": [
+        "directory2017",
+        "cec2025",
+        "taffuhAbout",
+        "taffuhNaming",
+        "taffuhLand",
+        "pcbsHebron"
+      ]
+    },
+    {
+      "name_ar": "خاراس",
+      "name_en": "Kharas",
+      "governorate": "الخليل",
+      "pcbsCode": "502560",
+      "recommended": false,
+      "remaining": "دليلPCBS2017يشمل عين داب، وCEC2025عدة خرب؛ لم يُعتمد إجمالي فردي ولا ملف كامل للأصل/المنسوب.",
+      "sources": [
+        "directory2017",
+        "cec2025"
+      ]
+    },
+    {
+      "name_ar": "إذنا",
+      "name_en": "Idhna",
+      "governorate": "الخليل",
+      "pcbsCode": "502685",
+      "recommended": false,
+      "remaining": "تضم بير مسلم وقصة في دليلPCBSوالهيئة؛ مجموعها البلدي لا يصلح تلقائيًا للتجمع الفردي. لم يُعتمد ملف كامل.",
+      "sources": [
+        "directory2017",
+        "cec2025"
+      ]
+    },
+    {
+      "name_ar": "عتيل",
+      "name_en": "'Attil",
+      "governorate": "طولكرم",
+      "pcbsCode": "100480",
+      "recommended": false,
+      "remaining": "إدارة مثبتة فيCEC2025؛ لم تستكمل بقية الحقول، ولا حاجة لتوصيتها مع اكتمال رامين.",
+      "sources": [
+        "cec2025"
+      ]
+    }
+  ],
+  "coordinateAndAuthorityEvidence": {
+    "identities": [
+      {
+        "name": "Ramin",
+        "page": 40,
+        "text": "3\n45\nAl Haffasi\nعزْبَة شُوفَة100725\n2\n1,456\n745\n711\n307\n4.6\n29\n274\n403\n'Izbat Shufa\nرَامِين100730\n2\n1,998\n974\n1,024\n417\n4.7\n60\n417\n545\nRamin\nفَرْعُون100735\n2\n4,131\n2,082\n2,049\n884\n4.6\n114\n686\n1,190\nFa"
+      },
+      {
+        "name": "Beit Lid",
+        "page": 40,
+        "text": "hirbet Jubara\nسَفَّارِين100795\n2\n754\n381\n373\n155\n4.7\n14\n197\n251\nSaffarin\nبِيت لِيد100800\n1\n5,606\n2,809\n2,797\n1,180\n4.6\n153\n1,188\n1,508\nBeit Lid\nالرَاس100815\n2\n650\n355\n295\n146\n4.3\n13\n166\n204\nAr Ras\nكَفْر "
+      },
+      {
+        "name": "Tarqumiya",
+        "page": 55,
+        "text": "يُوخ502635\n1\n12,052\n6,194\n5,858\n2,359\n5.1\n400\n2,083\n2,851\nAsh Shuyukh\nتَرْقُومْيا502640\n1\n19,311\n9,835\n9,476\n3,931\n4.9\n493\n3,444\n4,851\nTarqumiya\nبِيت كاحِل502655\n1\n8,880\n4,630\n4,250\n1,594\n5.5\n123\n1,360\n1,"
+      },
+      {
+        "name": "Kharas",
+        "page": 55,
+        "text": "وخْ العَرُّوب502555\n2\n1,958\n1,026\n932\n366\n5.3\n45\n361\n437\nShuyukh al A’rrub\nخَارَاس502560\n1\n9,139\n4,785\n4,354\n1,854\n4.9\n189\n1,489\n2,139\nKharas\nأم البُطُم502575\n2\n82\n41\n41\n14\n5.9\n0\n14\n18\nUmm al Butm\nحَمْ"
+      },
+      {
+        "name": "Idhna",
+        "page": 55,
+        "text": "eit E’inun\nقالع زيتا502681\n2\n1,086\n547\n539\n200\n5.4\n16\n130\n269\nQla’a Zeta\nإذْنَا502685\n1\n26,009\n13,285\n12,724\n5,052\n5.1\n728\n4,999\n5,582\nIdhna\nوادي الرِيم502725\n2\n224\n103\n121\n39\n5.7\n3\n48\n50\nWadi ar Rim\n"
+      },
+      {
+        "name": "Taffuh",
+        "page": 56,
+        "text": "sing Units\nقِنَان النِمِر502735\n2\n159\n85\n74\n25\n6.3\n3\n42\n36\nQinan an Namir\nتَفُّوح502750\n1\n15,800\n8,102\n7,698\n3,084\n5.1\n364\n2,184\n3,625\nTaffuh\nبِيت مَقْدُوم502765\n2\n1,109\n573\n536\n216\n5.1\n12\n241\n265\nBeit"
+      }
+    ],
+    "osmSource": "http://download.geofabrik.de/asia/israel-and-palestine-261024.osm.pbf",
+    "nodes": [
+      {
+        "type": "node",
+        "id": 332951238,
+        "lat": 31.575325,
+        "lon": 35.0089188,
+        "version": 11,
+        "timestamp": "2026-09-30 12:58:47+00:00",
+        "tags": {
+          "name": "ترقوميا‎",
+          "name:ar": "ترقوميا‎",
+          "name:en": "Tarqumiyah",
+          "place": "town",
+          "wikidata": "Q1998630"
+        }
+      },
+      {
+        "type": "node",
+        "id": 332951272,
+        "lat": 31.5579714,
+        "lon": 34.9763026,
+        "version": 16,
+        "timestamp": "2026-10-05 11:54:58+00:00",
+        "tags": {
+          "name": "إذنا‎",
+          "name:ar": "إذنا‎",
+          "name:en": "Idhna",
+          "place": "town",
+          "wikidata": "Q2919205"
+        }
+      },
+      {
+        "type": "node",
+        "id": 332951389,
+        "lat": 31.6140175,
+        "lon": 35.0417938,
+        "version": 12,
+        "timestamp": "2026-10-05 11:54:58+00:00",
+        "tags": {
+          "name": "خاراس‎",
+          "name:en": "Kharas",
+          "place": "town",
+          "wikidata": "Q6400582"
+        }
+      },
+      {
+        "type": "node",
+        "id": 332957664,
+        "lat": 31.5381697,
+        "lon": 35.0442823,
+        "version": 13,
+        "timestamp": "2026-10-05 11:54:58+00:00",
+        "tags": {
+          "name": "تفوح‎",
+          "name:ar": "تفوح‎",
+          "name:en": "Taffuh",
+          "place": "town",
+          "wikidata": "Q7674962"
+        }
+      },
+      {
+        "type": "node",
+        "id": 432422093,
+        "lat": 32.2856551,
+        "lon": 35.1499442,
+        "version": 5,
+        "timestamp": "2021-06-26 20:21:01+00:00",
+        "tags": {
+          "name": "رامين",
+          "name:ar": "رامين",
+          "name:en": "Ramin",
+          "place": "village",
+          "wikidata": "Q2903608"
+        }
+      },
+      {
+        "type": "node",
+        "id": 332951399,
+        "lat": 31.6504009,
+        "lon": 35.0641131,
+        "version": 24,
+        "timestamp": "2026-09-30 12:58:47+00:00",
+        "tags": {
+          "name": "صوريف‎",
+          "name:ar": "صوريف‎",
+          "name:en": "Surif",
+          "place": "town",
+          "wikidata": "Q2898863"
+        }
+      }
+    ],
+    "authorities": [
+      {
+        "sheet": "xl/worksheets/sheet3.xml",
+        "row": "129",
+        "values": {
+          "A129": "93",
+          "B129": "9",
+          "C129": "بِيت لِيد",
+          "D129": "Beit Lid",
+          "E129": "مجلس بلدي ج",
+          "F129": "100800",
+          "G129": "6395",
+          "H129": "11",
+          "I129": "بِيت لِيد",
+          "J129": "100800",
+          "K129": "6395"
+        }
+      },
+      {
+        "sheet": "xl/worksheets/sheet3.xml",
+        "row": "133",
+        "values": {
+          "A133": "96",
+          "B133": "12",
+          "C133": "رَامِين",
+          "D133": "Ramin",
+          "E133": "مجلس قروي",
+          "F133": "100730",
+          "G133": "2279",
+          "H133": "9",
+          "I133": "رَامِين",
+          "J133": "100730",
+          "K133": "2279"
+        }
+      },
+      {
+        "sheet": "xl/worksheets/sheet3.xml",
+        "row": "145",
+        "values": {
+          "A145": "102",
+          "B145": "18",
+          "C145": "عَتِّيل",
+          "D145": "'Attil",
+          "E145": "مجلس بلدي ج",
+          "F145": "100480",
+          "G145": "11826",
+          "H145": "11",
+          "I145": "عَتِّيل",
+          "J145": "100480",
+          "K145": "11826"
+        }
+      },
+      {
+        "sheet": "xl/worksheets/sheet3.xml",
+        "row": "492",
+        "values": {
+          "A492": "364",
+          "B492": "3",
+          "C492": "إذْنَا",
+          "D492": "Idhna",
+          "E492": "مجلس بلدي ب",
+          "F492": "502685",
+          "G492": "31758",
+          "H492": "13",
+          "I492": "إذْنَا",
+          "J492": "502685",
+          "K492": "31589",
+          "L492": "تشمل بِير مُسَلَّم، وقصة"
+        }
+      },
+      {
+        "sheet": "xl/worksheets/sheet3.xml",
+        "row": "558",
+        "values": {
+          "A558": "392",
+          "B558": "31",
+          "C558": "تَرْقُومْيا",
+          "D558": "Tarqumiya",
+          "E558": "مجلس بلدي ب",
+          "F558": "502640",
+          "G558": "23454",
+          "H558": "13",
+          "I558": "تَرْقُومْيا",
+          "J558": "502640",
+          "K558": "23454"
+        }
+      },
+      {
+        "sheet": "xl/worksheets/sheet3.xml",
+        "row": "560",
+        "values": {
+          "A560": "393",
+          "B560": "32",
+          "C560": "تَفُّوح",
+          "D560": "Taffuh",
+          "E560": "مجلس بلدي ب",
+          "F560": "502750",
+          "G560": "19189",
+          "H560": "13",
+          "I560": "تَفُّوح",
+          "J560": "502750",
+          "K560": "19189",
+          "L560": "تشمل ادغابيس، اسطاس، الخَمْجَات، شعب الملح، ولوزا"
+        }
+      },
+      {
+        "sheet": "xl/worksheets/sheet3.xml",
+        "row": "564",
+        "values": {
+          "A564": "397",
+          "B564": "36",
+          "C564": "خَارَاس",
+          "D564": "Kharas",
+          "E564": "مجلس بلدي ج",
+          "F564": "502560",
+          "G564": "11100",
+          "H564": "11",
+          "I564": "خَارَاس",
+          "J564": "502560",
+          "K564": "11100",
+          "L564": "تشمل السافرية (القط)، بطن الأصفر، خِرْبِة مُشْرِف (عين داب)، ولوقا"
+        }
+      },
+      {
+        "sheet": "xl/worksheets/sheet3.xml",
+        "row": "600",
+        "values": {
+          "A600": "414",
+          "B600": "53",
+          "C600": "صُورِيف",
+          "D600": "Surif",
+          "E600": "مجلس بلدي ب",
+          "F600": "502450",
+          "G600": "20995",
+          "H600": "13",
+          "I600": "صُورِيف",
+          "J600": "502450",
+          "K600": "20995"
+        }
+      }
+    ],
+    "geonames": [
+      [
+        "282237",
+        "Rāmīn",
+        "Ramin",
+        "Ramin,Rāmīn,ramyn,رامين",
+        "32.2852",
+        "35.14951",
+        "P",
+        "PPL",
+        "PS",
+        "",
+        "WE",
+        "7870644",
+        "",
+        "",
+        "2040",
+        "",
+        "337",
+        "Asia/Hebron",
+        "2023-11-13"
+      ]
+    ]
+  },
+  "requiredNullValuesInRecommendedCandidates": 0,
+  "unknownMeasurementMetadataKeptNull": true,
+  "identityPlan": {
+    "applied": false,
+    "reuseOldIds": false,
+    "oldRecordsStillPresent": true,
+    "mapping": [
+      {
+        "oldId": 15,
+        "newIdTentative": 34,
+        "newPcbsCode": "100730",
+        "name_ar": "رامين",
+        "governorateId": 5
+      },
+      {
+        "oldId": 31,
+        "newIdTentative": 35,
+        "newPcbsCode": "502640",
+        "name_ar": "ترقوميا",
+        "governorateId": 11
+      },
+      {
+        "oldId": 32,
+        "newIdTentative": 36,
+        "newPcbsCode": "502450",
+        "name_ar": "صوريف",
+        "governorateId": 11
+      }
+    ],
+    "governorateIdsUnchanged": true,
+    "expectedVillagesAfterSeparatelyApprovedReplacement": 33,
+    "expectedPerGovernorate": 3,
+    "expected2017Classification": {
+      "rural": 23,
+      "urban": 10
+    },
+    "existingRelationsPreserved": 12,
+    "affectedExistingRelations": 0,
+    "newNeighborProposals": [
+      {
+        "fromCandidate": "ramin",
+        "fromIdTentative": 34,
+        "toExistingVillageId": 13,
+        "relation_type": "neighbor",
+        "distance_km": null,
+        "source": "pcbsTulkarm",
+        "locator": "p82 surrounds Ramin with Kafr al Labad lands"
+      }
+    ],
+    "oldToNewMappingsAreReplacementsNotEquivalentIdentities": true,
+    "retirementRequiresExplicitApproval": true,
+    "blockedByTeamCoordination": true,
+    "externalTeammateDataVerified": false
+  },
+  "dependencyReview": {
+    "snapshotAt": "2026-10-27T19:41:29.605Z",
+    "allForeignKeysToVillages": [
+      {
+        "constraint_name": "Agriculture_village_id_fkey",
+        "schema": "public",
+        "table_name": "Agriculture",
+        "column_name": "village_id",
+        "target_schema": "public",
+        "target_table": "Villages",
+        "target_column": "id",
+        "update_action": "c",
+        "delete_action": "r",
+        "deferrable": false,
+        "initially_deferred": false,
+        "definition": "FOREIGN KEY (village_id) REFERENCES \"Villages\"(id) ON UPDATE CASCADE ON DELETE RESTRICT",
+        "totalRows": 0,
+        "affectedRows": []
+      },
+      {
+        "constraint_name": "Facilities_village_id_fkey",
+        "schema": "public",
+        "table_name": "Facilities",
+        "column_name": "village_id",
+        "target_schema": "public",
+        "target_table": "Villages",
+        "target_column": "id",
+        "update_action": "c",
+        "delete_action": "r",
+        "deferrable": false,
+        "initially_deferred": false,
+        "definition": "FOREIGN KEY (village_id) REFERENCES \"Villages\"(id) ON UPDATE CASCADE ON DELETE RESTRICT",
+        "totalRows": 0,
+        "affectedRows": []
+      },
+      {
+        "constraint_name": "Heritage_Items_village_id_fkey",
+        "schema": "public",
+        "table_name": "Heritage_Items",
+        "column_name": "village_id",
+        "target_schema": "public",
+        "target_table": "Villages",
+        "target_column": "id",
+        "update_action": "c",
+        "delete_action": "r",
+        "deferrable": false,
+        "initially_deferred": false,
+        "definition": "FOREIGN KEY (village_id) REFERENCES \"Villages\"(id) ON UPDATE CASCADE ON DELETE RESTRICT",
+        "totalRows": 0,
+        "affectedRows": []
+      },
+      {
+        "constraint_name": "Historical_Events_village_id_fkey",
+        "schema": "public",
+        "table_name": "Historical_Events",
+        "column_name": "village_id",
+        "target_schema": "public",
+        "target_table": "Villages",
+        "target_column": "id",
+        "update_action": "c",
+        "delete_action": "r",
+        "deferrable": false,
+        "initially_deferred": false,
+        "definition": "FOREIGN KEY (village_id) REFERENCES \"Villages\"(id) ON UPDATE CASCADE ON DELETE RESTRICT",
+        "totalRows": 0,
+        "affectedRows": []
+      },
+      {
+        "constraint_name": "Landmarks_village_id_fkey",
+        "schema": "public",
+        "table_name": "Landmarks",
+        "column_name": "village_id",
+        "target_schema": "public",
+        "target_table": "Villages",
+        "target_column": "id",
+        "update_action": "c",
+        "delete_action": "r",
+        "deferrable": false,
+        "initially_deferred": false,
+        "definition": "FOREIGN KEY (village_id) REFERENCES \"Villages\"(id) ON UPDATE CASCADE ON DELETE RESTRICT",
+        "totalRows": 0,
+        "affectedRows": []
+      },
+      {
+        "constraint_name": "Population_Records_village_id_fkey",
+        "schema": "public",
+        "table_name": "Population_Records",
+        "column_name": "village_id",
+        "target_schema": "public",
+        "target_table": "Villages",
+        "target_column": "id",
+        "update_action": "c",
+        "delete_action": "r",
+        "deferrable": false,
+        "initially_deferred": false,
+        "definition": "FOREIGN KEY (village_id) REFERENCES \"Villages\"(id) ON UPDATE CASCADE ON DELETE RESTRICT",
+        "totalRows": 0,
+        "affectedRows": []
+      },
+      {
+        "constraint_name": "Village_Names_village_id_fkey",
+        "schema": "public",
+        "table_name": "Village_Names",
+        "column_name": "village_id",
+        "target_schema": "public",
+        "target_table": "Villages",
+        "target_column": "id",
+        "update_action": "c",
+        "delete_action": "r",
+        "deferrable": false,
+        "initially_deferred": false,
+        "definition": "FOREIGN KEY (village_id) REFERENCES \"Villages\"(id) ON UPDATE CASCADE ON DELETE RESTRICT",
+        "totalRows": 5,
+        "affectedRows": []
+      },
+      {
+        "constraint_name": "Village_Relations_related_village_id_fkey",
+        "schema": "public",
+        "table_name": "Village_Relations",
+        "column_name": "related_village_id",
+        "target_schema": "public",
+        "target_table": "Villages",
+        "target_column": "id",
+        "update_action": "c",
+        "delete_action": "r",
+        "deferrable": false,
+        "initially_deferred": false,
+        "definition": "FOREIGN KEY (related_village_id) REFERENCES \"Villages\"(id) ON UPDATE CASCADE ON DELETE RESTRICT",
+        "totalRows": 12,
+        "affectedRows": []
+      },
+      {
+        "constraint_name": "Village_Relations_village_id_fkey",
+        "schema": "public",
+        "table_name": "Village_Relations",
+        "column_name": "village_id",
+        "target_schema": "public",
+        "target_table": "Villages",
+        "target_column": "id",
+        "update_action": "c",
+        "delete_action": "r",
+        "deferrable": false,
+        "initially_deferred": false,
+        "definition": "FOREIGN KEY (village_id) REFERENCES \"Villages\"(id) ON UPDATE CASCADE ON DELETE RESTRICT",
+        "totalRows": 12,
+        "affectedRows": []
+      }
+    ],
+    "affectedNames": [],
+    "affectedNeighbors": [],
+    "auditTotalRows": 0,
+    "teamModulesLocallyPresent": [
+      "villages"
+    ],
+    "localGitRefsReview": [
+      {
+        "ref": "refs/heads/feature/database-schema",
+        "matches": [],
+        "remoteFetchPerformed": false
+      },
+      {
+        "ref": "refs/heads/feature/villages-geography",
+        "matches": [
+          "refs/heads/feature/villages-geography:docs/data/locality-description-rewrite.json",
+          "refs/heads/feature/villages-geography:docs/data/village-governorate-id-order.json",
+          "refs/heads/feature/villages-geography:docs/data/village-id-correction.json",
+          "refs/heads/feature/villages-geography:docs/data/west-bank-geography-coordinate-evidence.json",
+          "refs/heads/feature/villages-geography:docs/data/west-bank-geography-elevation-audit.json",
+          "refs/heads/feature/villages-geography:docs/data/west-bank-geography-enrichment-dry-run.json",
+          "refs/heads/feature/villages-geography:docs/data/west-bank-geography-enrichment.md",
+          "refs/heads/feature/villages-geography:docs/data/west-bank-geography-final-review.json",
+          "refs/heads/feature/villages-geography:docs/data/west-bank-missing-geography-apply.json",
+          "refs/heads/feature/villages-geography:docs/data/west-bank-missing-geography-apply.md",
+          "refs/heads/feature/villages-geography:docs/data/west-bank-missing-geography-research.json",
+          "refs/heads/feature/villages-geography:docs/data/west-bank-missing-geography-research.md",
+          "refs/heads/feature/villages-geography:docs/data/west-bank-pilot-dry-run.json",
+          "refs/heads/feature/villages-geography:docs/locality-descriptions.md",
+          "refs/heads/feature/villages-geography:docs/sql/verify-village-governorate-id-order.sql",
+          "refs/heads/feature/villages-geography:docs/village-governorate-id-order.md",
+          "refs/heads/feature/villages-geography:docs/villages-geography-design.md",
+          "refs/heads/feature/villages-geography:docs/villages-geography-pilot-dataset.md",
+          "refs/heads/feature/villages-geography:docs/villages-id-correction.md",
+          "refs/heads/feature/villages-geography:prisma/data/west-bank-geography-enrichment.json",
+          "refs/heads/feature/villages-geography:prisma/data/west-bank-locality-descriptions.json",
+          "refs/heads/feature/villages-geography:prisma/data/west-bank-pilot.json",
+          "refs/heads/feature/villages-geography:prisma/data/west-bank-village-id-order.json",
+          "refs/heads/feature/villages-geography:tests/fixtures/pcbs-west-bank-selected.csv",
+          "refs/heads/feature/villages-geography:tests/villages/geography-enrichment.test.ts"
+        ],
+        "remoteFetchPerformed": false
+      },
+      {
+        "ref": "refs/heads/main",
+        "matches": [],
+        "remoteFetchPerformed": false
+      },
+      {
+        "ref": "refs/heads/setup/backend-initialization",
+        "matches": [],
+        "remoteFetchPerformed": false
+      },
+      {
+        "ref": "refs/heads/setup/project-architecture",
+        "matches": [],
+        "remoteFetchPerformed": false
+      },
+      {
+        "ref": "refs/remotes/origin/HEAD",
+        "matches": [],
+        "remoteFetchPerformed": false
+      },
+      {
+        "ref": "refs/remotes/origin/feature/database-schema",
+        "matches": [],
+        "remoteFetchPerformed": false
+      },
+      {
+        "ref": "refs/remotes/origin/feature/villages-geography",
+        "matches": [
+          "refs/remotes/origin/feature/villages-geography:docs/data/locality-description-rewrite.json",
+          "refs/remotes/origin/feature/villages-geography:docs/data/village-governorate-id-order.json",
+          "refs/remotes/origin/feature/villages-geography:docs/data/village-id-correction.json",
+          "refs/remotes/origin/feature/villages-geography:docs/data/west-bank-geography-coordinate-evidence.json",
+          "refs/remotes/origin/feature/villages-geography:docs/data/west-bank-geography-elevation-audit.json",
+          "refs/remotes/origin/feature/villages-geography:docs/data/west-bank-geography-enrichment-dry-run.json",
+          "refs/remotes/origin/feature/villages-geography:docs/data/west-bank-geography-enrichment.md",
+          "refs/remotes/origin/feature/villages-geography:docs/data/west-bank-geography-final-review.json",
+          "refs/remotes/origin/feature/villages-geography:docs/data/west-bank-missing-geography-apply.json",
+          "refs/remotes/origin/feature/villages-geography:docs/data/west-bank-missing-geography-apply.md",
+          "refs/remotes/origin/feature/villages-geography:docs/data/west-bank-missing-geography-research.json",
+          "refs/remotes/origin/feature/villages-geography:docs/data/west-bank-missing-geography-research.md",
+          "refs/remotes/origin/feature/villages-geography:docs/data/west-bank-pilot-dry-run.json",
+          "refs/remotes/origin/feature/villages-geography:docs/locality-descriptions.md",
+          "refs/remotes/origin/feature/villages-geography:docs/sql/verify-village-governorate-id-order.sql",
+          "refs/remotes/origin/feature/villages-geography:docs/village-governorate-id-order.md",
+          "refs/remotes/origin/feature/villages-geography:docs/villages-geography-design.md",
+          "refs/remotes/origin/feature/villages-geography:docs/villages-geography-pilot-dataset.md",
+          "refs/remotes/origin/feature/villages-geography:docs/villages-id-correction.md",
+          "refs/remotes/origin/feature/villages-geography:prisma/data/west-bank-geography-enrichment.json",
+          "refs/remotes/origin/feature/villages-geography:prisma/data/west-bank-locality-descriptions.json",
+          "refs/remotes/origin/feature/villages-geography:prisma/data/west-bank-pilot.json",
+          "refs/remotes/origin/feature/villages-geography:prisma/data/west-bank-village-id-order.json",
+          "refs/remotes/origin/feature/villages-geography:tests/fixtures/pcbs-west-bank-selected.csv",
+          "refs/remotes/origin/feature/villages-geography:tests/villages/geography-enrichment.test.ts"
+        ],
+        "remoteFetchPerformed": false
+      },
+      {
+        "ref": "refs/remotes/origin/main",
+        "matches": [],
+        "remoteFetchPerformed": false
+      },
+      {
+        "ref": "refs/remotes/origin/setup/backend-initialization",
+        "matches": [],
+        "remoteFetchPerformed": false
+      },
+      {
+        "ref": "refs/remotes/origin/setup/project-architecture",
+        "matches": [],
+        "remoteFetchPerformed": false
+      }
+    ],
+    "externalLimitation": "لا توجد نسخ وحدات الزميلات المنفذة هنا، ولم يُجر fetch أو تواصل. خلو القاعدة المحلية لا يثبت خلو فروعهن أو روابط العملاء أو الكاش.",
+    "oldEvidenceArchive": "docs/data/west-bank-pilot-replacement-preserved-localities.json"
+  }
+}
