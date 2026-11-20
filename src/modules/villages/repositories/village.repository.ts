@@ -61,6 +61,7 @@ export function toVillageResponse(village: {
 
 // Repository contract
 export interface VillageRepository {
+  administrativeAreaExists(id: number): Promise<boolean>;
   create(input: CreateVillageDto): Promise<VillageResponseDto>;
 
   findAll(): Promise<VillageResponseDto[]>;
@@ -79,6 +80,14 @@ export interface VillageRepository {
 
 // PostgreSQL implementation using Prisma
 export class PrismaVillageRepository implements VillageRepository {
+  async administrativeAreaExists(id: number): Promise<boolean> {
+    const area = await prisma.administrativeArea.findUnique({
+      where: { id },
+      select: { id: true },
+    });
+
+    return area !== null;
+  }
   // CREATE - Add a village
   async create(input: CreateVillageDto): Promise<VillageResponseDto> {
     const village = await prisma.village.create({

@@ -67,6 +67,7 @@ const deleteVillageService = makeDeleteVillageService(villageRepository);
 app.use(
   "/api/v1/villages",
   createVillageRouter(
+    userRepository,
     createVillageService,
     listVillagesService,
     getVillageByIdService,
