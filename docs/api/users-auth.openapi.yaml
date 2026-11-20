@@ -1,0 +1,416 @@
+openapi: 3.0.3
+
+info:
+  title: Qaryati - Users & Authentication API
+  version: 1.0.0
+  description: |
+    Authentication, authorization, and administrative user management
+    endpoints for the Qaryati platform.
+
+servers:
+  - url: http://localhost:3000
+    description: Local development server
+
+tags:
+  - name: Authentication
+    description: Login and authenticated user information
+  - name: User Management
+    description: Admin-only user management
+
+paths:
+  /api/v1/auth/login:
+    post:
+      tags:
+        - Authentication
+      summary: Login
+      description: |
+        Authenticate an existing active user using email and password.
+        Rate limit: 5 requests per 15 minutes per IP address in the
+        current single-instance configuration.
+      operationId: login
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginRequest"
+      responses:
+        "200":
+          description: Login successful
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LoginResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+
+  /api/v1/auth/me:
+    get:
+      tags:
+        - Authentication
+      summary: Get current user
+      description: Return the authenticated user's ID and current role.
+      operationId: getCurrentUser
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Authenticated user information
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CurrentUserResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+
+  /api/v1/users:
+    get:
+      tags:
+        - User Management
+      summary: List users
+      description: Requires the admin role.
+      operationId: listUsers
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: User list returned
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UsersListResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+
+    post:
+      tags:
+        - User Management
+      summary: Create user
+      description: |
+        Requires the admin role. Passwords are hashed before storage.
+        The user creation audit record is written in the same database
+        transaction as the new user.
+      operationId: createUser
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateUserRequest"
+      responses:
+        "201":
+          description: User created successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CreateUserResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "409":
+          $ref: "#/components/responses/Conflict"
+
+  /api/v1/users/{id}:
+    get:
+      tags:
+        - User Management
+      summary: Get user by ID
+      description: Requires the admin role.
+      operationId: getUserById
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Numeric user ID
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 2147483647
+      responses:
+        "200":
+          description: User found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: JWT access token issued by the login endpoint.
+
+  schemas:
+    Role:
+      type: string
+      enum:
+        - admin
+        - editor
+        - viewer
+
+    PublicUser:
+      type: object
+      description: Public user fields. Never includes password hashes.
+      required:
+        - id
+        - name
+        - email
+        - role
+        - is_active
+      properties:
+        id:
+          type: integer
+          example: 1
+        name:
+          type: string
+          example: Example User
+        email:
+          type: string
+          format: email
+          example: user@example.test
+        role:
+          $ref: "#/components/schemas/Role"
+        is_active:
+          type: boolean
+          example: true
+
+    LoginUser:
+      type: object
+      required:
+        - id
+        - name
+        - email
+        - role
+      properties:
+        id:
+          type: integer
+          example: 1
+        name:
+          type: string
+          example: Example User
+        email:
+          type: string
+          format: email
+          example: user@example.test
+        role:
+          $ref: "#/components/schemas/Role"
+
+    LoginRequest:
+      type: object
+      required:
+        - email
+        - password
+      properties:
+        email:
+          type: string
+          format: email
+          example: admin@example.test
+        password:
+          type: string
+          format: password
+          example: ExamplePassword123!
+
+    LoginResponse:
+      type: object
+      required:
+        - status
+        - data
+      properties:
+        status:
+          type: string
+          enum: [success]
+        data:
+          type: object
+          required:
+            - accessToken
+            - tokenType
+            - expiresIn
+            - user
+          properties:
+            accessToken:
+              type: string
+              description: JWT access token.
+            tokenType:
+              type: string
+              enum: [Bearer]
+            expiresIn:
+              type: integer
+              example: 900
+              description: Token lifetime in seconds.
+            user:
+              $ref: "#/components/schemas/LoginUser"
+
+    CurrentUserResponse:
+      type: object
+      required:
+        - status
+        - data
+      properties:
+        status:
+          type: string
+          enum: [success]
+        data:
+          type: object
+          required:
+            - id
+            - role
+          properties:
+            id:
+              type: integer
+              example: 1
+            role:
+              $ref: "#/components/schemas/Role"
+
+    UserResponse:
+      type: object
+      required:
+        - status
+        - data
+      properties:
+        status:
+          type: string
+          enum: [success]
+        data:
+          $ref: "#/components/schemas/PublicUser"
+
+    UsersListResponse:
+      type: object
+      required:
+        - status
+        - data
+      properties:
+        status:
+          type: string
+          enum: [success]
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/PublicUser"
+
+    CreateUserRequest:
+      type: object
+      required:
+        - name
+        - email
+        - password
+        - role
+      properties:
+        name:
+          type: string
+          minLength: 2
+          maxLength: 100
+          example: Example User
+        email:
+          type: string
+          format: email
+          maxLength: 254
+          example: user@example.test
+        password:
+          type: string
+          format: password
+          minLength: 12
+          description: Maximum 72 UTF-8 bytes.
+          example: ExamplePassword123!
+        role:
+          $ref: "#/components/schemas/Role"
+
+    CreateUserResponse:
+      type: object
+      required:
+        - status
+        - message
+        - data
+      properties:
+        status:
+          type: string
+          enum: [success]
+        message:
+          type: string
+          example: User created successfully.
+        data:
+          $ref: "#/components/schemas/PublicUser"
+
+    ErrorResponse:
+      type: object
+      required:
+        - status
+        - message
+      properties:
+        status:
+          type: string
+          enum: [error]
+        message:
+          type: string
+          example: Request could not be completed.
+        details:
+          description: Optional validation details.
+          type: array
+          items: {}
+      additionalProperties: true
+
+  responses:
+    BadRequest:
+      description: Invalid request or validation failure
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+
+    Unauthorized:
+      description: Authentication failed or token is invalid
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+
+    Forbidden:
+      description: Authenticated user lacks required permissions
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+
+    NotFound:
+      description: Requested user does not exist
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+
+    Conflict:
+      description: User email already exists
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+
+    TooManyRequests:
+      description: Login rate limit exceeded
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
