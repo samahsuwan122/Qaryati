@@ -1,5 +1,5 @@
 import express from "express";
-
+import { errorHandler, notFoundHandler } from "./shared/middleware/errorHandler";
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 
@@ -13,7 +13,9 @@ app.get("/api/v1/health", (req, res) => {
     message: "Qaryati API is running",
   });
 });
-
+// Error handling middleware
+app.use(notFoundHandler);
+app.use(errorHandler);
 // Start the server
 app.listen(PORT, () => {
   console.log(`Qaryati server running on port ${PORT}`);

@@ -152,4 +152,4 @@ vite.config.ts.timestamp-*
 .env
 .env.*
 !.env.example
-/generated/prisma
+/src/generated/prisma
