@@ -11,6 +11,21 @@ import {
 
 import { createPopulationRouter } from "./modules/population/routes/population.routes";
 
+import { PrismaHistoryHeritageRepository } from "./modules/history-heritage/repositories/history-heritage.repository";
+
+import {
+  makeCreateHistoricalEventService,
+  makeGetHistoricalEventsService,
+  makeGetHistoricalEventByIdService,
+  makeUpdateHistoricalEventService,
+  makeCreateHeritageItemService,
+  makeGetHeritageItemsService,
+  makeGetHeritageItemByIdService,
+  makeUpdateHeritageItemService,
+} from "./modules/history-heritage/services/history-heritage.service";
+
+import { createHistoryHeritageRouter } from "./modules/history-heritage/routes/history-heritage.routes";
+
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 
@@ -23,6 +38,18 @@ const createPopulationRecord = makeCreatePopulationRecordService(populationRepos
 const getPopulationHistory = makeGetPopulationHistoryService(populationRepository);
 const getPopulationRecordById = makeGetPopulationRecordByIdService(populationRepository);
 const updatePopulationRecord = makeUpdatePopulationRecordService(populationRepository);
+// History and Heritage module
+const historyHeritageRepository = new PrismaHistoryHeritageRepository();
+
+const createHistoricalEvent = makeCreateHistoricalEventService(historyHeritageRepository);
+const getHistoricalEvents = makeGetHistoricalEventsService(historyHeritageRepository);
+const getHistoricalEventById = makeGetHistoricalEventByIdService(historyHeritageRepository);
+const updateHistoricalEvent = makeUpdateHistoricalEventService(historyHeritageRepository);
+
+const createHeritageItem = makeCreateHeritageItemService(historyHeritageRepository);
+const getHeritageItems = makeGetHeritageItemsService(historyHeritageRepository);
+const getHeritageItemById = makeGetHeritageItemByIdService(historyHeritageRepository);
+const updateHeritageItem = makeUpdateHeritageItemService(historyHeritageRepository);
 
 app.use(
   "/api/v1/population",
@@ -31,6 +58,20 @@ app.use(
     getPopulationHistory,
     getPopulationRecordById,
     updatePopulationRecord,
+  ),
+);
+
+app.use(
+  "/api/v1/history-heritage",
+  createHistoryHeritageRouter(
+    createHistoricalEvent,
+    getHistoricalEvents,
+    getHistoricalEventById,
+    updateHistoricalEvent,
+    createHeritageItem,
+    getHeritageItems,
+    getHeritageItemById,
+    updateHeritageItem,
   ),
 );
 
