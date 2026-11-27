@@ -16,8 +16,8 @@ import { HttpError } from "../../../shared/errors/http-error";
 // CREATE - Create a new village
 export function makeCreateVillageService(
   repository: VillageRepository,
-): (input: CreateVillageDto) => Promise<VillageResponseDto> {
-  return async (input: CreateVillageDto): Promise<VillageResponseDto> => {
+): (input: CreateVillageDto, actorId: number) => Promise<VillageResponseDto> {
+  return async (input: CreateVillageDto, actorId: number): Promise<VillageResponseDto> => {
 
     // Check if administrative area exists
     const areaExists = await repository.administrativeAreaExists(
@@ -63,7 +63,7 @@ export function makeCreateVillageService(
       }),
     };
 
-    return repository.create(villageData);
+    return repository.create(villageData, actorId);
   };
 }
 
@@ -110,10 +110,12 @@ export function makeUpdateVillageService(
 ): (
   id: number,
   input: Partial<CreateVillageDto>,
+  actorId: number,
 ) => Promise<VillageResponseDto | null> {
   return async (
     id: number,
     input: Partial<CreateVillageDto>,
+    actorId: number,
   ): Promise<VillageResponseDto | null> => {
 
     // Check administrative area only when it is being changed
@@ -167,15 +169,15 @@ export function makeUpdateVillageService(
       }),
     };
 
-    return repository.update(id, villageData);
+    return repository.update(id, villageData, actorId);
   };
 }
 
 // DELETE - Delete a village safely
 export function makeDeleteVillageService(
   repository: VillageRepository,
-): (id: number) => Promise<VillageDeleteResult> {
-  return async (id: number): Promise<VillageDeleteResult> => {
-    return repository.deleteById(id);
+): (id: number, actorId: number) => Promise<VillageDeleteResult> {
+  return async (id: number, actorId: number): Promise<VillageDeleteResult> => {
+    return repository.deleteById(id, actorId);
   };
 }

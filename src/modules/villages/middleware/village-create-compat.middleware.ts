@@ -42,6 +42,9 @@ export const normalizeVillageRequest: RequestHandler = (
 
   const normalized = { ...data };
 
+  // Actor identity is always populated from the verified request context.
+  delete normalized.actorId;
+
   if (Object.prototype.hasOwnProperty.call(data, "administrative_area_id")) {
     normalized.governorate_id = data.administrative_area_id;
     delete normalized.administrative_area_id;

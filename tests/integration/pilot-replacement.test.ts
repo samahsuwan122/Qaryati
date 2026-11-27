@@ -8,6 +8,7 @@ import { villageDatabaseSnapshot } from '../../prisma/pilot/renumber-villages';
 import { inspectSeed } from '../../prisma/pilot/west-bank';
 import { inspectEnrichment } from '../../prisma/pilot/geography-enrichment';
 import { replacementFixture } from '../helpers/replacement-fixture';
+import { createIntegrationAdmin } from '../helpers/integration-auth';
 
 test('pilot replacement: dependencies, complete rollback, atomic identities, API and reproducible seeding',async t=>{
   const url=process.env.TEST_DATABASE_URL;assert(url&&/^\/qaryati_test_[a-f0-9]{16}$/.test(new URL(url).pathname));
@@ -61,10 +62,10 @@ test('pilot replacement: dependencies, complete rollback, atomic identities, API
       const before=await villageDatabaseSnapshot(db);await db.query('BEGIN');try{await db.query('ALTER SEQUENCE "Villages_id_seq" RESTART WITH 34');assert.equal((await db.query('INSERT INTO "Villages" (name_ar,administrative_area_id,updated_at) VALUES (\'Synthetic next identity\',5,now()) RETURNING id')).rows[0].id,34);}finally{await db.query('ROLLBACK');}assert.deepEqual(await villageDatabaseSnapshot(db),before);
     });
     await t.test('API list, individual geography, search and governorate filter expose new identities',async()=>{
-      const {app}=await import('../../src/server.js'),{prisma:apiDb}=await import('../../src/shared/prisma.js');
+      const {app}=await import('../../src/server.js'),{prisma:apiDb}=await import('../../src/shared/prisma.js');const admin=await createIntegrationAdmin(apiDb);
       const server=app.listen(0,'127.0.0.1');await new Promise<void>(r=>server.once('listening',r));const address=server.address();assert(address&&typeof address!=='string');
       const base=`http://127.0.0.1:${address.port}/api/v1/villages`;
-      const get=async(s:string)=>{const response=await fetch(base+s);assert.equal(response.status,200);return await response.json() as any;};
+      const get=async(s:string)=>{const response=await fetch(base+s,{headers:admin.headers});assert.equal(response.status,200);return await response.json() as any;};
       try{const list=await get('?limit=100');assert.equal(list.pagination.total,33);for(const[id,name]of [[15,'رامين'],[31,'ترقوميا'],[32,'صوريف']]as const){const geo=await get('/'+id+'/geography');assert.equal(geo.name_ar,name);assert(geo.land_area&&geo.elevation&&geo.name_origin);assert.equal((await get('?search='+encodeURIComponent(name))).pagination.total,1);}assert.equal((await get('?governorate_id=11')).pagination.total,3);}finally{await new Promise<void>(r=>server.close(()=>r()));await apiDb.$disconnect();}
     });
   }finally{await prisma.$disconnect();await db.end();}

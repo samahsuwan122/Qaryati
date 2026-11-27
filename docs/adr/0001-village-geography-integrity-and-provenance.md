@@ -2,7 +2,7 @@
 
 Date: 2026-10-25
 
-Status: Records the current module implementation. Shared schema, production authorization and project-wide policy proposals below remain pending team approval. This ADR does not satisfy or replace the team's other course ADR requirements.
+Status: Historical record of the Village & Geography implementation before Users & Authentication integration. Its security and audit coordination notes are superseded by [ADR 0002](0002-village-auth-audit-integration.md). This ADR does not satisfy or replace the team's other course ADR requirements.
 
 ## Context
 

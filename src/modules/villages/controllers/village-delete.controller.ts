@@ -1,9 +1,10 @@
 import type { RequestHandler } from "express";
+import { authenticatedActorId } from "../../users-auth/middleware/auth.middleware";
 
 import type { VillageDeleteResult } from "../repositories/village.repository";
 
 // Contract for deleting a village
-type DeleteVillageUseCase = (id: number) => Promise<VillageDeleteResult>;
+type DeleteVillageUseCase = (id: number, actorId: number) => Promise<VillageDeleteResult>;
 
 // DELETE - Delete a village by ID
 export function makeDeleteVillageController(
@@ -11,6 +12,11 @@ export function makeDeleteVillageController(
 ): RequestHandler {
   return async (req, res, next) => {
     try {
+      const actorId = authenticatedActorId(req);
+      if (actorId === null) {
+        res.status(401).json({ status: "error", message: "Authentication is required." });
+        return;
+      }
       // Get village ID from URL
       const rawId = req.params.id;
 
@@ -32,7 +38,7 @@ export function makeDeleteVillageController(
       }
 
       // Delete village using the service
-      const result = await deleteVillage(id);
+      const result = await deleteVillage(id, actorId);
 
       // Village not found
       if (result === "not_found") {

@@ -4,18 +4,20 @@ import type { AddressInfo } from 'node:net';
 import { execFileSync } from 'node:child_process';
 import { applySeed, inspectSeed, dataset } from '../../prisma/pilot/west-bank';
 import descriptions from '../../prisma/data/west-bank-locality-descriptions.json';
+import { createIntegrationAdmin } from '../helpers/integration-auth';
 
 test('PostgreSQL geography API and existing village API', async t => {
   const url = process.env.TEST_DATABASE_URL;
   assert.ok(url && /^\/qaryati_test_[a-f0-9]{16}$/.test(new URL(url).pathname), 'Run npm run test:integration to use a fresh isolated database.');
   assert.equal(process.env.DATABASE_URL, url);
   const { prisma } = await import('../../src/shared/prisma.js');
+  const admin = await createIntegrationAdmin(prisma);
   const { app } = await import('../../src/server.js');
   const server = app.listen(0, '127.0.0.1');
   await new Promise<void>(resolve => server.once('listening', resolve));
   const base = `http://127.0.0.1:${(server.address() as AddressInfo).port}/api/v1`;
   const request = async (path: string, method = 'GET', body?: unknown) => {
-    const res = await fetch(base + path, { method, headers: { 'Content-Type': 'application/json' }, ...(body === undefined ? {} : { body: JSON.stringify(body) }) });
+    const res = await fetch(base + path, { method, headers: { 'Content-Type': 'application/json', ...admin.headers }, ...(body === undefined ? {} : { body: JSON.stringify(body) }) });
     return { status: res.status, body: res.status === 204 ? null : await res.json() };
   };
   // The real server mounts writes based on the environment set by the runner.
@@ -25,15 +27,15 @@ test('PostgreSQL geography API and existing village API', async t => {
     let a = 0, b = 0, nameId = 0, relationId = 0;
     await t.test('existing create, update, get, search, filter, sort and pagination', async () => {
       const first = await request('/villages', 'POST', { name_ar: 'Fixture A', name_en: 'Fixture A', governorate_id: area.id, elevation: -10, land_area: 1.25, name_origin: 'Synthetic origin', location_description: 'Synthetic description', local_administration: 'Synthetic council', latitude: 0, longitude: 0 });
-      assert.equal(first.status, 201); a = first.body.id;
+      assert.equal(first.status, 201); a = first.body.data.id;
       const second = await request('/villages', 'POST', { name_ar: 'Fixture B', governorate_id: area.id });
-      assert.equal(second.status, 201); b = second.body.id;
+      assert.equal(second.status, 201); b = second.body.data.id;
       const updated = await request(`/villages/${a}`, 'PATCH', { elevation: 0, land_area: 0 });
       assert.equal(updated.status, 200); assert.equal(updated.body.elevation, 0); assert.equal(updated.body.land_area, 0);
       assert.equal((await request(`/villages/${a}`)).status, 200);
       const list = await request(`/villages?search=Fixture&governorate_id=${area.id}&sort=name_en&order=asc&page=1&limit=1`);
       assert.equal(list.status, 200); assert.equal(list.body.pagination.total, 2); assert.equal(list.body.data.length, 1);
-      assert.equal((await request('/villages', 'POST', { name_ar: 'Bad', governorate_id: 2147483647 })).status, 409);
+      assert.equal((await request('/villages', 'POST', { name_ar: 'Bad', governorate_id: 2147483647 })).status, 400);
       assert.equal((await request(`/villages/${a}`, 'PATCH', { land_area: -1 })).status, 400);
     });
     await t.test('governorates excludes districts', async () => { const r = await request('/governorates'); assert.equal(r.status, 200); assert.equal(r.body.length, 1); assert.equal(r.body[0].id, area.id); });
@@ -84,9 +86,9 @@ test('PostgreSQL geography API and existing village API', async t => {
       try {
         for (let i = 0; i < 2; i++) {
           const result = await request('/villages', 'POST', { name_ar: '  قرية اختبار توأم  ', name_en: '  Synthetic twin  ', governorate_id: area.id, latitude: 0, elevation: -430 });
-          assert.equal(result.status, 201); ids.push(result.body.id);
-          assert.equal(result.body.name_ar, 'قرية اختبار توأم'); assert.equal(result.body.name_en, 'Synthetic twin');
-          assert.equal(result.body.latitude, 0); assert.equal(result.body.elevation, -430);
+          assert.equal(result.status, 201); ids.push(result.body.data.id);
+          assert.equal(result.body.data.name_ar, 'قرية اختبار توأم'); assert.equal(result.body.data.name_en, 'Synthetic twin');
+          assert.equal(result.body.data.latitude, 0); assert.equal(result.body.data.elevation, -430);
         }
         const query = `/villages?search=${encodeURIComponent('قرية اختبار توأم')}&sort=name_ar&order=desc`;
         const sorted = await request(query); assert.deepEqual(sorted.body.data.map((v: { id: number }) => v.id), ids);
@@ -111,6 +113,12 @@ test('PostgreSQL geography API and existing village API', async t => {
           request(`/villages/${b}/neighbors`, 'POST', { related_village_id: a, relation_type: 'fixture' }),
         ]);
         assert.deepEqual(pair.map(result => result.status).sort(), [201, 409]); edgeId = pair.find(result => result.status === 201)!.body.id;
+        assert.equal(pair.find(result => result.status === 409)!.body.error.code, 'CONFLICT');
+        assert.equal(await prisma.villageRelation.count({ where: { OR: [{ village_id: a, related_village_id: b }, { village_id: b, related_village_id: a }] } }), 1);
+        assert.equal(await prisma.auditLog.count({ where: { entity_type: 'VillageRelation', entity_id: edgeId, action: 'CREATE' } }), 1);
+        assert.equal((await prisma.auditLog.findFirstOrThrow({ where: { entity_type: 'VillageRelation', entity_id: edgeId, action: 'CREATE' } })).user_id, admin.user.id);
+        assert.equal((await request(`/villages/${a}/neighbors`, 'POST', { related_village_id: b, relation_type: 'duplicate' })).status, 409);
+        assert.equal((await request(`/villages/${b}/neighbors`, 'POST', { related_village_id: a, relation_type: 'duplicate' })).status, 409);
         for (const method of ['PATCH', 'DELETE']) assert.equal((await request(`/villages/${third.id}/neighbors/${edgeId}`, method, method === 'PATCH' ? { notes: 'wrong scope' } : undefined)).status, 404);
         assert.ok(await prisma.villageRelation.findUnique({ where: { id: edgeId } }));
         await prisma.source.delete({ where: { id: source.id } });
@@ -132,7 +140,7 @@ test('PostgreSQL geography API and existing village API', async t => {
       for (const method of ['GET', 'PATCH']) assert.equal((await request('/villages/2147483648', method, method === 'PATCH' ? { elevation: 0 } : undefined)).status, 400);
       for (const query of ['page=0', 'limit=101', 'page=2147483647&limit=100', 'sort=notes', 'order=DESC', 'search=a&search=b']) assert.equal((await request(`/villages?${query}`)).status, 400);
       for (const resource of ['names', 'neighbors']) assert.equal((await request(`/villages/${a}/${resource}/1`, 'PATCH', {})).status, 400);
-      const malformed = await fetch(base + '/villages', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{' });
+      const malformed = await fetch(base + '/villages', { method: 'POST', headers: { 'Content-Type': 'application/json', ...admin.headers }, body: '{' });
       assert.equal(malformed.status, 400); assert.equal((await malformed.json()).error.code, 'VALIDATION_ERROR');
     });
     await t.test('conditional village DELETE protects dependencies and deletes only an isolated fixture', async () => {

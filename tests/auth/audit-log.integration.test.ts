@@ -16,21 +16,26 @@ test(
   async () => {
     const service = new UserManagementService();
 
-    const role = await prisma.role.findUnique({
+    const role = await prisma.role.upsert({
       where: { name: "viewer" },
+      update: {},
+      create: { name: "viewer", description: "Audit integration fixture" },
     });
 
-    assert.ok(role, "Viewer role must exist.");
+    const adminRole = await prisma.role.upsert({
+      where: { name: "admin" },
+      update: {},
+      create: { name: "admin", description: "Audit integration fixture" },
+    });
 
-    const admin = await prisma.user.findFirst({
-      where: {
-        is_active: true,
-        role: { name: "admin" },
+    const admin = await prisma.user.create({
+      data: {
+        name: "Audit Integration Admin",
+        email: `audit-admin-${randomUUID()}@example.test`,
+        password_hash: "unused",
+        role_id: adminRole.id,
       },
-      select: { id: true },
     });
-
-    assert.ok(admin, "An active admin must exist.");
 
     const testPassword = "AuditTestPassword123!";
     const email = `audit-${randomUUID()}@example.test`;
@@ -128,6 +133,8 @@ test(
           where: { id: { in: ids } },
         });
       }
+      await prisma.auditLog.deleteMany({ where: { user_id: admin.id } });
+      await prisma.user.delete({ where: { id: admin.id } });
     }
   }
 );

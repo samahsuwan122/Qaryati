@@ -11,6 +11,13 @@ export interface AuthenticatedRequest extends Request {
   };
 }
 
+export function authenticatedActorId(
+  req: Pick<AuthenticatedRequest, "user">,
+): number | null {
+  const id = Number(req.user?.id);
+  return Number.isSafeInteger(id) && id > 0 ? id : null;
+}
+
 export function createAuthenticateToken(
   userRepository: UserRepository,
 ) {

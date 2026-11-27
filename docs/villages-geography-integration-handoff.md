@@ -4,6 +4,8 @@
 
 Owner: Samah. Updated 2026-10-29 on `feature/villages-geography`. Companion: [dated final review and evidence matrix](villages-geography-final-review.md), [OpenAPI](api/villages-geography.openapi.yaml), [design](villages-geography-design.md), [checklist](villages-geography-requirements-checklist.md).
 
+> Historical pre-integration handoff. The combined branch behavior and current auth/audit policy are recorded in [ADR 0002](adr/0002-village-auth-audit-integration.md); pending work assignments below describe the earlier standalone module state.
+
 This is an integration contract and work allocation, not a claim that the other owners' modules are implemented. The branch is functionally checked for a controlled integration review. **Unprotected village POST/PATCH blocks production or any reachable shared deployment until Aya's real access control is integrated.** No automatic commit, push, merge or production action is included.
 
 ## API contract available to consumers
@@ -112,7 +114,7 @@ The user previously reported two passed GitHub Actions checks. This review valid
 
 ## Verification after eventual integration
 
-Use a dedicated disposable PostgreSQL service and synthetic fixtures, never the development DB. The existing integration runner loads dotenv and retains a DATABASE_URL fallback: explicitly override **both** TEST_ADMIN_DATABASE_URL and DATABASE_URL with the dedicated admin URL in the test process to avoid accidental use of that fallback. The performance runner is stricter and never reads .env/DATABASE_URL.
+Use a dedicated disposable PostgreSQL service and synthetic fixtures, never the development DB. The integration runner loads dotenv and requires TEST_ADMIN_DATABASE_URL; it deliberately does not fall back to DATABASE_URL. The performance runner is also isolated and never reads .env/DATABASE_URL.
 
 For a local verification session, from `tests/performance` start a uniquely named project using the existing compose file. Its configuration binds only `127.0.0.1:55437`, admin database `postgres`, dedicated role `qaryati_perf` and the public test-only password `qaryati_perf_only`; no persistent volume. Confirm the port is free and the target/service identity before running database operations. Do not reuse an existing occupied service by assumption.
 

@@ -7,7 +7,9 @@ import type {
 
 import type { Prisma } from "../../../generated/prisma/client";
 
-import { prisma } from "../../../shared/prisma";
+import { prisma } from "../../../shared/database/prisma";
+import { toAuditSnapshot } from "../../../shared/audit-snapshot";
+import { createAuditLog } from "../../users-auth/services/audit-log.service";
 
 // Result of attempting to delete a village
 export type VillageDeleteResult = "deleted" | "not_found" | "has_dependencies";
@@ -62,7 +64,7 @@ export function toVillageResponse(village: {
 // Repository contract
 export interface VillageRepository {
   administrativeAreaExists(id: number): Promise<boolean>;
-  create(input: CreateVillageDto): Promise<VillageResponseDto>;
+  create(input: CreateVillageDto, actorId: number): Promise<VillageResponseDto>;
 
   findAll(): Promise<VillageResponseDto[]>;
 
@@ -73,15 +75,18 @@ export interface VillageRepository {
   update(
     id: number,
     input: Partial<CreateVillageDto>,
+    actorId: number,
   ): Promise<VillageResponseDto | null>;
 
-  deleteById(id: number): Promise<VillageDeleteResult>;
+  deleteById(id: number, actorId: number): Promise<VillageDeleteResult>;
 }
 
 // PostgreSQL implementation using Prisma
 export class PrismaVillageRepository implements VillageRepository {
+  constructor(private readonly db = prisma) {}
+
   async administrativeAreaExists(id: number): Promise<boolean> {
-    const area = await prisma.administrativeArea.findUnique({
+    const area = await this.db.administrativeArea.findUnique({
       where: { id },
       select: { id: true },
     });
@@ -89,46 +94,54 @@ export class PrismaVillageRepository implements VillageRepository {
     return area !== null;
   }
   // CREATE - Add a village
-  async create(input: CreateVillageDto): Promise<VillageResponseDto> {
-    const village = await prisma.village.create({
-      data: {
+  async create(input: CreateVillageDto, actorId: number): Promise<VillageResponseDto> {
+    return this.db.$transaction(async (tx) => {
+      const village = await tx.village.create({
+        data: {
           ...(input.elevation !== undefined && { elevation: input.elevation }),
           ...(input.land_area !== undefined && { land_area: input.land_area }),
-        name_ar: input.name_ar,
-        administrative_area_id: input.governorate_id,
+          name_ar: input.name_ar,
+          administrative_area_id: input.governorate_id,
 
-        ...(input.name_en !== undefined && {
-          name_en: input.name_en,
-        }),
+          ...(input.name_en !== undefined && {
+            name_en: input.name_en,
+          }),
 
-        ...(input.name_origin !== undefined && {
-          name_origin: input.name_origin,
-        }),
+          ...(input.name_origin !== undefined && {
+            name_origin: input.name_origin,
+          }),
 
-        ...(input.location_description !== undefined && {
-          description: input.location_description,
-        }),
+          ...(input.location_description !== undefined && {
+            description: input.location_description,
+          }),
 
-        ...(input.local_administration !== undefined && {
-          local_administration: input.local_administration,
-        }),
+          ...(input.local_administration !== undefined && {
+            local_administration: input.local_administration,
+          }),
 
-        ...(input.latitude !== undefined && {
-          latitude: input.latitude,
-        }),
+          ...(input.latitude !== undefined && {
+            latitude: input.latitude,
+          }),
 
-        ...(input.longitude !== undefined && {
-          longitude: input.longitude,
-        }),
-      },
+          ...(input.longitude !== undefined && {
+            longitude: input.longitude,
+          }),
+        },
+      });
+      await createAuditLog(tx, {
+        actorId,
+        action: "CREATE",
+        entityType: "Village",
+        entityId: village.id,
+        newValues: toAuditSnapshot(village),
+      });
+      return toVillageResponse(village);
     });
-
-    return toVillageResponse(village);
   }
 
   // READ - Get all villages
   async findAll(): Promise<VillageResponseDto[]> {
-    const villages = await prisma.village.findMany({
+    const villages = await this.db.village.findMany({
       orderBy: {
         id: "asc",
       },
@@ -139,7 +152,7 @@ export class PrismaVillageRepository implements VillageRepository {
 
   // READ - Get one village by ID
   async findById(id: number): Promise<VillageResponseDto | null> {
-    const village = await prisma.village.findUnique({
+    const village = await this.db.village.findUnique({
       where: { id },
     });
 
@@ -187,15 +200,15 @@ export class PrismaVillageRepository implements VillageRepository {
 
     const skip = (query.page - 1) * query.limit;
 
-    const [villages, total] = await prisma.$transaction([
-      prisma.village.findMany({
+    const [villages, total] = await this.db.$transaction([
+      this.db.village.findMany({
         where,
         orderBy,
         skip,
         take: query.limit,
       }),
 
-      prisma.village.count({
+      this.db.village.count({
         where,
       }),
     ]);
@@ -216,49 +229,63 @@ export class PrismaVillageRepository implements VillageRepository {
   async update(
     id: number,
     input: Partial<CreateVillageDto>,
+    actorId: number,
   ): Promise<VillageResponseDto | null> {
     try {
-      const village = await prisma.village.update({
-        where: { id },
+      return await this.db.$transaction(async (tx) => {
+        await tx.$queryRaw`SELECT id FROM "Villages" WHERE id = ${id} FOR UPDATE`;
+        const oldVillage = await tx.village.findUnique({ where: { id } });
+        if (!oldVillage) return null;
 
-        data: {
-          ...(input.elevation !== undefined && { elevation: input.elevation }),
-          ...(input.land_area !== undefined && { land_area: input.land_area }),
-          ...(input.name_ar !== undefined && {
-            name_ar: input.name_ar,
-          }),
+        const village = await tx.village.update({
+          where: { id },
 
-          ...(input.name_en !== undefined && {
-            name_en: input.name_en,
-          }),
+          data: {
+            ...(input.elevation !== undefined && { elevation: input.elevation }),
+            ...(input.land_area !== undefined && { land_area: input.land_area }),
+            ...(input.name_ar !== undefined && {
+              name_ar: input.name_ar,
+            }),
 
-          ...(input.name_origin !== undefined && {
-            name_origin: input.name_origin,
-          }),
+            ...(input.name_en !== undefined && {
+              name_en: input.name_en,
+            }),
 
-          ...(input.governorate_id !== undefined && {
-            administrative_area_id: input.governorate_id,
-          }),
+            ...(input.name_origin !== undefined && {
+              name_origin: input.name_origin,
+            }),
 
-          ...(input.location_description !== undefined && {
-            description: input.location_description,
-          }),
+            ...(input.governorate_id !== undefined && {
+              administrative_area_id: input.governorate_id,
+            }),
 
-          ...(input.local_administration !== undefined && {
-            local_administration: input.local_administration,
-          }),
+            ...(input.location_description !== undefined && {
+              description: input.location_description,
+            }),
 
-          ...(input.latitude !== undefined && {
-            latitude: input.latitude,
-          }),
+            ...(input.local_administration !== undefined && {
+              local_administration: input.local_administration,
+            }),
 
-          ...(input.longitude !== undefined && {
-            longitude: input.longitude,
-          }),
-        },
+            ...(input.latitude !== undefined && {
+              latitude: input.latitude,
+            }),
+
+            ...(input.longitude !== undefined && {
+              longitude: input.longitude,
+            }),
+          },
+        });
+        await createAuditLog(tx, {
+          actorId,
+          action: "UPDATE",
+          entityType: "Village",
+          entityId: village.id,
+          oldValues: toAuditSnapshot(oldVillage),
+          newValues: toAuditSnapshot(village),
+        });
+        return toVillageResponse(village);
       });
-
-      return toVillageResponse(village);
     } catch (error) {
       if (
         typeof error === "object" &&
@@ -274,13 +301,29 @@ export class PrismaVillageRepository implements VillageRepository {
   }
 
   // DELETE - Delete a village while protecting relations
-  async deleteById(id: number): Promise<VillageDeleteResult> {
+  async deleteById(id: number, actorId: number): Promise<VillageDeleteResult> {
     try {
-      await prisma.village.delete({
-        where: { id },
+      return await this.db.$transaction(async (tx) => {
+        await tx.$queryRaw`SELECT id FROM "Villages" WHERE id = ${id} FOR UPDATE`;
+        const oldVillage = await tx.village.findUnique({ where: { id } });
+        if (!oldVillage) return "not_found";
+        try {
+          await tx.village.delete({ where: { id } });
+        } catch (error) {
+          if (typeof error === "object" && error !== null && "code" in error && error.code === "P2003") {
+            return "has_dependencies";
+          }
+          throw error;
+        }
+        await createAuditLog(tx, {
+          actorId,
+          action: "DELETE",
+          entityType: "Village",
+          entityId: id,
+          oldValues: toAuditSnapshot(oldVillage),
+        });
+        return "deleted";
       });
-
-      return "deleted";
     } catch (error) {
       if (typeof error === "object" && error !== null && "code" in error) {
         // Village does not exist
@@ -288,10 +331,6 @@ export class PrismaVillageRepository implements VillageRepository {
           return "not_found";
         }
 
-        // Village has related records in another table
-        if (error.code === "P2003") {
-          return "has_dependencies";
-        }
       }
 
       // Unexpected database errors must not be hidden

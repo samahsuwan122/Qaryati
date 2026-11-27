@@ -1,4 +1,5 @@
 import type { RequestHandler } from "express";
+import { authenticatedActorId } from "../../users-auth/middleware/auth.middleware";
 
 import type { CreateVillageDto, VillageResponseDto } from "../dto/village.dto";
 
@@ -6,6 +7,7 @@ import type { CreateVillageDto, VillageResponseDto } from "../dto/village.dto";
 type UpdateVillageUseCase = (
   id: number,
   input: Partial<CreateVillageDto>,
+  actorId: number,
 ) => Promise<VillageResponseDto | null>;
 
 // PATCH - Update a village by ID
@@ -14,6 +16,11 @@ export function makeUpdateVillageController(
 ): RequestHandler {
   return async (req, res, next) => {
     try {
+      const actorId = authenticatedActorId(req);
+      if (actorId === null) {
+        res.status(401).json({ status: "error", message: "Authentication is required." });
+        return;
+      }
       // Get village ID from URL
       const rawId = req.params.id;
 
@@ -38,7 +45,7 @@ export function makeUpdateVillageController(
       const input = req.body as Partial<CreateVillageDto>;
 
       // Update village using the service
-      const village = await updateVillage(id, input);
+      const village = await updateVillage(id, input, actorId);
 
       // Village not found
       if (village === null) {

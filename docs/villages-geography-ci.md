@@ -31,7 +31,7 @@ npm.cmd run test:integration
 git diff --check
 ```
 
-Locally, the existing integration runner needs a suitable TEST_ADMIN_DATABASE_URL (or its existing DATABASE_URL fallback) and creates only a fresh random test database. Do not substitute production credentials. For the performance runner's stricter explicit configuration and separate PostgreSQL container, see [performance instructions](../tests/performance/README.md).
+Locally, the integration runner requires TEST_ADMIN_DATABASE_URL for a dedicated isolated PostgreSQL test service and creates a fresh random database per suite. It never falls back to DATABASE_URL. Do not substitute development or production credentials. For the performance runner's stricter explicit configuration and separate PostgreSQL container, see [performance instructions](../tests/performance/README.md).
 
 Once this workflow is present on the relevant repository ref, another workflow can call it once per run without inheriting secrets:
 

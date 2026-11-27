@@ -6,6 +6,7 @@ import { PrismaClient, type Prisma } from '../../src/generated/prisma/client';
 import { enrichment, inspectEnrichment, applyEnrichment, sourcePresentationNotes } from '../../prisma/pilot/geography-enrichment';
 import { enrichmentFixture } from '../helpers/enrichment-fixture';
 import { applySeed } from '../../prisma/pilot/west-bank';
+import { createIntegrationAdmin } from '../helpers/integration-auth';
 
 test('enrichment transactions on a runner-owned, disposable PostgreSQL database', async t => {
   const url = process.env.TEST_DATABASE_URL;
@@ -147,11 +148,11 @@ test('enrichment transactions on a runner-owned, disposable PostgreSQL database'
       assert.equal((await db.village.findUniqueOrThrow({where:{id:33}})).name_origin,enrichment.localities.find(l=>l.villageId===33)!.fields.name_origin!.value);
       const recorded=await db.villageName.findMany({where:{village_id:33},include:{source:true}});
       assert.equal(recorded.length,1);assert.equal(recorded[0].name,'خربة قلقس');assert.equal(recorded[0].name_type,'historical');assert.equal(recorded[0].source!.source_url,enrichment.sources.finalNameQalqasWiki.url);
-      const {app}=await import('../../src/server.js');const {prisma:apiDb}=await import('../../src/shared/prisma.js');
+      const {app}=await import('../../src/server.js');const {prisma:apiDb}=await import('../../src/shared/prisma.js');const admin=await createIntegrationAdmin(apiDb);
       const server=app.listen(0,'127.0.0.1');await new Promise<void>(resolve=>server.once('listening',resolve));const addr=server.address();assert.ok(addr&&typeof addr!=='string');
       try {
         const base=`http://127.0.0.1:${addr.port}/api/v1/villages/33`;
-        for(const route of ['/names','/geography']){const response=await fetch(base+route);assert.equal(response.status,200);const body=await response.json() as any;const names=route==='/names'?body:body.names;assert.equal(names.length,1);assert.equal(names[0].name,'خربة قلقس');assert.equal(names[0].name_type,'historical');assert.equal(names[0].source_id,recorded[0].source_id);if(route==='/geography')assert.equal(body.name_origin,enrichment.localities.find(l=>l.villageId===33)!.fields.name_origin!.value);}
+        for(const route of ['/names','/geography']){const response=await fetch(base+route,{headers:admin.headers});assert.equal(response.status,200);const body=await response.json() as any;const names=route==='/names'?body:body.names;assert.equal(names.length,1);assert.equal(names[0].name,'خربة قلقس');assert.equal(names[0].name_type,'historical');assert.equal(names[0].source_id,recorded[0].source_id);if(route==='/geography')assert.equal(body.name_origin,enrichment.localities.find(l=>l.villageId===33)!.fields.name_origin!.value);}
       } finally {await new Promise<void>((resolve,reject)=>server.close((e?:Error)=>e?reject(e):resolve()));await apiDb.$disconnect();}
     });
     await t.test('repeated seed is a complete row-level no-op', async () => {
@@ -165,15 +166,16 @@ test('enrichment transactions on a runner-owned, disposable PostgreSQL database'
     });
     await t.test('API returns exact metric-dunum totals and omits unknown areas on all village reads', async () => {
       const {app}=await import('../../src/server.js');
-      const {prisma:apiDb}=await import('../../src/shared/prisma.js');
+      const {prisma:apiDb}=await import('../../src/shared/prisma.js');const admin=await createIntegrationAdmin(apiDb);
       const server=app.listen(0,'127.0.0.1');await new Promise<void>(resolve=>server.once('listening',resolve));
       const address=server.address();assert.ok(address&&typeof address!=='string');
       const base=`http://127.0.0.1:${address.port}/api/v1/villages`;
-      const get=async(path:string)=>{const r=await fetch(base+path);assert.equal(r.status,200);return r.json() as Promise<any>;};
+      const get=async(path:string)=>{const r=await fetch(base+path,{headers:admin.headers});assert.equal(r.status,200);return r.json() as Promise<any>;};
       try {
         const all=await get('?limit=100');assert.equal(all.pagination.total,33);
         for(const l of enrichment.localities){
-          for(const body of [all.data.find((v:{id:number})=>v.id===l.villageId),await get('/'+l.villageId),await get('/'+l.villageId+'/geography')]){
+          const one=await get('/'+l.villageId);
+          for(const body of [all.data.find((v:{id:number})=>v.id===l.villageId),one.data,await get('/'+l.villageId+'/geography')]){
             if(l.fields.land_area) {assert.equal(typeof body.land_area,'number');assert.equal(body.land_area,l.fields.land_area.value);}
             else assert.equal(Object.hasOwn(body,'land_area'),false);
             if(l.fields.name_origin) assert.equal(body.name_origin,l.fields.name_origin.value);

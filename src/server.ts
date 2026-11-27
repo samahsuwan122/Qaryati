@@ -25,7 +25,6 @@ import { PrismaVillageRepository } from "./modules/villages/repositories/village
 import { GeographyRepository } from "./modules/villages/repositories/geography.repository";
 import { GeographyService } from "./modules/villages/services/geography.service";
 import { createGeographyRouter } from "./modules/villages/routes/geography.routes";
-import { geographyErrorHandler } from "./modules/villages/controllers/geography.controller";
 
 const app = express();
 
@@ -82,6 +81,7 @@ const geographyService = new GeographyService(geographyRepository);
 app.use(
   "/api/v1",
   createGeographyRouter(
+    userRepository,
     geographyService,
     process.env.ENABLE_GEOGRAPHY_LOCAL_WRITES === "true",
   ),
@@ -103,6 +103,17 @@ app.use(
       return;
     }
 
+      const parserErrorType = (error as Error & { type?: string }).type;
+      if (parserErrorType === "entity.parse.failed") {
+        res.status(400).json({ error: { code: "VALIDATION_ERROR", message: "Invalid JSON body." } });
+        return;
+      }
+
+      if (parserErrorType === "entity.too.large") {
+        res.status(413).json({ error: { code: "PAYLOAD_TOO_LARGE", message: "JSON body exceeds the request size limit." } });
+        return;
+      }
+
     console.error("Unhandled server error:", error);
 
     res.status(500).json({
@@ -111,9 +122,6 @@ app.use(
     });
   },
 );
-
-// Geography error handler
-app.use(geographyErrorHandler);
 
 // Start server
 async function startServer(): Promise<void> {
@@ -147,4 +155,6 @@ async function startServer(): Promise<void> {
   }
 }
 
-void startServer();
+if (require.main === module) void startServer();
+
+export { app };

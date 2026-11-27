@@ -12,6 +12,8 @@ import { createAccessToken } from "../../src/modules/users-auth/services/token.s
 import type { UserRepository } from "../../src/modules/users-auth/repositories/user.repository";
 import type { UserRole } from "../../src/modules/users-auth/types/auth.types";
 
+process.env.JWT_SECRET ??= "qaryati-test-secret-that-is-at-least-32-characters";
+
 test("HTTP authentication and authorization integration", async () => {
   let currentRole: UserRole = "viewer";
   let isActive = true;

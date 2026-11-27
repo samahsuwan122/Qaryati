@@ -8,6 +8,7 @@ import { createVillageRouter } from '../../src/modules/villages/routes/village.r
 import { createGeographyRouter } from '../../src/modules/villages/routes/geography.routes';
 import type { GeographyService } from '../../src/modules/villages/services/geography.service';
 import { geographyErrorHandler } from '../../src/modules/villages/controllers/geography.controller';
+import { authorization, userRepositoryFor } from '../helpers/auth-test';
 
 test('village input rejects unsupported fields, nulls and overflowing references', () => {
   const valid = { name_ar: '  قرية اختبار أ  ', governorate_id: 1 };
@@ -25,6 +26,7 @@ test('HTTP rejects overflowing IDs before services and preserves pagination cont
   const app = express(); app.use(express.json());
   const calls: unknown[] = [];
   app.use('/villages', createVillageRouter(
+    userRepositoryFor(),
     async input => ({ id: 1, ...input }),
     async query => { calls.push(query); return { data: [], pagination: { page: query.page, limit: query.limit, total: 0, totalPages: 0 } }; },
     async id => { calls.push(id); return null; },
@@ -36,12 +38,12 @@ test('HTTP rejects overflowing IDs before services and preserves pagination cont
   const base = `http://127.0.0.1:${(server.address() as AddressInfo).port}/villages`;
   try {
     for (const id of ['2147483648', '9007199254740992', '0', '-1', '1.5', 'x']) {
-      assert.equal((await fetch(`${base}/${id}`)).status, 400);
-      assert.equal((await fetch(`${base}/${id}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: '{"name_ar":"x"}' })).status, 400);
+      assert.equal((await fetch(`${base}/${id}`, { headers: authorization('viewer') })).status, 400);
+      assert.equal((await fetch(`${base}/${id}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json', ...authorization('editor') }, body: '{"name_ar":"x"}' })).status, 400);
     }
-    for (const query of ['page=0', 'page=01', 'page=1.5', 'limit=101', 'page=2147483647&limit=100', 'governorate_id=2147483648', 'sort=source_id', 'order=ASC', 'search=a&search=b']) assert.equal((await fetch(`${base}?${query}`)).status, 400);
+    for (const query of ['page=0', 'page=01', 'page=1.5', 'limit=101', 'page=2147483647&limit=100', 'governorate_id=2147483648', 'sort=source_id', 'order=ASC', 'search=a&search=b']) assert.equal((await fetch(`${base}?${query}`, { headers: authorization('viewer') })).status, 400);
     assert.deepEqual(calls, []);
-    const response = await fetch(`${base}?search=%20%20&page=2&limit=100`);
+    const response = await fetch(`${base}?search=%20%20&page=2&limit=100`, { headers: authorization('viewer') });
     assert.equal(response.status, 200);
     assert.deepEqual((await response.json()).pagination, { page: 2, limit: 100, total: 0, totalPages: 0 });
     assert.deepEqual(calls, [{ sort: 'id', order: 'asc', page: 2, limit: 100 }]);
@@ -53,8 +55,8 @@ test('all conditional write routes are absent in production even with test flags
   const app = express();
   try {
     process.env.NODE_ENV = 'production'; process.env.ENABLE_VILLAGE_DELETE_TEST = 'true';
-    app.use('/api/v1', createGeographyRouter({} as GeographyService, true));
-    app.use('/api/v1/villages', createVillageRouter(async input => ({ id: 1, ...input }), async q => ({ data: [], pagination: { ...q, total: 0, totalPages: 0 } }), async () => null, async () => null, async () => 'deleted'));
+    app.use('/api/v1', createGeographyRouter(userRepositoryFor(), {} as GeographyService, true));
+    app.use('/api/v1/villages', createVillageRouter(userRepositoryFor(), async input => ({ id: 1, ...input }), async q => ({ data: [], pagination: { ...q, total: 0, totalPages: 0 } }), async () => null, async () => null, async () => 'deleted'));
   } finally {
     if (previous.node === undefined) delete process.env.NODE_ENV; else process.env.NODE_ENV = previous.node;
     if (previous.deletion === undefined) delete process.env.ENABLE_VILLAGE_DELETE_TEST; else process.env.ENABLE_VILLAGE_DELETE_TEST = previous.deletion;
@@ -63,10 +65,10 @@ test('all conditional write routes are absent in production even with test flags
   const base = `http://127.0.0.1:${(server.address() as AddressInfo).port}/api/v1/villages/1`;
   try {
     for (const collection of ['names', 'neighbors']) {
-      assert.equal((await fetch(`${base}/${collection}`, { method: 'POST' })).status, 404);
-      for (const method of ['PATCH', 'DELETE']) assert.equal((await fetch(`${base}/${collection}/1`, { method })).status, 404);
+      assert.equal((await fetch(`${base}/${collection}`, { method: 'POST', headers: { 'Content-Type': 'application/json', ...authorization('admin') } })).status, 404);
+      for (const method of ['PATCH', 'DELETE']) assert.equal((await fetch(`${base}/${collection}/1`, { method, headers: authorization('admin') })).status, 404);
     }
-    assert.equal((await fetch(base, { method: 'DELETE' })).status, 404);
+    assert.equal((await fetch(base, { method: 'DELETE', headers: authorization('admin') })).status, 404);
   } finally { await new Promise<void>(resolve => server.close(() => resolve())); }
 });
 
@@ -86,11 +88,11 @@ test('unexpected service failures are logged but never returned as database deta
   const diagnostic = new Error('Synthetic internal database diagnostic');
   const logged = t.mock.method(console, 'error', () => {});
   const app = express();
-  app.use('/api/v1', createGeographyRouter({ governorates: async () => { throw diagnostic; } } as unknown as GeographyService));
+  app.use('/api/v1', createGeographyRouter(userRepositoryFor(), { governorates: async () => { throw diagnostic; } } as unknown as GeographyService));
   app.use(geographyErrorHandler);
   const server = app.listen(0, '127.0.0.1'); await new Promise<void>(resolve => server.once('listening', resolve));
   try {
-    const response = await fetch(`http://127.0.0.1:${(server.address() as AddressInfo).port}/api/v1/governorates`);
+    const response = await fetch(`http://127.0.0.1:${(server.address() as AddressInfo).port}/api/v1/governorates`, { headers: authorization('viewer') });
     assert.equal(response.status, 500);
     const body = await response.json();
     assert.deepEqual(body, { error: { code: 'INTERNAL_ERROR', message: 'An unexpected server error occurred.' } });

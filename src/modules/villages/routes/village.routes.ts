@@ -28,6 +28,7 @@ import { makeDeleteVillageController } from "../controllers/village-delete.contr
 
 type CreateVillageUseCase = (
   input: CreateVillageDto,
+  actorId: number,
 ) => Promise<VillageResponseDto>;
 
 type ListVillagesUseCase = (
@@ -41,10 +42,12 @@ type GetVillageByIdUseCase = (
 type UpdateVillageUseCase = (
   id: number,
   input: Partial<CreateVillageDto>,
+  actorId: number,
 ) => Promise<VillageResponseDto | null>;
 
 type DeleteVillageUseCase = (
   id: number,
+  actorId: number,
 ) => Promise<VillageDeleteResult>;
 
 export function createVillageRouter(

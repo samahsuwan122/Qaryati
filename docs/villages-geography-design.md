@@ -6,6 +6,8 @@ Handoff documentation updated2026-10-29 after the final fixture/seed consistency
 
 This document describes the implementation, using Express 5, TypeScript, PostgreSQL 17 and Prisma 7. Routes call controllers, controllers call services, and services call repositories. Authentication remains owned by users-auth.
 
+> Security and audit statements below record the pre-integration geography state. The current combined behavior supersedes them; see [ADR 0002](adr/0002-village-auth-audit-integration.md).
+
 The module owns village identity, additional names, administrative-area retrieval and registered village-to-village relations. It does not own population, heritage, agriculture, source acquisition, user identity or audit workflows. `docs/architecture.md` remains the shared initial proposal (its database stack is still labeled planned); this document describes the implemented module without asserting completion of other modules.
 
 Routes select operations and perform boundary validation; controllers translate HTTP calls and forward exceptions; services enforce business/reference/scope rules; repositories map DTOs and query Prisma. `server.ts` composes dependencies using `shared/prisma.ts`. No controller queries Prisma, and no new cross-module repository dependency was introduced.
@@ -233,7 +235,7 @@ Use the isolated automated suite for write testing, including complete HTTP CRUD
 npm.cmd run test:integration
 ```
 
-The test runner creates a fresh qaryati_test_<random> database for each of five suites, applies the existing migration there, and drops only its owned database in finally. Supply TEST_ADMIN_DATABASE_URL explicitly for an isolated test PostgreSQL service before integration runs; the runner otherwise falls back to DATABASE_URL, so do not leave the test connection implicit. It never resets the development database. The test role needs CREATEDB and ownership of its disposable databases. TEST_DATABASE_URL is set internally to each newly created database; direct fixture execution rejects other database names. Do not commit connection credentials. An interrupted process may leave its randomly named database for ownership-checked cleanup.
+The test runner creates a fresh qaryati_test_<random> database for each of eight suites, applies the existing migration there, and drops only its owned database in finally. Supply TEST_ADMIN_DATABASE_URL explicitly for a dedicated isolated PostgreSQL test service; the runner never falls back to DATABASE_URL. The test role needs CREATEDB and ownership of its disposable databases. TEST_DATABASE_URL and the child process DATABASE_URL are set internally to each newly created database; direct fixture execution rejects other database names. Do not commit connection credentials. An interrupted process may leave its randomly named database for ownership-checked cleanup.
 
 Coverage includes village/name/neighbor APIs, source references, Arabic search/filtering/pagination, conflict and concurrency behavior, safe pilot/enrichment seeding, approved descriptions, the actual grouped ID mapping, full-row preservation and rollback of ID/sequence changes. The recorded completed implementation run passed 48 unit/HTTP, 38 isolated integration and seven foundation tests; see [the dated verification](data/village-governorate-id-order.json). These are not invented test results for this documentation update. Unit/HTTP tests use no database.
 

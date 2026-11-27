@@ -12,6 +12,7 @@ test("trims village text fields", async () => {
   const received: CreateVillageDto[] = [];
 
   const mockRepository: VillageRepository = {
+    async administrativeAreaExists() { return true; },
     async findAll() { return []; },
     async findById() { return null; },
     async findPage(q) { return { data: [], pagination: { ...q, total: 0, totalPages: 0 } }; },
@@ -36,7 +37,7 @@ test("trims village text fields", async () => {
     governorate_id: 1,
     location_description: "  Example location  ",
     local_administration: "  Example council  ",
-  });
+  }, 7);
 
   assert.deepEqual(received[0], {
     name_ar: "بيت فوريك",
@@ -56,6 +57,7 @@ test("accepts missing optional fields", async () => {
   const received: CreateVillageDto[] = [];
 
   const mockRepository: VillageRepository = {
+    async administrativeAreaExists() { return true; },
     async findAll() { return []; },
     async findById() { return null; },
     async findPage(q) { return { data: [], pagination: { ...q, total: 0, totalPages: 0 } }; },
@@ -72,7 +74,7 @@ test("accepts missing optional fields", async () => {
   const result = await createVillage({
     name_ar: "جماعين",
     governorate_id: 1,
-  });
+  }, 7);
 
   assert.deepEqual(received[0], {
     name_ar: "جماعين",
@@ -86,6 +88,7 @@ test("accepts missing optional fields", async () => {
 // Test 3: Zero is a valid numeric value.
 test("preserves zero coordinates", async () => {
   const mockRepository: VillageRepository = {
+    async administrativeAreaExists() { return true; },
     async findAll() { return []; },
     async findById() { return null; },
     async findPage(q) { return { data: [], pagination: { ...q, total: 0, totalPages: 0 } }; },
@@ -103,7 +106,7 @@ test("preserves zero coordinates", async () => {
     governorate_id: 1,
     latitude: 0,
     longitude: 0,
-  });
+  }, 7);
 
   assert.equal(result.latitude, 0);
   assert.equal(result.longitude, 0);
@@ -112,6 +115,7 @@ test("preserves zero coordinates", async () => {
 // Test 4: Repository errors must propagate.
 test("propagates repository errors", async () => {
   const mockRepository: VillageRepository = {
+    async administrativeAreaExists() { return true; },
     async findAll() { return []; },
     async findById() { return null; },
     async findPage(q) { return { data: [], pagination: { ...q, total: 0, totalPages: 0 } }; },
@@ -129,7 +133,7 @@ test("propagates repository errors", async () => {
       createVillage({
         name_ar: "بيت فوريك",
         governorate_id: 1,
-      }),
+      }, 7),
     /Mock database failure/,
   );
 });

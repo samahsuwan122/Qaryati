@@ -17,6 +17,10 @@ test("Village Controller HTTP tests", async (t) => {
   const app = express();
 
   app.use(express.json());
+  app.use((req, _res, next) => {
+    req.user = { id: "7", role: "admin" };
+    next();
+  });
 
   // Track how many times the mock service is called.
   let createCalls = 0;
@@ -90,8 +94,8 @@ test("Village Controller HTTP tests", async (t) => {
       const body = await response.json();
 
       assert.equal(response.status, 201);
-      assert.equal(body.id, 1);
-      assert.equal(body.name_ar, "بيت فوريك");
+      assert.equal(body.data.id, 1);
+      assert.equal(body.data.name_ar, "بيت فوريك");
       assert.equal(createCalls, 1);
     });
 

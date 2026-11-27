@@ -5,8 +5,11 @@ import type {
   VillageResponseDto,
 } from "../dto/village.dto";
 
+import { authenticatedActorId } from "../../users-auth/middleware/auth.middleware";
+
 type CreateVillageUseCase = (
   input: CreateVillageDto,
+  actorId: number,
 ) => Promise<VillageResponseDto>;
 
 type GetAllVillagesUseCase = (
@@ -22,8 +25,14 @@ export function makeCreateVillageController(
 ): RequestHandler {
   return async (req, res, next) => {
     try {
+      const actorId = authenticatedActorId(req);
+      if (actorId === null) {
+        res.status(401).json({ status: "error", message: "Authentication is required." });
+        return;
+      }
       const village = await createVillage(
         req.body as CreateVillageDto,
+        actorId,
       );
 
       res.status(201).json({
