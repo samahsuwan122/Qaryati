@@ -11,6 +11,7 @@ vi.mock("./agriculture.repository", () => ({
     create: vi.fn(),
     update: vi.fn(),
     delete: vi.fn(),
+    countByType: vi.fn(),
   },
 }));
 
@@ -99,9 +100,23 @@ describe("agricultureService.getById / update / remove", () => {
     expect(repo.update).not.toHaveBeenCalled();
   });
 
-  it("remove deletes an existing record", async () => {
+   it("remove deletes an existing record", async () => {
     vi.mocked(repo.findById).mockResolvedValue(sample as never);
     await service.remove(1);
     expect(repo.delete).toHaveBeenCalledWith(1);
   });
 });
+
+describe("agricultureService.summaryByType", () => {
+  it("returns counts per activity type", async () => {
+    vi.mocked(repo.villageExists).mockResolvedValue(true);
+    vi.mocked(repo.countByType).mockResolvedValue([{ activity_type: "crop", total: 2 }] as never);
+    expect(await service.summaryByType(1)).toEqual([{ activity_type: "crop", total: 2 }]);
+  });
+
+  it("returns 404 when the village does not exist", async () => {
+    vi.mocked(repo.villageExists).mockResolvedValue(false);
+    await expect(service.summaryByType(99)).rejects.toMatchObject({ code: "VILLAGE_NOT_FOUND" });
+  });
+});
+

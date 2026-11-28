@@ -65,6 +65,16 @@ export const agricultureRepository = {
     return prisma.agriculture.update({ where: { id }, data });
   },
 
+    countByType(villageId: number) {
+    return prisma.$queryRaw<{ activity_type: string; total: number }[]>(Prisma.sql`
+      SELECT activity_type, COUNT(*)::int AS total
+      FROM "Agriculture"
+      WHERE village_id = ${villageId}
+      GROUP BY activity_type
+      ORDER BY total DESC, activity_type ASC
+    `);
+  },
+  
   delete(id: number) {
     return prisma.agriculture.delete({ where: { id } });
   },

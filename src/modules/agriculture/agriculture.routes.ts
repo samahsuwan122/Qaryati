@@ -8,3 +8,4 @@ agricultureRouter.post("/villages/:villageId/agriculture", c.create);
 agricultureRouter.get("/agriculture/:id", c.getById);
 agricultureRouter.patch("/agriculture/:id", c.update);
 agricultureRouter.delete("/agriculture/:id", c.remove);
+agricultureRouter.get("/villages/:villageId/agriculture/summary", c.summary);

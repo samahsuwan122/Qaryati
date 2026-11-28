@@ -66,4 +66,10 @@ export const agricultureService = {
     await getExisting(id);
     await repo.delete(id);
   },
+
+    async summaryByType(villageId: number) {
+    await assertVillageExists(villageId);
+    return repo.countByType(villageId);
+  },
 };
+

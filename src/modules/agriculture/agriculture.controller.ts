@@ -38,4 +38,9 @@ export const agricultureController = {
     await service.remove(id);
     res.status(204).send();
   },
+
+    async summary(req: Request, res: Response) {
+    const { villageId } = villageIdParamSchema.parse(req.params);
+    res.status(200).json({ status: "success", data: await service.summaryByType(villageId) });
+  },
 };
