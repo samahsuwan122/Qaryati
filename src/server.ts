@@ -1,6 +1,7 @@
 import express from "express";
 import { errorHandler, notFoundHandler } from "./shared/middleware/errorHandler";
 import { agricultureRouter } from "./modules/agriculture/agriculture.routes";
+import { facilitiesRouter } from "./modules/facilities/facilities.routes";
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 
@@ -16,6 +17,7 @@ app.get("/api/v1/health", (req, res) => {
 });
 // Error handling middleware
 app.use("/api/v1", agricultureRouter);
+app.use("/api/v1", facilitiesRouter);
 app.use(notFoundHandler);
 app.use(errorHandler);
 // Start the server
