@@ -1,0 +1,626 @@
+{
+    "version":  1,
+    "verifiedOn":  "2026-10-26",
+    "referenceYear":  2017,
+    "scope":  "West Bank only; 11 governorates with three selected localities each. Statistical classification, not municipal legal status.",
+    "sources":  {
+                    "indicators":  {
+                                       "publisher":  "PCBS",
+                                       "title":  "PHC 2017: Main Indicators by Locality Type (2019)",
+                                       "url":  "https://www.pcbs.gov.ps/Downloads/book2498.pdf",
+                                       "sha256":  "0785a086c589a8f7c6d548812d508c00b59ce13f69032e9dba2f394990c54a57",
+                                       "supports":  [
+                                                        "Arabic/English names",
+                                                        "governorate membership",
+                                                        "locality code",
+                                                        "2017 statistical locality type"
+                                                    ],
+                                       "classificationLegend":  {
+                                                                    "1":  "Urban",
+                                                                    "2":  "Rural",
+                                                                    "3":  "Camp"
+                                                                }
+                                   },
+                    "directory":  {
+                                      "publisher":  "PCBS",
+                                      "title":  "Palestinian Localities Directory, 2017",
+                                      "url":  "https://www.pcbs.gov.ps/Portals/_PCBS/Class/English/Geography/localities-2017-class.pdf",
+                                      "sha256":  "4eafedbec01401f5a8fc7e9f4537ef97d2e5e435dc4dee3445a98f977380023b",
+                                      "supports":  [
+                                                       "bilingual names",
+                                                       "membership",
+                                                       "transliteration variants"
+                                                   ],
+                                      "caution":  "Faulty font mappings affect some extracted digits. Codes below use the indicators table, not unchecked directory text extraction."
+                                  }
+                },
+    "governorates":  [
+                         {
+                             "key":  "01",
+                             "name_ar":  "جنين",
+                             "name_en":  "Jenin",
+                             "englishAliases":  [
+
+                                                ],
+                             "arabicAliases":  [
+
+                                               ],
+                             "sourceTable":  2,
+                             "sourcePage":  34
+                         },
+                         {
+                             "key":  "05",
+                             "name_ar":  "طوباس والأغوار الشمالية",
+                             "name_en":  "Tubas \u0026 Northern Valleys",
+                             "englishAliases":  [
+                                                    "Tubas"
+                                                ],
+                             "arabicAliases":  [
+                                                   "طوباس"
+                                               ],
+                             "sourceTable":  3,
+                             "sourcePage":  38
+                         },
+                         {
+                             "key":  "10",
+                             "name_ar":  "طولكرم",
+                             "name_en":  "Tulkarm",
+                             "englishAliases":  [
+
+                                                ],
+                             "arabicAliases":  [
+
+                                               ],
+                             "sourceTable":  4,
+                             "sourcePage":  39
+                         },
+                         {
+                             "key":  "15",
+                             "name_ar":  "نابلس",
+                             "name_en":  "Nablus",
+                             "englishAliases":  [
+
+                                                ],
+                             "arabicAliases":  [
+
+                                               ],
+                             "sourceTable":  5,
+                             "sourcePage":  41
+                         },
+                         {
+                             "key":  "20",
+                             "name_ar":  "قلقيلية",
+                             "name_en":  "Qalqiliya",
+                             "storedNameEn":  "Qalqilya",
+                             "englishAliases":  [
+                                                    "Qalqilya"
+                                                ],
+                             "arabicAliases":  [
+
+                                               ],
+                             "sourceTable":  6,
+                             "sourcePage":  44
+                         },
+                         {
+                             "key":  "25",
+                             "name_ar":  "سلفيت",
+                             "name_en":  "Salfit",
+                             "englishAliases":  [
+
+                                                ],
+                             "arabicAliases":  [
+
+                                               ],
+                             "sourceTable":  7,
+                             "sourcePage":  46
+                         },
+                         {
+                             "key":  "30",
+                             "name_ar":  "رام الله والبيرة",
+                             "name_en":  "Ramallah \u0026 Al Bireh",
+                             "englishAliases":  [
+                                                    "Ramallah \u0026 Al-Bireh",
+                                                    "Ramallah and Al Bireh"
+                                                ],
+                             "arabicAliases":  [
+
+                                               ],
+                             "sourceTable":  8,
+                             "sourcePage":  47
+                         },
+                         {
+                             "key":  "35",
+                             "name_ar":  "أريحا والأغوار",
+                             "name_en":  "Jericho \u0026 Al Aghwar",
+                             "englishAliases":  [
+                                                    "Jericho \u0026 Al-Aghwar",
+                                                    "Jericho and Al Aghwar (Ariha)"
+                                                ],
+                             "arabicAliases":  [
+
+                                               ],
+                             "sourceTable":  9,
+                             "sourcePage":  50
+                         },
+                         {
+                             "key":  "40",
+                             "name_ar":  "القدس",
+                             "name_en":  "Jerusalem",
+                             "englishAliases":  [
+                                                    "Jerusalem (Al Quds)"
+                                                ],
+                             "arabicAliases":  [
+
+                                               ],
+                             "sourceTable":  10,
+                             "sourcePage":  51
+                         },
+                         {
+                             "key":  "45",
+                             "name_ar":  "بيت لحم",
+                             "name_en":  "Bethlehem",
+                             "englishAliases":  [
+                                                    "Bethlehem (Beit Lahm)"
+                                                ],
+                             "arabicAliases":  [
+
+                                               ],
+                             "sourceTable":  11,
+                             "sourcePage":  53
+                         },
+                         {
+                             "key":  "50",
+                             "name_ar":  "الخليل",
+                             "name_en":  "Hebron",
+                             "englishAliases":  [
+                                                    "Hebron (Al Khalil)"
+                                                ],
+                             "arabicAliases":  [
+
+                                               ],
+                             "sourceTable":  12,
+                             "sourcePage":  55
+                         }
+                     ],
+    "localities":  [
+                       {
+                           "pcbsCode":  "010010",
+                           "governorate":  "01",
+                           "name_ar":  "رمانة",
+                           "name_en":  "Rummana",
+                           "englishAliases":  [
+
+                                              ],
+                           "type":  2,
+                           "sourcePage":  34,
+                           "directoryPage":  23
+                       },
+                       {
+                           "pcbsCode":  "010005",
+                           "governorate":  "01",
+                           "name_ar":  "زبوبا",
+                           "name_en":  "Zububa",
+                           "englishAliases":  [
+
+                                              ],
+                           "type":  2,
+                           "sourcePage":  34,
+                           "directoryPage":  23
+                       },
+                       {
+                           "pcbsCode":  "010030",
+                           "governorate":  "01",
+                           "name_ar":  "الجلمة",
+                           "name_en":  "Al Jalama",
+                           "englishAliases":  [
+
+                                              ],
+                           "type":  2,
+                           "sourcePage":  34,
+                           "directoryPage":  23
+                       },
+                       {
+                           "pcbsCode":  "050420",
+                           "governorate":  "05",
+                           "name_ar":  "بردلة",
+                           "name_en":  "Bardala",
+                           "englishAliases":  [
+
+                                              ],
+                           "type":  2,
+                           "sourcePage":  38,
+                           "directoryPage":  31
+                       },
+                       {
+                           "pcbsCode":  "050450",
+                           "governorate":  "05",
+                           "name_ar":  "عين البيضا",
+                           "name_en":  "\u0027Ein el Beida",
+                           "englishAliases":  [
+                                                  "Ein el Beida"
+                                              ],
+                           "type":  2,
+                           "sourcePage":  38,
+                           "directoryPage":  31
+                       },
+                       {
+                           "pcbsCode":  "050550",
+                           "governorate":  "05",
+                           "name_ar":  "تياسير",
+                           "name_en":  "Tayasir",
+                           "englishAliases":  [
+
+                                              ],
+                           "type":  2,
+                           "sourcePage":  38,
+                           "directoryPage":  31
+                       },
+                       {
+                           "pcbsCode":  "100690",
+                           "governorate":  "10",
+                           "name_ar":  "كفر اللبد",
+                           "name_en":  "Kafr al Labad",
+                           "englishAliases":  [
+
+                                              ],
+                           "type":  1,
+                           "sourcePage":  39,
+                           "directoryPage":  35
+                       },
+                       {
+                           "pcbsCode":  "100710",
+                           "governorate":  "10",
+                           "name_ar":  "كفا",
+                           "name_en":  "Kafa",
+                           "englishAliases":  [
+
+                                              ],
+                           "type":  2,
+                           "sourcePage":  39,
+                           "directoryPage":  35
+                       },
+                       {
+                           "pcbsCode":  "100730",
+                           "governorate":  "10",
+                           "name_ar":  "رامين",
+                           "name_en":  "Ramin",
+                           "englishAliases":  [
+
+                                              ],
+                           "type":  2,
+                           "sourcePage":  40,
+                           "directoryPage":  35
+                       },
+                       {
+                           "pcbsCode":  "151090",
+                           "governorate":  "15",
+                           "name_ar":  "بيت فوريك",
+                           "name_en":  "Beit Furik",
+                           "englishAliases":  [
+
+                                              ],
+                           "type":  1,
+                           "sourcePage":  42,
+                           "directoryPage":  40
+                       },
+                       {
+                           "pcbsCode":  "151245",
+                           "governorate":  "15",
+                           "name_ar":  "جماعين",
+                           "name_en":  "Jamma\u0027in",
+                           "englishAliases":  [
+
+                                              ],
+                           "type":  1,
+                           "sourcePage":  42,
+                           "directoryPage":  40
+                       },
+                       {
+                           "pcbsCode":  "151185",
+                           "governorate":  "15",
+                           "name_ar":  "حوارة",
+                           "name_en":  "Huwwara",
+                           "englishAliases":  [
+                                                  "Huwara"
+                                              ],
+                           "type":  1,
+                           "sourcePage":  42,
+                           "directoryPage":  40
+                       },
+                       {
+                           "pcbsCode":  "201020",
+                           "governorate":  "20",
+                           "name_ar":  "إماتين",
+                           "name_en":  "Immatin",
+                           "englishAliases":  [
+
+                                              ],
+                           "type":  2,
+                           "sourcePage":  44,
+                           "directoryPage":  47
+                       },
+                       {
+                           "pcbsCode":  "200945",
+                           "governorate":  "20",
+                           "name_ar":  "جيت",
+                           "name_en":  "Jit",
+                           "englishAliases":  [
+
+                                              ],
+                           "type":  2,
+                           "sourcePage":  44,
+                           "directoryPage":  47
+                       },
+                       {
+                           "pcbsCode":  "200925",
+                           "governorate":  "20",
+                           "name_ar":  "كفر قدوم",
+                           "name_en":  "Kafr Qaddum",
+                           "englishAliases":  [
+
+                                              ],
+                           "type":  2,
+                           "sourcePage":  44,
+                           "directoryPage":  47
+                       },
+                       {
+                           "pcbsCode":  "251250",
+                           "governorate":  "25",
+                           "name_ar":  "دير إستيا",
+                           "name_en":  "Deir Istiya",
+                           "englishAliases":  [
+
+                                              ],
+                           "type":  1,
+                           "sourcePage":  46,
+                           "directoryPage":  51
+                       },
+                       {
+                           "pcbsCode":  "251300",
+                           "governorate":  "25",
+                           "name_ar":  "مردا",
+                           "name_en":  "Marda",
+                           "englishAliases":  [
+
+                                              ],
+                           "type":  2,
+                           "sourcePage":  46,
+                           "directoryPage":  51
+                       },
+                       {
+                           "pcbsCode":  "251425",
+                           "governorate":  "25",
+                           "name_ar":  "كفر الديك",
+                           "name_en":  "Kafr ad Dik",
+                           "englishAliases":  [
+
+                                              ],
+                           "type":  1,
+                           "sourcePage":  46,
+                           "directoryPage":  51
+                       },
+                       {
+                           "pcbsCode":  "301760",
+                           "governorate":  "30",
+                           "name_ar":  "بلعين",
+                           "name_en":  "Bil\u0027in",
+                           "englishAliases":  [
+
+                                              ],
+                           "type":  2,
+                           "sourcePage":  49,
+                           "directoryPage":  57
+                       },
+                       {
+                           "pcbsCode":  "301755",
+                           "governorate":  "30",
+                           "name_ar":  "كفر نعمة",
+                           "name_en":  "Kafr Ni\u0027ma",
+                           "englishAliases":  [
+
+                                              ],
+                           "type":  2,
+                           "sourcePage":  49,
+                           "directoryPage":  57
+                       },
+                       {
+                           "pcbsCode":  "301850",
+                           "governorate":  "30",
+                           "name_ar":  "بيت سيرا",
+                           "name_en":  "Beit Sira",
+                           "englishAliases":  [
+
+                                              ],
+                           "type":  2,
+                           "sourcePage":  49,
+                           "directoryPage":  57
+                       },
+                       {
+                           "pcbsCode":  "351140",
+                           "governorate":  "35",
+                           "name_ar":  "الجفتلك",
+                           "name_en":  "Al Jiftlik",
+                           "englishAliases":  [
+
+                                              ],
+                           "type":  2,
+                           "sourcePage":  50,
+                           "directoryPage":  62
+                       },
+                       {
+                           "pcbsCode":  "351510",
+                           "governorate":  "35",
+                           "name_ar":  "فصايل",
+                           "name_en":  "Fasayil",
+                           "englishAliases":  [
+
+                                              ],
+                           "type":  2,
+                           "sourcePage":  50,
+                           "directoryPage":  62
+                       },
+                       {
+                           "pcbsCode":  "351110",
+                           "governorate":  "35",
+                           "name_ar":  "الزبيدات",
+                           "name_en":  "Az Zubeidat",
+                           "englishAliases":  [
+
+                                              ],
+                           "type":  2,
+                           "sourcePage":  50,
+                           "directoryPage":  62
+                       },
+                       {
+                           "pcbsCode":  "401930",
+                           "governorate":  "40",
+                           "name_ar":  "بيت دقو",
+                           "name_en":  "Beit Duqqu",
+                           "englishAliases":  [
+
+                                              ],
+                           "type":  2,
+                           "sourcePage":  51,
+                           "directoryPage":  66
+                       },
+                       {
+                           "pcbsCode":  "401980",
+                           "governorate":  "40",
+                           "name_ar":  "القبيبة",
+                           "name_en":  "Al Qubeiba",
+                           "englishAliases":  [
+
+                                              ],
+                           "type":  2,
+                           "sourcePage":  51,
+                           "directoryPage":  66
+                       },
+                       {
+                           "pcbsCode":  "402020",
+                           "governorate":  "40",
+                           "name_ar":  "بيت سوريك",
+                           "name_en":  "Beit Surik",
+                           "englishAliases":  [
+
+                                              ],
+                           "type":  1,
+                           "sourcePage":  51,
+                           "directoryPage":  66
+                       },
+                       {
+                           "pcbsCode":  "452175",
+                           "governorate":  "45",
+                           "name_ar":  "بتير",
+                           "name_en":  "Battir",
+                           "englishAliases":  [
+
+                                              ],
+                           "type":  1,
+                           "sourcePage":  53,
+                           "directoryPage":  70
+                       },
+                       {
+                           "pcbsCode":  "452300",
+                           "governorate":  "45",
+                           "name_ar":  "إرطاس",
+                           "name_en":  "Artas",
+                           "englishAliases":  [
+
+                                              ],
+                           "type":  2,
+                           "sourcePage":  53,
+                           "directoryPage":  70
+                       },
+                       {
+                           "pcbsCode":  "452235",
+                           "governorate":  "45",
+                           "name_ar":  "وادي فوكين",
+                           "name_en":  "Wadi Fukin",
+                           "englishAliases":  [
+
+                                              ],
+                           "type":  2,
+                           "sourcePage":  53,
+                           "directoryPage":  70
+                       },
+                       {
+                           "pcbsCode":  "502640",
+                           "governorate":  "50",
+                           "name_ar":  "ترقوميا",
+                           "name_en":  "Tarqumiya",
+                           "englishAliases":  [
+                                                  "Tarqumiyah"
+                                              ],
+                           "type":  1,
+                           "sourcePage":  55,
+                           "directoryPage":  76
+                       },
+                       {
+                           "pcbsCode":  "502450",
+                           "governorate":  "50",
+                           "name_ar":  "صوريف",
+                           "name_en":  "Surif",
+                           "englishAliases":  [
+
+                                              ],
+                           "type":  1,
+                           "sourcePage":  55,
+                           "directoryPage":  76
+                       },
+                       {
+                           "pcbsCode":  "502855",
+                           "governorate":  "50",
+                           "name_ar":  "قلقس",
+                           "name_en":  "Qalqas",
+                           "englishAliases":  [
+
+                                              ],
+                           "type":  2,
+                           "sourcePage":  56,
+                           "directoryPage":  77
+                       }
+                   ],
+    "normalizationNotes":  [
+                               "Arabic vocalization omitted, letters/hamza retained. Pages are one-based PDF pages. Codes are strings; leading zeros restored for Jenin/Tubas from the directory convention.",
+                               "Aliases are lookup aids from user-proposed/existing spellings or directory variants, not historical-name records. Existing rows are never renamed.",
+                               "Census Beit E’inun and directory Beit \u0027Einun identify بيت عينون. The census/directory use Huwwara; existing Huwara is preserved. Census Qalqiliya and existing Qalqilya are the same governorate.",
+                               "No coordinates/elevation/area/origin/neighbors/distances verified. New optional database fields remain null. Classification/code/evidence remain in this manifest because Village has no dedicated columns."
+                           ],
+    "reviewedOn":  "2026-10-28",
+    "pilotReplacementApproval":  {
+                                     "reviewedOn":  "2026-10-28",
+                                     "identityPolicy":  "Explicit ID reassignment to new identities before team integration; not a rename or evidence transfer.",
+                                     "archive":  "docs/data/west-bank-pilot-retired-identities-20261028.json",
+                                     "archiveSha256":  "7f0bf21f94207f28a78ebffd64e8fcf1916489968f26fd5dd9c4990a58579439",
+                                     "userConfirmedNoExternalReferences":  true,
+                                     "mapping":  [
+                                                     {
+                                                         "villageId":  15,
+                                                         "retiredPcbsCode":  "100595",
+                                                         "retiredNameAr":  "إكتابا",
+                                                         "pcbsCode":  "100730",
+                                                         "name_ar":  "رامين",
+                                                         "name_en":  "Ramin",
+                                                         "governorateId":  5
+                                                     },
+                                                     {
+                                                         "villageId":  31,
+                                                         "retiredPcbsCode":  "502680",
+                                                         "retiredNameAr":  "بيت عينون",
+                                                         "pcbsCode":  "502640",
+                                                         "name_ar":  "ترقوميا",
+                                                         "name_en":  "Tarqumiya",
+                                                         "governorateId":  11
+                                                     },
+                                                     {
+                                                         "villageId":  32,
+                                                         "retiredPcbsCode":  "502765",
+                                                         "retiredNameAr":  "بيت مقدوم",
+                                                         "pcbsCode":  "502450",
+                                                         "name_ar":  "صوريف",
+                                                         "name_en":  "Surif",
+                                                         "governorateId":  11
+                                                     }
+                                                 ]
+                                 }
+}
