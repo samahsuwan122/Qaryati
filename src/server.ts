@@ -1,8 +1,9 @@
-import "dotenv/config";
+﻿import "dotenv/config";
 import express from "express";
 
 import { prisma } from "./shared/database/prisma";
-import { errorHandler, notFoundHandler } from "./shared/middleware/errorHandler";
+import { globalErrorHandler } from "./shared/errors/global-error-handler";
+import { notFoundHandler } from "./shared/middleware/errorHandler";
 
 // Authentication and user management
 import { createAuthRoutes } from "./modules/users-auth/routes/auth.routes";
@@ -124,8 +125,7 @@ app.use("/api/v1", createIntegrationsRouter(userRepository));
 
 // Keep 404 handling after every route, then pass errors to the shared handler.
 app.use(notFoundHandler);
-app.use(errorHandler);
-
+app.use(globalErrorHandler);
 async function startServer(): Promise<void> {
   try {
     await prisma.$connect();

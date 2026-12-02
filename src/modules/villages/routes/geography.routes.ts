@@ -1,6 +1,6 @@
 import { Router, type RequestHandler } from 'express';
 import type { GeographyService } from '../services/geography.service';
-import { geographyController as controller, geographyErrorHandler } from '../controllers/geography.controller';
+import { geographyController as controller } from '../controllers/geography.controller';
 import { GeographyError, geographyInput, positiveId, type NameInput, type NeighborInput } from '../validators/geography.validator';
 import type { UserRepository } from '../../users-auth/repositories/user.repository';
 import { authenticatedActorId, createAuthenticateToken } from '../../users-auth/middleware/auth.middleware';
@@ -35,6 +35,5 @@ export function createGeographyRouter(userRepository: UserRepository, service: G
     router.patch('/villages/:villageId/neighbors/:relationId', authenticate, authorizeRoles('admin', 'editor'), localOnly, controller(req => service.changeNeighbor(positiveId(req.params.villageId), positiveId(req.params.relationId), actorId(req), geographyInput(requestData(req.body), 'neighbors', true))));
     router.delete('/villages/:villageId/neighbors/:relationId', authenticate, authorizeRoles('admin'), localOnly, controller(req => service.changeNeighbor(positiveId(req.params.villageId), positiveId(req.params.relationId), actorId(req)), 204));
   }
-  router.use(geographyErrorHandler);
   return router;
 }
