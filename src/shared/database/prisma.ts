@@ -1,4 +1,3 @@
-
 import "dotenv/config";
 
 import { PrismaClient } from "../../generated/prisma/client";
@@ -10,10 +9,6 @@ if (!databaseUrl) {
   throw new Error("DATABASE_URL environment variable is required.");
 }
 
-const adapter = new PrismaPg({
-  connectionString: databaseUrl,
-});
+const adapter = new PrismaPg({ connectionString: databaseUrl });
 
-export const prisma = new PrismaClient({
-  adapter,
-});
+export const prisma = new PrismaClient({ adapter });
