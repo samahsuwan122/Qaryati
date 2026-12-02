@@ -1,4 +1,7 @@
-﻿import { Router } from "express";
+import { Router } from "express";
+import type { UserRepository } from "../../users-auth/repositories/user.repository";
+import { createAuthenticateToken } from "../../users-auth/middleware/auth.middleware";
+import { authorizeRoles } from "../../users-auth/middleware/authorize-roles.middleware";
 
 import type {
   CreateHistoricalEventDto,
@@ -64,6 +67,7 @@ type UpdateHeritageItemUseCase = (
 ) => Promise<HeritageItemResponseDto | null>;
 
 export function createHistoryHeritageRouter(
+  userRepository: UserRepository,
   createHistoricalEvent: CreateHistoricalEventUseCase,
   getHistoricalEvents: GetHistoricalEventsUseCase,
   getHistoricalEventById: GetHistoricalEventByIdUseCase,
@@ -75,12 +79,15 @@ export function createHistoryHeritageRouter(
 ): Router {
   const router = Router();
 
+  router.use(createAuthenticateToken(userRepository));
+
   // CREATE - Historical event
   router.post(
-    "/historical-events",
-    validateCreateHistoricalEventRequest,
-    makeCreateHistoricalEventController(createHistoricalEvent),
-  );
+  "/historical-events",
+  authorizeRoles("admin"),
+  validateCreateHistoricalEventRequest,
+  makeCreateHistoricalEventController(createHistoricalEvent),
+);
 
   // READ - Historical events for a village
   router.get(
@@ -96,17 +103,19 @@ export function createHistoryHeritageRouter(
 
   // UPDATE - Historical event
   router.patch(
-    "/historical-events/:id",
-    validateUpdateHistoricalEventRequest,
-    makeUpdateHistoricalEventController(updateHistoricalEvent),
-  );
+  "/historical-events/:id",
+  authorizeRoles("admin", "editor"),
+  validateUpdateHistoricalEventRequest,
+  makeUpdateHistoricalEventController(updateHistoricalEvent),
+);
 
   // CREATE - Heritage item
   router.post(
-    "/heritage-items",
-    validateCreateHeritageItemRequest,
-    makeCreateHeritageItemController(createHeritageItem),
-  );
+  "/heritage-items",
+  authorizeRoles("admin"),
+  validateCreateHeritageItemRequest,
+  makeCreateHeritageItemController(createHeritageItem),
+);
 
   // READ - Heritage items for a village
   router.get(
@@ -122,10 +131,11 @@ export function createHistoryHeritageRouter(
 
   // UPDATE - Heritage item
   router.patch(
-    "/heritage-items/:id",
-    validateUpdateHeritageItemRequest,
-    makeUpdateHeritageItemController(updateHeritageItem),
-  );
+  "/heritage-items/:id",
+  authorizeRoles("admin", "editor"),
+  validateUpdateHeritageItemRequest,
+  makeUpdateHeritageItemController(updateHeritageItem),
+);
 
   return router;
 }

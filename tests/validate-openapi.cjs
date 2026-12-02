@@ -11,7 +11,14 @@ async function main() {
   const api = await SwaggerParser.validate(document.toJS());
   const methods = new Set(['get', 'post', 'patch', 'delete']);
   const operations = Object.values(api.paths).flatMap(item => Object.entries(item).filter(([key]) => methods.has(key)).map(([, value]) => value));
-  assert.equal(operations.length, 15, 'Document every implemented module operation.');
+  assert.equal(operations.length, 27, 'Document every implemented module operation.');
+assert.ok(api.components?.securitySchemes?.BearerAuth, 'Declare the Bearer JWT security scheme.');
+for (const operation of operations) {
+  assert.ok(
+    operation.security?.some(requirement => Object.prototype.hasOwnProperty.call(requirement, 'BearerAuth')),
+    `Operation ${operation.operationId} must require Bearer JWT authentication.`,
+  );
+}
   assert.equal(new Set(operations.map(operation => operation.operationId)).size, operations.length);
   for (const operation of operations) assert.ok(operation.responses['500'], 'Document unexpected errors.');
   console.log(`OpenAPI 3.0.3 valid: ${operations.length} operations; local references resolved; unique operation IDs.`);

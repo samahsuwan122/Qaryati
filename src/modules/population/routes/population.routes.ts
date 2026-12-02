@@ -1,4 +1,7 @@
 import { Router } from "express";
+import type { UserRepository } from "../../users-auth/repositories/user.repository";
+import { createAuthenticateToken } from "../../users-auth/middleware/auth.middleware";
+import { authorizeRoles } from "../../users-auth/middleware/authorize-roles.middleware";
 
 import type {
   CreatePopulationRecordDto,
@@ -40,6 +43,7 @@ type UpdatePopulationRecordUseCase = (
 ) => Promise<PopulationRecordResponseDto | null>;
 
 export function createPopulationRouter(
+  userRepository: UserRepository,
   createPopulationRecord: CreatePopulationRecordUseCase,
   getPopulationHistory: GetPopulationHistoryUseCase,
   getPopulationRecordById: GetPopulationRecordByIdUseCase,
@@ -47,9 +51,12 @@ export function createPopulationRouter(
 ): Router {
   const router = Router();
 
+  router.use(createAuthenticateToken(userRepository));
+
 // POST - Create a population record
 router.post(
   "/",
+  authorizeRoles("admin"),
   validatePopulationCreateRequest,
   makeCreatePopulationRecordController(createPopulationRecord),
 );
@@ -69,6 +76,7 @@ router.get(
 // PATCH - Update a population record
 router.patch(
   "/:id",
+  authorizeRoles("admin", "editor"),
   validatePopulationUpdateRequest,
   makeUpdatePopulationRecordController(updatePopulationRecord),
 );

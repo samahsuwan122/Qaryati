@@ -123,6 +123,7 @@ const updatePopulationRecord =
 app.use(
   "/api/v1/population",
   createPopulationRouter(
+    userRepository,
     createPopulationRecord,
     getPopulationHistory,
     getPopulationRecordById,
@@ -159,6 +160,7 @@ const updateHeritageItem = makeUpdateHeritageItemService(
 app.use(
   "/api/v1/history-heritage",
   createHistoryHeritageRouter(
+    userRepository,
     createHistoricalEvent,
     getHistoricalEvents,
     getHistoricalEventById,
