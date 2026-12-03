@@ -37,7 +37,7 @@ export function validateUpdateVillage(input: unknown): VillageValidationResult {
   // Reject fields that cannot be updated
   for (const field of fields) {
     if (!allowedFields.includes(field)) {
-      errors.push(`${field} is not allowed.`);
+      errors.push("Request contains an unsupported field.");
     }
   }
 

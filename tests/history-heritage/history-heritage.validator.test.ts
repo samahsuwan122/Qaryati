@@ -169,7 +169,7 @@ test("rejects unknown fields in historical event creation", () => {
   });
 
   assert.equal(result.valid, false);
-  assert.ok(result.errors.includes("extra_field is not allowed."));
+  assert.ok(result.errors.includes("Request contains an unsupported field."));
 });
 
 // ==========================================
@@ -214,7 +214,7 @@ test("rejects village_id during historical event update", () => {
   });
 
   assert.equal(result.valid, false);
-  assert.ok(result.errors.includes("village_id is not allowed."));
+  assert.ok(result.errors.includes("Request contains an unsupported field."));
 });
 
 test("rejects empty or invalid historical event title during update", () => {
@@ -280,7 +280,7 @@ test("rejects unknown fields during historical event update", () => {
   });
 
   assert.equal(result.valid, false);
-  assert.ok(result.errors.includes("extra_field is not allowed."));
+  assert.ok(result.errors.includes("Request contains an unsupported field."));
 });
 
 // ==========================================
@@ -395,7 +395,7 @@ test("rejects unknown fields during heritage item creation", () => {
   });
 
   assert.equal(result.valid, false);
-  assert.ok(result.errors.includes("extra_field is not allowed."));
+  assert.ok(result.errors.includes("Request contains an unsupported field."));
 });
 
 // ==========================================
@@ -439,7 +439,7 @@ test("rejects village_id during heritage item update", () => {
   });
 
   assert.equal(result.valid, false);
-  assert.ok(result.errors.includes("village_id is not allowed."));
+  assert.ok(result.errors.includes("Request contains an unsupported field."));
 });
 
 test("rejects empty or invalid heritage item name during update", () => {
@@ -495,5 +495,5 @@ test("rejects unknown fields during heritage item update", () => {
   });
 
   assert.equal(result.valid, false);
-  assert.ok(result.errors.includes("extra_field is not allowed."));
+  assert.ok(result.errors.includes("Request contains an unsupported field."));
 });

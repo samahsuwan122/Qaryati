@@ -70,7 +70,7 @@ if (
 
 for (const field of Object.keys(data)) {
   if (!allowedFields.includes(field)) {
-    errors.push(`${field} is not allowed.`);
+    errors.push("Request contains an unsupported field.");
   }
 }
 
@@ -107,7 +107,7 @@ export function validateUpdatePopulation(
 
   for (const field of Object.keys(data)) {
     if (!allowedFields.includes(field)) {
-      errors.push(`${field} is not allowed.`);
+      errors.push("Request contains an unsupported field.");
     }
   }
 

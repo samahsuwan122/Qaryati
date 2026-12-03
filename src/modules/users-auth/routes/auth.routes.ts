@@ -4,6 +4,7 @@ import { AuthService } from "../services/auth.service";
 import type { UserRepository } from "../repositories/user.repository";
 import { createAuthenticateToken } from "../middleware/auth.middleware";
 import { loginRateLimiter } from "../middleware/login-rate-limit.middleware";
+import { AppError } from "../../../shared/errors/AppError";
 
 export function createAuthRoutes(
   userRepository: UserRepository,
@@ -18,14 +19,11 @@ export function createAuthRoutes(
   router.post("/login", loginRateLimiter, authController.login);
 
   // Protected route.
-  router.get("/me", authenticateToken, (req, res) => {
+  router.get("/me", authenticateToken, (req, res, next) => {
     const user = req.user;
 
     if (!user) {
-      res.status(401).json({
-        status: "error",
-        message: "Authentication is required.",
-      });
+      next(new AppError(401, "UNAUTHENTICATED", "Authentication is required."));
       return;
     }
 

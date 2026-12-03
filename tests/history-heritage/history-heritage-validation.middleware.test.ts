@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import type { Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import express from "express";
+import { globalErrorHandler } from "../../src/shared/errors/global-error-handler";
 
 import {
   validateCreateHistoricalEventRequest,
@@ -31,7 +32,6 @@ test("History and Heritage validation middleware HTTP tests", async (t) => {
       res.status(200).json({ message: "Validation passed" });
     },
   );
-
   app.post(
     "/test/heritage-items",
     validateCreateHeritageItemRequest,
@@ -47,6 +47,7 @@ test("History and Heritage validation middleware HTTP tests", async (t) => {
       res.status(200).json({ message: "Validation passed" });
     },
   );
+  app.use(globalErrorHandler);
 
   const server = await new Promise<Server>((resolve, reject) => {
     const listener = app.listen(0, "127.0.0.1", () => {
@@ -77,8 +78,9 @@ test("History and Heritage validation middleware HTTP tests", async (t) => {
 
       assert.equal(response.status, 400);
       assert.equal(body.status, "error");
-      assert.equal(body.message, "Validation failed");
-      assert.ok(body.errors.includes("title must be a non-empty string."));
+      assert.equal(body.error.code, "VALIDATION_ERROR");
+      assert.equal(body.error.message, "Validation failed");
+      assert.ok(body.error.details.includes("title must be a non-empty string."));
     });
 
     await t.test("accepts valid historical event creation", async () => {
@@ -114,8 +116,9 @@ test("History and Heritage validation middleware HTTP tests", async (t) => {
 
       assert.equal(response.status, 400);
       assert.equal(body.status, "error");
+      assert.equal(body.error.code, "VALIDATION_ERROR");
       assert.ok(
-        body.errors.includes(
+        body.error.details.includes(
           "event_date must be a valid date in YYYY-MM-DD format.",
         ),
       );
@@ -155,7 +158,8 @@ test("History and Heritage validation middleware HTTP tests", async (t) => {
 
       assert.equal(response.status, 400);
       assert.equal(body.status, "error");
-      assert.ok(body.errors.includes("category must be a non-empty string."));
+      assert.equal(body.error.code, "VALIDATION_ERROR");
+      assert.ok(body.error.details.includes("category must be a non-empty string."));
     });
 
     await t.test("accepts valid heritage item creation", async () => {
@@ -191,7 +195,8 @@ test("History and Heritage validation middleware HTTP tests", async (t) => {
 
       assert.equal(response.status, 400);
       assert.equal(body.status, "error");
-      assert.ok(body.errors.includes("name must be a non-empty string."));
+      assert.equal(body.error.code, "VALIDATION_ERROR");
+      assert.ok(body.error.details.includes("name must be a non-empty string."));
     });
 
     await t.test("accepts valid heritage item update", async () => {

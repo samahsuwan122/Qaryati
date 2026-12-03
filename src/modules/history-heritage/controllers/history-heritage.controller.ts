@@ -1,4 +1,5 @@
-﻿import type { RequestHandler } from "express";
+import { AppError } from "../../../shared/errors/AppError";
+import type { RequestHandler } from "express";
 
 import type {
   CreateHistoricalEventDto,
@@ -89,12 +90,7 @@ export function makeGetHistoricalEventsController(
       const villageId = parsePositiveId(req.params.villageId);
 
       if (villageId === null) {
-        res.status(400).json({
-          error: {
-            code: "INVALID_ID",
-            message: "Invalid village ID",
-          },
-        });
+        next(new AppError(400, 'INVALID_ID', 'Invalid village ID', undefined));
         return;
       }
 
@@ -116,24 +112,14 @@ export function makeGetHistoricalEventByIdController(
       const id = parsePositiveId(req.params.id);
 
       if (id === null) {
-        res.status(400).json({
-          error: {
-            code: "INVALID_ID",
-            message: "Invalid historical event ID",
-          },
-        });
+        next(new AppError(400, 'INVALID_ID', 'Invalid historical event ID', undefined));
         return;
       }
 
       const event = await getHistoricalEventById(id);
 
       if (event === null) {
-        res.status(404).json({
-          error: {
-            code: "NOT_FOUND",
-            message: "Historical event not found",
-          },
-        });
+        next(new AppError(404, 'NOT_FOUND', 'Historical event not found', undefined));
         return;
       }
 
@@ -153,12 +139,7 @@ export function makeUpdateHistoricalEventController(
       const id = parsePositiveId(req.params.id);
 
       if (id === null) {
-        res.status(400).json({
-          error: {
-            code: "INVALID_ID",
-            message: "Invalid historical event ID",
-          },
-        });
+        next(new AppError(400, 'INVALID_ID', 'Invalid historical event ID', undefined));
         return;
       }
 
@@ -166,12 +147,7 @@ export function makeUpdateHistoricalEventController(
       const event = await updateHistoricalEvent(id, input);
 
       if (event === null) {
-        res.status(404).json({
-          error: {
-            code: "NOT_FOUND",
-            message: "Historical event not found",
-          },
-        });
+        next(new AppError(404, 'NOT_FOUND', 'Historical event not found', undefined));
         return;
       }
 
@@ -207,12 +183,7 @@ export function makeGetHeritageItemsController(
       const villageId = parsePositiveId(req.params.villageId);
 
       if (villageId === null) {
-        res.status(400).json({
-          error: {
-            code: "INVALID_ID",
-            message: "Invalid village ID",
-          },
-        });
+        next(new AppError(400, 'INVALID_ID', 'Invalid village ID', undefined));
         return;
       }
 
@@ -234,24 +205,14 @@ export function makeGetHeritageItemByIdController(
       const id = parsePositiveId(req.params.id);
 
       if (id === null) {
-        res.status(400).json({
-          error: {
-            code: "INVALID_ID",
-            message: "Invalid heritage item ID",
-          },
-        });
+        next(new AppError(400, 'INVALID_ID', 'Invalid heritage item ID', undefined));
         return;
       }
 
       const item = await getHeritageItemById(id);
 
       if (item === null) {
-        res.status(404).json({
-          error: {
-            code: "NOT_FOUND",
-            message: "Heritage item not found",
-          },
-        });
+        next(new AppError(404, 'NOT_FOUND', 'Heritage item not found', undefined));
         return;
       }
 
@@ -271,12 +232,7 @@ export function makeUpdateHeritageItemController(
       const id = parsePositiveId(req.params.id);
 
       if (id === null) {
-        res.status(400).json({
-          error: {
-            code: "INVALID_ID",
-            message: "Invalid heritage item ID",
-          },
-        });
+        next(new AppError(400, 'INVALID_ID', 'Invalid heritage item ID', undefined));
         return;
       }
 
@@ -284,12 +240,7 @@ export function makeUpdateHeritageItemController(
       const item = await updateHeritageItem(id, input);
 
       if (item === null) {
-        res.status(404).json({
-          error: {
-            code: "NOT_FOUND",
-            message: "Heritage item not found",
-          },
-        });
+        next(new AppError(404, 'NOT_FOUND', 'Heritage item not found', undefined));
         return;
       }
 

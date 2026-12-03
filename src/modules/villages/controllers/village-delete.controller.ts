@@ -1,3 +1,4 @@
+import { AppError } from "../../../shared/errors/AppError";
 import type { RequestHandler } from "express";
 import { authenticatedActorId } from "../../users-auth/middleware/auth.middleware";
 
@@ -14,7 +15,7 @@ export function makeDeleteVillageController(
     try {
       const actorId = authenticatedActorId(req);
       if (actorId === null) {
-        res.status(401).json({ status: "error", message: "Authentication is required." });
+        next(new AppError(401, 'UNAUTHENTICATED', 'Authentication is required.', undefined));
         return;
       }
       // Get village ID from URL
@@ -22,18 +23,14 @@ export function makeDeleteVillageController(
 
       // Validate village ID
       if (typeof rawId !== "string" || !/^[0-9]+$/.test(rawId)) {
-        res.status(400).json({
-          message: "Invalid village ID",
-        });
+        next(new AppError(400, 'VALIDATION_ERROR', 'Invalid village ID', undefined));
         return;
       }
 
       const id = Number(rawId);
 
       if (!Number.isSafeInteger(id) || id <= 0 || id > 2147483647) {
-        res.status(400).json({
-          message: "Invalid village ID",
-        });
+        next(new AppError(400, 'VALIDATION_ERROR', 'Invalid village ID', undefined));
         return;
       }
 
@@ -42,17 +39,13 @@ export function makeDeleteVillageController(
 
       // Village not found
       if (result === "not_found") {
-        res.status(404).json({
-          message: "Village not found",
-        });
+        next(new AppError(404, 'NOT_FOUND', 'Village not found', undefined));
         return;
       }
 
       // Village has related records
       if (result === "has_dependencies") {
-        res.status(409).json({
-          message: "Cannot delete village because it has related data",
-        });
+        next(new AppError(409, 'CONFLICT', 'Cannot delete village because it has related data', undefined));
         return;
       }
 

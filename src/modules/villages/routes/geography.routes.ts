@@ -1,3 +1,4 @@
+import { AppError } from "../../../shared/errors/AppError";
 import { Router, type RequestHandler } from 'express';
 import type { GeographyService } from '../services/geography.service';
 import { geographyController as controller } from '../controllers/geography.controller';
@@ -15,7 +16,7 @@ export function createGeographyRouter(userRepository: UserRepository, service: G
   router.get('/villages/:villageId/neighbors', authenticate, controller(req => service.neighbors(positiveId(req.params.villageId))));
   if (localWrites && process.env.NODE_ENV === 'development') {
     const localOnly: RequestHandler = (req, res, next) => {
-      if (!['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(req.socket.remoteAddress ?? '')) { res.status(403).json({ error: { code: 'FORBIDDEN', message: 'Local requests only.' } }); return; }
+      if (!['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(req.socket.remoteAddress ?? '')) { next(new AppError(403, 'FORBIDDEN', 'Local requests only.', undefined)); return; }
       next();
     };
     const actorId = (req: Parameters<RequestHandler>[0]) => {

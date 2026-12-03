@@ -8,6 +8,7 @@ import {
 } from "../services/user-management.service";
 
 import { validateCreateUserRequest } from "../validators/user-management.validator";
+import { AppError } from "../../../shared/errors/AppError";
 
 export class UserManagementController {
   constructor(
@@ -45,30 +46,21 @@ export class UserManagementController {
         typeof rawId !== "string" ||
         !/^[1-9]\d*$/.test(rawId)
       ) {
-        res.status(400).json({
-          status: "error",
-          message: "Invalid user ID.",
-        });
+        next(new AppError(400, "INVALID_ID", "Invalid user ID."));
         return;
       }
 
       const id = Number(rawId);
 
       if (!Number.isSafeInteger(id) || id > 2147483647) {
-        res.status(400).json({
-          status: "error",
-          message: "Invalid user ID.",
-        });
+        next(new AppError(400, "INVALID_ID", "Invalid user ID."));
         return;
       }
 
       const user = await this.userManagementService.getUserById(id);
 
       if (!user) {
-        res.status(404).json({
-          status: "error",
-          message: "User not found.",
-        });
+        next(new AppError(404, "NOT_FOUND", "User not found."));
         return;
       }
 
@@ -90,21 +82,14 @@ export class UserManagementController {
     const actorId = Number(req.user?.id);
 
     if (!Number.isSafeInteger(actorId) || actorId <= 0) {
-      res.status(401).json({
-        status: "error",
-        message: "Authentication is required.",
-      });
+      next(new AppError(401, "UNAUTHENTICATED", "Authentication is required."));
       return;
     }
 
     const validation = validateCreateUserRequest(req.body);
 
     if (!validation.data) {
-      res.status(400).json({
-        status: "error",
-        message: "Invalid user data.",
-        details: validation.errors,
-      });
+      next(new AppError(400, "VALIDATION_ERROR", "Invalid user data.", validation.errors));
       return;
     }
 
@@ -121,10 +106,7 @@ export class UserManagementController {
       });
     } catch (error) {
       if (error instanceof UserManagementError) {
-        res.status(error.statusCode).json({
-          status: "error",
-          message: error.message,
-        });
+        next(error);
         return;
       }
 

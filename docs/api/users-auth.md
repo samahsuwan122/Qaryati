@@ -179,7 +179,28 @@ If audit insertion fails, user creation is rolled back.
 Audit logging for other domain changes requires integration
 with the relevant modules.
 
-## 7. Testing
+## 7. Error responses
+
+All API errors use the ADR-0103 envelope, including validation, authentication, authorization, not-found, conflict, rate-limit, parser, and unexpected errors:
+
+```json
+{
+  "status": "error",
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "Invalid request data.",
+    "details": ["A valid email is required.", "Password is required."]
+  }
+}
+```
+
+`details` is always present and is `null` when no safe client details apply. Internal exception details are logged and are not included in responses.
+
+JSON parser failures use HTTP 400 for malformed, aborted, or size-mismatched bodies; 403 for body verification failure; 413 for oversized bodies; and 415 for unsupported charsets or content encodings. Their error codes and fixed messages are defined in ADR-0103.
+
+This standardization changes the error payload contract for existing API v1 clients. Clients that read the former top-level `message` or `errors` fields must update their error parsing. No frontend or API client consuming these responses was found in this repository; compatibility with external consumers has not been verified.
+
+## 8. Testing
 
 Test framework: Node.js built-in test runner with tsx.
 
@@ -206,11 +227,11 @@ Verified results:
 - Audit Log creation and rollback test: passed separately
   against a local development database
 
-## 8. Current Limitations
+## 9. Current Limitations
 
 - No public self-registration endpoint is exposed.
 - User update/deactivation APIs are not implemented.
 - Login rate limiting uses an in-memory store.
 - Audit logging of village content changes requires
   coordination with other modules.
-- Shared API error conventions require final team review.
+- Error codes and safe validation details are defined centrally by the global error handler.

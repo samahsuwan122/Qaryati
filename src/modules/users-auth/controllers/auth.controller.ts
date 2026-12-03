@@ -5,6 +5,7 @@ import {
   AuthenticationError,
 } from "../services/auth.service";
 import { validateLoginRequest } from "../validators/auth.validator";
+import { AppError } from "../../../shared/errors/AppError";
 
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
@@ -17,11 +18,7 @@ export class AuthController {
     const errors = validateLoginRequest(req.body);
 
     if (errors.length > 0) {
-      res.status(400).json({
-        status: "error",
-        message: "Invalid request data.",
-        details: errors,
-      });
+      next(new AppError(400, "VALIDATION_ERROR", "Invalid request data.", errors));
       return;
     }
 
@@ -37,10 +34,7 @@ export class AuthController {
       });
     } catch (error) {
       if (error instanceof AuthenticationError) {
-        res.status(401).json({
-          status: "error",
-          message: "Invalid email or password.",
-        });
+        next(error);
         return;
       }
 

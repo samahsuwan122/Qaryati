@@ -1,4 +1,5 @@
-﻿import type { RequestHandler } from "express";
+import type { RequestHandler } from "express";
+import { AppError } from "../../../shared/errors/AppError";
 
 export const normalizeVillageRequest: RequestHandler = (
   req,
@@ -18,12 +19,7 @@ export const normalizeVillageRequest: RequestHandler = (
     Object.prototype.hasOwnProperty.call(data, "administrative_area_id") &&
     Object.prototype.hasOwnProperty.call(data, "governorate_id")
   ) {
-    res.status(400).json({
-      error: {
-        code: "VALIDATION_ERROR",
-        message: "Provide only one administrative area field.",
-      },
-    });
+    next(new AppError(400, 'VALIDATION_ERROR', 'Provide only one administrative area field.', undefined));
     return;
   }
 
@@ -31,12 +27,7 @@ export const normalizeVillageRequest: RequestHandler = (
     Object.prototype.hasOwnProperty.call(data, "description") &&
     Object.prototype.hasOwnProperty.call(data, "location_description")
   ) {
-    res.status(400).json({
-      error: {
-        code: "VALIDATION_ERROR",
-        message: "Provide only one description field.",
-      },
-    });
+    next(new AppError(400, 'VALIDATION_ERROR', 'Provide only one description field.', undefined));
     return;
   }
 

@@ -11,6 +11,7 @@ import { authorizeRoles } from "../../src/modules/users-auth/middleware/authoriz
 import { createAccessToken } from "../../src/modules/users-auth/services/token.service";
 import type { UserRepository } from "../../src/modules/users-auth/repositories/user.repository";
 import type { UserRole } from "../../src/modules/users-auth/types/auth.types";
+import { globalErrorHandler } from "../../src/shared/errors/global-error-handler";
 
 process.env.JWT_SECRET ??= "qaryati-test-secret-that-is-at-least-32-characters";
 
@@ -46,6 +47,7 @@ test("HTTP authentication and authorization integration", async () => {
       res.status(200).json({ success: true });
     },
   );
+  app.use(globalErrorHandler);
 
   // Start a temporary HTTP server
   const server = app.listen(0, "127.0.0.1");
@@ -76,6 +78,7 @@ test("HTTP authentication and authorization integration", async () => {
     // Test 1: No token -> 401
     const noToken = await request();
     assert.equal(noToken.status, 401);
+    assert.deepEqual(await noToken.json(), { status: "error", error: { code: "UNAUTHENTICATED", message: "Authentication token is required.", details: null } });
 
     // Test 2: Invalid token -> 401
     const invalidToken = await request("invalid-token");
@@ -87,6 +90,7 @@ test("HTTP authentication and authorization integration", async () => {
     // Test 3: Viewer cannot access admin route -> 403
     const viewerResponse = await request(viewerToken);
     assert.equal(viewerResponse.status, 403);
+    assert.equal((await viewerResponse.json() as { error: { code: string } }).error.code, "FORBIDDEN");
 
     // Test 4: Role changed to admin -> 200
     currentRole = "admin";

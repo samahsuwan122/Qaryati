@@ -1,3 +1,4 @@
+import { AppError } from "../../../shared/errors/AppError";
 import type { RequestHandler } from "express";
 
 import type {
@@ -37,9 +38,7 @@ export function makeListVillagesController(
       const rawSearch = req.query.search;
 
       if (rawSearch !== undefined && typeof rawSearch !== "string") {
-        res.status(400).json({
-          message: "Invalid search parameter",
-        });
+        next(new AppError(400, 'VALIDATION_ERROR', 'Invalid search parameter', undefined));
         return;
       }
 
@@ -55,9 +54,7 @@ export function makeListVillagesController(
         const parsedId = parsePositiveInteger(rawGovernorateId);
 
         if (parsedId === null) {
-          res.status(400).json({
-            message: "Invalid governorate_id",
-          });
+          next(new AppError(400, 'VALIDATION_ERROR', 'Invalid governorate_id', undefined));
           return;
         }
 
@@ -68,9 +65,7 @@ export function makeListVillagesController(
       const rawSort = req.query.sort ?? "id";
 
       if (rawSort !== "id" && rawSort !== "name_ar" && rawSort !== "name_en") {
-        res.status(400).json({
-          message: "Invalid sort field",
-        });
+        next(new AppError(400, 'VALIDATION_ERROR', 'Invalid sort field', undefined));
         return;
       }
 
@@ -80,9 +75,7 @@ export function makeListVillagesController(
       const rawOrder = req.query.order ?? "asc";
 
       if (rawOrder !== "asc" && rawOrder !== "desc") {
-        res.status(400).json({
-          message: "Invalid sort order",
-        });
+        next(new AppError(400, 'VALIDATION_ERROR', 'Invalid sort order', undefined));
         return;
       }
 
@@ -92,9 +85,7 @@ export function makeListVillagesController(
       const page = parsePositiveInteger(req.query.page ?? "1");
 
       if (page === null) {
-        res.status(400).json({
-          message: "Invalid page number",
-        });
+        next(new AppError(400, 'VALIDATION_ERROR', 'Invalid page number', undefined));
         return;
       }
 
@@ -102,16 +93,12 @@ export function makeListVillagesController(
       const limit = parsePositiveInteger(req.query.limit ?? "10");
 
       if (limit === null || limit > 100) {
-        res.status(400).json({
-          message: "Invalid limit. Maximum is 100",
-        });
+        next(new AppError(400, 'VALIDATION_ERROR', 'Invalid limit. Maximum is 100', undefined));
         return;
       }
 
       if ((page - 1) * limit > 2147483647) {
-        res.status(400).json({
-          message: "Page number is too large",
-        });
+        next(new AppError(400, 'VALIDATION_ERROR', 'Page number is too large', undefined));
         return;
       }
 

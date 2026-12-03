@@ -4,6 +4,7 @@ import {
   validateCreatePopulation,
   validateUpdatePopulation,
 } from "../validators/population.validator";
+import { AppError } from "../../../shared/errors/AppError";
 
 export function validatePopulationCreateRequest(
   req: Request,
@@ -13,14 +14,7 @@ export function validatePopulationCreateRequest(
   const result = validateCreatePopulation(req.body);
 
   if (!result.valid) {
-    res.status(400).json({
-      error: {
-        code: "VALIDATION_ERROR",
-        message: "Invalid population data",
-        details: result.errors,
-      },
-    });
-
+    next(new AppError(400, "VALIDATION_ERROR", "Invalid population data", result.errors));
     return;
   }
 
@@ -35,14 +29,7 @@ export function validatePopulationUpdateRequest(
   const result = validateUpdatePopulation(req.body);
 
   if (!result.valid) {
-    res.status(400).json({
-      error: {
-        code: "VALIDATION_ERROR",
-        message: "Invalid population data",
-        details: result.errors,
-      },
-    });
-
+    next(new AppError(400, "VALIDATION_ERROR", "Invalid population data", result.errors));
     return;
   }
 

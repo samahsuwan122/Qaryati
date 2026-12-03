@@ -21,7 +21,7 @@ export function validateCreateVillage(input: unknown): VillageValidationResult {
     'latitude', 'longitude', 'elevation', 'land_area',
   ];
   for (const field of Object.keys(data)) {
-    if (!allowedFields.includes(field)) errors.push(`${field} is not allowed.`);
+    if (!allowedFields.includes(field)) errors.push("Request contains an unsupported field.");
   }
 
   // Validate Arabic name.

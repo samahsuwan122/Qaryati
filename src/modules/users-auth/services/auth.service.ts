@@ -2,10 +2,11 @@
 import { verifyPassword } from "./password.service";
 import { createAccessToken } from "./token.service";
 import type { UserRepository } from "../repositories/user.repository";
+import { AppError } from "../../../shared/errors/AppError";
 
-export class AuthenticationError extends Error {
+export class AuthenticationError extends AppError {
   constructor() {
-    super("Invalid email or password.");
+    super(401, "INVALID_CREDENTIALS", "Invalid email or password.");
     this.name = "AuthenticationError";
   }
 }

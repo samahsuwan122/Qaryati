@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import type { Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import express from "express";
+import { globalErrorHandler } from "../../src/shared/errors/global-error-handler";
 
 import { validateVillageCreateRequest } from "../../src/modules/villages/middleware/village-validation.middleware";
 
@@ -17,6 +18,7 @@ test("Village validation middleware HTTP tests", async (t) => {
       message: "Validation passed",
     });
   });
+  app.use(globalErrorHandler);
 
   // Start an isolated test server
   const server = await new Promise<Server>((resolve, reject) => {

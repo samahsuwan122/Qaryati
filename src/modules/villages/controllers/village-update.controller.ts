@@ -1,3 +1,4 @@
+import { AppError } from "../../../shared/errors/AppError";
 import type { RequestHandler } from "express";
 import { authenticatedActorId } from "../../users-auth/middleware/auth.middleware";
 
@@ -18,7 +19,7 @@ export function makeUpdateVillageController(
     try {
       const actorId = authenticatedActorId(req);
       if (actorId === null) {
-        res.status(401).json({ status: "error", message: "Authentication is required." });
+        next(new AppError(401, 'UNAUTHENTICATED', 'Authentication is required.', undefined));
         return;
       }
       // Get village ID from URL
@@ -26,18 +27,14 @@ export function makeUpdateVillageController(
 
       // Validate village ID format
       if (typeof rawId !== "string" || !/^[0-9]+$/.test(rawId)) {
-        res.status(400).json({
-          message: "Invalid village ID",
-        });
+        next(new AppError(400, 'VALIDATION_ERROR', 'Invalid village ID', undefined));
         return;
       }
 
       const id = Number(rawId);
 
       if (!Number.isSafeInteger(id) || id <= 0 || id > 2147483647) {
-        res.status(400).json({
-          message: "Invalid village ID",
-        });
+        next(new AppError(400, 'VALIDATION_ERROR', 'Invalid village ID', undefined));
         return;
       }
 
@@ -49,9 +46,7 @@ export function makeUpdateVillageController(
 
       // Village not found
       if (village === null) {
-        res.status(404).json({
-          message: "Village not found",
-        });
+        next(new AppError(404, 'NOT_FOUND', 'Village not found', undefined));
         return;
       }
 

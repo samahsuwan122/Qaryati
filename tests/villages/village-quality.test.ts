@@ -271,10 +271,14 @@ test("unexpected service failures are logged but never returned as database deta
     const body = await response.json();
     assert.deepEqual(body, {
       status: "error",
-      message: "Internal server error.",
+      error: {
+        code: "INTERNAL_ERROR",
+        message: "Internal server error.",
+        details: null,
+      },
     });
     assert.equal(logged.mock.calls.length, 1);
-    assert.equal(logged.mock.calls[0].arguments[1], diagnostic);
+    assert.equal(logged.mock.calls[0].arguments[1].error, diagnostic);
   } finally {
     await new Promise<void>((resolve) => server.close(() => resolve()));
   }

@@ -1,4 +1,5 @@
-﻿import type { RequestHandler } from "express";
+import { AppError } from "../../../shared/errors/AppError";
+import type { RequestHandler } from "express";
 
 import type {
   CreateVillageDto,
@@ -27,7 +28,7 @@ export function makeCreateVillageController(
     try {
       const actorId = authenticatedActorId(req);
       if (actorId === null) {
-        res.status(401).json({ status: "error", message: "Authentication is required." });
+        next(new AppError(401, 'UNAUTHENTICATED', 'Authentication is required.', undefined));
         return;
       }
       const village = await createVillage(
@@ -75,9 +76,7 @@ export function makeGetVillageByIdController(
         typeof rawId !== "string" ||
         !/^[1-9]\d*$/.test(rawId)
       ) {
-        res.status(400).json({
-          message: "Invalid village ID",
-        });
+        next(new AppError(400, 'VALIDATION_ERROR', 'Invalid village ID', undefined));
         return;
       }
 
@@ -87,18 +86,14 @@ export function makeGetVillageByIdController(
         !Number.isSafeInteger(id) ||
         id > 2147483647
       ) {
-        res.status(400).json({
-          message: "Invalid village ID",
-        });
+        next(new AppError(400, 'VALIDATION_ERROR', 'Invalid village ID', undefined));
         return;
       }
 
       const village = await getVillageById(id);
 
       if (village === null) {
-        res.status(404).json({
-          message: "Village not found",
-        });
+        next(new AppError(404, 'NOT_FOUND', 'Village not found', undefined));
         return;
       }
 

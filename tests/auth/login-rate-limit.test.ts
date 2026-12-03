@@ -5,6 +5,7 @@ import express from "express";
 import type { AddressInfo } from "node:net";
 
 import { loginRateLimiter } from "../../src/modules/users-auth/middleware/login-rate-limit.middleware";
+import { globalErrorHandler } from "../../src/shared/errors/global-error-handler";
 
 test("Login rate limiting blocks excessive requests", async () => {
   const app = express();
@@ -12,6 +13,7 @@ test("Login rate limiting blocks excessive requests", async () => {
   app.post("/login", loginRateLimiter, (_req, res) => {
     res.status(200).json({ status: "success" });
   });
+  app.use(globalErrorHandler);
 
   const server = app.listen(0, "127.0.0.1");
 
@@ -43,12 +45,10 @@ test("Login rate limiting blocks excessive requests", async () => {
 
     assert.equal(blockedResponse.status, 429);
 
-    const body = await blockedResponse.json() as {
-      status: string;
-      message: string;
-    };
-
+    const body = await blockedResponse.json() as { status: string; error: { code: string; details: unknown } };
     assert.equal(body.status, "error");
+    assert.equal(body.error.code, "RATE_LIMITED");
+    assert.equal(body.error.details, null);
   } finally {
     await new Promise<void>((resolve, reject) => {
       server.close((error) => {

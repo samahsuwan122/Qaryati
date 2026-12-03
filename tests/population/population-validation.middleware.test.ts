@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import type { Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import express from "express";
+import { globalErrorHandler } from "../../src/shared/errors/global-error-handler";
 
 import {
   validatePopulationCreateRequest,
@@ -29,6 +30,7 @@ test("Population validation middleware HTTP tests", async (t) => {
       });
     },
   );
+  app.use(globalErrorHandler);
 
   const server = await new Promise<Server>((resolve, reject) => {
     const listener = app.listen(0, "127.0.0.1", () => {

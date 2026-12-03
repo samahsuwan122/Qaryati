@@ -3,6 +3,7 @@ import type { Request, Response, NextFunction } from "express";
 import { verifyAccessToken } from "../services/token.service";
 import type { UserRepository } from "../repositories/user.repository";
 import type { UserRole } from "../types/auth.types";
+import { AppError } from "../../../shared/errors/AppError";
 
 export interface AuthenticatedRequest extends Request {
   user?: {
@@ -29,20 +30,14 @@ export function createAuthenticateToken(
     const authorization = req.headers.authorization;
 
     if (!authorization || !authorization.startsWith("Bearer ")) {
-      res.status(401).json({
-        status: "error",
-        message: "Authentication token is required.",
-      });
+      next(new AppError(401, "UNAUTHENTICATED", "Authentication token is required."));
       return;
     }
 
     const token = authorization.slice("Bearer ".length).trim();
 
     if (!token) {
-      res.status(401).json({
-        status: "error",
-        message: "Authentication token is required.",
-      });
+      next(new AppError(401, "UNAUTHENTICATED", "Authentication token is required."));
       return;
     }
 
@@ -51,10 +46,7 @@ export function createAuthenticateToken(
     try {
       payload = verifyAccessToken(token);
     } catch {
-      res.status(401).json({
-        status: "error",
-        message: "Invalid or expired authentication token.",
-      });
+      next(new AppError(401, "UNAUTHENTICATED", "Invalid or expired authentication token."));
       return;
     }
 
@@ -62,20 +54,14 @@ export function createAuthenticateToken(
       const userId = Number(payload.sub);
 
       if (!Number.isSafeInteger(userId) || userId <= 0) {
-        res.status(401).json({
-          status: "error",
-          message: "Invalid authentication token.",
-        });
+        next(new AppError(401, "UNAUTHENTICATED", "Invalid authentication token."));
         return;
       }
 
       const user = await userRepository.findById(userId);
 
       if (!user || !user.isActive) {
-        res.status(401).json({
-          status: "error",
-          message: "Account is inactive or unavailable.",
-        });
+        next(new AppError(401, "UNAUTHENTICATED", "Account is inactive or unavailable."));
         return;
       }
 

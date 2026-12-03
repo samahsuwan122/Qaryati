@@ -3,6 +3,7 @@ import { prisma } from "../../../shared/database/prisma";
 import { hashPassword } from "./password.service";
 import type { CreateUserInput } from "../validators/user-management.validator";
 import { createAuditLog } from "./audit-log.service";
+import { AppError } from "../../../shared/errors/AppError";
 
 const publicUserSelect = {
   id: true,
@@ -18,12 +19,12 @@ const publicUserSelect = {
   },
 } as const;
 
-export class UserManagementError extends Error {
+export class UserManagementError extends AppError {
   constructor(
-    public readonly statusCode: number,
+    statusCode: number,
     message: string
   ) {
-    super(message);
+    super(statusCode, statusCode === 409 ? "CONFLICT" : "USER_MANAGEMENT_ERROR", message);
     this.name = "UserManagementError";
   }
 }

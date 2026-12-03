@@ -1,3 +1,4 @@
+import { AppError } from "../../../shared/errors/AppError";
 import type { RequestHandler } from "express";
 
 import type {
@@ -53,12 +54,7 @@ export function makeGetPopulationHistoryController(
       const rawVillageId = req.params.villageId;
 
       if (typeof rawVillageId !== "string" || !/^\d+$/.test(rawVillageId)) {
-        res.status(400).json({
-          error: {
-            code: "INVALID_ID",
-            message: "Invalid village ID",
-          },
-        });
+        next(new AppError(400, 'INVALID_ID', 'Invalid village ID', undefined));
         return;
       }
 
@@ -69,12 +65,7 @@ export function makeGetPopulationHistoryController(
         villageId <= 0 ||
         villageId > 2147483647
       ) {
-        res.status(400).json({
-          error: {
-            code: "INVALID_ID",
-            message: "Invalid village ID",
-          },
-        });
+        next(new AppError(400, 'INVALID_ID', 'Invalid village ID', undefined));
         return;
       }
 
@@ -96,12 +87,7 @@ export function makeGetPopulationRecordByIdController(
       const rawId = req.params.id;
 
       if (typeof rawId !== "string" || !/^\d+$/.test(rawId)) {
-        res.status(400).json({
-          error: {
-            code: "INVALID_ID",
-            message: "Invalid population record ID",
-          },
-        });
+        next(new AppError(400, 'INVALID_ID', 'Invalid population record ID', undefined));
         return;
       }
 
@@ -112,24 +98,14 @@ export function makeGetPopulationRecordByIdController(
         id <= 0 ||
         id > 2147483647
       ) {
-        res.status(400).json({
-          error: {
-            code: "INVALID_ID",
-            message: "Invalid population record ID",
-          },
-        });
+        next(new AppError(400, 'INVALID_ID', 'Invalid population record ID', undefined));
         return;
       }
 
       const record = await getPopulationRecordById(id);
 
       if (record === null) {
-        res.status(404).json({
-          error: {
-            code: "NOT_FOUND",
-            message: "Population record not found",
-          },
-        });
+        next(new AppError(404, 'NOT_FOUND', 'Population record not found', undefined));
         return;
       }
 
@@ -149,12 +125,7 @@ export function makeUpdatePopulationRecordController(
       const rawId = req.params.id;
 
       if (typeof rawId !== "string" || !/^\d+$/.test(rawId)) {
-        res.status(400).json({
-          error: {
-            code: "INVALID_ID",
-            message: "Invalid population record ID",
-          },
-        });
+        next(new AppError(400, 'INVALID_ID', 'Invalid population record ID', undefined));
         return;
       }
 
@@ -165,12 +136,7 @@ export function makeUpdatePopulationRecordController(
         id <= 0 ||
         id > 2147483647
       ) {
-        res.status(400).json({
-          error: {
-            code: "INVALID_ID",
-            message: "Invalid population record ID",
-          },
-        });
+        next(new AppError(400, 'INVALID_ID', 'Invalid population record ID', undefined));
         return;
       }
 
@@ -179,12 +145,7 @@ export function makeUpdatePopulationRecordController(
       const record = await updatePopulationRecord(id, input);
 
       if (record === null) {
-        res.status(404).json({
-          error: {
-            code: "NOT_FOUND",
-            message: "Population record not found",
-          },
-        });
+        next(new AppError(404, 'NOT_FOUND', 'Population record not found', undefined));
         return;
       }
 

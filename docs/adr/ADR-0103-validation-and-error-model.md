@@ -12,8 +12,13 @@ The assignment asks for request validation with useful errors and a consistent s
 
 - Use Zod for params, query and body validation. Schemas live next to each module (`<module>.schema.ts`) and also provide the TypeScript input types.
 - Use `strictObject` for bodies, so unknown fields are rejected.
-- Throw `AppError(statusCode, code, message, details?)` from services. A single error middleware turns `ZodError`, `AppError`, malformed JSON and unexpected errors into the same JSON shape: `{ status: "error", error: { code, message, details } }`.
-- Unexpected errors return a generic `INTERNAL_ERROR` and the details are only logged, never sent to the client.
+- Throw `AppError(statusCode, code, message, details?)` from services and forward other errors with `next(error)`. The global error middleware formats every error, including validation, authentication, authorization, parser, Prisma, legacy HTTP and not-found errors, as `{ status: "error", error: { code, message, details } }`. `details` is always present and is `null` when there are no safe client details.
+- Validation details are public request-field issues only; database metadata, SQL, stack traces and other internal error details are logged but never sent to the client. Unexpected errors return `500 INTERNAL_ERROR` with a generic message.
+- Body parser errors are mapped by recognized parser `type` to fixed status, code and message values; arbitrary `status` properties on unknown errors are not trusted. Supported types include malformed/oversized JSON, unsupported charset/content encoding, aborted or size-mismatched requests, verification failures, and excessive URL-encoded parameters.
+- Parser status mapping: `entity.parse.failed` 400, `entity.too.large` 413, `charset.unsupported` 415, `encoding.unsupported` 415, `request.aborted` 400, `request.size.invalid` 400, `entity.verify.failed` 403, and `parameters.too.many` 413. Parser response details are `null`.
+- The standardized envelope is a breaking error-payload change for existing API v1 consumers. Clients relying on prior top-level `message`/`errors` fields must update; external consumers are not verified by repository tests.
+- Validation messages do not echo arbitrary unsupported field names or submitted geocoding queries.
+- The formatter does not send a second response if headers have already been sent; it delegates that case to Express's final error handling.
 - Controllers contain no business rules. Services contain no HTTP code.
 - The shared pieces live in `src/shared` so all modules reuse them.
 

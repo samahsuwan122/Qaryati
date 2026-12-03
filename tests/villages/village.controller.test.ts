@@ -12,6 +12,7 @@ import express, {
 import { makeCreateVillageController } from "../../src/modules/villages/controllers/village.controller";
 
 import { validateVillageCreateRequest } from "../../src/modules/villages/middleware/village-validation.middleware";
+import { globalErrorHandler } from "../../src/shared/errors/global-error-handler";
 
 test("Village Controller HTTP tests", async (t) => {
   const app = express();
@@ -56,14 +57,7 @@ test("Village Controller HTTP tests", async (t) => {
   );
 
   // Temporary error handler for testing.
-  app.use((error: Error, _req: Request, res: Response, _next: NextFunction) => {
-    res.status(500).json({
-      error: {
-        code: "INTERNAL_ERROR",
-        message: error.message,
-      },
-    });
-  });
+  app.use(globalErrorHandler);
 
   const server = await new Promise<Server>((resolve, reject) => {
     const listener = app.listen(0, "127.0.0.1", () => {

@@ -1,6 +1,7 @@
 import type { Request, Response, NextFunction } from "express";
 
 import { validateUpdateVillage } from "../validators/village-update.validator";
+import { AppError } from "../../../shared/errors/AppError";
 
 // Validate village update requests (PATCH)
 export function validateVillageUpdateRequest(
@@ -12,14 +13,7 @@ export function validateVillageUpdateRequest(
 
   // Return validation errors if the data is invalid
   if (!result.valid) {
-    res.status(400).json({
-      error: {
-        code: "VALIDATION_ERROR",
-        message: "Invalid village update data",
-        details: result.errors,
-      },
-    });
-
+    next(new AppError(400, "VALIDATION_ERROR", "Invalid village update data", result.errors));
     return;
   }
 

@@ -1,6 +1,7 @@
 import type { Request, Response, NextFunction } from "express";
 
 import { validateCreateVillage } from "../validators/village.validator";
+import { AppError } from "../../../shared/errors/AppError";
 
 export function validateVillageCreateRequest(
   req: Request,
@@ -10,14 +11,7 @@ export function validateVillageCreateRequest(
   const result = validateCreateVillage(req.body);
 
   if (!result.valid) {
-    res.status(400).json({
-      error: {
-        code: "VALIDATION_ERROR",
-        message: "Invalid village data",
-        details: result.errors,
-      },
-    });
-
+    next(new AppError(400, "VALIDATION_ERROR", "Invalid village data", result.errors));
     return;
   }
 

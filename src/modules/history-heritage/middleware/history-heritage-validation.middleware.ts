@@ -1,3 +1,4 @@
+import { AppError } from "../../../shared/errors/AppError";
 import type { Request, Response, NextFunction } from "express";
 
 import {
@@ -21,11 +22,7 @@ function createValidationMiddleware(validator: Validator) {
     const result = validator(req.body);
 
     if (!result.valid) {
-      res.status(400).json({
-        status: "error",
-        message: "Validation failed",
-        errors: result.errors,
-      });
+      next(new AppError(400, "VALIDATION_ERROR", "Validation failed", result.errors));
       return;
     }
 

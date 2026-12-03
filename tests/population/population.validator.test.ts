@@ -140,7 +140,7 @@ test("rejects unknown fields", () => {
   });
 
   assert.equal(result.valid, false);
-  assert.ok(result.errors.includes("extra_field is not allowed."));
+  assert.ok(result.errors.includes("Request contains an unsupported field."));
 });
 
 // ==========================================
@@ -195,7 +195,7 @@ test("rejects village_id during update", () => {
   });
 
   assert.equal(result.valid, false);
-  assert.ok(result.errors.includes("village_id is not allowed."));
+  assert.ok(result.errors.includes("Request contains an unsupported field."));
 });
 
 test("rejects an invalid population count during update", () => {
@@ -253,5 +253,5 @@ test("rejects unknown fields during update", () => {
   });
 
   assert.equal(result.valid, false);
-  assert.ok(result.errors.includes("extra_field is not allowed."));
+  assert.ok(result.errors.includes("Request contains an unsupported field."));
 });
