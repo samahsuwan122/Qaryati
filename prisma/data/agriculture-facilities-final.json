@@ -1,0 +1,433 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "title": "Huwwara Town Profile (ARIJ)",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "source_url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Huwwara_tp_en.pdf",
+      "publication_date": null,
+      "accessed_at": "2026-12-01T00:00:00",
+      "notes": "ملف بلدة حوارة، ARIJ، 2014. يستند إلى بيانات وزارة الزراعة - نابلس (2009/2010)، ومديرية التربية والتعليم - نابلس (2011/2012)، ومجلس بلدية حوارة (2013)، ومسح ARIJ الميداني (2013)."
+    },
+    {
+      "title": "Jamma'in Town Profile (ARIJ)",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "source_url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Jamma'in_vp_en.pdf",
+      "publication_date": null,
+      "accessed_at": "2026-12-01T00:00:00",
+      "notes": "ملف بلدة جماعين، ARIJ، 2014. يستند إلى بيانات وزارة الزراعة - نابلس (2009/2010)، ومديرية التربية والتعليم - نابلس (2011/2012)، ومجلس بلدية جماعين (2013)، ومسح ARIJ الميداني (2013)."
+    }
+  ],
+  "agriculture": [
+    {
+      "village_ar": "حوارة",
+      "village_en": "Huwara",
+      "activity_name": "زراعة الزيتون",
+      "activity_type": "crop",
+      "description": "تشتهر حوارة بزراعة الزيتون، ويُزرع نحو 2,105 دونمات بأشجار الزيتون (بعلية، بلا ري) من أصل نحو 2,210 دونمات من الأشجار المثمرة في البلدة (وزارة الزراعة - نابلس، 2010، عن ملف ARIJ 2014).",
+      "source_url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Huwwara_tp_en.pdf"
+    },
+    {
+      "village_ar": "حوارة",
+      "village_en": "Huwara",
+      "activity_name": "الحبوب والمحاصيل الحقلية",
+      "activity_type": "crop",
+      "description": "الحبوب، وخصوصاً القمح، هي أكثر المحاصيل الحقلية زراعة في حوارة بمساحة نحو 560 دونماً من أصل نحو 805 دونمات للمحاصيل الحقلية والأعلاف، منها نحو 190 دونماً أعلاف (وزارة الزراعة - نابلس، 2010).",
+      "source_url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Huwwara_tp_en.pdf"
+    },
+    {
+      "village_ar": "حوارة",
+      "village_en": "Huwara",
+      "activity_name": "الخضروات المكشوفة والبيوت البلاستيكية",
+      "activity_type": "crop",
+      "description": "تبلغ مساحة الخضروات المكشوفة نحو 7 دونمات فقط (بعلية)، وأكثرها زراعة الباميا والفاصولياء الخضراء، إضافة إلى دونمين من البيوت البلاستيكية (وزارة الزراعة - نابلس، 2010).",
+      "source_url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Huwwara_tp_en.pdf"
+    },
+    {
+      "village_ar": "حوارة",
+      "village_en": "Huwara",
+      "activity_name": "الأشجار المثمرة الأخرى",
+      "activity_type": "crop",
+      "description": "إلى جانب الزيتون: نحو 66 دونماً مكسرات، ونحو 32 دونماً فواكه أخرى، ونحو 5 دونمات فواكه ذات نواة، ودونمان فواكه ذات بذور (وزارة الزراعة - نابلس، 2010).",
+      "source_url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Huwwara_tp_en.pdf"
+    },
+    {
+      "village_ar": "حوارة",
+      "village_en": "Huwara",
+      "activity_name": "تربية المواشي",
+      "activity_type": "livestock",
+      "description": "نحو 43 بقرة (تشمل العجول)، و390 رأساً من الأغنام، و264 ماعزاً. وتفيد دراسة ARIJ الميدانية بأن نحو 10% من سكان حوارة يربّون الحيوانات الداجنة (وزارة الزراعة - نابلس، 2010).",
+      "source_url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Huwwara_tp_en.pdf"
+    },
+    {
+      "village_ar": "حوارة",
+      "village_en": "Huwara",
+      "activity_name": "تربية الدجاج اللاحم",
+      "activity_type": "livestock",
+      "description": "نحو 5,000 دجاجة لاحمة في البلدة (وزارة الزراعة - نابلس، 2010).",
+      "source_url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Huwwara_tp_en.pdf"
+    },
+    {
+      "village_ar": "حوارة",
+      "village_en": "Huwara",
+      "activity_name": "تربية النحل",
+      "activity_type": "livestock",
+      "description": "نحو 10 خلايا نحل في البلدة (وزارة الزراعة - نابلس، 2010).",
+      "source_url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Huwwara_tp_en.pdf"
+    },
+    {
+      "village_ar": "حوارة",
+      "village_en": "Huwara",
+      "activity_name": "قطاع التجارة",
+      "activity_type": "other",
+      "description": "يعتمد اقتصاد حوارة أساساً على التجارة التي تستوعب نحو 47.3% من القوى العاملة، يليها العمل في سوق العمل الإسرائيلي (36.2%)، والصناعة (8%)، والوظائف الحكومية وغيرها (4%)، والزراعة (2.5%)، والخدمات (2%) (مسح ARIJ الميداني 2013). وفي البلدة نحو 29 بقالة، و5 محلات خضار وفواكه، و4 مخابز، و5 ملاحم، و70 محل خدمات (مجلس بلدية حوارة، 2013).",
+      "source_url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Huwwara_tp_en.pdf"
+    },
+    {
+      "village_ar": "حوارة",
+      "village_en": "Huwara",
+      "activity_name": "الورش المهنية والصناعة",
+      "activity_type": "industry",
+      "description": "في حوارة نحو 10 ورش مهنية متنوعة ومشغل واحد لقص الحجر، وتستوعب الصناعة نحو 8% من القوى العاملة (مجلس بلدية حوارة، 2013).",
+      "source_url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Huwwara_tp_en.pdf"
+    },
+    {
+      "village_ar": "حوارة",
+      "village_en": "Huwara",
+      "activity_name": "المشاتل ومحلات المستلزمات الزراعية",
+      "activity_type": "other",
+      "description": "في البلدة مشتلان زراعيان ومحلان لبيع الأدوات الزراعية (مجلس بلدية حوارة، 2013).",
+      "source_url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Huwwara_tp_en.pdf"
+    },
+    {
+      "village_ar": "جماعين",
+      "village_en": "Jamma'in",
+      "activity_name": "زراعة الزيتون",
+      "activity_type": "crop",
+      "description": "تشتهر جماعين بزراعة الزيتون، ويُزرع نحو 9,010 دونمات بالزيتون (بعلية، بلا ري) من أصل نحو 9,111 دونماً من الأشجار المثمرة في البلدة (وزارة الزراعة - نابلس، 2010، عن ملف ARIJ 2014).",
+      "source_url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Jamma'in_vp_en.pdf"
+    },
+    {
+      "village_ar": "جماعين",
+      "village_en": "Jamma'in",
+      "activity_name": "الحبوب والمحاصيل الحقلية",
+      "activity_type": "crop",
+      "description": "القمح هو أكثر الحبوب زراعة في جماعين بمساحة نحو 765 دونماً من أصل نحو 964 دونماً للمحاصيل الحقلية والأعلاف، منها نحو 150 دونماً أعلاف (وزارة الزراعة - نابلس، 2010).",
+      "source_url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Jamma'in_vp_en.pdf"
+    },
+    {
+      "village_ar": "جماعين",
+      "village_en": "Jamma'in",
+      "activity_name": "الخضروات والبيوت البلاستيكية",
+      "activity_type": "crop",
+      "description": "أكثر الخضروات زراعة الفاصولياء الخضراء بمساحة نحو 3 دونمات، إضافة إلى نحو 11 دونماً من البيوت البلاستيكية (وزارة الزراعة - نابلس، 2010).",
+      "source_url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Jamma'in_vp_en.pdf"
+    },
+    {
+      "village_ar": "جماعين",
+      "village_en": "Jamma'in",
+      "activity_name": "الأشجار المثمرة الأخرى",
+      "activity_type": "crop",
+      "description": "إلى جانب الزيتون: نحو 35 دونماً مكسرات، ونحو 31 دونماً فواكه أخرى، ونحو 28 دونماً فواكه ذات نواة، و7 دونمات فواكه ذات بذور (وزارة الزراعة - نابلس، 2010).",
+      "source_url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Jamma'in_vp_en.pdf"
+    },
+    {
+      "village_ar": "جماعين",
+      "village_en": "Jamma'in",
+      "activity_name": "تربية المواشي",
+      "activity_type": "livestock",
+      "description": "نحو 24 بقرة (تشمل العجول)، و115 رأساً من الأغنام، و60 ماعزاً. وتفيد دراسة ARIJ الميدانية بأن نحو 1.5% من سكان جماعين يربّون الحيوانات الداجنة (وزارة الزراعة - نابلس، 2010).",
+      "source_url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Jamma'in_vp_en.pdf"
+    },
+    {
+      "village_ar": "جماعين",
+      "village_en": "Jamma'in",
+      "activity_name": "تربية الدجاج اللاحم",
+      "activity_type": "livestock",
+      "description": "نحو 10,000 دجاجة لاحمة في البلدة (وزارة الزراعة - نابلس، 2010).",
+      "source_url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Jamma'in_vp_en.pdf"
+    },
+    {
+      "village_ar": "جماعين",
+      "village_en": "Jamma'in",
+      "activity_name": "تربية النحل",
+      "activity_type": "livestock",
+      "description": "نحو 30 خلية نحل في البلدة (وزارة الزراعة - نابلس، 2010).",
+      "source_url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Jamma'in_vp_en.pdf"
+    },
+    {
+      "village_ar": "جماعين",
+      "village_en": "Jamma'in",
+      "activity_name": "معاصر الزيتون",
+      "activity_type": "industry",
+      "description": "في جماعين معصرتا زيتون (مجلس بلدية جماعين، 2013).",
+      "source_url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Jamma'in_vp_en.pdf"
+    },
+    {
+      "village_ar": "جماعين",
+      "village_en": "Jamma'in",
+      "activity_name": "الحجر والمحاجر",
+      "activity_type": "industry",
+      "description": "الصناعة، ومنها الحجر، من أكبر قطاعات العمل في جماعين، إذ تستوعب نحو 25% من القوى العاملة. وفي البلدة 9 محاجر و11 كسارة و32 مشغلاً لقص الحجر (مجلس بلدية جماعين، 2013). ويشير مجلس البلدية إلى أن المحاجر والكسارات أثّرت سلباً على الزراعة في المنطقة.",
+      "source_url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Jamma'in_vp_en.pdf"
+    },
+    {
+      "village_ar": "جماعين",
+      "village_en": "Jamma'in",
+      "activity_name": "قطاع التجارة",
+      "activity_type": "other",
+      "description": "تستوعب التجارة نحو 25% من القوى العاملة، والزراعة نحو 15%، والوظائف الحكومية وغيرها 15%، والخدمات 15%، وسوق العمل الإسرائيلي 5% (مسح ARIJ الميداني 2013). وفي البلدة 43 محل خضار وفواكه، و12 ملحمة، و4 مخابز، وبقالتان، و27 ورشة مهنية متنوعة، و3 محلات لبيع الأدوات الزراعية (مجلس بلدية جماعين، 2013).",
+      "source_url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Jamma'in_vp_en.pdf"
+    }
+  ],
+  "facilities": [
+    {
+      "village_ar": "حوارة",
+      "village_en": "Huwara",
+      "name": "مدرسة عمر بن الخطاب الأساسية للبنين",
+      "facility_type": "school",
+      "description": "مدرسة حكومية أساسية للذكور (Umar ibn Al-Khattab Boys' Elementary School). وفي حوارة ست مدارس بمجموع نحو 1,921 طالباً و110 معلمين و66 صفاً للعام 2011/2012 (مديرية التربية والتعليم - نابلس، عن ملف ARIJ 2014).",
+      "source_url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Huwwara_tp_en.pdf"
+    },
+    {
+      "village_ar": "حوارة",
+      "village_en": "Huwara",
+      "name": "مدرسة حوارة الأساسية للبنات",
+      "facility_type": "school",
+      "description": "مدرسة حكومية أساسية للإناث (Huwwara Girls' Elementary School) للعام 2011/2012 (مديرية التربية والتعليم - نابلس).",
+      "source_url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Huwwara_tp_en.pdf"
+    },
+    {
+      "village_ar": "حوارة",
+      "village_en": "Huwara",
+      "name": "مدرسة حوارة الثانوية للبنين",
+      "facility_type": "school",
+      "description": "مدرسة حكومية ثانوية للذكور (Huwwara Boys' Secondary School). يذكر ملف ARIJ أنها تتعرض لمضايقات بسبب الحواجز الجزئية أو الدائمة (مجلس بلدية حوارة، 2013).",
+      "source_url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Huwwara_tp_en.pdf"
+    },
+    {
+      "village_ar": "حوارة",
+      "village_en": "Huwara",
+      "name": "مدرسة عقاب مفضي الثانوية للبنات",
+      "facility_type": "school",
+      "description": "مدرسة حكومية ثانوية للإناث ('Uqab Mufdi Girls' Secondary School) للعام 2011/2012 (مديرية التربية والتعليم - نابلس). الاسم العربي منقول من كتابته اللاتينية في الملف ويحتاج مراجعة.",
+      "source_url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Huwwara_tp_en.pdf"
+    },
+    {
+      "village_ar": "حوارة",
+      "village_en": "Huwara",
+      "name": "مدرسة النجاح الأساسية المختلطة",
+      "facility_type": "school",
+      "description": "مدرسة أساسية خاصة مختلطة (An Najah Co-educated Elementary School) للعام 2011/2012 (مديرية التربية والتعليم - نابلس).",
+      "source_url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Huwwara_tp_en.pdf"
+    },
+    {
+      "village_ar": "حوارة",
+      "village_en": "Huwara",
+      "name": "مدرسة الإيمان الخاصة",
+      "facility_type": "school",
+      "description": "مدرسة خاصة مختلطة (Al Eyman Private School) للعام 2011/2012 (مديرية التربية والتعليم - نابلس).",
+      "source_url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Huwwara_tp_en.pdf"
+    },
+    {
+      "village_ar": "حوارة",
+      "village_en": "Huwara",
+      "name": "كلية ابن سينا للتمريض والقبالة",
+      "facility_type": "other",
+      "description": "كلية تعليمية في حوارة (Ibnsina Nursing and Midwifery College) وردت في ملف ARIJ ضمن قطاع التعليم (مديرية التربية والتعليم - نابلس، 2012).",
+      "source_url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Huwwara_tp_en.pdf"
+    },
+    {
+      "village_ar": "حوارة",
+      "village_en": "Huwara",
+      "name": "روضة الشهيد ياسر عرفات",
+      "facility_type": "school",
+      "description": "روضة أطفال خاصة، 3 صفوف و4 معلمين (مديرية التربية والتعليم - نابلس، 2012).",
+      "source_url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Huwwara_tp_en.pdf"
+    },
+    {
+      "village_ar": "حوارة",
+      "village_en": "Huwara",
+      "name": "روضة جمعية حوارة الخيرية",
+      "facility_type": "school",
+      "description": "روضة أطفال خاصة تابعة لجمعية حوارة الخيرية، 6 صفوف و7 معلمين (مديرية التربية والتعليم - نابلس، 2012).",
+      "source_url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Huwwara_tp_en.pdf"
+    },
+    {
+      "village_ar": "حوارة",
+      "village_en": "Huwara",
+      "name": "روضة النجاح",
+      "facility_type": "school",
+      "description": "روضة أطفال خاصة، 3 صفوف و3 معلمين (مديرية التربية والتعليم - نابلس، 2012).",
+      "source_url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Huwwara_tp_en.pdf"
+    },
+    {
+      "village_ar": "حوارة",
+      "village_en": "Huwara",
+      "name": "مركز طوارئ حوارة",
+      "facility_type": "clinic",
+      "description": "مركز طوارئ صحي في حوارة (Huwwara Emergency Center)، ويتوفر في البلدة أيضاً إسعاف (مجلس بلدية حوارة، 2013).",
+      "source_url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Huwwara_tp_en.pdf"
+    },
+    {
+      "village_ar": "حوارة",
+      "village_en": "Huwara",
+      "name": "عيادة حوارة الحكومية",
+      "facility_type": "clinic",
+      "description": "العيادة الحكومية للأطباء العامين. تذكر ARIJ وجود 8 عيادات أطباء عامين في البلدة (واحدة حكومية و5 خاصة واثنتان تديرهما جمعيات خيرية)، وتشير إلى نقص طبيب مقيم يعمل يومياً ونقص الأدوية في العيادة الحكومية (مجلس بلدية حوارة، 2013).",
+      "source_url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Huwwara_tp_en.pdf"
+    },
+    {
+      "village_ar": "حوارة",
+      "village_en": "Huwara",
+      "name": "مركز رعاية الأم والطفل الحكومي",
+      "facility_type": "clinic",
+      "description": "مركز حكومي لرعاية الأم والطفل في حوارة (مجلس بلدية حوارة، 2013).",
+      "source_url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Huwwara_tp_en.pdf"
+    },
+    {
+      "village_ar": "حوارة",
+      "village_en": "Huwara",
+      "name": "المختبر الطبي الحكومي",
+      "facility_type": "clinic",
+      "description": "مختبر طبي حكومي، إلى جانب مختبر طبي خاص واحد. تشير ARIJ إلى نقص المعدات في المختبر الحكومي (مجلس بلدية حوارة، 2013).",
+      "source_url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Huwwara_tp_en.pdf"
+    },
+    {
+      "village_ar": "حوارة",
+      "village_en": "Huwara",
+      "name": "مكتبة بلدية حوارة",
+      "facility_type": "library",
+      "description": "وردت في ملف ARIJ ضمن مؤسسات البلدة (Municipal Library Huwwara)، ومن المشاريع المقترحة دعمها وتفعيلها (مجلس بلدية حوارة، 2013).",
+      "source_url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Huwwara_tp_en.pdf"
+    },
+    {
+      "village_ar": "حوارة",
+      "village_en": "Huwara",
+      "name": "نادي حوارة الرياضي",
+      "facility_type": "sports_facility",
+      "description": "نادٍ أسسه مجلس قرية حوارة لتنظيم أنشطة رياضية مثل بطولات كرة السلة وتنس الطاولة (Huwwara Sports Club). ومن المشاريع المقترحة إنشاء صالة رياضية مغلقة وملاعب وسط البلدة (مجلس بلدية حوارة، 2013).",
+      "source_url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Huwwara_tp_en.pdf"
+    },
+    {
+      "village_ar": "حوارة",
+      "village_en": "Huwara",
+      "name": "جمعية حوارة الخيرية",
+      "facility_type": "community_center",
+      "description": "جمعية تأسست عام 1966 (Huwwara Charitable Society)، وتضم روضة أطفال (مجلس بلدية حوارة، 2013).",
+      "source_url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Huwwara_tp_en.pdf"
+    },
+    {
+      "village_ar": "حوارة",
+      "village_en": "Huwara",
+      "name": "منتدى العتيق الثقافي",
+      "facility_type": "community_center",
+      "description": "منتدى أنشأته وزارة الثقافة (Al 'Ateeq Cultural Forum)، وينظم أنشطة مسرحية وسجالات شعرية وندوات أدبية (مجلس بلدية حوارة، 2013).",
+      "source_url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Huwwara_tp_en.pdf"
+    },
+    {
+      "village_ar": "جماعين",
+      "village_en": "Jamma'in",
+      "name": "مدرسة جماعين الأساسية للبنين",
+      "facility_type": "school",
+      "description": "مدرسة حكومية أساسية للذكور (Jamma'in Boys' Elementary School). وفي جماعين ست مدارس (خمس حكومية وواحدة خاصة) بمجموع نحو 2,157 طالباً و118 معلماً و74 صفاً للعام 2011/2012 (مديرية التربية والتعليم - نابلس، عن ملف ARIJ 2014).",
+      "source_url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Jamma'in_vp_en.pdf"
+    },
+    {
+      "village_ar": "جماعين",
+      "village_en": "Jamma'in",
+      "name": "مدرسة جماعين الثانوية للبنين",
+      "facility_type": "school",
+      "description": "مدرسة حكومية ثانوية للذكور (Jamma'in Boys' Secondary School). يذكر ملف ARIJ أنها بحاجة إلى تأهيل (مجلس بلدية جماعين، 2013).",
+      "source_url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Jamma'in_vp_en.pdf"
+    },
+    {
+      "village_ar": "جماعين",
+      "village_en": "Jamma'in",
+      "name": "مدرسة جماعين الثانوية للبنات",
+      "facility_type": "school",
+      "description": "مدرسة حكومية ثانوية للإناث (Jamma'in Girls' Secondary School) للعام 2011/2012 (مديرية التربية والتعليم - نابلس).",
+      "source_url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Jamma'in_vp_en.pdf"
+    },
+    {
+      "village_ar": "جماعين",
+      "village_en": "Jamma'in",
+      "name": "مدرسة جماعين الأساسية للبنات",
+      "facility_type": "school",
+      "description": "مدرسة حكومية أساسية للإناث (Jamma'in Girls' Elementary School). يذكر الملف أنها بحاجة إلى تأهيل (مجلس بلدية جماعين، 2013).",
+      "source_url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Jamma'in_vp_en.pdf"
+    },
+    {
+      "village_ar": "جماعين",
+      "village_en": "Jamma'in",
+      "name": "مدرسة جماعين الأساسية المختلطة",
+      "facility_type": "school",
+      "description": "مدرسة حكومية أساسية مختلطة (Jamma'in Co-educated Elementary School) للعام 2011/2012 (مديرية التربية والتعليم - نابلس).",
+      "source_url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Jamma'in_vp_en.pdf"
+    },
+    {
+      "village_ar": "جماعين",
+      "village_en": "Jamma'in",
+      "name": "مدرسة زهرة المدائن الخاصة",
+      "facility_type": "school",
+      "description": "مدرسة خاصة مختلطة (Zahrat Al-Mada'in School) للعام 2011/2012 (مديرية التربية والتعليم - نابلس). الاسم العربي منقول من كتابته اللاتينية في الملف ويحتاج مراجعة.",
+      "source_url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Jamma'in_vp_en.pdf"
+    },
+    {
+      "village_ar": "جماعين",
+      "village_en": "Jamma'in",
+      "name": "روضة بيد غاردن",
+      "facility_type": "school",
+      "description": "روضة أطفال خاصة (Bed Garden Kindergarten)، 4 صفوف و4 معلمين (مديرية التربية والتعليم - نابلس، 2012). الاسم العربي منقول من كتابته اللاتينية ويحتاج مراجعة.",
+      "source_url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Jamma'in_vp_en.pdf"
+    },
+    {
+      "village_ar": "جماعين",
+      "village_en": "Jamma'in",
+      "name": "روضة جماعين النموذجية",
+      "facility_type": "school",
+      "description": "روضة أطفال خاصة (Jamma'in Typical Kindergarten)، 3 صفوف و4 معلمين (مديرية التربية والتعليم - نابلس، 2012).",
+      "source_url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Jamma'in_vp_en.pdf"
+    },
+    {
+      "village_ar": "جماعين",
+      "village_en": "Jamma'in",
+      "name": "روضة أطفال فلسطين",
+      "facility_type": "school",
+      "description": "روضة أطفال خاصة (Palestinian Children Kindergarten)، 3 صفوف و3 معلمين (مديرية التربية والتعليم - نابلس، 2012).",
+      "source_url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Jamma'in_vp_en.pdf"
+    },
+    {
+      "village_ar": "جماعين",
+      "village_en": "Jamma'in",
+      "name": "مركز جماعين الصحي الخاص",
+      "facility_type": "clinic",
+      "description": "مركز صحي خاص في جماعين. تتوفر في البلدة أيضاً عيادتا أطباء عامين خاصتان و3 عيادات أسنان خاصة ومختبر طبي خاص. وفي حالات الطوارئ يُنقل المرضى إلى رافيديا أو المستشفيات الوطنية أو عيادة خاصة في نابلس (مجلس بلدية جماعين، 2013).",
+      "source_url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Jamma'in_vp_en.pdf"
+    },
+    {
+      "village_ar": "جماعين",
+      "village_en": "Jamma'in",
+      "name": "مركز رعاية الأم والطفل الحكومي",
+      "facility_type": "clinic",
+      "description": "مركز حكومي لرعاية الأم والطفل في جماعين. وتذكر ARIJ نقص سيارة إسعاف وطبيب مقيم يعمل يومياً ونقص الأدوية في عيادات البلدة (مجلس بلدية جماعين، 2013).",
+      "source_url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Jamma'in_vp_en.pdf"
+    },
+    {
+      "village_ar": "جماعين",
+      "village_en": "Jamma'in",
+      "name": "نادي جماعين",
+      "facility_type": "community_center",
+      "description": "نادٍ أسسته وزارة الشباب والرياضة عام 2010 لتنظيم أنشطة رياضية وثقافية (Jamma'in Club) (مجلس بلدية جماعين، 2013).",
+      "source_url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Jamma'in_vp_en.pdf"
+    },
+    {
+      "village_ar": "جماعين",
+      "village_en": "Jamma'in",
+      "name": "جمعية تنمية المرأة الريفية",
+      "facility_type": "community_center",
+      "description": "جمعية تأسست عام 2001 (Rural Women Development Association) وتقدم تدريباً مهنياً وتمكيناً للمرأة وتدريباً زراعياً (مجلس بلدية جماعين، 2013).",
+      "source_url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Jamma'in_vp_en.pdf"
+    }
+  ]
+}

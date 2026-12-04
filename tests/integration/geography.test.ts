@@ -5,6 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { applySeed, inspectSeed, dataset } from '../../prisma/pilot/west-bank';
 import descriptions from '../../prisma/data/west-bank-locality-descriptions.json';
 import { createIntegrationAdmin } from '../helpers/integration-auth';
+import { PrismaVillageRepository } from '../../src/modules/villages/repositories/village.repository';
 
 test('PostgreSQL geography API and existing village API', async t => {
   const url = process.env.TEST_DATABASE_URL;
@@ -28,6 +29,7 @@ test('PostgreSQL geography API and existing village API', async t => {
     await t.test('existing create, update, get, search, filter, sort and pagination', async () => {
       const first = await request('/villages', 'POST', { name_ar: 'Fixture A', name_en: 'Fixture A', governorate_id: area.id, elevation: -10, land_area: 1.25, name_origin: 'Synthetic origin', location_description: 'Synthetic description', local_administration: 'Synthetic council', latitude: 0, longitude: 0 });
       assert.equal(first.status, 201); a = first.body.data.id;
+      assert.equal(await prisma.auditLog.count({ where: { action: 'CREATE', entity_type: 'Village', entity_id: a } }), 1);
       const second = await request('/villages', 'POST', { name_ar: 'Fixture B', governorate_id: area.id });
       assert.equal(second.status, 201); b = second.body.data.id;
       const updated = await request(`/villages/${a}`, 'PATCH', { elevation: 0, land_area: 0 });
@@ -35,7 +37,22 @@ test('PostgreSQL geography API and existing village API', async t => {
       assert.equal((await request(`/villages/${a}`)).status, 200);
       const list = await request(`/villages?search=Fixture&governorate_id=${area.id}&sort=name_en&order=asc&page=1&limit=1`);
       assert.equal(list.status, 200); assert.equal(list.body.pagination.total, 2); assert.equal(list.body.data.length, 1);
-      assert.equal((await request('/villages', 'POST', { name_ar: 'Bad', governorate_id: 2147483647 })).status, 400);
+      const missingArea = await request('/villages', 'POST', { name_ar: 'Bad', governorate_id: 2147483647 });
+      assert.equal(missingArea.status, 400);
+      assert.deepEqual(missingArea.body, {
+        status: 'error',
+        error: { code: 'HTTP_ERROR', message: 'Administrative area does not exist.', details: null },
+      });
+
+      const villageCountBeforeAuditFailure = await prisma.village.count();
+      const auditCountBeforeFailure = await prisma.auditLog.count();
+      const repository = new PrismaVillageRepository(prisma);
+      await assert.rejects(
+        repository.create({ name_ar: 'Synthetic audit rollback', governorate_id: area.id }, 2147483647),
+        (error: any) => error?.code === 'P2003' && !String(error?.message).includes('Villages_administrative_area_id_fkey'),
+      );
+      assert.equal(await prisma.village.count(), villageCountBeforeAuditFailure, 'audit FK failure rolls back village insert');
+      assert.equal(await prisma.auditLog.count(), auditCountBeforeFailure, 'failed audit leaves no audit row');
       assert.equal((await request(`/villages/${a}`, 'PATCH', { land_area: -1 })).status, 400);
     });
     await t.test('governorates excludes districts', async () => { const r = await request('/governorates'); assert.equal(r.status, 200); assert.equal(r.body.length, 1); assert.equal(r.body[0].id, area.id); });

@@ -1,6 +1,8 @@
-# Isolated Village & Geography read benchmarks
+# Isolated Village & Geography performance benchmarks
 
-This foundation runs only against its own loopback API and a newly created random PostgreSQL database. It does not accept an external BASE_URL, read a local .env, use the pilot seed, authenticate a fake user, or send writes through the API. Fixture insertion is test setup in a new database, not an authenticated write benchmark.
+The read harness runs only against its own loopback API and a newly created random PostgreSQL database. It does not accept an external BASE_URL, use the pilot seed, authenticate a fake user, or send writes through the API. Each run creates one synthetic Admin in the disposable database, stores only a bcrypt hash, logs in through the real `/api/v1/auth/login` endpoint once, and uses that short-lived JWT for every protected preflight and k6 GET. The separate authenticated write harness below uses the same isolated setup and sends only its bounded synthetic village writes to that disposable API/database.
+
+Previously recorded read metrics predate this authenticated harness. Re-establish a baseline with the same current code before comparing latency, because token verification and active-user lookups now run on every protected request.
 
 ## Prerequisites
 
@@ -54,7 +56,7 @@ npm.cmd run perf:read
 
 Defaults are 2 virtual users for 30 seconds. The runner enforces 1..5 VUs and 1..60 seconds. Each iteration sends four sequential GETs, then sleeps one second: up to approximately 4 requests/second/user before response time, not a capacity/stress test. k6 has a 5-second request timeout, redirects disabled and a 5-second graceful stop. It is a closed workload: a slower server reduces achieved throughput. Do not interpret that as an open-arrival capacity limit.
 
-The runner creates `qaryati_perf_<16 random hex>` in the dedicated server, applies the existing migration unchanged, inserts only synthetic fixtures, ANALYZEs those test tables, and starts the compiled application on an OS-assigned loopback port. It verifies the list/search/detail/geography fixture reads before k6. Startup/preflight reads warm some caches and are outside custom benchmark metrics; these are warm-start experiments, not cold-start measurements.
+The runner connects only to the explicit loopback `postgres` administration database, creates `qaryati_perf_<16 random hex>`, applies the existing migration unchanged, inserts only synthetic fixtures and one synthetic Admin, ANALYZEs the test tables, and starts the compiled application on an OS-assigned `127.0.0.1` port. It sets a random per-run JWT secret and disables dotenv file loading in the child API process. It obtains one bearer token through real login, then verifies the list/search/detail/geography fixture reads with that token before k6. Startup/preflight reads warm some caches and are outside custom benchmark metrics; these are warm-start experiments, not cold-start measurements.
 
 Fixture version 1 contains 4 synthetic governorates, 1,000 synthetic villages, 2,000 additional names and 999 chain relationships. There are no real-world coordinates, distances, historical assertions or sources. The first 20 returned IDs are used for detail/geography requests; primary keys are read from INSERT RETURNING. The search term `Synthetic Village 00` matches 99 fixture villages. Do not mistake this small fixed dataset or its relationship fanout for production distribution.
 
@@ -78,7 +80,7 @@ Results are saved under an automatically unique `tests/performance/results/<UTC 
 
 An error means non-200, invalid JSON or a wrong response shape; both this semantic error rate and built-in HTTP failure metrics are available. Explicit tagged threshold submetrics retain per-endpoint results in summaries. Provisional guards require a sample on every endpoint, zero semantic errors and p95 below 1,000 ms. The latency guard is an initial local check, not a measured baseline, approved SLO or proof of production readiness. Threshold violations return a failing exit code and retain artifacts.
 
-The child k6 environment is allowlisted: inherited database credentials, tokens, cloud/export options and proxies are not forwarded. Usage reporting is disabled. Reads cannot redirect to an external service. The runner stops its own API and drops only its own exact random database in finally. Do not rerun against old databases. A hard process kill or machine crash can leave an orphan test database/container; manual cleanup must first identify the exact owned name. There is no broad wildcard cleanup command.
+The child k6 environment is allowlisted: inherited database credentials, tokens, cloud/export options and proxies are not forwarded. The runner explicitly supplies only this invocation's in-memory JWT to k6; it is not written to metadata, summaries, or raw samples. Usage reporting is disabled. Reads cannot redirect to an external service. The runner stops its own API and drops only its own exact random database in finally. Do not rerun against old databases. A hard process kill or machine crash can leave an orphan test database/container; manual cleanup must first identify the exact owned name. There is no broad wildcard cleanup command.
 
 Inspect output in PowerShell without publishing it:
 
@@ -94,7 +96,29 @@ For before/after comparisons, keep the same machine/container limits, Node/Postg
 
 See [the performance analysis](../../docs/villages-geography-performance.md). A k6 run was **not obtained** in the initial implementation environment because neither native k6 nor a local k6 image was available. The dedicated PostgreSQL smoke test and estimated query plans were obtained separately. Missing measurements are not zero or passing latency results.
 
-Authenticated write-load testing remains [a strategy and users-auth dependency](AUTHENTICATED-WRITES.md), with no runnable bypass. Functional CI is documented [here](../../docs/villages-geography-ci.md); PR CI does not install or run a load generator on shared runners.
+Authenticated write-load testing is described below and in [AUTHENTICATED-WRITES.md](AUTHENTICATED-WRITES.md). Functional CI is documented [here](../../docs/villages-geography-ci.md); PR CI does not install or run a load generator on shared runners.
+
+## Authenticated write benchmark
+
+After the isolated PostgreSQL service is running, the compiled API is built, and k6 is installed, run:
+
+```powershell
+$env:PERF_VUS='2'
+$env:PERF_SECONDS='30'
+npm.cmd run perf:write
+```
+
+The write runner uses the same explicit loopback-only `PERF_ADMIN_DATABASE_URL`, disposable random database, unchanged migration, synthetic fixtures, bcrypt Admin, actual one-time login, loopback API, allowlisted child environments and exact-owned-database cleanup as the read runner. It selects `governorate_id` from the synthetic `Administrative_Areas` it just created. It never accepts a project village or area ID. A successful iteration POSTs one uniquely named synthetic village, validates `201` and `data.id`, then PATCHes that exact ID and validates `200` and the direct response `body.id`. A failed POST does not issue PATCH. No DELETE is sent; API shutdown is followed by removal of the entire owned disposable database.
+
+The default is 2 VUs for 30 seconds, bounded to 1..5 VUs and 1..60 seconds with a five-second request timeout and one-second pause per iteration. Each complete cycle makes one POST and one PATCH, plus the runner's one bounded preflight pair before load. Create and update are reported separately with average and P95 milliseconds, request counts, requests/second, semantic error rate, and k6 HTTP failure rate. The cycle metrics report attempted/completed cycles and cycle error rate; a skipped PATCH after failed creation is not counted as a PATCH request. These are closed-workload results, not an open-arrival capacity test.
+
+Village creation relies on PostgreSQL's `Villages_administrative_area_id_fkey` for area existence; the separate `administrativeAreaExists` lookup was removed. A violation of that specifically named constraint is translated to the prior HTTP 400 error. The stage timing report therefore omits `administrativeAreaExists`; it does not report a zero-duration value. API and k6 exit and stream-close confirmations are recorded separately in `environment.json`.
+
+Write results are saved in their own unique `tests/performance/results/<UTC timestamp>-<suffix>/` directory. `metrics.json`, `summary.json`, and `environment.json` are emitted. `write-diagnostics.json` contains only an allowlisted failure operation (`create`, `update`, or null). Environment metadata may include the synthetic governorate ID and run profile, but never passwords, JWTs, connection URLs, or credentials. `server.log` is retained for diagnosis; review it before sharing. A hard process kill can leave an orphan database, so any manual cleanup must first verify the exact random database name and its ownership; never use wildcard cleanup.
+
+### Recorded write before/after comparison
+
+The completed local comparison is documented in [the performance analysis](../../docs/villages-geography-performance.md) and [the authenticated-write report](AUTHENTICATED-WRITES.md). It compares `results/2026-12-04T11-10-55-615Z-0c5a8d/` (before) with `results/2026-12-04T11-46-24-356Z-07d24c/` (after). Both artifacts record 2 VUs for 30 seconds, 58 Create and 58 Update requests, and zero semantic or HTTP failures. Create average/P95 changed from 29.070/48.266 ms to 28.153/40.222 ms; Update changed from 14.678/26.423 ms to 14.494/20.354 ms. Throughput changed from 1.914 to 1.916 requests/second per operation. Both runs record `workingTreeDirty=true`; this comparison is local evidence, not a clean-commit reproducibility claim or a production-capacity result. The artifacts record `cleanupComplete=true`, but do not independently identify and prove deletion of the exact benchmark database.
 
 ## Repeated runs and actual SQL diagnostics
 

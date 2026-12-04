@@ -1,6 +1,6 @@
 # Village & Geography performance analysis
 
-Review date: 2026-10-25. Includes the original baseline, three equivalent repetitions and a separate actual-SQL investigation below; this is not a performance acceptance certificate. [Reproduction instructions and output files](../tests/performance/README.md) and [pending authenticated-write strategy](../tests/performance/AUTHENTICATED-WRITES.md) accompany it.
+Original read-analysis review: 2026-10-25. Authenticated-write comparison added: 2026-12-04. This is not a performance acceptance certificate. [Reproduction instructions and output files](../tests/performance/README.md) and the [authenticated-write report](../tests/performance/AUTHENTICATED-WRITES.md) accompany it.
 
 ## First actual read baseline — 2026-10-25
 
@@ -91,11 +91,11 @@ These observed plans establish access choices on this fixture, **not** a measure
 4. If geography grows large, measure actual relation query count, response size, serialization and memory; propose bounded child collections/pagination through an agreed API revision. Preserve current responses until then.
 5. Consider count-caching/approximation or snapshot isolation only with agreed correctness and invalidation requirements; they are not part of this benchmark foundation.
 
-No optimization was applied and no before/after comparison exists. The measurements above are a single initial baseline, not an improvement result. A future comparison must record the same machine/resources, versions, fixture distribution, load, cache state, repeated-run variability, error rates and exact code/index difference. Do not call proposed indexes a demonstrated improvement.
+No read-query optimization was applied in the read investigation summarized here, and those read measurements are not a read before/after comparison. The write-path optimization and its separate comparison are documented in the authenticated-write section at the end of this report. Do not treat the write results as evidence about read-query performance.
 
 ## Course status
 
-The bounded baseline and three read repetitions have been executed and recorded. The user reports both GitHub Actions checks have passed; that hosted result was not independently re-fetched during this investigation. Larger-data/capacity studies and an authenticated write-load test remain outstanding. Write testing requires the real users-auth mechanism, test identities, permissions, token/session lifecycle and audit coordination. Development flags, made-up tokens and disabling security are not acceptable substitutes.
+The bounded read baseline and three read repetitions have been executed and recorded. The user reports both GitHub Actions checks have passed; that hosted result was not independently re-fetched during this investigation. An authenticated write before/after comparison has since been completed and is recorded below. Larger-data/capacity studies and repeated write comparisons remain outstanding. Development flags, made-up tokens and disabling security are not acceptable substitutes.
 
 ## Repeated investigation: protocol and evidence
 
@@ -225,9 +225,9 @@ The first-use diagnostic also includes the first Node fetch/Undici client path a
 
 Search has reproducibly higher **average** latency than detail, and deep Arabic pagination has a measured sorting cost. However, there is no demonstrated search capacity/SLO bottleneck under this 2-VU, 1,000-row, self-paced workload. All 696 repeated requests succeeded and thresholds passed. Tail behavior varied, the database remained memory resident, and meaningful transport/transaction/application costs accompany millisecond SQL execution.
 
-Therefore no module query rewrite, field-projection change, cache, new extension, index or shared migration was applied. Removing the transaction, combining count/page with raw SQL, changing sort order or adding indexes would introduce correctness/concurrency/write-cost tradeoffs without a measured acceptance problem here. **There is no before/after optimization comparison**; the original and repeated results are observations of unchanged application behavior.
+For the read workload, no module query rewrite, field-projection change, cache, new extension, index or shared migration was applied. Removing the transaction, combining count/page with raw SQL, changing sort order or adding indexes would introduce correctness/concurrency/write-cost tradeoffs without a measured acceptance problem here. The original and repeated read results are observations of unchanged read behavior; they are not a read optimization comparison. A separate write-path comparison is recorded below.
 
-Next steps require an agreed SLO, randomized/repeated diagnostic case order and a representative larger dataset/selectivity/fanout; capture actual SQL timings and pool/CPU signals under an approved bounded workload. Only then consider a reviewed pg_trgm/name-order index or behavior-preserving query experiment. Changes to shared schema/indexes require team coordination. Authenticated write load remains blocked on users-auth integration.
+Next steps require an agreed SLO, randomized/repeated diagnostic case order and a representative larger dataset/selectivity/fanout; capture actual SQL timings and pool/CPU signals under an approved bounded workload. Only then consider a reviewed pg_trgm/name-order index or behavior-preserving query experiment. Changes to shared schema/indexes require team coordination. The write comparison below is a bounded local result, not a production-capacity finding.
 
 ## Reproduction, retained evidence and verification
 
@@ -247,3 +247,61 @@ All three run metadata files record cleanupComplete=true and k6ExitCode=0. The d
 Verification passed: application typecheck, build, test/seed typecheck, 31 unit/HTTP tests, 12 isolated PostgreSQL integration tests, OpenAPI validation, seven performance-foundation checks, diagnostic JavaScript syntax checks and git diff --check. There were no failed/skipped regression tests. No commit, push or merge was performed.
 
 Interpretation follows PostgreSQL's [EXPLAIN reference](https://www.postgresql.org/docs/17/sql-explain.html) and [plan-reading guidance](https://www.postgresql.org/docs/17/using-explain.html): ANALYZE executes statements and adds measurement overhead; cost units differ from time, and normal EXPLAIN execution timing does not measure client/network delivery.
+
+## Authenticated village write benchmark: before and after — 2026-12-04
+
+This comparison uses the exact local artifacts:
+
+- Before: [`2026-12-04T11-10-55-615Z-0c5a8d`](../tests/performance/results/2026-12-04T11-10-55-615Z-0c5a8d/)
+- After: [`2026-12-04T11-46-24-356Z-07d24c`](../tests/performance/results/2026-12-04T11-46-24-356Z-07d24c/)
+
+### Environment and methodology
+
+Both `environment.json` files record Windows 10 build 26300, Node v24.18.0, k6 2.2.0, an Intel Core i7-10510U host with 8 logical CPUs, 2 VUs and 30 configured seconds. The authenticated harness uses a dedicated loopback PostgreSQL test service, creates a random disposable benchmark database, loads the existing schema and synthetic fixtures, creates a synthetic Admin, and authenticates once through the real login route. Each measured iteration creates one uniquely named village and updates that same village. No project-database IDs are used. The environment artifacts intentionally omit connection strings and do not independently record the PostgreSQL container identity or exact benchmark database name; the isolation guarantee is therefore based on the harness configuration, not independently reconstructed from these artifacts.
+
+The run is closed-workload and self-paced, with the configured per-iteration pause. Both runs completed 58 Create requests, 58 Update requests and 58 full cycles. Internal stage timers report 59 samples because the bounded create preflight adds one sample outside the 58 k6 POST requests. The stages are not additive: `transaction` contains the village insert and audit-log insert, while `serviceCreate` wraps the service operation and transaction.
+
+### Before/after measurements
+
+Latency improvements use `(before - after) / before`; throughput change uses `(after - before) / before`. Times are milliseconds; throughput is requests per second for each operation.
+
+| Operation | Metric | Before | After | Change |
+| --- | --- | ---: | ---: | ---: |
+| Create | Average | 29.070 | 28.153 | 3.15% lower |
+| Create | P95 | 48.266 | 40.222 | 16.67% lower |
+| Create | Throughput | 1.914 | 1.916 | 0.13% higher |
+| Update | Average | 14.678 | 14.494 | 1.25% lower |
+| Update | P95 | 26.423 | 20.354 | 22.97% lower |
+| Update | Throughput | 1.914 | 1.916 | 0.13% higher |
+
+Both runs record zero semantic errors, zero HTTP failures and 58 completed cycles. The compact `metrics.json` values agree with the corresponding k6 `summary.json` operation counts, durations, checks and failure rates.
+
+### Optimization and stage analysis
+
+The optimization removed the separate administrative-area existence query from the **create** path. The **update** path retains its existence check. PostgreSQL still enforces the village foreign key; only the named `Villages_administrative_area_id_fkey` violation maps to the previous HTTP 400 `HTTP_ERROR` response and `Administrative area does not exist.` message. Other foreign-key errors, including audit-log failures, are not reclassified. Village creation and its audit-log write remain inside one transaction.
+
+The internal stage measurements from each `stage-timings.json` are:
+
+| Stage | Before average / P95 (ms) | After average / P95 (ms) |
+| --- | ---: | ---: |
+| `administrativeAreaExists` | 4.024 / 6.627 | Removed; not measured |
+| `tx.village.create` | 3.890 / 7.731 | 4.065 / 8.133 |
+| `createAuditLog` | 3.346 / 7.146 | 3.499 / 8.345 |
+| `transaction` | 12.473 / 24.401 | 13.042 / 25.160 |
+| `serviceCreate` | 16.518 / 30.750 | 13.060 / 25.182 |
+
+`serviceCreate` decreased by 20.93% on average and 18.11% at P95, consistent with eliminating the separately measured lookup. The external Create HTTP average decreased by 3.15%, and its P95 decreased by 16.67%. The after run's transaction, village insert and audit insert measurements were slightly higher than before. This prevents attributing every change to the removed lookup: there is only one run per condition, and both worktrees were dirty. No nested stage durations have been summed. `transaction` and `serviceCreate` are the largest and nearly equal measured internal spans after the change; these measurements do not isolate which SQL operation or transaction overhead dominates them.
+
+### Errors, cleanup, and limits
+
+The after environment records `benchmarkExecuted=true`, k6 exit code 0, successful API exit (`apiExitCode=0`, `apiExitSignal=null`), graceful shutdown and acknowledgement, confirmed API and k6 exit/close flags, stage summary received and saved, and `cleanupComplete=true`. The before artifacts also record successful benchmark execution, zero exit codes and `cleanupComplete=true`; they do not contain the complete newer API/k6 exited/closed flag set. Neither run's artifacts independently prove deletion of the exact benchmark database by name. The server-log scan found no matches for the checked secret/error patterns, but that scan cannot establish absence of every possible sensitive value.
+
+Interpret these as a local synthetic before/after observation only:
+
+- Both runs recorded `workingTreeDirty=true`; code-state attribution is not fully reproducible from a clean commit snapshot.
+- `cleanupComplete=true` is recorded, but artifacts do not independently prove deletion of the exact benchmark database.
+- The workload used only 2 VUs for 30 seconds; it does not establish production-scale capacity.
+- The log scan covered selected secret/error patterns, not every possible sensitive value.
+- A single run per condition does not quantify run-to-run variability or prove that the measured latency changes were caused solely by this optimization.
+
+The run-specific tables and reproduction notes are also maintained in [AUTHENTICATED-WRITES.md](../tests/performance/AUTHENTICATED-WRITES.md).

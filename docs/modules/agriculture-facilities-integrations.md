@@ -1,6 +1,6 @@
 # Agriculture, Facilities and External API Integration
 
-Owner: Zakiyya. Status: implemented on branch `feature/agriculture-facilities`, pending team review and Auth integration.
+Owner: Zakiyya. Status: module implementation is present; pending team review and Auth integration.
 
 ## 1. Scope
 
@@ -27,7 +27,7 @@ routes -> controller -> service -> repository -> Prisma (shared client)
 
 ## 3. Database tables used
 
-`Agriculture` and `Facilities` (both linked to `Villages` and optionally to `Sources`). No table was changed by this work. The only change to `prisma/schema.prisma` is the generator `output` path (`../src/generated/prisma`), so the generated client sits inside `src` (required by `rootDir` in `tsconfig.json`).
+`Agriculture` and `Facilities` (both linked to `Villages` and optionally to `Sources`). This work did not change those models or their tables. In `prisma/schema.prisma`, the Prisma Client generator outputs to `../src/generated/prisma`, keeping the generated client inside `src` (required by `rootDir` in `tsconfig.json`). The `Village.administrative_area` relation also explicitly maps its existing foreign key as `Villages_administrative_area_id_fkey`; this names the constraint used to identify that specific foreign-key error and does not add a table, column, or migration.
 
 ## 4. API endpoints
 
@@ -73,7 +73,15 @@ Allowed `facility_type`: `school`, `clinic`, `library`, `community_center`, `par
 - The same activity or facility name cannot be repeated in one village, case-insensitive (`409 DUPLICATE_ACTIVITY` / `409 DUPLICATE_FACILITY`). Enforced in the service, not by a database constraint.
 - Unknown fields in request bodies are rejected. Empty PATCH bodies are rejected.
 
-## 6. Error model
+## 6. Importing the supplied pilot dataset
+
+The dedicated importer is `npm.cmd run import:agriculture-facilities`; it defaults to a read-only dry-run. Use `npm.cmd run import:agriculture-facilities -- --apply` only after reviewing the dry-run report and arranging a write pause for the API. The importer's PostgreSQL advisory lock serializes cooperating importer runs; API writes do not acquire that lock. Therefore, pause or otherwise suspend API writes for the duration of Apply. No API behavior or database uniqueness constraint is added by the importer.
+
+The importer resolves both the exported English alias and Arabic village name to one and the same unique `Village.id`; missing, ambiguous, or conflicting name matches abort planning. Record identity follows the API service rules: same resolved village and case-insensitive activity/facility name after trimming for comparison. Original imported text is retained when creating rows. Repeated identities and differing existing records are returned as conflicts; when any conflict exists, `writesWillOccur` is false and Apply creates nothing. The report distinguishes planned creations, exact skips, conflicts, and source reuse/creation. A source metadata conflict includes `fieldDifferences` with imported and database values for title, publisher, publication date, access time, and notes. Publication dates compare by calendar date; access times compare as instants after the importer's timezone normalization. Missing optional fields are not compared, while explicit `null` is compared with database `null`. Source rows are matched by exact URL and are never overwritten. No Audit Log rows are manufactured because the bulk import has no authenticated actor.
+
+The import writes Sources, Agriculture, and Facilities in one transaction. The read-only dry-run uses a read-only transaction. Neither mode requires or creates schema changes.
+
+## 7. Error model
 
 Every error uses the same JSON shape:
 
@@ -101,7 +109,7 @@ Unexpected errors return `500 INTERNAL_ERROR` with no internal details.
 | `EXTERNAL_RATE_LIMITED` | 503 | Provider rate limit reached |
 | `EXTERNAL_TIMEOUT` | 504 | Provider timed out |
 
-## 7. External API integration design
+## 8. External API integration design
 
 ```
 GeocodingController -> GeocodingService -> GeocodingProvider (interface) -> NominatimProvider
@@ -132,13 +140,13 @@ Manual verification on a local machine (single run, not a load test):
 | Same request again (cache hit) | about 10 ms |
 | Provider address set to an unreachable host | API returned `EXTERNAL_UNREACHABLE`, server stayed up |
 
-## 8. Raw SQL
+## 9. Raw SQL
 
 `agricultureRepository.countByType` uses `prisma.$queryRaw` with `Prisma.sql` to group activities by type for a village. Values are sent as bound parameters, so there is no string concatenation and no SQL injection risk. An aggregate with `GROUP BY` is a natural fit for direct SQL.
 
-## 9. Testing
+## 10. Testing
 
-Run with `npm test` (Vitest). 51 tests in 6 files at the time of writing.
+Run these module tests with `npm run test:modules` (Vitest). `npm test` runs the broader Node.js test suites and is not the command for these module tests.
 
 | Level | What is covered | Approach |
 |---|---|---|
@@ -148,7 +156,7 @@ Run with `npm test` (Vitest). 51 tests in 6 files at the time of writing.
 
 HTTP-level integration tests against a test database are not written yet (see open points).
 
-## 10. Manual smoke test
+## 11. Manual smoke test
 
 ```powershell
 Invoke-RestMethod -Method Post -Uri http://localhost:3000/api/v1/villages/1/agriculture -ContentType "application/json" -Body '{"activity_name":"Olives","activity_type":"crop"}'
@@ -156,7 +164,7 @@ Invoke-RestMethod http://localhost:3000/api/v1/villages/1/agriculture/summary
 Invoke-RestMethod "http://localhost:3000/api/v1/geocoding/search?q=Huwara, Palestine"
 ```
 
-## 11. Open points for the team
+## 12. Open points for the team
 
 1. **Authentication and roles:** write endpoints (POST, PATCH, DELETE) are currently open. They must be protected once the Users/Auth module is ready.
 2. **Audit log:** changes to agriculture and facilities should write to `Audit_Logs` through the Auth/Audit module (who and when).

@@ -9,7 +9,9 @@ import type { Prisma } from "../../../generated/prisma/client";
 
 import { prisma } from "../../../shared/database/prisma";
 import { toAuditSnapshot } from "../../../shared/audit-snapshot";
+import { HttpError } from "../../../shared/errors/http-error";
 import { createAuditLog } from "../../users-auth/services/audit-log.service";
+import { finishVillageCreateStage, startVillageCreateStage } from "../../../shared/performance/stage-timing";
 
 // Result of attempting to delete a village
 export type VillageDeleteResult = "deleted" | "not_found" | "has_dependencies";
@@ -81,6 +83,24 @@ export interface VillageRepository {
   deleteById(id: number, actorId: number): Promise<VillageDeleteResult>;
 }
 
+const VILLAGE_ADMINISTRATIVE_AREA_FOREIGN_KEY =
+  "Villages_administrative_area_id_fkey";
+
+export function missingAdministrativeAreaError(error: unknown): HttpError | null {
+  if (typeof error !== "object" || error === null || !("code" in error) || error.code !== "P2003") {
+    return null;
+  }
+
+  const message = "message" in error && typeof error.message === "string"
+    ? error.message
+    : "";
+  if (!message.includes(`constraint: \`${VILLAGE_ADMINISTRATIVE_AREA_FOREIGN_KEY}\``)) {
+    return null;
+  }
+
+  return new HttpError(400, "Administrative area does not exist.");
+}
+
 // PostgreSQL implementation using Prisma
 export class PrismaVillageRepository implements VillageRepository {
   constructor(private readonly db = prisma) {}
@@ -95,48 +115,70 @@ export class PrismaVillageRepository implements VillageRepository {
   }
   // CREATE - Add a village
   async create(input: CreateVillageDto, actorId: number): Promise<VillageResponseDto> {
-    return this.db.$transaction(async (tx) => {
-      const village = await tx.village.create({
-        data: {
-          ...(input.elevation !== undefined && { elevation: input.elevation }),
-          ...(input.land_area !== undefined && { land_area: input.land_area }),
-          name_ar: input.name_ar,
-          administrative_area_id: input.governorate_id,
+    const transactionStartedAt = startVillageCreateStage();
+    try {
+      try {
+        return await this.db.$transaction(async (tx) => {
+          const villageCreateStartedAt = startVillageCreateStage();
+          let village: Awaited<ReturnType<typeof tx.village.create>>;
+          try {
+            village = await tx.village.create({
+              data: {
+                ...(input.elevation !== undefined && { elevation: input.elevation }),
+                ...(input.land_area !== undefined && { land_area: input.land_area }),
+                name_ar: input.name_ar,
+                administrative_area_id: input.governorate_id,
 
-          ...(input.name_en !== undefined && {
-            name_en: input.name_en,
-          }),
+                ...(input.name_en !== undefined && {
+                  name_en: input.name_en,
+                }),
 
-          ...(input.name_origin !== undefined && {
-            name_origin: input.name_origin,
-          }),
+                ...(input.name_origin !== undefined && {
+                  name_origin: input.name_origin,
+                }),
 
-          ...(input.location_description !== undefined && {
-            description: input.location_description,
-          }),
+                ...(input.location_description !== undefined && {
+                  description: input.location_description,
+                }),
 
-          ...(input.local_administration !== undefined && {
-            local_administration: input.local_administration,
-          }),
+                ...(input.local_administration !== undefined && {
+                  local_administration: input.local_administration,
+                }),
 
-          ...(input.latitude !== undefined && {
-            latitude: input.latitude,
-          }),
+                ...(input.latitude !== undefined && {
+                  latitude: input.latitude,
+                }),
 
-          ...(input.longitude !== undefined && {
-            longitude: input.longitude,
-          }),
-        },
-      });
-      await createAuditLog(tx, {
-        actorId,
-        action: "CREATE",
-        entityType: "Village",
-        entityId: village.id,
-        newValues: toAuditSnapshot(village),
-      });
-      return toVillageResponse(village);
-    });
+                ...(input.longitude !== undefined && {
+                  longitude: input.longitude,
+                }),
+              },
+            });
+          } finally {
+            finishVillageCreateStage("tx.village.create", villageCreateStartedAt);
+          }
+          const auditStartedAt = startVillageCreateStage();
+          try {
+            await createAuditLog(tx, {
+              actorId,
+              action: "CREATE",
+              entityType: "Village",
+              entityId: village.id,
+              newValues: toAuditSnapshot(village),
+            });
+          } finally {
+            finishVillageCreateStage("createAuditLog", auditStartedAt);
+          }
+          return toVillageResponse(village);
+        });
+      } catch (error) {
+        const areaError = missingAdministrativeAreaError(error);
+        if (areaError) throw areaError;
+        throw error;
+      }
+    } finally {
+      finishVillageCreateStage("transaction", transactionStartedAt);
+    }
   }
 
   // READ - Get all villages

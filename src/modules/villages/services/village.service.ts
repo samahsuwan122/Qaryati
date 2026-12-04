@@ -12,58 +12,51 @@ import type {
 } from "../repositories/village.repository";
 
 import { HttpError } from "../../../shared/errors/http-error";
+import { finishVillageCreateStage, startVillageCreateStage } from "../../../shared/performance/stage-timing";
 
 // CREATE - Create a new village
 export function makeCreateVillageService(
   repository: VillageRepository,
 ): (input: CreateVillageDto, actorId: number) => Promise<VillageResponseDto> {
   return async (input: CreateVillageDto, actorId: number): Promise<VillageResponseDto> => {
+    const serviceStartedAt = startVillageCreateStage();
+    try {
+      const villageData: CreateVillageDto = {
+        name_ar: input.name_ar.trim(),
+        governorate_id: input.governorate_id,
 
-    // Check if administrative area exists
-    const areaExists = await repository.administrativeAreaExists(
-      input.governorate_id,
-    );
+        ...(input.name_en !== undefined && {
+          name_en: input.name_en.trim(),
+        }),
 
-    if (!areaExists) {
-      throw new HttpError(
-        400,
-        "Administrative area does not exist.",
-      );
+        ...(input.name_origin !== undefined && {
+          name_origin: input.name_origin.trim(),
+        }),
+
+        ...(input.location_description !== undefined && {
+          location_description: input.location_description.trim(),
+        }),
+
+        ...(input.local_administration !== undefined && {
+          local_administration: input.local_administration.trim(),
+        }),
+
+        ...(input.elevation !== undefined && { elevation: input.elevation }),
+        ...(input.land_area !== undefined && { land_area: input.land_area }),
+
+        ...(input.latitude !== undefined && {
+          latitude: input.latitude,
+        }),
+
+        ...(input.longitude !== undefined && {
+          longitude: input.longitude,
+        }),
+      };
+
+      return await repository.create(villageData, actorId);
+    } finally {
+      finishVillageCreateStage("serviceCreate", serviceStartedAt);
     }
-
-    const villageData: CreateVillageDto = {
-      name_ar: input.name_ar.trim(),
-      governorate_id: input.governorate_id,
-
-      ...(input.name_en !== undefined && {
-        name_en: input.name_en.trim(),
-      }),
-
-      ...(input.name_origin !== undefined && {
-        name_origin: input.name_origin.trim(),
-      }),
-
-      ...(input.location_description !== undefined && {
-        location_description: input.location_description.trim(),
-      }),
-
-      ...(input.local_administration !== undefined && {
-        local_administration: input.local_administration.trim(),
-      }),
-
-      ...(input.elevation !== undefined && { elevation: input.elevation }),
-      ...(input.land_area !== undefined && { land_area: input.land_area }),
-
-      ...(input.latitude !== undefined && {
-        latitude: input.latitude,
-      }),
-
-      ...(input.longitude !== undefined && {
-        longitude: input.longitude,
-      }),
-    };
-
-    return repository.create(villageData, actorId);
   };
 }
 

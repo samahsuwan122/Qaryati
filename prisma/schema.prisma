@@ -45,7 +45,7 @@ model Village {
   elevation              Int?
   land_area              Decimal? @db.Decimal(10, 2)
 
-  administrative_area AdministrativeArea @relation(fields: [administrative_area_id], references: [id], onDelete: Restrict)
+  administrative_area AdministrativeArea @relation(fields: [administrative_area_id], references: [id], onDelete: Restrict, map: "Villages_administrative_area_id_fkey")
   names               VillageName[]
   relations_from      VillageRelation[]  @relation("VillageRelationFrom")
   relations_to        VillageRelation[]  @relation("VillageRelationTo")

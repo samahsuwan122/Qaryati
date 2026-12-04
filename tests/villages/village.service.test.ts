@@ -6,13 +6,14 @@ import { makeCreateVillageService } from "../../src/modules/villages/services/vi
 import type { CreateVillageDto } from "../../src/modules/villages/dto/village.dto";
 
 import type { VillageRepository } from "../../src/modules/villages/repositories/village.repository";
+import { missingAdministrativeAreaError } from "../../src/modules/villages/repositories/village.repository";
 
 // Test 1: Normalize text before saving.
 test("trims village text fields", async () => {
   const received: CreateVillageDto[] = [];
 
   const mockRepository: VillageRepository = {
-    async administrativeAreaExists() { return true; },
+    async administrativeAreaExists() { throw new Error("create must rely on the database foreign key"); },
     async findAll() { return []; },
     async findById() { return null; },
     async findPage(q) { return { data: [], pagination: { ...q, total: 0, totalPages: 0 } }; },
@@ -136,4 +137,20 @@ test("propagates repository errors", async () => {
       }, 7),
     /Mock database failure/,
   );
+});
+
+test("only the named village area foreign key maps to the existing missing-area error", () => {
+  const areaViolation = missingAdministrativeAreaError({
+    code: "P2003",
+    message: "Foreign key constraint violated on the constraint: `Villages_administrative_area_id_fkey`",
+  });
+  assert.equal(areaViolation?.statusCode, 400);
+  assert.equal(areaViolation?.message, "Administrative area does not exist.");
+
+  assert.equal(missingAdministrativeAreaError({
+    code: "P2003",
+    message: "Foreign key constraint violated on the constraint: `Audit_Logs_user_id_fkey`",
+  }), null);
+  assert.equal(missingAdministrativeAreaError({ code: "P2003", message: "Foreign key constraint failed." }), null);
+  assert.equal(missingAdministrativeAreaError({ code: "P2025", message: "not found" }), null);
 });

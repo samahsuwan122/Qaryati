@@ -1,7 +1,7 @@
 import http from 'k6/http';
 import { check, sleep } from 'k6';
 import { Counter, Rate, Trend } from 'k6/metrics';
-import { endpoints, readSettings, summarize } from './read-config.mjs';
+import { authorizationHeaders, endpoints, readSettings, summarize } from './read-config.mjs';
 
 const settings = readSettings(__ENV);
 const duration = new Trend('read_duration_ms', true);
@@ -31,13 +31,19 @@ export default function () {
     geography: `/villages/${id}/geography`,
   };
   for (const endpoint of endpoints) {
-    const response = http.get(settings.baseUrl + paths[endpoint], { timeout: '5s', redirects: 0, tags: { endpoint, name: endpoint } });
+    const response = http.get(settings.baseUrl + paths[endpoint], { headers: authorizationHeaders(settings.token), timeout: '5s', redirects: 0, tags: { endpoint, name: endpoint } });
     let valid = false;
     try {
       const body = response.json();
-      valid = response.status === 200 && (endpoint === 'list' || endpoint === 'search'
-        ? Array.isArray(body.data) && body.data.length > 0 && body.pagination.total > 0
-        : body.id === id && (endpoint !== 'geography' || (body.administrative_area && Array.isArray(body.names) && Array.isArray(body.neighbors))));
+      if (response.status === 200) {
+        if (endpoint === 'list' || endpoint === 'search') {
+          valid = Array.isArray(body.data) && body.data.length > 0 && body.pagination.total > 0;
+        } else if (endpoint === 'detail') {
+          valid = body.data?.id === id;
+        } else if (endpoint === 'geography') {
+          valid = body.id === id && body.administrative_area && Array.isArray(body.names) && Array.isArray(body.neighbors);
+        }
+      }
     } catch (_) { /* A parse failure is included in the semantic error rate. */ }
     const tags = { endpoint };
     check(response, { [`${endpoint}: 200 and expected fixture shape`]: () => Boolean(valid) }, tags);

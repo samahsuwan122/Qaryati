@@ -11,9 +11,13 @@ import type {
 // CREATE - Add a population record
 export function makeCreatePopulationRecordService(
   repository: PopulationRepository,
-): (input: CreatePopulationRecordDto) => Promise<PopulationRecordResponseDto> {
+): (
+  input: CreatePopulationRecordDto,
+  actorId: number,
+) => Promise<PopulationRecordResponseDto> {
   return async (
     input: CreatePopulationRecordDto,
+    actorId: number,
   ): Promise<PopulationRecordResponseDto> => {
     const populationData: CreatePopulationRecordDto = {
       ...input,
@@ -22,7 +26,7 @@ export function makeCreatePopulationRecordService(
       }),
     };
 
-    return repository.create(populationData);
+    return repository.create(populationData, actorId);
   };
 }
 // READ - Get population history for a village
@@ -52,10 +56,12 @@ export function makeUpdatePopulationRecordService(
 ): (
   id: number,
   input: UpdatePopulationRecordDto,
+  actorId: number,
 ) => Promise<PopulationRecordResponseDto | null> {
   return async (
     id: number,
     input: UpdatePopulationRecordDto,
+    actorId: number,
   ): Promise<PopulationRecordResponseDto | null> => {
     const populationData: UpdatePopulationRecordDto = {
       ...input,
@@ -64,6 +70,6 @@ export function makeUpdatePopulationRecordService(
       }),
     };
 
-    return repository.update(id, populationData);
+    return repository.update(id, populationData, actorId);
   };
 }

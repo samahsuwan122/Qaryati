@@ -24,6 +24,7 @@ import {
 // CREATE
 type CreatePopulationRecordUseCase = (
   input: CreatePopulationRecordDto,
+  actorId: number,
 ) => Promise<PopulationRecordResponseDto>;
 
 // READ - Get population history
@@ -40,6 +41,7 @@ type GetPopulationRecordByIdUseCase = (
 type UpdatePopulationRecordUseCase = (
   id: number,
   input: UpdatePopulationRecordDto,
+  actorId: number,
 ) => Promise<PopulationRecordResponseDto | null>;
 
 export function createPopulationRouter(

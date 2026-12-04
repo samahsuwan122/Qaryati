@@ -167,3 +167,5 @@ skills-lock.json
 
 # Local PostgreSQL backups and private verification artifacts
 /backups/
+/prisma/data/qaryati-auth-credentials.local.json
+prisma/data/qaryati-auth-tables.json

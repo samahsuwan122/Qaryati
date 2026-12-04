@@ -7,9 +7,12 @@ import type {
   PopulationRecordResponseDto,
 } from "../dto/population.dto";
 
+import { authenticatedActorId } from "../../users-auth/middleware/auth.middleware";
+
 // Contract for creating a population record
 type CreatePopulationRecordUseCase = (
   input: CreatePopulationRecordDto,
+  actorId: number,
 ) => Promise<PopulationRecordResponseDto>;
 
 // Contract for getting population history
@@ -26,6 +29,7 @@ type GetPopulationRecordByIdUseCase = (
 type UpdatePopulationRecordUseCase = (
   id: number,
   input: UpdatePopulationRecordDto,
+  actorId: number,
 ) => Promise<PopulationRecordResponseDto | null>;
 
 // POST - Create a new population record
@@ -34,9 +38,15 @@ export function makeCreatePopulationRecordController(
 ): RequestHandler {
   return async (req, res, next) => {
     try {
+      const actorId = authenticatedActorId(req);
+      if (actorId === null) {
+        next(new AppError(401, "UNAUTHENTICATED", "Authentication is required.", undefined));
+        return;
+      }
+
       const input = req.body as CreatePopulationRecordDto;
 
-      const record = await createPopulationRecord(input);
+      const record = await createPopulationRecord(input, actorId);
 
       res.status(201).json(record);
     } catch (error) {
@@ -122,6 +132,12 @@ export function makeUpdatePopulationRecordController(
 ): RequestHandler {
   return async (req, res, next) => {
     try {
+      const actorId = authenticatedActorId(req);
+      if (actorId === null) {
+        next(new AppError(401, "UNAUTHENTICATED", "Authentication is required.", undefined));
+        return;
+      }
+
       const rawId = req.params.id;
 
       if (typeof rawId !== "string" || !/^\d+$/.test(rawId)) {
@@ -142,7 +158,7 @@ export function makeUpdatePopulationRecordController(
 
       const input = req.body as UpdatePopulationRecordDto;
 
-      const record = await updatePopulationRecord(id, input);
+      const record = await updatePopulationRecord(id, input, actorId);
 
       if (record === null) {
         next(new AppError(404, 'NOT_FOUND', 'Population record not found', undefined));

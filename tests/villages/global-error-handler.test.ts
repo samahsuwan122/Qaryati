@@ -23,6 +23,7 @@ test("global error handler returns the ADR-0103 envelope for application errors"
   app.get("/unsafe-validation", () => { throw new AppError(400, "VALIDATION_ERROR", "Rejected", [{ field: "password", message: "Invalid", sql: "select secret" }]); });
   app.get("/geography", () => { throw new GeographyError(409, "CONFLICT", "Duplicate relation"); });
   app.get("/legacy", () => { throw new HttpError(418, "Legacy failure"); });
+  app.get("/missing-area", () => { throw new HttpError(400, "Administrative area does not exist."); });
   app.get("/auth", () => { throw new AuthenticationError(); });
   app.get("/users", () => { throw new AppError(409, "CONFLICT", "Email already exists"); });
   app.post("/parser", (_req, res) => { res.status(204).end(); });
@@ -70,6 +71,7 @@ test("global error handler returns the ADR-0103 envelope for application errors"
     await check("/unsafe-validation", 400, expected("VALIDATION_ERROR", "Rejected", [{ field: "password", message: "Invalid" }]));
     await check("/geography", 409, expected("CONFLICT", "Duplicate relation"));
     await check("/legacy", 418, expected("HTTP_ERROR", "Legacy failure"));
+    await check("/missing-area", 400, expected("HTTP_ERROR", "Administrative area does not exist."));
     await check("/auth", 401, expected("INVALID_CREDENTIALS", "Invalid email or password."));
     await check("/users", 409, expected("CONFLICT", "Email already exists"));
     await check("/prisma-p2002", 409, expected("CONFLICT", "Record already exists."));
