@@ -1,0 +1,550 @@
+{
+  "appliedAt": "2026-10-26T18:15:10.519Z",
+  "target": "127.0.0.1:5433/qaryati_db",
+  "backup": {
+    "createdAt": "2026-10-26T18:13:02.660Z",
+    "target": "127.0.0.1:5433/qaryati_db",
+    "path": "backups/village-governorate-order-20261026/qaryati_db-before-governorate-id-order.dump",
+    "bytes": 59193,
+    "sha256": "892b78974de9e1ed32585e154b40672d14f69df4e8ea83cc31176274a7a1ed71",
+    "fullDatabaseDump": true,
+    "allTablesAndDataListed": true,
+    "fullArchiveDecoded": true,
+    "tableCount": 15,
+    "databaseUnchanged": true,
+    "algorithmSha256": "a5dda0e3b9e3fd0710afaba8c5d146c858ee99abd3e334c3dabdc52bbbb7357e",
+    "verified": true
+  },
+  "changedVillageIds": 11,
+  "mapping": [
+    {
+      "pcbsCode": "151090",
+      "previousId": 1,
+      "villageId": 1,
+      "governorateId": 1,
+      "governorateKey": "15",
+      "governorate_ar": "نابلس",
+      "name_ar": "بيت فوريك",
+      "storedNameEn": "Beit Furik"
+    },
+    {
+      "pcbsCode": "151245",
+      "previousId": 2,
+      "villageId": 2,
+      "governorateId": 1,
+      "governorateKey": "15",
+      "governorate_ar": "نابلس",
+      "name_ar": "جماعين",
+      "storedNameEn": "Jamma'in"
+    },
+    {
+      "pcbsCode": "151185",
+      "previousId": 3,
+      "villageId": 3,
+      "governorateId": 1,
+      "governorateKey": "15",
+      "governorate_ar": "نابلس",
+      "name_ar": "حوارة",
+      "storedNameEn": "Huwara"
+    },
+    {
+      "pcbsCode": "201020",
+      "previousId": 4,
+      "villageId": 4,
+      "governorateId": 2,
+      "governorateKey": "20",
+      "governorate_ar": "قلقيلية",
+      "name_ar": "إماتين",
+      "storedNameEn": "Immatin"
+    },
+    {
+      "pcbsCode": "200945",
+      "previousId": 14,
+      "villageId": 5,
+      "governorateId": 2,
+      "governorateKey": "20",
+      "governorate_ar": "قلقيلية",
+      "name_ar": "جيت",
+      "storedNameEn": "Jit"
+    },
+    {
+      "pcbsCode": "200925",
+      "previousId": 15,
+      "villageId": 6,
+      "governorateId": 2,
+      "governorateKey": "20",
+      "governorate_ar": "قلقيلية",
+      "name_ar": "كفر قدوم",
+      "storedNameEn": "Kafr Qaddum"
+    },
+    {
+      "pcbsCode": "010010",
+      "previousId": 5,
+      "villageId": 7,
+      "governorateId": 3,
+      "governorateKey": "01",
+      "governorate_ar": "جنين",
+      "name_ar": "رمانة",
+      "storedNameEn": "Rummana"
+    },
+    {
+      "pcbsCode": "010005",
+      "previousId": 6,
+      "villageId": 8,
+      "governorateId": 3,
+      "governorateKey": "01",
+      "governorate_ar": "جنين",
+      "name_ar": "زبوبا",
+      "storedNameEn": "Zububa"
+    },
+    {
+      "pcbsCode": "010030",
+      "previousId": 7,
+      "villageId": 9,
+      "governorateId": 3,
+      "governorateKey": "01",
+      "governorate_ar": "جنين",
+      "name_ar": "الجلمة",
+      "storedNameEn": "Al Jalama"
+    },
+    {
+      "pcbsCode": "050420",
+      "previousId": 8,
+      "villageId": 10,
+      "governorateId": 4,
+      "governorateKey": "05",
+      "governorate_ar": "طوباس والأغوار الشمالية",
+      "name_ar": "بردلة",
+      "storedNameEn": "Bardala"
+    },
+    {
+      "pcbsCode": "050450",
+      "previousId": 9,
+      "villageId": 11,
+      "governorateId": 4,
+      "governorateKey": "05",
+      "governorate_ar": "طوباس والأغوار الشمالية",
+      "name_ar": "عين البيضا",
+      "storedNameEn": "'Ein el Beida"
+    },
+    {
+      "pcbsCode": "050550",
+      "previousId": 10,
+      "villageId": 12,
+      "governorateId": 4,
+      "governorateKey": "05",
+      "governorate_ar": "طوباس والأغوار الشمالية",
+      "name_ar": "تياسير",
+      "storedNameEn": "Tayasir"
+    },
+    {
+      "pcbsCode": "100690",
+      "previousId": 11,
+      "villageId": 13,
+      "governorateId": 5,
+      "governorateKey": "10",
+      "governorate_ar": "طولكرم",
+      "name_ar": "كفر اللبد",
+      "storedNameEn": "Kafr al Labad"
+    },
+    {
+      "pcbsCode": "100710",
+      "previousId": 12,
+      "villageId": 14,
+      "governorateId": 5,
+      "governorateKey": "10",
+      "governorate_ar": "طولكرم",
+      "name_ar": "كفا",
+      "storedNameEn": "Kafa"
+    },
+    {
+      "pcbsCode": "100595",
+      "previousId": 13,
+      "villageId": 15,
+      "governorateId": 5,
+      "governorateKey": "10",
+      "governorate_ar": "طولكرم",
+      "name_ar": "إكتابا",
+      "storedNameEn": "Iktaba"
+    },
+    {
+      "pcbsCode": "251250",
+      "previousId": 16,
+      "villageId": 16,
+      "governorateId": 6,
+      "governorateKey": "25",
+      "governorate_ar": "سلفيت",
+      "name_ar": "دير إستيا",
+      "storedNameEn": "Deir Istiya"
+    },
+    {
+      "pcbsCode": "251300",
+      "previousId": 17,
+      "villageId": 17,
+      "governorateId": 6,
+      "governorateKey": "25",
+      "governorate_ar": "سلفيت",
+      "name_ar": "مردا",
+      "storedNameEn": "Marda"
+    },
+    {
+      "pcbsCode": "251425",
+      "previousId": 18,
+      "villageId": 18,
+      "governorateId": 6,
+      "governorateKey": "25",
+      "governorate_ar": "سلفيت",
+      "name_ar": "كفر الديك",
+      "storedNameEn": "Kafr ad Dik"
+    },
+    {
+      "pcbsCode": "301760",
+      "previousId": 19,
+      "villageId": 19,
+      "governorateId": 7,
+      "governorateKey": "30",
+      "governorate_ar": "رام الله والبيرة",
+      "name_ar": "بلعين",
+      "storedNameEn": "Bil'in"
+    },
+    {
+      "pcbsCode": "301755",
+      "previousId": 20,
+      "villageId": 20,
+      "governorateId": 7,
+      "governorateKey": "30",
+      "governorate_ar": "رام الله والبيرة",
+      "name_ar": "كفر نعمة",
+      "storedNameEn": "Kafr Ni'ma"
+    },
+    {
+      "pcbsCode": "301850",
+      "previousId": 21,
+      "villageId": 21,
+      "governorateId": 7,
+      "governorateKey": "30",
+      "governorate_ar": "رام الله والبيرة",
+      "name_ar": "بيت سيرا",
+      "storedNameEn": "Beit Sira"
+    },
+    {
+      "pcbsCode": "351140",
+      "previousId": 22,
+      "villageId": 22,
+      "governorateId": 8,
+      "governorateKey": "35",
+      "governorate_ar": "أريحا والأغوار",
+      "name_ar": "الجفتلك",
+      "storedNameEn": "Al Jiftlik"
+    },
+    {
+      "pcbsCode": "351510",
+      "previousId": 23,
+      "villageId": 23,
+      "governorateId": 8,
+      "governorateKey": "35",
+      "governorate_ar": "أريحا والأغوار",
+      "name_ar": "فصايل",
+      "storedNameEn": "Fasayil"
+    },
+    {
+      "pcbsCode": "351110",
+      "previousId": 24,
+      "villageId": 24,
+      "governorateId": 8,
+      "governorateKey": "35",
+      "governorate_ar": "أريحا والأغوار",
+      "name_ar": "الزبيدات",
+      "storedNameEn": "Az Zubeidat"
+    },
+    {
+      "pcbsCode": "401930",
+      "previousId": 25,
+      "villageId": 25,
+      "governorateId": 9,
+      "governorateKey": "40",
+      "governorate_ar": "القدس",
+      "name_ar": "بيت دقو",
+      "storedNameEn": "Beit Duqqu"
+    },
+    {
+      "pcbsCode": "401980",
+      "previousId": 26,
+      "villageId": 26,
+      "governorateId": 9,
+      "governorateKey": "40",
+      "governorate_ar": "القدس",
+      "name_ar": "القبيبة",
+      "storedNameEn": "Al Qubeiba"
+    },
+    {
+      "pcbsCode": "402020",
+      "previousId": 27,
+      "villageId": 27,
+      "governorateId": 9,
+      "governorateKey": "40",
+      "governorate_ar": "القدس",
+      "name_ar": "بيت سوريك",
+      "storedNameEn": "Beit Surik"
+    },
+    {
+      "pcbsCode": "452175",
+      "previousId": 28,
+      "villageId": 28,
+      "governorateId": 10,
+      "governorateKey": "45",
+      "governorate_ar": "بيت لحم",
+      "name_ar": "بتير",
+      "storedNameEn": "Battir"
+    },
+    {
+      "pcbsCode": "452300",
+      "previousId": 29,
+      "villageId": 29,
+      "governorateId": 10,
+      "governorateKey": "45",
+      "governorate_ar": "بيت لحم",
+      "name_ar": "إرطاس",
+      "storedNameEn": "Artas"
+    },
+    {
+      "pcbsCode": "452235",
+      "previousId": 30,
+      "villageId": 30,
+      "governorateId": 10,
+      "governorateKey": "45",
+      "governorate_ar": "بيت لحم",
+      "name_ar": "وادي فوكين",
+      "storedNameEn": "Wadi Fukin"
+    },
+    {
+      "pcbsCode": "502680",
+      "previousId": 31,
+      "villageId": 31,
+      "governorateId": 11,
+      "governorateKey": "50",
+      "governorate_ar": "الخليل",
+      "name_ar": "بيت عينون",
+      "storedNameEn": "Beit E’inun"
+    },
+    {
+      "pcbsCode": "502765",
+      "previousId": 32,
+      "villageId": 32,
+      "governorateId": 11,
+      "governorateKey": "50",
+      "governorate_ar": "الخليل",
+      "name_ar": "بيت مقدوم",
+      "storedNameEn": "Beit Maqdum"
+    },
+    {
+      "pcbsCode": "502855",
+      "previousId": 33,
+      "villageId": 33,
+      "governorateId": 11,
+      "governorateKey": "50",
+      "governorate_ar": "الخليل",
+      "name_ar": "قلقس",
+      "storedNameEn": "Qalqas"
+    }
+  ],
+  "foreignKeys": [
+    {
+      "name": "Agriculture_village_id_fkey",
+      "schema": "public",
+      "table": "Agriculture",
+      "columns": [
+        "village_id"
+      ],
+      "target_columns": [
+        "id"
+      ],
+      "update_action": "c",
+      "validated": true,
+      "definition": "FOREIGN KEY (village_id) REFERENCES \"Villages\"(id) ON UPDATE CASCADE ON DELETE RESTRICT"
+    },
+    {
+      "name": "Facilities_village_id_fkey",
+      "schema": "public",
+      "table": "Facilities",
+      "columns": [
+        "village_id"
+      ],
+      "target_columns": [
+        "id"
+      ],
+      "update_action": "c",
+      "validated": true,
+      "definition": "FOREIGN KEY (village_id) REFERENCES \"Villages\"(id) ON UPDATE CASCADE ON DELETE RESTRICT"
+    },
+    {
+      "name": "Heritage_Items_village_id_fkey",
+      "schema": "public",
+      "table": "Heritage_Items",
+      "columns": [
+        "village_id"
+      ],
+      "target_columns": [
+        "id"
+      ],
+      "update_action": "c",
+      "validated": true,
+      "definition": "FOREIGN KEY (village_id) REFERENCES \"Villages\"(id) ON UPDATE CASCADE ON DELETE RESTRICT"
+    },
+    {
+      "name": "Historical_Events_village_id_fkey",
+      "schema": "public",
+      "table": "Historical_Events",
+      "columns": [
+        "village_id"
+      ],
+      "target_columns": [
+        "id"
+      ],
+      "update_action": "c",
+      "validated": true,
+      "definition": "FOREIGN KEY (village_id) REFERENCES \"Villages\"(id) ON UPDATE CASCADE ON DELETE RESTRICT"
+    },
+    {
+      "name": "Landmarks_village_id_fkey",
+      "schema": "public",
+      "table": "Landmarks",
+      "columns": [
+        "village_id"
+      ],
+      "target_columns": [
+        "id"
+      ],
+      "update_action": "c",
+      "validated": true,
+      "definition": "FOREIGN KEY (village_id) REFERENCES \"Villages\"(id) ON UPDATE CASCADE ON DELETE RESTRICT"
+    },
+    {
+      "name": "Population_Records_village_id_fkey",
+      "schema": "public",
+      "table": "Population_Records",
+      "columns": [
+        "village_id"
+      ],
+      "target_columns": [
+        "id"
+      ],
+      "update_action": "c",
+      "validated": true,
+      "definition": "FOREIGN KEY (village_id) REFERENCES \"Villages\"(id) ON UPDATE CASCADE ON DELETE RESTRICT"
+    },
+    {
+      "name": "Village_Names_village_id_fkey",
+      "schema": "public",
+      "table": "Village_Names",
+      "columns": [
+        "village_id"
+      ],
+      "target_columns": [
+        "id"
+      ],
+      "update_action": "c",
+      "validated": true,
+      "definition": "FOREIGN KEY (village_id) REFERENCES \"Villages\"(id) ON UPDATE CASCADE ON DELETE RESTRICT"
+    },
+    {
+      "name": "Village_Relations_related_village_id_fkey",
+      "schema": "public",
+      "table": "Village_Relations",
+      "columns": [
+        "related_village_id"
+      ],
+      "target_columns": [
+        "id"
+      ],
+      "update_action": "c",
+      "validated": true,
+      "definition": "FOREIGN KEY (related_village_id) REFERENCES \"Villages\"(id) ON UPDATE CASCADE ON DELETE RESTRICT"
+    },
+    {
+      "name": "Village_Relations_village_id_fkey",
+      "schema": "public",
+      "table": "Village_Relations",
+      "columns": [
+        "village_id"
+      ],
+      "target_columns": [
+        "id"
+      ],
+      "update_action": "c",
+      "validated": true,
+      "definition": "FOREIGN KEY (village_id) REFERENCES \"Villages\"(id) ON UPDATE CASCADE ON DELETE RESTRICT"
+    }
+  ],
+  "counts": {
+    "governorates": 11,
+    "villages": 33,
+    "relationships": 11,
+    "sources": 34
+  },
+  "sequence": {
+    "last_value": "34",
+    "is_called": false
+  },
+  "allRowsAndValuesPreservedExceptMappedKeys": true,
+  "allOtherSequencesUnchanged": true,
+  "constraintDefinitionsUnchanged": true,
+  "transactionCommitted": true,
+  "apiVerification": {
+    "passed": true,
+    "verifiedAt": "2026-10-26T18:16:27.286Z",
+    "target": "127.0.0.1:5433/qaryati_db",
+    "server": "Real Express app on an ephemeral loopback port; GET requests only; PostgreSQL sessions default READ ONLY",
+    "requests": 185,
+    "listTotal": 33,
+    "contiguousIds": true,
+    "removedId34Returns404": true,
+    "coordinateAndDescriptionChecks": 33,
+    "nameOriginAbsentChecks": 33,
+    "elevationCoverage": 23,
+    "individualVillageEndpoints": 33,
+    "geographyEndpoints": 33,
+    "arabicSearchChecks": 33,
+    "governorateFilters": 11,
+    "paginationPassed": true,
+    "neighborCollectionsVerified": true,
+    "neighborEndpoints": 33,
+    "nameEndpoints": 33,
+    "neighborEndpointIdentitiesAndNotesPreserved": true
+  },
+  "finalReadOnlyCheck": {
+    "passed": true,
+    "tables": 15,
+    "allSequencesPreserved": true,
+    "enrichmentSeedUpdates": 0,
+    "enrichmentDescriptionDifferences": 0,
+    "historicalEventReportsUnchanged": true,
+    "dbeaverSqlExecutedReadOnly": true
+  },
+  "regressionChecks": {
+    "typecheck": true,
+    "build": true,
+    "testTypecheck": true,
+    "unitAndHttp": 48,
+    "postgresqlIntegration": 38,
+    "performanceFoundation": 7,
+    "openApiOperations": 15,
+    "diffCheck": true
+  },
+  "historicalEventReports": {
+    "docs/data/village-id-correction.json": "664cd0ffc34c1bb7cf99be89872340fe47f8c429d8c2e117f03c4d41b0d970e4",
+    "docs/data/locality-description-rewrite.json": "2a71f378b97c9b6fe062ad517713726df0d33e0ff1b1bbc4765986d4d89d6e2d",
+    "docs/data/west-bank-geography-enrichment-apply.json": "41278e02d7ce07a762423d66851dbd4065d692448e5086f62bc303a7c8b6af05",
+    "docs/data/west-bank-geography-enrichment-dry-run.json": "d8f5181b2a388854d23dfdd13baf9e3c49c3794e9a0a714d67bf2c35cd2f8107",
+    "docs/data/west-bank-geography-final-review.json": "d3329df0defe81db9338d3b2031e4801c164a026fbaea562d7e935289f30f20c",
+    "docs/data/west-bank-geography-elevation-audit.json": "b872a56f82aa9947366438bfeb8c88c20371ef0348fb0d7ea481831f919c8304"
+  },
+  "cleanup": {
+    "isolatedTestDatabasesRemaining": 0,
+    "temporaryComposeProject": "qaryati-governorate-order-20261026",
+    "temporaryContainerAndNetworkRemoved": true,
+    "developmentContainerRunning": true,
+    "developmentPortMapping": "127.0.0.1:5433",
+    "backupRetained": true
+  }
+}

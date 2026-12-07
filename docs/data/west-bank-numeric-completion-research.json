@@ -1,0 +1,379 @@
+{
+  "version": 1,
+  "reviewedOn": "2026-10-27",
+  "contract": {
+    "elevationUnit": "meters above sea level; source-reported locality reference, not sampled point",
+    "landAreaUnit": "metric_dunum",
+    "squareMetersPerDunum": 1000,
+    "landScope": "Total land of a single named locality for the documented reference period; no built-up-only, electoral or combined-locality extents",
+    "measurementDatePolicy": "Unknown survey/measurement dates remain null; publication/as-of dates are not measurement years"
+  },
+  "sources": {
+    "numericImmatinRiwaq": {
+      "title": "إمّاتين — سجل رواق للمباني التاريخية",
+      "publisher": "رواق — مركز المعمار الشعبي",
+      "url": "https://buildings.riwaq.org/riwaq-register/district-town/409",
+      "year": null,
+      "accessedOn": "2026-10-27",
+      "notes": "Village4; PCBS201020; introductory locality paragraph reports approximately420m above sea level for Immatin itself. Fieldwork2000 and population2004 are contextual dates, NOT elevation-measurement years. Source publication date and vertical datum/measurement position unknown. Full indexed publisher text inspected; direct page retrieval timed out. Not the combined Immatin/Farata range432–518m; no mean inferred."
+    },
+    "numericBeitSurikArabic": {
+      "title": "دليل بلدة بيت سوريك — النسخة العربية",
+      "publisher": "معهد الأبحاث التطبيقية — القدس (أريج)",
+      "url": "https://palqura.com/books/%D8%AF%D9%84%D9%8A%D9%84-%D8%A8%D9%8A%D8%AA-%D8%B3%D9%88%D8%B1%D9%8A%D9%83.pdf",
+      "year": 2012,
+      "accessedOn": "2026-10-27",
+      "notes": "Village27; PCBS402020; ARIJ2012 Arabic profile, physical PDFp5 / printedp4, location/physical-characteristics paragraph explicitly says829m ABOVE sea level. The corresponding English edition incorrectly says below; positive value supported by actual Arabic wording, not inferred from terrain. Local-council article in MOLG2013 gives rounded850m; no claim of an identical surveyed point. Locality-reported reference altitude, not elevation sampled at OSM coordinates; vertical datum and survey date unspecified. PalQura hosts the ARIJ document, not independent corroboration."
+    },
+    "numericHuwaraLrc": {
+      "title": "مستعمرو يتسهار يحرقون أشجار الزيتون في بورين وحوارة — نبذة حوارة",
+      "publisher": "مركز أبحاث الأراضي — القدس، وحدة نظم المعلومات الجغرافية (عبر POICA)",
+      "url": "https://poica.org/2017/06/%D9%85%D8%B3%D8%AA%D8%B9%D9%85%D8%B1%D9%88-%D9%8A%D8%AA%D8%B3%D9%87%D8%A7%D8%B1-%D9%8A%D8%AD%D8%B1%D9%82%D9%88%D9%86-%D8%A3%D9%83%D8%AB%D8%B1-%D9%85%D9%86-%D9%85%D8%A7%D8%A6%D8%AA%D9%8A-%D8%B4/",
+      "year": 2017,
+      "publicationDate": "2017-07-10",
+      "accessedOn": "2026-10-27",
+      "notes": "Village3; PCBS151185; section نبذه عن بلدة حوارة, paragraph total8520dunums distinguished from built-up1116; footnote2 attributes data to LRC GIS. Header publication date July10,2017 despite June URL segment; no measurement date given. Total Huwwara locality land, not Borin, the2011 electoral boundary8398, or agricultural holding area. Same total also published in LRC2010 mosque article, not a separate survey."
+    },
+    "numericKafrLabadPla": {
+      "title": "الأحواض المعلقة — طولكرم — كفر اللبد؛ معلومات مكتب التسوية",
+      "publisher": "سلطة الأراضي الفلسطينية — مكتب تسوية كفر اللبد",
+      "url": "https://www.pla.pna.ps/ar/Village/49/%D9%83%D9%81%D8%B1-%D8%A7%D9%84%D9%84%D8%A8%D8%AF",
+      "year": null,
+      "accessedOn": "2026-10-27",
+      "notes": "Village13; PCBS100690; full page read via the correctly single-encoded locality URL. Total14876dunums over52 basins; completed area3579.368 over14 basins is a different field. Explicit information-as-of date2019-12-30; NOT assumed publication/survey date. Named Kafr al Labad settlement/cadastral locality extent, not a municipal electoral or combined-locality area. Historic PCBS14757 and LRC11917 use different/unspecified reference extents; no subtraction/averaging or claim to reconstruct their polygons. Select dated official settlement-total as authoritative for its documented scope only; not a certificate of individual ownership. Existing elevation320m is preserved despite400m in the webpage."
+    }
+  },
+  "localities": [
+    {
+      "villageId": 4,
+      "pcbsCode": "201020",
+      "name_ar": "إماتين",
+      "field": "elevation",
+      "previousValue": null,
+      "proposedValue": 420,
+      "unit": "m_above_sea_level",
+      "status": "approved",
+      "fact": {
+        "value": 420,
+        "source": "numericImmatinRiwaq",
+        "locator": "Introductory paragraph headed إمّاتين; approximately420m above sea level.",
+        "reliability": "Approximate institution-reported altitude of the single locality; no specified survey datum, exact measured point or elevation year. Architectural fieldwork2000/population2004 are not measurement dates."
+      },
+      "sourceUrl": "https://buildings.riwaq.org/riwaq-register/district-town/409",
+      "publicationYear": null,
+      "measurementYear": null,
+      "scope": "Reported altitude of the locality itself, not a sampled coordinate or surveyed locality center.",
+      "originalValue": 420,
+      "originalUnit": "meter above sea level",
+      "conversionFactor": 1,
+      "referenceYear": null,
+      "sourcePublisher": "رواق — مركز المعمار الشعبي",
+      "publicationDate": null
+    },
+    {
+      "villageId": 7,
+      "pcbsCode": "010010",
+      "name_ar": "رمانة",
+      "field": "elevation",
+      "previousValue": null,
+      "proposedValue": 150,
+      "unit": "m_above_sea_level",
+      "status": "approved",
+      "fact": {
+        "value": 150,
+        "source": "pcbsJenin",
+        "locator": "PCBS Jenin localities guide (2000), physical/printed PDFp23, Rummana locality paragraph; numeral150 visually rechecked in retained PDF image.",
+        "reliability": "Official source-reported locality reference altitude in meters above sea level; not a known surveyed center or the stored coordinate point. Survey year/vertical datum/measurement position unknown. Trail guide170m describes a hill reaching that altitude; it does not invalidate a differently positioned locality reference. No averaging of150/170/180."
+      },
+      "sourceUrl": "https://www.pcbs.gov.ps/Downloads/book608.pdf",
+      "publicationYear": 2000,
+      "measurementYear": null,
+      "scope": "Reported altitude of the locality itself, not a sampled coordinate or surveyed locality center.",
+      "originalValue": 150,
+      "originalUnit": "meter above sea level",
+      "conversionFactor": 1,
+      "referenceYear": null,
+      "sourcePublisher": "الجهاز المركزي للإحصاء الفلسطيني",
+      "publicationDate": null
+    },
+    {
+      "villageId": 27,
+      "pcbsCode": "402020",
+      "name_ar": "بيت سوريك",
+      "field": "elevation",
+      "previousValue": null,
+      "proposedValue": 829,
+      "unit": "m_above_sea_level",
+      "status": "approved",
+      "fact": {
+        "value": 829,
+        "source": "numericBeitSurikArabic",
+        "supportingSources": [
+          "beitSurikMolg2013"
+        ],
+        "locator": "Arabic ARIJ2012 physical PDFp5 / printedp4, location/physical characteristics, explicitly فوق سطح البحر; compare Englishp5 below mistranslation and MOLG17/2013 physicalp50 rounded850m.",
+        "reliability": "Institutional GIS-reported locality altitude in meters ABOVE sea level. Not a terrain-model sample or exact surveyed point; measurement year/vertical datum unspecified. Use primary Arabic wording rather than silently fixing the English sign;850m is a rounded independent locality description, not an identical point measurement."
+      },
+      "sourceUrl": "https://palqura.com/books/%D8%AF%D9%84%D9%8A%D9%84-%D8%A8%D9%8A%D8%AA-%D8%B3%D9%88%D8%B1%D9%8A%D9%83.pdf",
+      "publicationYear": 2012,
+      "measurementYear": null,
+      "scope": "Reported altitude of the locality itself, not a sampled coordinate or surveyed locality center.",
+      "originalValue": 829,
+      "originalUnit": "meter above sea level",
+      "conversionFactor": 1,
+      "referenceYear": null,
+      "sourcePublisher": "معهد الأبحاث التطبيقية — القدس (أريج)",
+      "publicationDate": null
+    },
+    {
+      "villageId": 1,
+      "pcbsCode": "151090",
+      "name_ar": "بيت فوريك",
+      "field": "land_area",
+      "previousValue": null,
+      "proposedValue": null,
+      "unit": "metric_dunum",
+      "status": "withheld",
+      "reason": "لا تتطابق الحدود: أريج28552 لحدود الهيئة الانتخابية2011، البلدية36663 وتذكر طانا، LRC34910، وصفحة التسوية الجديدة تنشر35700 بوحدةكم². لا تصحيح تخميني للوحدة ولا تخصيص مساحة لطانا أو استبدال الحدود.",
+      "previousEvidence": [
+        {
+          "sourceKey": "arij-151090",
+          "url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Beit%20Furik_vp_en.pdf#page=5",
+          "physicalPdfPage": 5,
+          "reportedTotal": 28552,
+          "builtUp": null,
+          "unit": "metric dunum",
+          "scope": "حدود الهيئات المحلية 2011؛ ملف أريج 2014",
+          "status": "historical-reported-total"
+        }
+      ],
+      "additionalEvidence": [
+        {
+          "url": "https://beitfurik.ps/town/about",
+          "originalValue": 36663,
+          "originalUnit": "dunum",
+          "scope": "Town page also includes Khirbet Tana; boundary equivalence unresolved"
+        },
+        {
+          "url": "https://www.pla.pna.ps/ar/Village/103/%D8%A8%D9%8A%D8%AA-%D9%81%D9%88%D8%B1%D9%8A%D9%83",
+          "originalValue": 35700,
+          "originalUnit": "كم مربع",
+          "scope": "Land office total; published unit implausible and not silently corrected"
+        }
+      ],
+      "measurementYear": null,
+      "publicationYear": null
+    },
+    {
+      "villageId": 2,
+      "pcbsCode": "151245",
+      "name_ar": "جماعين",
+      "field": "land_area",
+      "previousValue": null,
+      "proposedValue": null,
+      "unit": "metric_dunum",
+      "status": "withheld",
+      "reason": "أريج19420 لحدود الهيئة الانتخابية2011؛ LRC2012 يعطي21000، ودائرة المعارف بجامعة النجاح تعطي22000 دونم، دون تطابق موثق للحدود أو تاريخ القياس. لا اختيار اعتباطي بين إجماليين مختلفين.",
+      "previousEvidence": [
+        {
+          "sourceKey": "arij-151245",
+          "url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Jamma%27in_vp_en.pdf#page=5",
+          "physicalPdfPage": 5,
+          "reportedTotal": 19420,
+          "builtUp": null,
+          "unit": "metric dunum",
+          "scope": "حدود الهيئات المحلية 2011؛ ملف أريج 2014",
+          "status": "historical-reported-total"
+        }
+      ],
+      "additionalEvidence": [
+        {
+          "url": "https://poica.org/2012/05/%D8%AD%D8%B1%D9%82-78-%D8%B4%D8%AC%D8%B1%D8%A9-%D8%B2%D9%8A%D8%AA%D9%88%D9%86-%D9%81%D9%8A-%D8%A8%D9%84%D8%AF%D8%A9-%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%D9%86/",
+          "originalValue": 21000,
+          "originalUnit": "dunum",
+          "scope": "LRC total vs builtup2912; survey/boundary equivalence unknown"
+        },
+        {
+          "url": "https://palwiki.najah.edu/index.php/%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%D9%86",
+          "originalValue": 22000,
+          "originalUnit": "dunum",
+          "scope": "Published locality total versus structural plan2912; publication/measurement year unknown"
+        }
+      ],
+      "measurementYear": null,
+      "publicationYear": null
+    },
+    {
+      "villageId": 3,
+      "pcbsCode": "151185",
+      "name_ar": "حوارة",
+      "field": "land_area",
+      "previousValue": null,
+      "proposedValue": 8520,
+      "unit": "metric_dunum",
+      "status": "approved",
+      "fact": {
+        "value": 8520,
+        "source": "numericHuwaraLrc",
+        "locator": "نبذه عن بلدة حوارة, total-land paragraph and footnote2 LRC GIS; published2017-07-10.",
+        "reliability": "Explicit total individual-locality land in dunums, separated from1116built-up; excludes the earlier8398electoral-boundary figure by scope, not by arbitrary preference. Source-reported reference period; no claim of current surveyed/legal boundaries.",
+        "area": {
+          "unit": "metric_dunum",
+          "kind": "total_locality_land",
+          "scope": "single_locality",
+          "coverage": "إجمالي أرض حوارة وحدها في تعريف LRC GIS؛ يشمل جميع الاستعمالات، بما فيها مساحة البناء1116، لا نطاق الهيئة الانتخابية2011 ولا مجموع الحيازات الزراعية.",
+          "measurementYear": null,
+          "referenceYear": 2017,
+          "yearBasis": "2017 سنة النشر لا سنة قياس؛ تاريخ المسح غير مذكور."
+        }
+      },
+      "sourceUrl": "https://poica.org/2017/06/%D9%85%D8%B3%D8%AA%D8%B9%D9%85%D8%B1%D9%88-%D9%8A%D8%AA%D8%B3%D9%87%D8%A7%D8%B1-%D9%8A%D8%AD%D8%B1%D9%82%D9%88%D9%86-%D8%A3%D9%83%D8%AB%D8%B1-%D9%85%D9%86-%D9%85%D8%A7%D8%A6%D8%AA%D9%8A-%D8%B4/",
+      "publicationYear": 2017,
+      "measurementYear": null,
+      "scope": "إجمالي أرض حوارة وحدها في تعريف LRC GIS؛ يشمل جميع الاستعمالات، بما فيها مساحة البناء1116، لا نطاق الهيئة الانتخابية2011 ولا مجموع الحيازات الزراعية.",
+      "originalValue": 8520,
+      "originalUnit": "dunum",
+      "conversionFactor": 1,
+      "referenceYear": 2017,
+      "sourcePublisher": "مركز أبحاث الأراضي — القدس، وحدة نظم المعلومات الجغرافية (عبر POICA)",
+      "publicationDate": "2017-07-10"
+    },
+    {
+      "villageId": 13,
+      "pcbsCode": "100690",
+      "name_ar": "كفر اللبد",
+      "field": "land_area",
+      "previousValue": null,
+      "proposedValue": 14876,
+      "unit": "metric_dunum",
+      "status": "approved",
+      "fact": {
+        "value": 14876,
+        "source": "numericKafrLabadPla",
+        "locator": "المساحة الاجمالية14876دونم؛ إجمالي الأحواض52؛ ملاحظات: المعلومات حتى2019-12-30؛ لا المساحة المنجزة3579.368.",
+        "reliability": "Explicit dated official land-settlement total for the named locality; not electoral boundaries or a combined municipal extent. Older14757PCBS and11917LRC remain separate historical/reference claims; their boundary equivalence is not established and no arithmetic reconciliation is asserted.",
+        "area": {
+          "unit": "metric_dunum",
+          "kind": "total_locality_land",
+          "scope": "single_locality",
+          "coverage": "إجمالي نطاق تسوية أرض كفر اللبد المسمى،52حوضًا، وفق حالة معلومات المكتب2019-12-30؛ ليس المنجز جزئيًا أو حدود الهيئة الانتخابية أو مساحة عدة تجمعات.",
+          "measurementYear": null,
+          "referenceYear": 2019,
+          "yearBasis": "تاريخ حالة معلومات المكتب2019-12-30 مثبت؛ تاريخ النشر والمسح غير معلومين."
+        }
+      },
+      "sourceUrl": "https://www.pla.pna.ps/ar/Village/49/%D9%83%D9%81%D8%B1-%D8%A7%D9%84%D9%84%D8%A8%D8%AF",
+      "publicationYear": null,
+      "measurementYear": null,
+      "scope": "إجمالي نطاق تسوية أرض كفر اللبد المسمى،52حوضًا، وفق حالة معلومات المكتب2019-12-30؛ ليس المنجز جزئيًا أو حدود الهيئة الانتخابية أو مساحة عدة تجمعات.",
+      "originalValue": 14876,
+      "originalUnit": "dunum",
+      "conversionFactor": 1,
+      "referenceYear": 2019,
+      "sourcePublisher": "سلطة الأراضي الفلسطينية — مكتب تسوية كفر اللبد",
+      "publicationDate": null
+    },
+    {
+      "villageId": 15,
+      "pcbsCode": "100595",
+      "name_ar": "إكتابا",
+      "field": "land_area",
+      "previousValue": null,
+      "proposedValue": null,
+      "unit": "metric_dunum",
+      "status": "withheld",
+      "reason": "المتاح177دونم مساحة مبنية في PCBS، و90في وصف تاريخي؛ لا إجمالي مستقل للأرض. رقم15455 التاريخي لعنبتا يتضمن إكتابا، فلا ينسب إليها ولا توزع حصتها حسابيًا.",
+      "previousEvidence": [
+        {
+          "sourceKey": "pcbsTulkarm",
+          "url": "https://www.pcbs.gov.ps/Downloads/book619.pdf#page=52",
+          "physicalPdfPage": 52,
+          "reportedTotal": null,
+          "builtUp": 177,
+          "unit": "metric dunum"
+        }
+      ],
+      "additionalEvidence": [],
+      "measurementYear": null,
+      "publicationYear": null
+    },
+    {
+      "villageId": 31,
+      "pcbsCode": "502680",
+      "name_ar": "بيت عينون",
+      "field": "land_area",
+      "previousValue": null,
+      "proposedValue": null,
+      "unit": "metric_dunum",
+      "status": "withheld",
+      "reason": "225دونم في PCBS وفي المرجع الأكاديمي لسعير مساحة مبنية فقط. لا إجمالي مستقل موثق؛ لا تستعار مساحة بلدية سعير أو مساحة قطعة متضررة من تقرير LRC2026.",
+      "previousEvidence": [
+        {
+          "sourceKey": "pcbsHebron",
+          "url": "https://www.pcbs.gov.ps/Downloads/book627.pdf#page=82",
+          "physicalPdfPage": 82,
+          "reportedTotal": null,
+          "builtUp": 225,
+          "unit": "metric dunum"
+        }
+      ],
+      "additionalEvidence": [
+        {
+          "url": "https://ency.najah.edu/sites/default/files/2015%20%D9%83%D8%AA%D8%A7%D8%A8%20%D8%B3%D8%B9%D9%8A%D8%B1.pdf",
+          "originalValue": 225,
+          "originalUnit": "dunum",
+          "scope": "Built-up only, Beit Einun chapter printedp29"
+        }
+      ],
+      "measurementYear": null,
+      "publicationYear": null
+    },
+    {
+      "villageId": 32,
+      "pcbsCode": "502765",
+      "name_ar": "بيت مقدوم",
+      "field": "land_area",
+      "previousValue": null,
+      "proposedValue": null,
+      "unit": "metric_dunum",
+      "status": "withheld",
+      "reason": "133دونم في PCBS مساحة مبنية؛7000في أريج مجموع الكوم والمورق وبيت مقدوم وحمصة، ولا تفصيل يسمح بإسناد إجمالي فردي لبيت مقدوم.",
+      "previousEvidence": [
+        {
+          "sourceKey": "pcbsHebron",
+          "url": "https://www.pcbs.gov.ps/Downloads/book627.pdf#page=100",
+          "physicalPdfPage": 100,
+          "reportedTotal": null,
+          "builtUp": 133,
+          "unit": "metric dunum"
+        },
+        {
+          "sourceKey": "arij-502765",
+          "url": "http://vprofile.arij.org/hebron/pdfs/Al%20Kum-Al%20Muwaraq-Beit%20Maqdum-humsa_pr_en.pdf#page=5",
+          "physicalPdfPage": 5,
+          "reportedTotal": 7000,
+          "builtUp": 400,
+          "unit": "metric dunum",
+          "scope": "Al Kum, Al Muwarraq, Beit Maqdum and Humsa combined; excluded"
+        }
+      ],
+      "additionalEvidence": [],
+      "measurementYear": null,
+      "publicationYear": null
+    }
+  ],
+  "proposedCounts": {
+    "elevations": 3,
+    "landAreas": 2,
+    "remainingElevations": 0,
+    "remainingLandAreas": 5,
+    "newSources": 4
+  },
+  "readingLimitations": [
+    "Riwaq full indexed publisher text read; direct request timeout.",
+    "PCBS live download returned502; existing PDF/image from earlier research reused and p23 visually rechecked.",
+    "PalQura hosts actual ARIJ Arabic2012 PDF; explicit above-sea-level wording read.",
+    "Original double-encoded PLA URL hit a browser challenge; correct single-encoded official URL returned the full named locality page.",
+    "Exact vertical datums, spot coordinates and measurement dates are not provided; no elevation is labeled a precise surveyed center."
+  ]
+}

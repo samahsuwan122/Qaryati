@@ -1,0 +1,2860 @@
+openapi: 3.0.3
+info:
+  title: Qaryati Village & Geography API
+  version: 1.1.0
+  description: Implemented API contract for Village & Geography, Population, and
+    History & Heritage. All documented endpoints require a valid Bearer JWT. For
+    Population and History & Heritage, GET is available to any authenticated
+    active user; POST requires admin; PATCH requires admin or editor. Village &
+    Geography routes retain their module-specific role checks and
+    local-development restrictions. API v1 errors use the ADR-0103 envelope;
+    clients relying on prior top-level error fields must update. JSON parser
+    errors use 400 for malformed/aborted/size-mismatched bodies, 403 for
+    verification failures, 413 for oversized bodies/excessive URL-encoded
+    parameters, and 415 for unsupported charsets or encodings. External
+    consumer compatibility has not been verified.
+servers:
+  - url: http://127.0.0.1:3000/api/v1
+    description: Local development; change port to match PORT.
+tags:
+  - name: Village geography
+    description: Village identity, names, administrative areas and undirected relations.
+  - name: Population
+    description: Population records and historical population data for villages.
+  - name: History & Heritage
+    description: Historical events and heritage items associated with villages.
+paths:
+  /villages:
+    get:
+      tags:
+        - Village geography
+      operationId: listVillages
+      summary: Search, filter, sort and paginate villages
+      description: "Search is a trimmed case-insensitive substring of current
+        Arabic/English names only. Empty search is ignored. Unknown query keys
+        are ignored. Sorts by name use id ascending as a tie breaker; PostgreSQL
+        default null ordering applies (ascending: null last, descending: null
+        first). Empty results have totalPages=0. IDs/page/limit are positive
+        decimal digit strings without leading zeroes; offset (page-1)*limit must
+        not exceed 2147483647."
+      responses:
+        "200":
+          description: Successful retrieval or update.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VillagePage"
+              example:
+                data:
+                  - id: 10
+                    name_ar: قرية اختبار أ
+                    name_en: Fixture A
+                    governorate_id: 3
+                    latitude: 0
+                    longitude: 0
+                    elevation: -10
+                    land_area: 0
+                pagination:
+                  page: 1
+                  limit: 10
+                  total: 1
+                  totalPages: 1
+        "400":
+          description: Invalid input or missing supplied source.
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: "#/components/schemas/Error"
+              examples:
+                structured:
+                  value:
+                    status: error
+                    error:
+                      code: VALIDATION_ERROR
+                      message: Invalid search parameter
+                      details: null
+        "500":
+          description: Unexpected server error. Details are not returned.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                structured:
+                  value:
+                    status: error
+                    error:
+                      code: INTERNAL_ERROR
+                      message: An unexpected server error occurred.
+                      details: null
+      parameters:
+        - in: query
+          name: search
+          required: false
+          description: Arabic or English name substring; whitespace is trimmed; blank is
+            ignored.
+          schema:
+            type: string
+        - in: query
+          name: governorate_id
+          required: false
+          description: Governorate ID filter, never a municipality ID; a missing ID simply
+            gives an empty page. Current implementation filters the stored
+            administrative_area_id directly.
+          schema:
+            type: integer
+            format: int32
+            minimum: 1
+            maximum: 2147483647
+        - in: query
+          name: sort
+          required: false
+          description: Supported sort field.
+          schema:
+            type: string
+            enum:
+              - id
+              - name_ar
+              - name_en
+            default: id
+        - in: query
+          name: order
+          required: false
+          description: Sort direction.
+          schema:
+            type: string
+            enum:
+              - asc
+              - desc
+            default: asc
+        - in: query
+          name: page
+          required: false
+          description: 1-based page; signed Int32 offset bound also applies.
+          schema:
+            type: integer
+            format: int32
+            minimum: 1
+            maximum: 2147483647
+            default: 1
+        - in: query
+          name: limit
+          required: false
+          description: Page size.
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 10
+      security:
+        - BearerAuth: []
+    post:
+      tags:
+        - Village geography
+      operationId: createVillage
+      summary: Create village
+      description: Requires an authenticated admin. The area must exist (409 on
+        foreign-key failure). Unknown body fields are rejected. No uniqueness
+        rule exists for current village names; same-name records are not
+        automatically merged.
+      responses:
+        "201":
+          description: Created.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Village"
+              example:
+                id: 10
+                name_ar: قرية اختبار أ
+                name_en: Fixture A
+                governorate_id: 3
+                latitude: 0
+                longitude: 0
+                elevation: -10
+                land_area: 0
+        "400":
+          description: Invalid input or missing supplied source.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                structured:
+                  value:
+                    status: error
+                    error:
+                      code: VALIDATION_ERROR
+                      message: Invalid village data
+                      details:
+                        - Request body must be a JSON object.
+        "409":
+          description: Duplicate, reverse duplicate or foreign-key conflict.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                structured:
+                  value:
+                    status: error
+                    error:
+                      code: CONFLICT
+                      message: Record already exists.
+                      details: null
+        "413":
+          description: Express JSON request exceeds its default 100 KB limit.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                structured:
+                  value:
+                    status: error
+                    error:
+                      code: PAYLOAD_TOO_LARGE
+                      message: JSON body exceeds the request size limit.
+                      details: null
+        "500":
+          description: Unexpected server error. Details are not returned.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                structured:
+                  value:
+                    status: error
+                    error:
+                      code: INTERNAL_ERROR
+                      message: An unexpected server error occurred.
+                      details: null
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/VillageCreate"
+            example:
+              name_ar: قرية اختبار أ
+              name_en: Fixture A
+              governorate_id: 3
+      security:
+        - BearerAuth: []
+  /villages/{id}:
+    get:
+      tags:
+        - Village geography
+      operationId: getVillage
+      summary: Get village
+      description: Existing response contract. Nullable database village fields are omitted.
+      responses:
+        "200":
+          description: Successful retrieval or update.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Village"
+              example:
+                id: 10
+                name_ar: قرية اختبار أ
+                name_en: Fixture A
+                governorate_id: 3
+                latitude: 0
+                longitude: 0
+                elevation: -10
+                land_area: 0
+        "400":
+          description: Invalid input or missing supplied source.
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: "#/components/schemas/Error"
+              examples:
+                structured:
+                  value:
+                    status: error
+                    error:
+                      code: VALIDATION_ERROR
+                      message: Invalid village ID
+                      details: null
+        "404":
+          description: Missing scoped record, or endpoint disabled in this runtime.
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: "#/components/schemas/Error"
+              examples:
+                structured:
+                  value:
+                    status: error
+                    error:
+                      code: NOT_FOUND
+                      message: Village not found
+                      details: null
+        "500":
+          description: Unexpected server error. Details are not returned.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                structured:
+                  value:
+                    status: error
+                    error:
+                      code: INTERNAL_ERROR
+                      message: An unexpected server error occurred.
+                      details: null
+      security:
+        - BearerAuth: []
+    patch:
+      tags:
+        - Village geography
+      operationId: updateVillage
+      summary: Update village
+      description: Requires an authenticated admin or editor. Nonempty subset only. No
+        null clearing for village fields. Missing referenced area returns 409.
+      responses:
+        "200":
+          description: Successful retrieval or update.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Village"
+              example:
+                id: 10
+                name_ar: قرية اختبار أ
+                name_en: Fixture A
+                governorate_id: 3
+                latitude: 0
+                longitude: 0
+                elevation: -10
+                land_area: 0
+        "400":
+          description: Invalid input or missing supplied source.
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: "#/components/schemas/Error"
+              examples:
+                structured:
+                  value:
+                    status: error
+                    error:
+                      code: VALIDATION_ERROR
+                      message: Invalid village ID
+                      details: null
+        "404":
+          description: Missing scoped record, or endpoint disabled in this runtime.
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: "#/components/schemas/Error"
+              examples:
+                structured:
+                  value:
+                    status: error
+                    error:
+                      code: NOT_FOUND
+                      message: Village not found
+                      details: null
+        "409":
+          description: Duplicate, reverse duplicate or foreign-key conflict.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                structured:
+                  value:
+                    status: error
+                    error:
+                      code: CONFLICT
+                      message: Record already exists.
+                      details: null
+        "413":
+          description: Express JSON request exceeds its default 100 KB limit.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                structured:
+                  value:
+                    status: error
+                    error:
+                      code: PAYLOAD_TOO_LARGE
+                      message: JSON body exceeds the request size limit.
+                      details: null
+        "500":
+          description: Unexpected server error. Details are not returned.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                structured:
+                  value:
+                    status: error
+                    error:
+                      code: INTERNAL_ERROR
+                      message: An unexpected server error occurred.
+                      details: null
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/VillagePatch"
+            example:
+              elevation: 0
+              land_area: 0
+      security:
+        - BearerAuth: []
+    delete:
+      tags:
+        - Village geography
+      operationId: deleteVillage
+      summary: Delete village when local test flag is enabled
+      description: Registered only when NODE_ENV is not production AND
+        ENABLE_VILLAGE_DELETE_TEST=true. The route has no independent peer
+        check; use only on a private local server. Disabled routes and missing
+        villages return 404; dependent rows return 409. Deletion policy and
+        production authorization await team agreement.
+      responses:
+        "204":
+          description: Deleted; no response body.
+        "400":
+          description: Invalid input or missing supplied source.
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: "#/components/schemas/Error"
+              examples:
+                structured:
+                  value:
+                    status: error
+                    error:
+                      code: VALIDATION_ERROR
+                      message: Invalid village ID
+                      details: null
+        "404":
+          description: Missing scoped record, or endpoint disabled in this runtime.
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: "#/components/schemas/Error"
+              examples:
+                structured:
+                  value:
+                    status: error
+                    error:
+                      code: NOT_FOUND
+                      message: Village not found
+                      details: null
+        "409":
+          description: Duplicate, reverse duplicate or foreign-key conflict.
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: "#/components/schemas/Error"
+              examples:
+                structured:
+                  value:
+                    status: error
+                    error:
+                      code: CONFLICT
+                      message: Record already exists.
+                      details: null
+        "500":
+          description: Unexpected server error. Details are not returned.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                structured:
+                  value:
+                    status: error
+                    error:
+                      code: INTERNAL_ERROR
+                      message: An unexpected server error occurred.
+                      details: null
+      x-local-test-only: true
+      security:
+        - BearerAuth: []
+    parameters:
+      - in: path
+        name: id
+        required: true
+        description: "Positive PostgreSQL Int ID, encoded as digits only. "
+        schema:
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 2147483647
+  /governorates:
+    get:
+      tags:
+        - Village geography
+      operationId: listGovernorates
+      summary: List existing governorates
+      description: Reads Administrative_Areas with case-insensitive
+        area_type=governorate; sorts by name_ar then id. No new Governorates
+        table.
+      responses:
+        "200":
+          description: Successful retrieval or update.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/AdministrativeArea"
+              example:
+                - id: 3
+                  name_ar: منطقة اختبار
+                  name_en: Fixture area
+                  area_type: governorate
+                  parent_id: null
+                  created_at: 2026-10-25T00:00:00.000Z
+                  updated_at: 2026-10-25T00:00:00.000Z
+        "500":
+          description: Unexpected server error. Details are not returned.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                structured:
+                  value:
+                    status: error
+                    error:
+                      code: INTERNAL_ERROR
+                      message: An unexpected server error occurred.
+                      details: null
+      security:
+        - BearerAuth: []
+  /villages/{id}/geography:
+    get:
+      tags:
+        - Village geography
+      operationId: getGeography
+      summary: Read complete available village geography
+      description: Nested Prisma read includes administrative area, names and
+        relations in both directions with village identities. Names/relations
+        sort by record ID. source_id is returned on name records, not expanded
+        to a source object. No inferred facts or verification status.
+      responses:
+        "200":
+          description: Successful retrieval or update.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Geography"
+              example:
+                id: 10
+                name_ar: قرية اختبار أ
+                name_en: Fixture A
+                governorate_id: 3
+                latitude: 0
+                longitude: 0
+                elevation: -10
+                land_area: 0
+                administrative_area:
+                  id: 3
+                  name_ar: منطقة اختبار
+                  name_en: Fixture area
+                  area_type: governorate
+                  parent_id: null
+                  created_at: 2026-10-25T00:00:00.000Z
+                  updated_at: 2026-10-25T00:00:00.000Z
+                names:
+                  - id: 21
+                    village_id: 10
+                    name: Fixture alternate spelling
+                    language: en
+                    name_type: Alternative
+                    source_id: null
+                    notes: Synthetic example; no historical assertion
+                    created_at: 2026-10-25T00:00:00.000Z
+                    updated_at: 2026-10-25T00:00:00.000Z
+                neighbors:
+                  - id: 31
+                    village_id: 10
+                    related_village_id: 11
+                    relation_type: nearby
+                    distance_km: null
+                    notes: Synthetic fixture relationship only
+                    created_at: 2026-10-25T00:00:00.000Z
+                    updated_at: 2026-10-25T00:00:00.000Z
+                    village:
+                      id: 10
+                      name_ar: قرية اختبار أ
+                      name_en: Fixture A
+                    related_village:
+                      id: 11
+                      name_ar: Fixture B
+                      name_en: null
+        "400":
+          description: Invalid input or missing supplied source.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                structured:
+                  value:
+                    status: error
+                    error:
+                      code: VALIDATION_ERROR
+                      message: ID must be a positive PostgreSQL integer.
+                      details: null
+        "404":
+          description: Missing scoped record, or endpoint disabled in this runtime.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                structured:
+                  value:
+                    status: error
+                    error:
+                      code: NOT_FOUND
+                      message: Village not found.
+                      details: null
+        "500":
+          description: Unexpected server error. Details are not returned.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                structured:
+                  value:
+                    status: error
+                    error:
+                      code: INTERNAL_ERROR
+                      message: An unexpected server error occurred.
+                      details: null
+      security:
+        - BearerAuth: []
+    parameters:
+      - in: path
+        name: id
+        required: true
+        description: "Positive PostgreSQL Int ID, encoded as digits only. "
+        schema:
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 2147483647
+  /villages/{villageId}/names:
+    get:
+      tags:
+        - Village geography
+      operationId: listNames
+      summary: List village names
+      description: "Parent village must exist. Empty list returns []. Name duplicates
+        compare trimmed name + language + name_type case insensitively;
+        source/notes do not distinguish duplicates. "
+      responses:
+        "200":
+          description: Successful retrieval or update.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/VillageName"
+              example:
+                - id: 21
+                  village_id: 10
+                  name: Fixture alternate spelling
+                  language: en
+                  name_type: Alternative
+                  source_id: null
+                  notes: Synthetic example; no historical assertion
+                  created_at: 2026-10-25T00:00:00.000Z
+                  updated_at: 2026-10-25T00:00:00.000Z
+        "400":
+          description: Invalid input or missing supplied source.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                structured:
+                  value:
+                    status: error
+                    error:
+                      code: VALIDATION_ERROR
+                      message: ID must be a positive PostgreSQL integer.
+                      details: null
+        "404":
+          description: Missing scoped record, or endpoint disabled in this runtime.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                structured:
+                  value:
+                    status: error
+                    error:
+                      code: NOT_FOUND
+                      message: Village not found.
+                      details: null
+        "500":
+          description: Unexpected server error. Details are not returned.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                structured:
+                  value:
+                    status: error
+                    error:
+                      code: INTERNAL_ERROR
+                      message: An unexpected server error occurred.
+                      details: null
+      security:
+        - BearerAuth: []
+    post:
+      tags:
+        - Village geography
+      operationId: createName
+      summary: Create village name
+      description: "Registered only with NODE_ENV=development AND
+        ENABLE_GEOGRAPHY_LOCAL_WRITES=true; socket peer must be loopback (403
+        otherwise). Disabled routes return 404. Never reverse-proxy development
+        write mode. No authentication is implemented. Parent village must exist.
+        Empty list returns []. Name duplicates compare trimmed name + language +
+        name_type case insensitively; source/notes do not distinguish
+        duplicates. "
+      responses:
+        "201":
+          description: Created.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VillageName"
+              example:
+                id: 21
+                village_id: 10
+                name: Fixture alternate spelling
+                language: en
+                name_type: Alternative
+                source_id: null
+                notes: Synthetic example; no historical assertion
+                created_at: 2026-10-25T00:00:00.000Z
+                updated_at: 2026-10-25T00:00:00.000Z
+        "400":
+          description: Invalid input or missing supplied source.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                structured:
+                  value:
+                    status: error
+                    error:
+                      code: VALIDATION_ERROR
+                      message: Body must be an object.
+                      details: null
+        "403":
+          description: Non-loopback write request in local geography mode.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                structured:
+                  value:
+                    status: error
+                    error:
+                      code: FORBIDDEN
+                      message: Local requests only.
+                      details: null
+        "404":
+          description: Missing scoped record, or endpoint disabled in this runtime.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                structured:
+                  value:
+                    status: error
+                    error:
+                      code: NOT_FOUND
+                      message: Village not found.
+                      details: null
+        "409":
+          description: Duplicate, reverse duplicate or foreign-key conflict.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                structured:
+                  value:
+                    status: error
+                    error:
+                      code: CONFLICT
+                      message: Record already exists.
+                      details: null
+        "413":
+          description: Express JSON request exceeds its default 100 KB limit.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                structured:
+                  value:
+                    status: error
+                    error:
+                      code: PAYLOAD_TOO_LARGE
+                      message: JSON body exceeds the request size limit.
+                      details: null
+        "500":
+          description: Unexpected server error. Details are not returned.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                structured:
+                  value:
+                    status: error
+                    error:
+                      code: INTERNAL_ERROR
+                      message: An unexpected server error occurred.
+                      details: null
+      x-local-development-only: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NameCreate"
+            example:
+              name: Fixture alternate spelling
+              language: en
+              name_type: Alternative
+              notes: Synthetic example only
+      security:
+        - BearerAuth: []
+    parameters:
+      - in: path
+        name: villageId
+        required: true
+        description: "Positive PostgreSQL Int ID, encoded as digits only. "
+        schema:
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 2147483647
+  /villages/{villageId}/names/{nameId}:
+    patch:
+      tags:
+        - Village geography
+      operationId: updateName
+      summary: Update village name
+      description: Registered only with NODE_ENV=development AND
+        ENABLE_GEOGRAPHY_LOCAL_WRITES=true; socket peer must be loopback (403
+        otherwise). Disabled routes return 404. Never reverse-proxy development
+        write mode. No authentication is implemented. Scoped to this village.
+        Omitted fields remain unchanged; source_id/notes may be null.
+      responses:
+        "200":
+          description: Successful retrieval or update.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VillageName"
+              example:
+                id: 21
+                village_id: 10
+                name: Fixture alternate spelling
+                language: en
+                name_type: Alternative
+                source_id: null
+                notes: Synthetic example; no historical assertion
+                created_at: 2026-10-25T00:00:00.000Z
+                updated_at: 2026-10-25T00:00:00.000Z
+        "400":
+          description: Invalid input or missing supplied source.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                structured:
+                  value:
+                    status: error
+                    error:
+                      code: VALIDATION_ERROR
+                      message: ID must be a positive PostgreSQL integer.
+                      details: null
+        "403":
+          description: Non-loopback write request in local geography mode.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                structured:
+                  value:
+                    status: error
+                    error:
+                      code: FORBIDDEN
+                      message: Local requests only.
+                      details: null
+        "404":
+          description: Missing scoped record, or endpoint disabled in this runtime.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                structured:
+                  value:
+                    status: error
+                    error:
+                      code: NOT_FOUND
+                      message: Village not found.
+                      details: null
+        "409":
+          description: Duplicate, reverse duplicate or foreign-key conflict.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                structured:
+                  value:
+                    status: error
+                    error:
+                      code: CONFLICT
+                      message: Record already exists.
+                      details: null
+        "413":
+          description: Express JSON request exceeds its default 100 KB limit.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                structured:
+                  value:
+                    status: error
+                    error:
+                      code: PAYLOAD_TOO_LARGE
+                      message: JSON body exceeds the request size limit.
+                      details: null
+        "500":
+          description: Unexpected server error. Details are not returned.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                structured:
+                  value:
+                    status: error
+                    error:
+                      code: INTERNAL_ERROR
+                      message: An unexpected server error occurred.
+                      details: null
+      x-local-development-only: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NamePatch"
+            example:
+              notes: Illustrative correction note
+              source_id: null
+      security:
+        - BearerAuth: []
+    delete:
+      tags:
+        - Village geography
+      operationId: deleteName
+      summary: Delete village name
+      description: Registered only with NODE_ENV=development AND
+        ENABLE_GEOGRAPHY_LOCAL_WRITES=true; socket peer must be loopback (403
+        otherwise). Disabled routes return 404. Never reverse-proxy development
+        write mode. No authentication is implemented. Scoped to parent village.
+      responses:
+        "204":
+          description: Deleted; no response body.
+        "400":
+          description: Invalid input or missing supplied source.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                structured:
+                  value:
+                    status: error
+                    error:
+                      code: VALIDATION_ERROR
+                      message: ID must be a positive PostgreSQL integer.
+                      details: null
+        "403":
+          description: Non-loopback write request in local geography mode.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                structured:
+                  value:
+                    status: error
+                    error:
+                      code: FORBIDDEN
+                      message: Local requests only.
+                      details: null
+        "404":
+          description: Missing scoped record, or endpoint disabled in this runtime.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                structured:
+                  value:
+                    status: error
+                    error:
+                      code: NOT_FOUND
+                      message: Village not found.
+                      details: null
+        "409":
+          description: Duplicate, reverse duplicate or foreign-key conflict.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                structured:
+                  value:
+                    status: error
+                    error:
+                      code: CONFLICT
+                      message: Record already exists.
+                      details: null
+        "500":
+          description: Unexpected server error. Details are not returned.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                structured:
+                  value:
+                    status: error
+                    error:
+                      code: INTERNAL_ERROR
+                      message: An unexpected server error occurred.
+                      details: null
+      x-local-development-only: true
+      security:
+        - BearerAuth: []
+    parameters:
+      - in: path
+        name: villageId
+        required: true
+        description: "Positive PostgreSQL Int ID, encoded as digits only. "
+        schema:
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 2147483647
+      - in: path
+        name: nameId
+        required: true
+        description: Positive PostgreSQL Int ID, encoded as digits only. Child record
+          ID; not a neighboring village ID.
+        schema:
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 2147483647
+  /villages/{villageId}/neighbors:
+    get:
+      tags:
+        - Village geography
+      operationId: listNeighbors
+      summary: List village neighbors
+      description: "Parent village must exist. Empty list returns []. Includes both
+        incoming and outgoing relations. Unique unordered pair irrespective of
+        relation_type. IDs retain stored orientation. "
+      responses:
+        "200":
+          description: Successful retrieval or update.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/VillageRelation"
+              example:
+                - id: 31
+                  village_id: 10
+                  related_village_id: 11
+                  relation_type: nearby
+                  distance_km: null
+                  notes: Synthetic fixture relationship only
+                  created_at: 2026-10-25T00:00:00.000Z
+                  updated_at: 2026-10-25T00:00:00.000Z
+                  village:
+                    id: 10
+                    name_ar: قرية اختبار أ
+                    name_en: Fixture A
+                  related_village:
+                    id: 11
+                    name_ar: Fixture B
+                    name_en: null
+        "400":
+          description: Invalid input or missing supplied source.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                structured:
+                  value:
+                    status: error
+                    error:
+                      code: VALIDATION_ERROR
+                      message: ID must be a positive PostgreSQL integer.
+                      details: null
+        "404":
+          description: Missing scoped record, or endpoint disabled in this runtime.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                structured:
+                  value:
+                    status: error
+                    error:
+                      code: NOT_FOUND
+                      message: Village not found.
+                      details: null
+        "500":
+          description: Unexpected server error. Details are not returned.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                structured:
+                  value:
+                    status: error
+                    error:
+                      code: INTERNAL_ERROR
+                      message: An unexpected server error occurred.
+                      details: null
+      security:
+        - BearerAuth: []
+    post:
+      tags:
+        - Village geography
+      operationId: createNeighbor
+      summary: Create village neighbor
+      description: "Registered only with NODE_ENV=development AND
+        ENABLE_GEOGRAPHY_LOCAL_WRITES=true; socket peer must be loopback (403
+        otherwise). Disabled routes return 404. Never reverse-proxy development
+        write mode. No authentication is implemented. Parent village must exist.
+        Empty list returns []. Includes both incoming and outgoing relations.
+        Unique unordered pair irrespective of relation_type. IDs retain stored
+        orientation. "
+      responses:
+        "201":
+          description: Created.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VillageRelation"
+              example:
+                id: 31
+                village_id: 10
+                related_village_id: 11
+                relation_type: nearby
+                distance_km: null
+                notes: Synthetic fixture relationship only
+                created_at: 2026-10-25T00:00:00.000Z
+                updated_at: 2026-10-25T00:00:00.000Z
+                village:
+                  id: 10
+                  name_ar: قرية اختبار أ
+                  name_en: Fixture A
+                related_village:
+                  id: 11
+                  name_ar: Fixture B
+                  name_en: null
+        "400":
+          description: Invalid input or missing supplied source.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                structured:
+                  value:
+                    status: error
+                    error:
+                      code: VALIDATION_ERROR
+                      message: Body must be an object.
+                      details: null
+        "403":
+          description: Non-loopback write request in local geography mode.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                structured:
+                  value:
+                    status: error
+                    error:
+                      code: FORBIDDEN
+                      message: Local requests only.
+                      details: null
+        "404":
+          description: Missing scoped record, or endpoint disabled in this runtime.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                structured:
+                  value:
+                    status: error
+                    error:
+                      code: NOT_FOUND
+                      message: Village not found.
+                      details: null
+        "409":
+          description: Duplicate, reverse duplicate or foreign-key conflict.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                structured:
+                  value:
+                    status: error
+                    error:
+                      code: CONFLICT
+                      message: Record already exists.
+                      details: null
+        "413":
+          description: Express JSON request exceeds its default 100 KB limit.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                structured:
+                  value:
+                    status: error
+                    error:
+                      code: PAYLOAD_TOO_LARGE
+                      message: JSON body exceeds the request size limit.
+                      details: null
+        "500":
+          description: Unexpected server error. Details are not returned.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                structured:
+                  value:
+                    status: error
+                    error:
+                      code: INTERNAL_ERROR
+                      message: An unexpected server error occurred.
+                      details: null
+      x-local-development-only: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NeighborCreate"
+            example:
+              related_village_id: 11
+              relation_type: nearby
+              notes: Synthetic fixture relationship only
+      security:
+        - BearerAuth: []
+    parameters:
+      - in: path
+        name: villageId
+        required: true
+        description: "Positive PostgreSQL Int ID, encoded as digits only. "
+        schema:
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 2147483647
+  /villages/{villageId}/neighbors/{relationId}:
+    patch:
+      tags:
+        - Village geography
+      operationId: updateNeighbor
+      summary: Update village neighbor
+      description: Registered only with NODE_ENV=development AND
+        ENABLE_GEOGRAPHY_LOCAL_WRITES=true; socket peer must be loopback (403
+        otherwise). Disabled routes return 404. Never reverse-proxy development
+        write mode. No authentication is implemented. Either endpoint village
+        may update. Endpoints are immutable; only relation_type, distance_km and
+        notes may change.
+      responses:
+        "200":
+          description: Successful retrieval or update.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VillageRelation"
+              example:
+                id: 31
+                village_id: 10
+                related_village_id: 11
+                relation_type: nearby
+                distance_km: null
+                notes: Synthetic fixture relationship only
+                created_at: 2026-10-25T00:00:00.000Z
+                updated_at: 2026-10-25T00:00:00.000Z
+                village:
+                  id: 10
+                  name_ar: قرية اختبار أ
+                  name_en: Fixture A
+                related_village:
+                  id: 11
+                  name_ar: Fixture B
+                  name_en: null
+        "400":
+          description: Invalid input or missing supplied source.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                structured:
+                  value:
+                    status: error
+                    error:
+                      code: VALIDATION_ERROR
+                      message: Body must be an object.
+                      details: null
+        "403":
+          description: Non-loopback write request in local geography mode.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                structured:
+                  value:
+                    status: error
+                    error:
+                      code: FORBIDDEN
+                      message: Local requests only.
+                      details: null
+        "404":
+          description: Missing scoped record, or endpoint disabled in this runtime.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                structured:
+                  value:
+                    status: error
+                    error:
+                      code: NOT_FOUND
+                      message: Village not found.
+                      details: null
+        "409":
+          description: Duplicate, reverse duplicate or foreign-key conflict.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                structured:
+                  value:
+                    status: error
+                    error:
+                      code: CONFLICT
+                      message: Record already exists.
+                      details: null
+        "413":
+          description: Express JSON request exceeds its default 100 KB limit.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                structured:
+                  value:
+                    status: error
+                    error:
+                      code: PAYLOAD_TOO_LARGE
+                      message: JSON body exceeds the request size limit.
+                      details: null
+        "500":
+          description: Unexpected server error. Details are not returned.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                structured:
+                  value:
+                    status: error
+                    error:
+                      code: INTERNAL_ERROR
+                      message: An unexpected server error occurred.
+                      details: null
+      x-local-development-only: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NeighborPatch"
+            example:
+              distance_km: null
+              notes: Distance unknown
+      security:
+        - BearerAuth: []
+    delete:
+      tags:
+        - Village geography
+      operationId: deleteNeighbor
+      summary: Delete village neighbor
+      description: Registered only with NODE_ENV=development AND
+        ENABLE_GEOGRAPHY_LOCAL_WRITES=true; socket peer must be loopback (403
+        otherwise). Disabled routes return 404. Never reverse-proxy development
+        write mode. No authentication is implemented. Either endpoint village
+        may delete the relationship; village records are preserved.
+      responses:
+        "204":
+          description: Deleted; no response body.
+        "400":
+          description: Invalid input or missing supplied source.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                structured:
+                  value:
+                    status: error
+                    error:
+                      code: VALIDATION_ERROR
+                      message: ID must be a positive PostgreSQL integer.
+                      details: null
+        "403":
+          description: Non-loopback write request in local geography mode.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                structured:
+                  value:
+                    status: error
+                    error:
+                      code: FORBIDDEN
+                      message: Local requests only.
+                      details: null
+        "404":
+          description: Missing scoped record, or endpoint disabled in this runtime.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                structured:
+                  value:
+                    status: error
+                    error:
+                      code: NOT_FOUND
+                      message: Village not found.
+                      details: null
+        "409":
+          description: Duplicate, reverse duplicate or foreign-key conflict.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                structured:
+                  value:
+                    status: error
+                    error:
+                      code: CONFLICT
+                      message: Record already exists.
+                      details: null
+        "500":
+          description: Unexpected server error. Details are not returned.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                structured:
+                  value:
+                    status: error
+                    error:
+                      code: INTERNAL_ERROR
+                      message: An unexpected server error occurred.
+                      details: null
+      x-local-development-only: true
+      security:
+        - BearerAuth: []
+    parameters:
+      - in: path
+        name: villageId
+        required: true
+        description: "Positive PostgreSQL Int ID, encoded as digits only. "
+        schema:
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 2147483647
+      - in: path
+        name: relationId
+        required: true
+        description: Positive PostgreSQL Int ID, encoded as digits only. Child record
+          ID; not a neighboring village ID.
+        schema:
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 2147483647
+  /population:
+    post:
+      tags:
+        - Population
+      operationId: createPopulationRecord
+      summary: Create a population record
+      description: Requires the admin role.
+      security:
+        - BearerAuth: []
+      responses:
+        "201":
+          description: Population record created.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PopulationRecordDto"
+        "400":
+          description: Request body failed validation.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PopulationValidationError"
+        "401": &a1
+          description: Missing, invalid, expired, or inactive-user token.
+        "403": &a4
+          description: Authenticated user does not have the required role.
+        "500": &a2
+          description: Unexpected server error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiErrorEnvelope"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreatePopulationRecordRequest"
+  /population/village/{villageId}/history:
+    get:
+      tags:
+        - Population
+      operationId: getPopulationHistory
+      summary: Get population history for a village
+      description: Available to any authenticated active user.
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Population records retrieved.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PopulationRecordDto"
+        "400": &a3
+          description: Invalid path identifier.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiErrorEnvelope"
+        "401": *a1
+        "500": *a2
+      parameters:
+        - in: path
+          name: villageId
+          required: true
+          description: Positive integer identifier.
+          schema:
+            type: integer
+            format: int32
+            minimum: 1
+            maximum: 2147483647
+  /population/{id}:
+    get:
+      tags:
+        - Population
+      operationId: getPopulationRecordById
+      summary: Get a population record by ID
+      description: Available to any authenticated active user.
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Population record retrieved.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PopulationRecordDto"
+        "400": *a3
+        "401": *a1
+        "404": &a5
+          description: Requested record was not found.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiErrorEnvelope"
+        "500": *a2
+      parameters:
+        - in: path
+          name: id
+          required: true
+          description: Positive integer identifier.
+          schema:
+            type: integer
+            format: int32
+            minimum: 1
+            maximum: 2147483647
+    patch:
+      tags:
+        - Population
+      operationId: updatePopulationRecord
+      summary: Update a population record
+      description: Requires the admin or editor role.
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Population record updated.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PopulationRecordDto"
+        "400":
+          description: Request body or path identifier is invalid.
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: "#/components/schemas/PopulationValidationError"
+                  - $ref: "#/components/schemas/ApiErrorEnvelope"
+        "401": *a1
+        "403": *a4
+        "404": *a5
+        "500": *a2
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdatePopulationRecordRequest"
+      parameters:
+        - in: path
+          name: id
+          required: true
+          description: Positive integer identifier.
+          schema:
+            type: integer
+            format: int32
+            minimum: 1
+            maximum: 2147483647
+  /history-heritage/historical-events:
+    post:
+      tags:
+        - History & Heritage
+      operationId: createHistoricalEvent
+      summary: Create a historical event
+      description: Requires the admin role.
+      security:
+        - BearerAuth: []
+      responses:
+        "201":
+          description: Historical event created.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HistoricalEventDto"
+        "400":
+          description: Request body failed validation.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HistoryHeritageValidationError"
+        "401": *a1
+        "403": *a4
+        "500": *a2
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateHistoricalEventRequest"
+  /history-heritage/villages/{villageId}/historical-events:
+    get:
+      tags:
+        - History & Heritage
+      operationId: getHistoricalEvents
+      summary: Get historical events for a village
+      description: Available to any authenticated active user.
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Historical events retrieved.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/HistoricalEventDto"
+        "400": *a3
+        "401": *a1
+        "500": *a2
+      parameters:
+        - in: path
+          name: villageId
+          required: true
+          description: Positive integer identifier.
+          schema:
+            type: integer
+            format: int32
+            minimum: 1
+            maximum: 2147483647
+  /history-heritage/historical-events/{id}:
+    get:
+      tags:
+        - History & Heritage
+      operationId: getHistoricalEventById
+      summary: Get a historical event by ID
+      description: Available to any authenticated active user.
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Historical event retrieved.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HistoricalEventDto"
+        "400": *a3
+        "401": *a1
+        "404": *a5
+        "500": *a2
+      parameters:
+        - in: path
+          name: id
+          required: true
+          description: Positive integer identifier.
+          schema:
+            type: integer
+            format: int32
+            minimum: 1
+            maximum: 2147483647
+    patch:
+      tags:
+        - History & Heritage
+      operationId: updateHistoricalEvent
+      summary: Update a historical event
+      description: Requires the admin or editor role.
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Historical event updated.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HistoricalEventDto"
+        "400":
+          description: Request body or path identifier is invalid.
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: "#/components/schemas/HistoryHeritageValidationError"
+                  - $ref: "#/components/schemas/ApiErrorEnvelope"
+        "401": *a1
+        "403": *a4
+        "404": *a5
+        "500": *a2
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateHistoricalEventRequest"
+      parameters:
+        - in: path
+          name: id
+          required: true
+          description: Positive integer identifier.
+          schema:
+            type: integer
+            format: int32
+            minimum: 1
+            maximum: 2147483647
+  /history-heritage/heritage-items:
+    post:
+      tags:
+        - History & Heritage
+      operationId: createHeritageItem
+      summary: Create a heritage item
+      description: Requires the admin role.
+      security:
+        - BearerAuth: []
+      responses:
+        "201":
+          description: Heritage item created.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HeritageItemDto"
+        "400":
+          description: Request body failed validation.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HistoryHeritageValidationError"
+        "401": *a1
+        "403": *a4
+        "500": *a2
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateHeritageItemRequest"
+  /history-heritage/villages/{villageId}/heritage-items:
+    get:
+      tags:
+        - History & Heritage
+      operationId: getHeritageItems
+      summary: Get heritage items for a village
+      description: Available to any authenticated active user.
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Heritage items retrieved.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/HeritageItemDto"
+        "400": *a3
+        "401": *a1
+        "500": *a2
+      parameters:
+        - in: path
+          name: villageId
+          required: true
+          description: Positive integer identifier.
+          schema:
+            type: integer
+            format: int32
+            minimum: 1
+            maximum: 2147483647
+  /history-heritage/heritage-items/{id}:
+    get:
+      tags:
+        - History & Heritage
+      operationId: getHeritageItemById
+      summary: Get a heritage item by ID
+      description: Available to any authenticated active user.
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Heritage item retrieved.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HeritageItemDto"
+        "400": *a3
+        "401": *a1
+        "404": *a5
+        "500": *a2
+      parameters:
+        - in: path
+          name: id
+          required: true
+          description: Positive integer identifier.
+          schema:
+            type: integer
+            format: int32
+            minimum: 1
+            maximum: 2147483647
+    patch:
+      tags:
+        - History & Heritage
+      operationId: updateHeritageItem
+      summary: Update a heritage item
+      description: Requires the admin or editor role.
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Heritage item updated.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HeritageItemDto"
+        "400":
+          description: Request body or path identifier is invalid.
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: "#/components/schemas/HistoryHeritageValidationError"
+                  - $ref: "#/components/schemas/ApiErrorEnvelope"
+        "401": *a1
+        "403": *a4
+        "404": *a5
+        "500": *a2
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateHeritageItemRequest"
+      parameters:
+        - in: path
+          name: id
+          required: true
+          description: Positive integer identifier.
+          schema:
+            type: integer
+            format: int32
+            minimum: 1
+            maximum: 2147483647
+components:
+  schemas:
+    VillageCreate:
+      type: object
+      properties:
+        name_ar:
+          type: string
+          minLength: 1
+          pattern: \S
+          description: Required current Arabic-name field. Arabic script is not forcibly
+            restricted; text is trimmed and otherwise preserved.
+        name_en:
+          type: string
+          minLength: 1
+          pattern: \S
+          description: Trimmed before storage; must contain a non-whitespace character.
+            Unicode including Arabic is preserved.
+        name_origin:
+          type: string
+          minLength: 1
+          pattern: \S
+          description: Trimmed before storage; must contain a non-whitespace character.
+            Unicode including Arabic is preserved.
+        governorate_id:
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 2147483647
+          description: Governorate ID, never a municipality ID. Stored as
+            administrative_area_id. Current writes check an existing area
+            reference but do not yet enforce area_type=governorate; this is a
+            documented validation gap.
+        location_description:
+          type: string
+          minLength: 1
+          pattern: \S
+          description: Trimmed before storage; must contain a non-whitespace character.
+            Unicode including Arabic is preserved.
+        local_administration:
+          type: string
+          minLength: 1
+          pattern: \S
+          description: Trimmed before storage; must contain a non-whitespace character.
+            Unicode including Arabic is preserved.
+        latitude:
+          type: number
+          minimum: -90
+          maximum: 90
+          description: Optional; Decimal(9,6), rounded by PostgreSQL to six fractional
+            digits. Zero is valid.
+        longitude:
+          type: number
+          minimum: -180
+          maximum: 180
+          description: Optional; Decimal(9,6), rounded to six fractional digits.
+        elevation:
+          type: integer
+          format: int32
+          minimum: -2147483648
+          maximum: 2147483647
+          description: Signed elevation. Unit awaits team agreement. Negative and zero
+            values are valid.
+        land_area:
+          type: number
+          minimum: 0
+          maximum: 99999999.99
+          multipleOf: 0.01
+          description: Total single-locality land in metric dunums (1 dunum = 1000 square
+            meters), per documented source coverage and reference period.
+            Excludes built-up-only areas and combined localities or municipal
+            service extents. Decimal(10,2); storage precision does not imply
+            survey accuracy. Zero is valid; null is rejected on writes and
+            unknown values are omitted on reads.
+      additionalProperties: false
+      required:
+        - name_ar
+        - governorate_id
+    VillagePatch:
+      type: object
+      properties:
+        name_ar:
+          type: string
+          minLength: 1
+          pattern: \S
+          description: Required current Arabic-name field. Arabic script is not forcibly
+            restricted; text is trimmed and otherwise preserved.
+        name_en:
+          type: string
+          minLength: 1
+          pattern: \S
+          description: Trimmed before storage; must contain a non-whitespace character.
+            Unicode including Arabic is preserved.
+        name_origin:
+          type: string
+          minLength: 1
+          pattern: \S
+          description: Trimmed before storage; must contain a non-whitespace character.
+            Unicode including Arabic is preserved.
+        governorate_id:
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 2147483647
+          description: Governorate ID, never a municipality ID. Stored as
+            administrative_area_id. Current writes check an existing area
+            reference but do not yet enforce area_type=governorate; this is a
+            documented validation gap.
+        location_description:
+          type: string
+          minLength: 1
+          pattern: \S
+          description: Trimmed before storage; must contain a non-whitespace character.
+            Unicode including Arabic is preserved.
+        local_administration:
+          type: string
+          minLength: 1
+          pattern: \S
+          description: Trimmed before storage; must contain a non-whitespace character.
+            Unicode including Arabic is preserved.
+        latitude:
+          type: number
+          minimum: -90
+          maximum: 90
+          description: Optional; Decimal(9,6), rounded by PostgreSQL to six fractional
+            digits. Zero is valid.
+        longitude:
+          type: number
+          minimum: -180
+          maximum: 180
+          description: Optional; Decimal(9,6), rounded to six fractional digits.
+        elevation:
+          type: integer
+          format: int32
+          minimum: -2147483648
+          maximum: 2147483647
+          description: Signed elevation. Unit awaits team agreement. Negative and zero
+            values are valid.
+        land_area:
+          type: number
+          minimum: 0
+          maximum: 99999999.99
+          multipleOf: 0.01
+          description: Total single-locality land in metric dunums (1 dunum = 1000 square
+            meters), per documented source coverage and reference period.
+            Excludes built-up-only areas and combined localities or municipal
+            service extents. Decimal(10,2); storage precision does not imply
+            survey accuracy. Zero is valid; null is rejected on writes and
+            unknown values are omitted on reads.
+      minProperties: 1
+      additionalProperties: false
+    Village:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 2147483647
+        name_ar:
+          type: string
+          minLength: 1
+          pattern: \S
+          description: Required current Arabic-name field. Arabic script is not forcibly
+            restricted; text is trimmed and otherwise preserved.
+        name_en:
+          type: string
+          minLength: 1
+          pattern: \S
+          description: Trimmed before storage; must contain a non-whitespace character.
+            Unicode including Arabic is preserved.
+        name_origin:
+          type: string
+          minLength: 1
+          pattern: \S
+          description: Trimmed before storage; must contain a non-whitespace character.
+            Unicode including Arabic is preserved.
+        governorate_id:
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 2147483647
+          description: Governorate ID, never a municipality ID. Stored as
+            administrative_area_id. Current writes check an existing area
+            reference but do not yet enforce area_type=governorate; this is a
+            documented validation gap.
+        location_description:
+          type: string
+          minLength: 1
+          pattern: \S
+          description: Trimmed before storage; must contain a non-whitespace character.
+            Unicode including Arabic is preserved.
+        local_administration:
+          type: string
+          minLength: 1
+          pattern: \S
+          description: Trimmed before storage; must contain a non-whitespace character.
+            Unicode including Arabic is preserved.
+        latitude:
+          type: number
+          minimum: -90
+          maximum: 90
+          description: Optional; Decimal(9,6), rounded by PostgreSQL to six fractional
+            digits. Zero is valid.
+        longitude:
+          type: number
+          minimum: -180
+          maximum: 180
+          description: Optional; Decimal(9,6), rounded to six fractional digits.
+        elevation:
+          type: integer
+          format: int32
+          minimum: -2147483648
+          maximum: 2147483647
+          description: Signed elevation. Unit awaits team agreement. Negative and zero
+            values are valid.
+        land_area:
+          type: number
+          minimum: 0
+          maximum: 99999999.99
+          multipleOf: 0.01
+          description: Total single-locality land in metric dunums (1 dunum = 1000 square
+            meters), per documented source coverage and reference period.
+            Excludes built-up-only areas and combined localities or municipal
+            service extents. Decimal(10,2); storage precision does not imply
+            survey accuracy. Zero is valid; null is rejected on writes and
+            unknown values are omitted on reads.
+      description: Optional null database fields are omitted. No village timestamps
+        are returned. Write validation constraints apply to values submitted
+        through this API.
+      required:
+        - id
+        - name_ar
+        - governorate_id
+    VillageIdentity:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 2147483647
+        name_ar:
+          type: string
+        name_en:
+          type: string
+          nullable: true
+      required:
+        - id
+        - name_ar
+        - name_en
+    AdministrativeArea:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 2147483647
+        name_ar:
+          type: string
+        name_en:
+          type: string
+          nullable: true
+        area_type:
+          type: string
+        parent_id:
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 2147483647
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+      required:
+        - id
+        - name_ar
+        - name_en
+        - area_type
+        - parent_id
+        - created_at
+        - updated_at
+    NameCreate:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          pattern: \S
+          description: Trimmed before storage; must contain a non-whitespace character.
+            Unicode including Arabic is preserved.
+        language:
+          type: string
+          minLength: 1
+          pattern: \S
+          description: Free nonblank string; no language enum is enforced.
+        name_type:
+          type: string
+          minLength: 1
+          pattern: \S
+          description: Free nonblank string; e.g. Alternative, Historical, Former,
+            AlternativeSpelling, Transliteration. These are examples, not an
+            enum.
+        source_id:
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 2147483647
+          description: Existing Source.id, or null to clear; not a verification flag.
+            Missing supplied source returns 400.
+          nullable: true
+        notes:
+          type: string
+          minLength: 1
+          pattern: \S
+          description: Trimmed before storage; must contain a non-whitespace character.
+            Unicode including Arabic is preserved.
+          nullable: true
+      additionalProperties: false
+      required:
+        - name
+        - language
+        - name_type
+    NamePatch:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          pattern: \S
+          description: Trimmed before storage; must contain a non-whitespace character.
+            Unicode including Arabic is preserved.
+        language:
+          type: string
+          minLength: 1
+          pattern: \S
+          description: Free nonblank string; no language enum is enforced.
+        name_type:
+          type: string
+          minLength: 1
+          pattern: \S
+          description: Free nonblank string; e.g. Alternative, Historical, Former,
+            AlternativeSpelling, Transliteration. These are examples, not an
+            enum.
+        source_id:
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 2147483647
+          description: Existing Source.id, or null to clear; not a verification flag.
+            Missing supplied source returns 400.
+          nullable: true
+        notes:
+          type: string
+          minLength: 1
+          pattern: \S
+          description: Trimmed before storage; must contain a non-whitespace character.
+            Unicode including Arabic is preserved.
+          nullable: true
+      minProperties: 1
+      additionalProperties: false
+    VillageName:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 2147483647
+        village_id:
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 2147483647
+        name:
+          type: string
+          minLength: 1
+          pattern: \S
+          description: Trimmed before storage; must contain a non-whitespace character.
+            Unicode including Arabic is preserved.
+        language:
+          type: string
+          minLength: 1
+          pattern: \S
+          description: Free nonblank string; no language enum is enforced.
+        name_type:
+          type: string
+          minLength: 1
+          pattern: \S
+          description: Free nonblank string; e.g. Alternative, Historical, Former,
+            AlternativeSpelling, Transliteration. These are examples, not an
+            enum.
+        source_id:
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 2147483647
+          nullable: true
+        notes:
+          type: string
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+      required:
+        - id
+        - village_id
+        - name
+        - language
+        - name_type
+        - source_id
+        - notes
+        - created_at
+        - updated_at
+    NeighborCreate:
+      type: object
+      properties:
+        related_village_id:
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 2147483647
+          description: Existing other village; must differ from path villageId.
+        relation_type:
+          type: string
+          minLength: 1
+          pattern: \S
+          description: Free string. The API does not infer nearby status or calculate
+            distances.
+        distance_km:
+          type: number
+          minimum: 0
+          maximum: 999999.99
+          multipleOf: 0.01
+          nullable: true
+          description: Decimal(8,2), kilometers. Pilot values are approximate Haversine
+            distances between stored locality reference points, not driving or
+            border distances. Method metadata is documented outside the
+            database. Omit when unknown; null clears the value.
+        notes:
+          type: string
+          minLength: 1
+          pattern: \S
+          description: Trimmed before storage; must contain a non-whitespace character.
+            Unicode including Arabic is preserved.
+          nullable: true
+      additionalProperties: false
+      required:
+        - related_village_id
+        - relation_type
+    NeighborPatch:
+      type: object
+      properties:
+        relation_type:
+          type: string
+          minLength: 1
+          pattern: \S
+          description: Free string. The API does not infer nearby status or calculate
+            distances.
+        distance_km:
+          type: number
+          minimum: 0
+          maximum: 999999.99
+          multipleOf: 0.01
+          nullable: true
+          description: Decimal(8,2), kilometers. Pilot values are approximate Haversine
+            distances between stored locality reference points, not driving or
+            border distances. Method metadata is documented outside the
+            database. Omit when unknown; null clears the value.
+        notes:
+          type: string
+          minLength: 1
+          pattern: \S
+          description: Trimmed before storage; must contain a non-whitespace character.
+            Unicode including Arabic is preserved.
+          nullable: true
+      minProperties: 1
+      additionalProperties: false
+    VillageRelation:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 2147483647
+        village_id:
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 2147483647
+        related_village_id:
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 2147483647
+        relation_type:
+          type: string
+        distance_km:
+          type: string
+          nullable: true
+          pattern: ^\d+(\.\d{1,2})?$
+          description: Prisma Decimal serializes as a string, or null when unknown. The13
+            pilot values are approximate Haversine distances in kilometers
+            between locality reference points, not driving or border distances.
+            The API does not calculate them automatically.
+        notes:
+          type: string
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+        village:
+          $ref: "#/components/schemas/VillageIdentity"
+        related_village:
+          $ref: "#/components/schemas/VillageIdentity"
+      required:
+        - id
+        - village_id
+        - related_village_id
+        - relation_type
+        - distance_km
+        - notes
+        - created_at
+        - updated_at
+        - village
+        - related_village
+    Geography:
+      allOf:
+        - $ref: "#/components/schemas/Village"
+        - type: object
+          properties:
+            administrative_area:
+              $ref: "#/components/schemas/AdministrativeArea"
+            names:
+              type: array
+              items:
+                $ref: "#/components/schemas/VillageName"
+            neighbors:
+              type: array
+              items:
+                $ref: "#/components/schemas/VillageRelation"
+          required:
+            - administrative_area
+            - names
+            - neighbors
+    VillagePage:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/Village"
+        pagination:
+          type: object
+          properties:
+            page:
+              type: integer
+              format: int32
+              minimum: 1
+              maximum: 2147483647
+            limit:
+              type: integer
+              minimum: 1
+              maximum: 100
+            total:
+              type: integer
+              minimum: 0
+            totalPages:
+              type: integer
+              minimum: 0
+          required:
+            - page
+            - limit
+            - total
+            - totalPages
+      required:
+        - data
+        - pagination
+    Error:
+      type: object
+      required: [status, error]
+      properties:
+        status:
+          type: string
+          enum: [error]
+        error:
+          type: object
+          required: [code, message, details]
+          properties:
+            code:
+              type: string
+            message:
+              type: string
+            details:
+              nullable: true
+              description: Null when no safe validation details apply; otherwise string messages or field/message objects.
+              items:
+                oneOf:
+                  - type: string
+                  - type: object
+                    required: [field, message]
+                    properties:
+                      field:
+                        type: string
+                      message:
+                        type: string
+              type: array
+    ApiErrorEnvelope:
+      $ref: "#/components/schemas/Error"
+    PopulationValidationError:
+      $ref: "#/components/schemas/Error"
+    HistoryHeritageValidationError:
+      $ref: "#/components/schemas/Error"
+    PopulationRecordDto:
+      type: object
+      required:
+        - id
+        - village_id
+        - population_count
+        - reference_date
+        - source_id
+      properties:
+        id:
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 2147483647
+        village_id:
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 2147483647
+        population_count:
+          type: integer
+          minimum: 0
+        reference_date:
+          type: integer
+          minimum: 1
+          description: A year that must not exceed the current calendar year.
+        source_id:
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 2147483647
+          nullable: true
+        notes:
+          type: string
+    CreatePopulationRecordRequest:
+      type: object
+      required:
+        - village_id
+        - population_count
+        - reference_date
+        - source_id
+      properties:
+        village_id:
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 2147483647
+        population_count:
+          type: integer
+          minimum: 0
+        reference_date:
+          type: integer
+          minimum: 1
+          description: Must not exceed the current calendar year.
+        source_id:
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 2147483647
+        notes:
+          type: string
+          minLength: 1
+          description: Must not be empty or whitespace-only.
+      additionalProperties: false
+    UpdatePopulationRecordRequest:
+      type: object
+      minProperties: 1
+      properties:
+        population_count:
+          type: integer
+          minimum: 0
+        reference_date:
+          type: integer
+          minimum: 1
+          description: Must not exceed the current calendar year.
+        source_id:
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 2147483647
+        notes:
+          type: string
+          minLength: 1
+      additionalProperties: false
+    HistoricalEventDto:
+      type: object
+      required:
+        - id
+        - village_id
+        - title
+        - description
+        - event_date
+        - source_id
+      properties:
+        id:
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 2147483647
+        village_id:
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 2147483647
+        title:
+          type: string
+        description:
+          type: string
+        event_date:
+          type: string
+          format: date
+          nullable: true
+        source_id:
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 2147483647
+          nullable: true
+    CreateHistoricalEventRequest:
+      type: object
+      required:
+        - village_id
+        - title
+        - description
+      properties:
+        village_id:
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 2147483647
+        title:
+          type: string
+          minLength: 1
+        description:
+          type: string
+          minLength: 1
+        event_date:
+          type: string
+          format: date
+          nullable: true
+        source_id:
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 2147483647
+      additionalProperties: false
+    UpdateHistoricalEventRequest:
+      type: object
+      minProperties: 1
+      properties:
+        title:
+          type: string
+          minLength: 1
+        description:
+          type: string
+          minLength: 1
+        event_date:
+          type: string
+          format: date
+          nullable: true
+        source_id:
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 2147483647
+          nullable: true
+      additionalProperties: false
+    HeritageItemDto:
+      type: object
+      required:
+        - id
+        - village_id
+        - name
+        - description
+        - category
+        - source_id
+      properties:
+        id:
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 2147483647
+        village_id:
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 2147483647
+        name:
+          type: string
+        description:
+          type: string
+        category:
+          type: string
+        source_id:
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 2147483647
+          nullable: true
+    CreateHeritageItemRequest:
+      type: object
+      required:
+        - village_id
+        - name
+        - description
+        - category
+      properties:
+        village_id:
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 2147483647
+        name:
+          type: string
+          minLength: 1
+        description:
+          type: string
+          minLength: 1
+        category:
+          type: string
+          minLength: 1
+        source_id:
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 2147483647
+      additionalProperties: false
+    UpdateHeritageItemRequest:
+      type: object
+      minProperties: 1
+      properties:
+        name:
+          type: string
+          minLength: 1
+        description:
+          type: string
+          minLength: 1
+        category:
+          type: string
+          minLength: 1
+        source_id:
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 2147483647
+          nullable: true
+      additionalProperties: false
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Access token issued by Qaryati authentication.
+security:
+  - BearerAuth: []

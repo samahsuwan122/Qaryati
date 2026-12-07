@@ -1,0 +1,3733 @@
+{
+  "version": 1,
+  "reviewedOn": "2026-10-27",
+  "phase": "research-and-report-only",
+  "approvedForApply": false,
+  "notASeed": true,
+  "databaseWritesPerformed": 0,
+  "baseline": {
+    "counts": {
+      "Villages": 33,
+      "Administrative_Areas": 11,
+      "Village_Names": 0,
+      "Village_Relations": 11,
+      "Sources": 34
+    },
+    "elevationValues": 23,
+    "nameOrigins": 0,
+    "administrationValues": 0,
+    "landAreas": 0
+  },
+  "policies": {
+    "databaseTarget": "127.0.0.1:5433/qaryati_db; read-only inspection only",
+    "idNamespace": "current governorate-grouped real IDs 1–33; verified by name, PCBS code and governorate",
+    "area": "Source values in metric dunums; database unit NOT agreed; all proposedDatabaseValue remain null",
+    "elevation": "Meters relative to sea level as historically reported for locality; no common measurement position/vertical datum established",
+    "administration": "2025 official electoral-local-body mapping; governorate foreign keys unchanged",
+    "names": "Only documented different spelling/transliteration; no speculative historical names",
+    "provenance": "VillageName supports source_id; village scalar fields and VillageRelation do not. Keep field-level evidence in documentation, no invented FK.",
+    "safety": "No database, schema, migration, source row, seed or module changes. This file is not consumable by current seeds."
+  },
+  "counts": {
+    "localitiesReviewed": 33,
+    "administrationsVerified": 33,
+    "municipalAuthorityLocalityRows": 13,
+    "villageCouncilLocalityRows": 20,
+    "nameOriginsProposed": 1,
+    "nameOriginsRemainingNull": 32,
+    "existingElevationsPreserved": 23,
+    "newElevationsProposed": 7,
+    "elevationValuesAfterHypotheticalApproval": 30,
+    "elevationsStillNull": 3,
+    "existingElevationsWithUnresolvedConflict": 1,
+    "historicalAreaTotalsReported": 27,
+    "unqualifiedHistoricalAreaTotals": 26,
+    "qualifiedHistoricalAreaTotals": 1,
+    "landAreasReadyForDatabase": 0,
+    "landAreasRemainingNull": 33,
+    "alternativeNamesProposed": 4,
+    "historicalNamesProposed": 0,
+    "existingNeighborPairsReviewed": 11,
+    "newNeighborPairsProposed": 1,
+    "neighborDistancesProposed": 0
+  },
+  "sources": {
+    "cec2025": {
+      "title": "دليل الحدود الانتخابية للهيئات المحلية 2025",
+      "publisher": "لجنة الانتخابات المركزية بالتعاون مع وزارة الحكم المحلي والجهاز المركزي للإحصاء",
+      "year": 2025,
+      "url": "https://www.elections.ps/Portals/0/dalel2025.pdf",
+      "workbookUrl": "https://www.elections.ps/Portals/0/dalel2025ex.xlsx",
+      "contextUrl": "https://www.elections.ps/tabid/648/language/ar-PS/Default.aspx",
+      "pdfSha256": "3669d7cb015a77086727a30f91f0eae3ea632b76adbc96857f7d303fa4956ea2",
+      "workbookSha256": "66d71b966db494b4be816ea84ff45dbf31df9547cefeb058d82bd65665994405",
+      "limitations": "حالة الهيئات وفق إصدار 2025؛ لا يثبت عدم حدوث تعديل لاحق. تبعية التجمع لا تساوي تصنيفه الريفي/الحضري في تعداد 2017.",
+      "existingSourceIds": []
+    },
+    "pcbsJenin": {
+      "title": "دليل التجمعات السكانية: محافظة جنين",
+      "publisher": "الجهاز المركزي للإحصاء الفلسطيني",
+      "year": 2000,
+      "url": "https://www.pcbs.gov.ps/Downloads/book608.pdf",
+      "sha256": "b82afd278576bbce1f9dc4ab0bd3d44deeb37a78a97f61b073c6c5031bb80731",
+      "limitations": "دليل تاريخي من سلسلة مسح التجمعات/تعداد التسعينيات؛ تاريخ إصدار دليل طولكرم والخليل غير محسوم هنا. ليست أرقام مساحة أو ارتفاع مسحًا جديدًا لعام 2026.",
+      "existingSourceIds": []
+    },
+    "pcbsTulkarm": {
+      "title": "دليل التجمعات السكانية: محافظة طولكرم",
+      "publisher": "الجهاز المركزي للإحصاء الفلسطيني",
+      "year": null,
+      "url": "https://www.pcbs.gov.ps/Downloads/book619.pdf",
+      "sha256": "5b804cd43af97d1222e1d751a003290dcc49ef7a502d26187feaf2faea04d758",
+      "limitations": "دليل تاريخي من سلسلة مسح التجمعات/تعداد التسعينيات؛ تاريخ إصدار دليل طولكرم والخليل غير محسوم هنا. ليست أرقام مساحة أو ارتفاع مسحًا جديدًا لعام 2026.",
+      "existingSourceIds": []
+    },
+    "pcbsHebron": {
+      "title": "دليل التجمعات السكانية: محافظة الخليل",
+      "publisher": "الجهاز المركزي للإحصاء الفلسطيني",
+      "year": null,
+      "url": "https://www.pcbs.gov.ps/Downloads/book627.pdf",
+      "sha256": "2569913e46ffb8e2744e2aae9d840a52dfba303e3645b1dc2583238a88c33fb7",
+      "limitations": "دليل تاريخي من سلسلة مسح التجمعات/تعداد التسعينيات؛ تاريخ إصدار دليل طولكرم والخليل غير محسوم هنا. ليست أرقام مساحة أو ارتفاع مسحًا جديدًا لعام 2026.",
+      "existingSourceIds": []
+    },
+    "nameArtas2009": {
+      "title": "Memories of Home and Stories of Displacement: The Women of Artas and the Peasant Past",
+      "publisher": "Falestin Naïli / Journal of Palestine Studies 38(4)",
+      "year": 2009,
+      "url": "https://ciaotest.cc.columbia.edu/journals/jps/v38i4/f_0025852_21144.pdf",
+      "locator": "PDF page 2; printed page 64; Artas and Its Émigrés",
+      "evidence": "يربط أصل الاسم باللاتينية hortus conclusus (الحديقة المغلقة). لم يُعتمد الربط الديني بحدائق سليمان حقيقة تاريخية.",
+      "existingSourceIds": []
+    },
+    "nameArtas2014": {
+      "title": "Serendipity in Artas – Portrait of a Palestinian Village",
+      "publisher": "Ali Qleibo / Finnish Institute in the Middle East, Levant Letters 1/2014",
+      "year": 2014,
+      "url": "https://www.fime.fi/wp-content/uploads/2017/02/Levant-Letters-1-2014.pdf",
+      "locator": "PDF page 1, paragraph beginning The name of the village",
+      "evidence": "يربط الاسم بالنطق العربي لكلمة Hortus اللاتينية. المسار /2017/02/ تاريخ رفع الملف، وليس سنة المقال.",
+      "existingSourceIds": []
+    },
+    "rummanaGuide": {
+      "title": "دليل المسارات البيئية والثقافية؛ مسار رمانة",
+      "publisher": "Mahmiyat.ps / دليل مؤسساتي فلسطيني",
+      "year": null,
+      "url": "https://www.mahmiyat.ps/uploads/HSF_Guidebook_NC.pdf",
+      "locator": "قسم مسار رمانة، الصفحة المطبوعة 26",
+      "evidence": "ارتفاع 170 مترًا؛ تعارض غير محسوم مع 150 مترًا في دليل PCBS.",
+      "existingSourceIds": []
+    },
+    "pcbs2017": {
+      "title": "PCBS PHC 2017 Main Indicators by Locality Type",
+      "publisher": "Palestinian Central Bureau of Statistics",
+      "url": "https://www.pcbs.gov.ps/Downloads/book2498.pdf",
+      "year": 2019,
+      "accessedOn": "2026-10-26",
+      "notes": "2017 membership only; basic governorate description does not assert an exact position within the governorate.",
+      "sha256": "0785a086c589a8f7c6d548812d508c00b59ce13f69032e9dba2f394990c54a57",
+      "existingSourceIds": [
+        3
+      ]
+    },
+    "geonames": {
+      "title": "GeoNames Palestine country gazetteer: selected populated places",
+      "publisher": "GeoNames",
+      "url": "https://download.geonames.org/export/dump/PS.zip",
+      "year": null,
+      "accessedOn": "2026-10-26",
+      "notes": "CC BY 4.0. WGS84 latitude then longitude; feature class P / PPL. Approximate gazetteer reference point, not surveyed center. Row modification dates are recorded separately; publication date unknown. https://download.geonames.org/export/dump/readme.txt",
+      "sha256": "cf8c714e2a54a61e418ef34bd5cd088efd6fd533c62db415bb89072444e2fb68",
+      "existingSourceIds": [
+        2
+      ]
+    },
+    "cec2007": {
+      "title": "قائمة مراكز تحديث السجل 2007",
+      "publisher": "لجنة الانتخابات المركزية",
+      "year": 2007,
+      "url": "https://www.elections.ps/tabid/828/language/ar-PS/Default.aspx",
+      "locator": "جدول دائرة طوباس؛ عين البيضاء",
+      "limitations": "دليل تهجئة فقط؛ لا يُستخدم لإثبات الإدارة الحالية.",
+      "existingSourceIds": []
+    },
+    "labadLrc": {
+      "title": "Expansion on Kafr al Labad land",
+      "publisher": "Land Research Center (LRC), published by POICA",
+      "url": "https://poica.org/2009/08/%D8%A3%D8%B9%D9%85%D8%A7%D9%84-%D8%AA%D9%88%D8%B3%D9%8A%D8%B9-%D9%81%D9%8A-%D9%85%D8%B3%D8%AA%D8%B9%D9%85%D8%B1%D8%A9-%D8%A3%D9%81%D9%86%D9%8A-%D8%AD%D9%8A%D9%81%D8%AA%D8%B3-%D8%B9%D9%84%D9%89/",
+      "year": 2009,
+      "publicationDate": "2009-08-04",
+      "accessedOn": "2026-10-26",
+      "notes": "Published 2009-08-04; east of Tulkarm, south of Anabta; land area in dunums is evidence only, pending application-wide unit policy.",
+      "existingSourceIds": [
+        7
+      ]
+    },
+    "dunum": {
+      "title": "الجهاز المركزي للإحصاء، تعريف الدونم المتري",
+      "publisher": "الجهاز المركزي للإحصاء الفلسطيني",
+      "year": null,
+      "url": "https://www.pcbs.gov.ps/Downloads/book326.pdf",
+      "locator": "شرح الجدول 6.2؛ تعريف الدونم = 1000 متر مربع",
+      "limitations": "تعريف وحدة المصدر لا يحدد وحدة land_area داخل تطبيق قريتي.",
+      "existingSourceIds": []
+    },
+    "arij-151090": {
+      "title": "ARIJ Beit Furik locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Beit%20Furik_vp_en.pdf",
+      "year": 2014,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "13d3def92da37163b8202311454c1a63d060665d8fc65915526df0d6910ab86d",
+      "existingSourceIds": [
+        12
+      ]
+    },
+    "arij-151245": {
+      "title": "ARIJ Jamma'in locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Jamma%27in_vp_en.pdf",
+      "year": 2014,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "2bcf904dc6a42a982a574a451bdc57b5cb7a5c1c3eb1a7df8fffbc319f12a8a2",
+      "existingSourceIds": [
+        13
+      ]
+    },
+    "arij-151185": {
+      "title": "ARIJ Huwwara locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Huwwara_tp_en.pdf",
+      "year": 2014,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "bce6c156808eaa8e1d9469355cdc140e30226eb95b02c99be7449dc8b4acea39",
+      "existingSourceIds": [
+        14
+      ]
+    },
+    "arij-201020": {
+      "title": "ARIJ Immatin locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/qalqiliya/pdfs/vprofile/immatin_vp_en.pdf",
+      "year": 2013,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "2ebf17e08a29aa99f5f9a217078e5021e4fa156619ee3f19af8c8b61d39538c7",
+      "existingSourceIds": [
+        15
+      ]
+    },
+    "arij-200945": {
+      "title": "ARIJ Jit locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/qalqiliya/pdfs/vprofile/jit_vp_en.pdf",
+      "year": 2013,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "1f8ec164d50285876b9e3cb59843a21f3ef7434a66aca869788f7ded8fc55c43",
+      "existingSourceIds": [
+        16
+      ]
+    },
+    "arij-200925": {
+      "title": "ARIJ Kafr Qaddum locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/qalqiliya/pdfs/vprofile/kafqaddum-vp-en.pdf",
+      "year": 2013,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "6d508eab565f870fec2042fb5cea2e715d34885d9e868407447e82e366b0d16c",
+      "existingSourceIds": [
+        17
+      ]
+    },
+    "arij-050420": {
+      "title": "ARIJ Bardala locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=97",
+      "year": 2006,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "18ed716992d3f8236b592adf75c62f8343a28b5802a1747ea4dd1edf5f4f8d69",
+      "existingSourceIds": [
+        9
+      ]
+    },
+    "arij-050450": {
+      "title": "ARIJ 'Ein el Beida locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=98",
+      "year": 2006,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "54f0fc19e15574ac955aff7b76074759629168e0c653b18c67674e4143a27cea",
+      "existingSourceIds": [
+        10
+      ]
+    },
+    "arij-050550": {
+      "title": "ARIJ Tayasir locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=104",
+      "year": 2006,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "0e4024063b30a20bdd2919c6df5bac2d4061e7f72ad9b89367ee5d6363960d4c",
+      "existingSourceIds": [
+        11
+      ]
+    },
+    "arij-251250": {
+      "title": "ARIJ Deir Istiya locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/salfit/pdfs/vprofile/Deir.pdf",
+      "year": 2013,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "751cf578ed99af77cdb49c228a3f26ef28af4976ea9a88d27270fd5557764f87",
+      "existingSourceIds": [
+        18
+      ]
+    },
+    "arij-251300": {
+      "title": "ARIJ Marda locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/salfit/pdfs/vprofile/Marda_vp_en.pdf",
+      "year": 2013,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "9033beb17fdc08d2b08da984de6d0da82d6a4fd4385000eb6eb14a9afaad886b",
+      "existingSourceIds": [
+        19
+      ]
+    },
+    "arij-251425": {
+      "title": "ARIJ Kafr ad Dik locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/salfit/pdfs/vprofile/Kafr%20ad%20Dik_tp_en.pdf",
+      "year": 2013,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "26e9f1f2e2b1f04dfdf2ceb85706426d8aaaf3f93119952980046b4c91c4ce6c",
+      "existingSourceIds": [
+        20
+      ]
+    },
+    "arij-301760": {
+      "title": "ARIJ Bil'in locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/ramallah/pdfs/vprofile/Bi%27lin.pdf",
+      "year": 2012,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "9030d436e8b010c2c3962e5fa9cb82080004af75e7cff27257992f3fc4a37826",
+      "existingSourceIds": [
+        21
+      ]
+    },
+    "arij-301755": {
+      "title": "ARIJ Kafr Ni'ma locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/ramallah/pdfs/vprofile/Kafr%20Ni%27ma_vp_en.pdf",
+      "year": 2012,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "4f647472060e85248cea52c5333a0e20501f5da78219fe6c5b18ae528849188a",
+      "existingSourceIds": [
+        22
+      ]
+    },
+    "arij-301850": {
+      "title": "ARIJ Beit Sira locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/ramallah/pdfs/vprofile/Beit_Sira_vp_en.pdf",
+      "year": 2012,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "794c6b8bfe6e6ea3492f4d9a0461824dd0150ec360c87369b43aba2583eaa0c3",
+      "existingSourceIds": [
+        23
+      ]
+    },
+    "arij-351140": {
+      "title": "ARIJ Al Jiftlik locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/jericho/pdfs/vprofile/Al%20Jiftlik_en_FINAL.pdf",
+      "year": 2012,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "3df6f4e3149229d61fd623d6d794ebcde8c479f865746c967251b563d238e515",
+      "existingSourceIds": [
+        24
+      ]
+    },
+    "arij-351510": {
+      "title": "ARIJ Fasayil locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/jericho/pdfs/vprofile/Fasayil_vp_Final.pdf",
+      "year": 2012,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "9af67799a6ac1f4ffa4a01eb3bf78cebafc15829c7a2ec8e0c20afdf134b4554",
+      "existingSourceIds": [
+        25
+      ]
+    },
+    "arij-351110": {
+      "title": "ARIJ Az Zubeidat locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/jericho/pdfs/vprofile/Az%20Zubeidat_en_Final.pdf",
+      "year": 2012,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "e08a41f1add9983ec1abaa82cf3c8c356feea25634ab777728ad1f428f0d640e",
+      "existingSourceIds": [
+        26
+      ]
+    },
+    "arij-401930": {
+      "title": "ARIJ Beit Duqqu locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/jerusalem/pdfs/vprofile/Beit%20Duqqu_EN.pdf",
+      "year": 2012,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "63d66fdfe2210ed35f20251493a390767c440b333e06359df57e5f7bdbf7539f",
+      "existingSourceIds": [
+        27
+      ]
+    },
+    "arij-401980": {
+      "title": "ARIJ Al Qubeiba locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/jerusalem/pdfs/vprofile/Al%20Qubeiba_EN.pdf",
+      "year": 2012,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "bce1d5c688c7db76c6cf3e4369f5cefbceba68bb1ceaf822d5f8dde7e73e16e6",
+      "existingSourceIds": [
+        28
+      ]
+    },
+    "arij-402020": {
+      "title": "ARIJ Beit Surik locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/jerusalem/pdfs/vprofile/Beit%20Surik_Tp_En.pdf",
+      "year": 2012,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "a41c66aabe5549bc1ae8dcac092e07c89247d4ae7f1ed557ec7996caef773d40",
+      "existingSourceIds": [
+        29
+      ]
+    },
+    "arij-452175": {
+      "title": "ARIJ Battir locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/bethlehem/pdfs/VP/Battir_vp_en.pdf",
+      "year": 2010,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "438c656fa385d57d8d72779c333ecb8d853c77b5f0bb438e044425f889f195fd",
+      "existingSourceIds": [
+        30
+      ]
+    },
+    "arij-452300": {
+      "title": "ARIJ Artas locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/bethlehem/pdfs/VP/Artas_vp_en.pdf",
+      "year": 2010,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "8429be8d2aa3ab2f0e15ad8f79de3c894299a71e479c2cfdad5101ad59151bda",
+      "existingSourceIds": [
+        31
+      ]
+    },
+    "arij-452235": {
+      "title": "ARIJ Wadi Fukin locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/bethlehem/pdfs/VP/Wadi%20Fukin_vp_en.pdf",
+      "year": 2010,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "d6de44d39cd8a687d01c3c79ef90798851043abe655f76106e0edabd5da99fac",
+      "existingSourceIds": [
+        32
+      ]
+    },
+    "arij-502765": {
+      "title": "ARIJ Beit Maqdum locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/hebron/pdfs/Al%20Kum-Al%20Muwaraq-Beit%20Maqdum-humsa_pr_en.pdf",
+      "year": 2009,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "cfd6a586ebb93eaa347a6043728f8977e0dcfa5d584123f75e2f0ac4540f402c",
+      "existingSourceIds": [
+        33
+      ]
+    },
+    "arij-502855": {
+      "title": "ARIJ Qalqas locality profile",
+      "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+      "url": "http://vprofile.arij.org/hebron/pdfs/Qalqas.pdf",
+      "year": 2009,
+      "accessedOn": "2026-10-26",
+      "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+      "sha256": "5d146fb0d47d6ecc8d28816f52f6b7e45ed522ef7a2bd3c4975bd9a26f1c7c89",
+      "existingSourceIds": [
+        34
+      ]
+    }
+  },
+  "localities": [
+    {
+      "id": 1,
+      "pcbsCode": "151090",
+      "name_ar": "بيت فوريك",
+      "name_en": "Beit Furik",
+      "governorateId": 1,
+      "governorate": "نابلس",
+      "existing": {
+        "name_origin": null,
+        "local_administration": null,
+        "elevation": 520,
+        "land_area": null
+      },
+      "name_origin": {
+        "proposedValue": null,
+        "status": "withheld",
+        "reason": "روايتان متنافستان: فينيقية وكنعانية.",
+        "evidence": [
+          {
+            "sourceKey": "arij-151090",
+            "url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Beit%20Furik_vp_en.pdf#page=6",
+            "physicalPdfPage": 6,
+            "locator": "PDF page 6, History",
+            "role": "rejected narrative; not proof of origin"
+          }
+        ]
+      },
+      "local_administration": {
+        "proposedValue": "بلدية بيت فوريك",
+        "status": "verified-in-2025-directory",
+        "officialAuthorityName": "بِيت فُورِيك",
+        "authorityCode": "151090",
+        "authorityType": "مجلس بلدي ب",
+        "evidence": [
+          {
+            "sourceKey": "cec2025",
+            "url": "https://www.elections.ps/Portals/0/dalel2025.pdf#page=19",
+            "physicalPdfPage": 19,
+            "workbookUrl": "https://www.elections.ps/Portals/0/dalel2025ex.xlsx",
+            "sheet": "المحافظات",
+            "xml": "xl/worksheets/sheet3.xml",
+            "xlsxRow": 183,
+            "localityCells": "I183:J183",
+            "authorityColumns": "C / E / F; merged parent cells resolved",
+            "matchedLocalityCode": "151090"
+          }
+        ]
+      },
+      "elevation": {
+        "proposedMissingValue": null,
+        "effectiveValueAfterHypotheticalApproval": 520,
+        "status": "existing-value-confirmed-in-ARIJ",
+        "reason": "ارتفاع مبلغ عنه للتجمع، لا ارتفاعًا مقاسًا عند نقطة الإحداثيات؛ الموضع والمرجع الرأسي غير محددين.",
+        "evidence": [
+          {
+            "sourceKey": "arij-151090",
+            "url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Beit%20Furik_vp_en.pdf#page=5",
+            "physicalPdfPage": 5,
+            "supports": 520,
+            "unit": "m relative to sea level"
+          }
+        ]
+      },
+      "land_area": {
+        "proposedDatabaseValue": null,
+        "reportedHistoricalTotalDunums": 28552,
+        "status": "historical-total-unit-blocked",
+        "reason": "حدود الهيئات المحلية 2011؛ ملف أريج 2014",
+        "unitDecision": "DB unit is undocumented. Do not write until team agrees unit, precision and scope.",
+        "evidence": [
+          {
+            "sourceKey": "arij-151090",
+            "url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Beit%20Furik_vp_en.pdf#page=5",
+            "physicalPdfPage": 5,
+            "reportedTotal": 28552,
+            "builtUp": null,
+            "unit": "metric dunum",
+            "scope": "حدود الهيئات المحلية 2011؛ ملف أريج 2014",
+            "status": "historical-reported-total"
+          }
+        ]
+      },
+      "alternativesReviewed": [],
+      "neighborLinksReviewed": [
+        [
+          1,
+          22
+        ]
+      ]
+    },
+    {
+      "id": 2,
+      "pcbsCode": "151245",
+      "name_ar": "جماعين",
+      "name_en": "Jamma'in",
+      "governorateId": 1,
+      "governorate": "نابلس",
+      "existing": {
+        "name_origin": null,
+        "local_administration": null,
+        "elevation": 542,
+        "land_area": null
+      },
+      "name_origin": {
+        "proposedValue": null,
+        "status": "withheld",
+        "reason": "روايتا اجتماع العلماء والجيوش غير محسومتين.",
+        "evidence": [
+          {
+            "sourceKey": "arij-151245",
+            "url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Jamma%27in_vp_en.pdf#page=6",
+            "physicalPdfPage": 6,
+            "locator": "PDF page 6, History",
+            "role": "rejected narrative; not proof of origin"
+          }
+        ]
+      },
+      "local_administration": {
+        "proposedValue": "بلدية جماعين",
+        "status": "verified-in-2025-directory",
+        "officialAuthorityName": "جَمَّاعِين",
+        "authorityCode": "151245",
+        "authorityType": "مجلس بلدي ج",
+        "evidence": [
+          {
+            "sourceKey": "cec2025",
+            "url": "https://www.elections.ps/Portals/0/dalel2025.pdf#page=19",
+            "physicalPdfPage": 19,
+            "workbookUrl": "https://www.elections.ps/Portals/0/dalel2025ex.xlsx",
+            "sheet": "المحافظات",
+            "xml": "xl/worksheets/sheet3.xml",
+            "xlsxRow": 191,
+            "localityCells": "I191:J191",
+            "authorityColumns": "C / E / F; merged parent cells resolved",
+            "matchedLocalityCode": "151245"
+          }
+        ]
+      },
+      "elevation": {
+        "proposedMissingValue": null,
+        "effectiveValueAfterHypotheticalApproval": 542,
+        "status": "existing-value-confirmed-in-ARIJ",
+        "reason": "ارتفاع مبلغ عنه للتجمع، لا ارتفاعًا مقاسًا عند نقطة الإحداثيات؛ الموضع والمرجع الرأسي غير محددين.",
+        "evidence": [
+          {
+            "sourceKey": "arij-151245",
+            "url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Jamma%27in_vp_en.pdf#page=5",
+            "physicalPdfPage": 5,
+            "supports": 542,
+            "unit": "m relative to sea level"
+          }
+        ]
+      },
+      "land_area": {
+        "proposedDatabaseValue": null,
+        "reportedHistoricalTotalDunums": 19420,
+        "status": "historical-total-unit-blocked",
+        "reason": "حدود الهيئات المحلية 2011؛ ملف أريج 2014",
+        "unitDecision": "DB unit is undocumented. Do not write until team agrees unit, precision and scope.",
+        "evidence": [
+          {
+            "sourceKey": "arij-151245",
+            "url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Jamma%27in_vp_en.pdf#page=5",
+            "physicalPdfPage": 5,
+            "reportedTotal": 19420,
+            "builtUp": null,
+            "unit": "metric dunum",
+            "scope": "حدود الهيئات المحلية 2011؛ ملف أريج 2014",
+            "status": "historical-reported-total"
+          }
+        ]
+      },
+      "alternativesReviewed": [],
+      "neighborLinksReviewed": [
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          17
+        ]
+      ]
+    },
+    {
+      "id": 3,
+      "pcbsCode": "151185",
+      "name_ar": "حوارة",
+      "name_en": "Huwara",
+      "governorateId": 1,
+      "governorate": "نابلس",
+      "existing": {
+        "name_origin": null,
+        "local_administration": null,
+        "elevation": 503,
+        "land_area": null
+      },
+      "name_origin": {
+        "proposedValue": null,
+        "status": "withheld",
+        "reason": "اشتقاق سرياني/تربة بيضاء منقول بلا تأييد مستقل.",
+        "evidence": [
+          {
+            "sourceKey": "arij-151185",
+            "url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Huwwara_tp_en.pdf#page=6",
+            "physicalPdfPage": 6,
+            "locator": "PDF page 6, History",
+            "role": "rejected narrative; not proof of origin"
+          }
+        ]
+      },
+      "local_administration": {
+        "proposedValue": "بلدية حوارة",
+        "status": "verified-in-2025-directory",
+        "officialAuthorityName": "حُوَّارَة",
+        "authorityCode": "151185",
+        "authorityType": "مجلس بلدي ج",
+        "evidence": [
+          {
+            "sourceKey": "cec2025",
+            "url": "https://www.elections.ps/Portals/0/dalel2025.pdf#page=19",
+            "physicalPdfPage": 19,
+            "workbookUrl": "https://www.elections.ps/Portals/0/dalel2025ex.xlsx",
+            "sheet": "المحافظات",
+            "xml": "xl/worksheets/sheet3.xml",
+            "xlsxRow": 193,
+            "localityCells": "I193:J193",
+            "authorityColumns": "C / E / F; merged parent cells resolved",
+            "matchedLocalityCode": "151185"
+          }
+        ]
+      },
+      "elevation": {
+        "proposedMissingValue": null,
+        "effectiveValueAfterHypotheticalApproval": 503,
+        "status": "existing-value-confirmed-in-ARIJ",
+        "reason": "ارتفاع مبلغ عنه للتجمع، لا ارتفاعًا مقاسًا عند نقطة الإحداثيات؛ الموضع والمرجع الرأسي غير محددين.",
+        "evidence": [
+          {
+            "sourceKey": "arij-151185",
+            "url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Huwwara_tp_en.pdf#page=5",
+            "physicalPdfPage": 5,
+            "supports": 503,
+            "unit": "m relative to sea level"
+          }
+        ]
+      },
+      "land_area": {
+        "proposedDatabaseValue": null,
+        "reportedHistoricalTotalDunums": 8398,
+        "status": "historical-total-unit-blocked",
+        "reason": "حدود الهيئات المحلية 2011؛ ملف أريج 2014",
+        "unitDecision": "DB unit is undocumented. Do not write until team agrees unit, precision and scope.",
+        "evidence": [
+          {
+            "sourceKey": "arij-151185",
+            "url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Huwwara_tp_en.pdf#page=5",
+            "physicalPdfPage": 5,
+            "reportedTotal": 8398,
+            "builtUp": null,
+            "unit": "metric dunum",
+            "scope": "حدود الهيئات المحلية 2011؛ ملف أريج 2014",
+            "status": "historical-reported-total"
+          }
+        ]
+      },
+      "alternativesReviewed": [
+        {
+          "villageId": 3,
+          "name": "Huwwara",
+          "language": "en",
+          "name_type": "transliteration",
+          "evidence": [
+            {
+              "sourceKey": "pcbs2017",
+              "url": "https://www.pcbs.gov.ps/Downloads/book2498.pdf#page=42",
+              "physicalPdfPage": 42,
+              "locator": "Table 5, PCBS locality 151185"
+            }
+          ],
+          "note": "تهجئة إنجليزية للاسم الحالي، وليست اسمًا تاريخيًا."
+        }
+      ],
+      "neighborLinksReviewed": [
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": 4,
+      "pcbsCode": "201020",
+      "name_ar": "إماتين",
+      "name_en": "Immatin",
+      "governorateId": 2,
+      "governorate": "قلقيلية",
+      "existing": {
+        "name_origin": null,
+        "local_administration": null,
+        "elevation": null,
+        "land_area": null
+      },
+      "name_origin": {
+        "proposedValue": null,
+        "status": "withheld",
+        "reason": "روايتا المكان المرتفع وأمتين متعارضتان.",
+        "evidence": [
+          {
+            "sourceKey": "arij-201020",
+            "url": "http://vprofile.arij.org/qalqiliya/pdfs/vprofile/immatin_vp_en.pdf#page=6",
+            "physicalPdfPage": 6,
+            "locator": "PDF page 6, History",
+            "role": "rejected narrative; not proof of origin"
+          }
+        ]
+      },
+      "local_administration": {
+        "proposedValue": "مجلس قروي إماتين",
+        "status": "verified-in-2025-directory",
+        "officialAuthorityName": "إِمَّاتِين",
+        "authorityCode": "201020",
+        "authorityType": "مجلس قروي",
+        "evidence": [
+          {
+            "sourceKey": "cec2025",
+            "url": "https://www.elections.ps/Portals/0/dalel2025.pdf#page=22",
+            "physicalPdfPage": 22,
+            "workbookUrl": "https://www.elections.ps/Portals/0/dalel2025ex.xlsx",
+            "sheet": "المحافظات",
+            "xml": "xl/worksheets/sheet3.xml",
+            "xlsxRow": 243,
+            "localityCells": "I243:J243",
+            "authorityColumns": "C / E / F; merged parent cells resolved",
+            "matchedLocalityCode": "201020"
+          }
+        ]
+      },
+      "elevation": {
+        "proposedMissingValue": null,
+        "effectiveValueAfterHypotheticalApproval": null,
+        "status": "withheld",
+        "reason": "432–518 مترًا نطاق في ملف إماتين وفرعتا، ولا يمثل ارتفاعًا مفردًا موثقًا لإماتين الحالية.",
+        "evidence": [
+          {
+            "sourceKey": "arij-201020",
+            "url": "http://vprofile.arij.org/qalqiliya/pdfs/vprofile/immatin_vp_en.pdf#page=5",
+            "physicalPdfPage": 5,
+            "supports": "432–518 m"
+          }
+        ]
+      },
+      "land_area": {
+        "proposedDatabaseValue": null,
+        "reportedHistoricalTotalDunums": null,
+        "status": "scope-conflict-or-missing",
+        "reason": "9003 دونم في ملف إماتين وفرعتا القديم؛ لا تثبت مساحة إماتين وحدها بعد الفصل الإداري.",
+        "unitDecision": "DB unit is undocumented. Do not write until team agrees unit, precision and scope.",
+        "evidence": [
+          {
+            "sourceKey": "arij-201020",
+            "url": "http://vprofile.arij.org/qalqiliya/pdfs/vprofile/immatin_vp_en.pdf#page=12",
+            "physicalPdfPage": 12,
+            "reportedTotal": 9003,
+            "builtUp": 360,
+            "unit": "metric dunum",
+            "scope": "Immatin and Farata combined; excluded for current locality"
+          }
+        ]
+      },
+      "alternativesReviewed": [],
+      "neighborLinksReviewed": [
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          16
+        ]
+      ]
+    },
+    {
+      "id": 5,
+      "pcbsCode": "200945",
+      "name_ar": "جيت",
+      "name_en": "Jit",
+      "governorateId": 2,
+      "governorate": "قلقيلية",
+      "existing": {
+        "name_origin": null,
+        "local_administration": null,
+        "elevation": 501,
+        "land_area": null
+      },
+      "name_origin": {
+        "proposedValue": null,
+        "status": "withheld",
+        "reason": "اشتقاق لاتيني مزعوم غير مؤيد لغويًا.",
+        "evidence": [
+          {
+            "sourceKey": "arij-200945",
+            "url": "http://vprofile.arij.org/qalqiliya/pdfs/vprofile/jit_vp_en.pdf#page=6",
+            "physicalPdfPage": 6,
+            "locator": "PDF page 6, History",
+            "role": "rejected narrative; not proof of origin"
+          }
+        ]
+      },
+      "local_administration": {
+        "proposedValue": "مجلس قروي جيت",
+        "status": "verified-in-2025-directory",
+        "officialAuthorityName": "جِيْت",
+        "authorityCode": "200945",
+        "authorityType": "مجلس قروي",
+        "evidence": [
+          {
+            "sourceKey": "cec2025",
+            "url": "https://www.elections.ps/Portals/0/dalel2025.pdf#page=22",
+            "physicalPdfPage": 22,
+            "workbookUrl": "https://www.elections.ps/Portals/0/dalel2025ex.xlsx",
+            "sheet": "المحافظات",
+            "xml": "xl/worksheets/sheet3.xml",
+            "xlsxRow": 247,
+            "localityCells": "I247:J247",
+            "authorityColumns": "C / E / F; merged parent cells resolved",
+            "matchedLocalityCode": "200945"
+          }
+        ]
+      },
+      "elevation": {
+        "proposedMissingValue": null,
+        "effectiveValueAfterHypotheticalApproval": 501,
+        "status": "existing-value-confirmed-in-ARIJ",
+        "reason": "ارتفاع مبلغ عنه للتجمع، لا ارتفاعًا مقاسًا عند نقطة الإحداثيات؛ الموضع والمرجع الرأسي غير محددين.",
+        "evidence": [
+          {
+            "sourceKey": "arij-200945",
+            "url": "http://vprofile.arij.org/qalqiliya/pdfs/vprofile/jit_vp_en.pdf#page=5",
+            "physicalPdfPage": 5,
+            "supports": 501,
+            "unit": "m relative to sea level"
+          }
+        ]
+      },
+      "land_area": {
+        "proposedDatabaseValue": null,
+        "reportedHistoricalTotalDunums": 6354,
+        "status": "historical-total-unit-blocked",
+        "reason": "ARIJ GIS 2013",
+        "unitDecision": "DB unit is undocumented. Do not write until team agrees unit, precision and scope.",
+        "evidence": [
+          {
+            "sourceKey": "arij-200945",
+            "url": "http://vprofile.arij.org/qalqiliya/pdfs/vprofile/jit_vp_en.pdf#page=11",
+            "physicalPdfPage": 11,
+            "reportedTotal": 6354,
+            "builtUp": 222,
+            "unit": "metric dunum",
+            "scope": "ARIJ GIS 2013",
+            "status": "historical-reported-total"
+          }
+        ]
+      },
+      "alternativesReviewed": [],
+      "neighborLinksReviewed": [
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ]
+      ]
+    },
+    {
+      "id": 6,
+      "pcbsCode": "200925",
+      "name_ar": "كفر قدوم",
+      "name_en": "Kafr Qaddum",
+      "governorateId": 2,
+      "governorate": "قلقيلية",
+      "existing": {
+        "name_origin": null,
+        "local_administration": null,
+        "elevation": 379,
+        "land_area": null
+      },
+      "name_origin": {
+        "proposedValue": null,
+        "status": "withheld",
+        "reason": "الاشتقاق السرياني محتمل لا محسوم.",
+        "evidence": [
+          {
+            "sourceKey": "arij-200925",
+            "url": "http://vprofile.arij.org/qalqiliya/pdfs/vprofile/kafqaddum-vp-en.pdf#page=6",
+            "physicalPdfPage": 6,
+            "locator": "PDF page 6, History",
+            "role": "rejected narrative; not proof of origin"
+          }
+        ]
+      },
+      "local_administration": {
+        "proposedValue": "مجلس قروي كفر قدوم",
+        "status": "verified-in-2025-directory",
+        "officialAuthorityName": "كَفْر قَدُّوم",
+        "authorityCode": "200925",
+        "authorityType": "مجلس قروي",
+        "evidence": [
+          {
+            "sourceKey": "cec2025",
+            "url": "https://www.elections.ps/Portals/0/dalel2025.pdf#page=23",
+            "physicalPdfPage": 23,
+            "workbookUrl": "https://www.elections.ps/Portals/0/dalel2025ex.xlsx",
+            "sheet": "المحافظات",
+            "xml": "xl/worksheets/sheet3.xml",
+            "xlsxRow": 271,
+            "localityCells": "I271:J271",
+            "authorityColumns": "C / E / F; merged parent cells resolved",
+            "matchedLocalityCode": "200925"
+          }
+        ]
+      },
+      "elevation": {
+        "proposedMissingValue": null,
+        "effectiveValueAfterHypotheticalApproval": 379,
+        "status": "existing-value-confirmed-in-ARIJ",
+        "reason": "ارتفاع مبلغ عنه للتجمع، لا ارتفاعًا مقاسًا عند نقطة الإحداثيات؛ الموضع والمرجع الرأسي غير محددين.",
+        "evidence": [
+          {
+            "sourceKey": "arij-200925",
+            "url": "http://vprofile.arij.org/qalqiliya/pdfs/vprofile/kafqaddum-vp-en.pdf#page=5",
+            "physicalPdfPage": 5,
+            "supports": 379,
+            "unit": "m relative to sea level"
+          }
+        ]
+      },
+      "land_area": {
+        "proposedDatabaseValue": null,
+        "reportedHistoricalTotalDunums": 18783,
+        "status": "historical-total-unit-blocked",
+        "reason": "ARIJ GIS 2013",
+        "unitDecision": "DB unit is undocumented. Do not write until team agrees unit, precision and scope.",
+        "evidence": [
+          {
+            "sourceKey": "arij-200925",
+            "url": "http://vprofile.arij.org/qalqiliya/pdfs/vprofile/kafqaddum-vp-en.pdf#page=11",
+            "physicalPdfPage": 11,
+            "reportedTotal": 18783,
+            "builtUp": 396,
+            "unit": "metric dunum",
+            "scope": "ARIJ GIS 2013",
+            "status": "historical-reported-total"
+          }
+        ]
+      },
+      "alternativesReviewed": [],
+      "neighborLinksReviewed": [
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          6
+        ]
+      ]
+    },
+    {
+      "id": 7,
+      "pcbsCode": "010010",
+      "name_ar": "رمانة",
+      "name_en": "Rummana",
+      "governorateId": 3,
+      "governorate": "جنين",
+      "existing": {
+        "name_origin": null,
+        "local_administration": null,
+        "elevation": null,
+        "land_area": null
+      },
+      "name_origin": {
+        "proposedValue": null,
+        "status": "withheld",
+        "reason": "روايتا الرمان والزيتون الروماني غير محسومتين.",
+        "evidence": []
+      },
+      "local_administration": {
+        "proposedValue": "مجلس قروي رمانة",
+        "status": "verified-in-2025-directory",
+        "officialAuthorityName": "رُمَّانَة",
+        "authorityCode": "010010",
+        "authorityType": "مجلس قروي",
+        "evidence": [
+          {
+            "sourceKey": "cec2025",
+            "url": "https://www.elections.ps/Portals/0/dalel2025.pdf#page=11",
+            "physicalPdfPage": 11,
+            "workbookUrl": "https://www.elections.ps/Portals/0/dalel2025ex.xlsx",
+            "sheet": "المحافظات",
+            "xml": "xl/worksheets/sheet3.xml",
+            "xlsxRow": 48,
+            "localityCells": "I48:J48",
+            "authorityColumns": "C / E / F; merged parent cells resolved",
+            "matchedLocalityCode": "010010"
+          }
+        ]
+      },
+      "elevation": {
+        "proposedMissingValue": null,
+        "effectiveValueAfterHypotheticalApproval": null,
+        "status": "withheld",
+        "reason": "150 مترًا في PCBS مقابل 170 مترًا في دليل المسارات؛ موضع القياس غير محدد.",
+        "evidence": [
+          {
+            "sourceKey": "pcbsJenin",
+            "url": "https://www.pcbs.gov.ps/Downloads/book608.pdf#page=23",
+            "physicalPdfPage": 23,
+            "supports": 150,
+            "unit": "m relative to sea level"
+          },
+          {
+            "sourceKey": "rummanaGuide",
+            "url": "https://www.mahmiyat.ps/uploads/HSF_Guidebook_NC.pdf",
+            "supports": 170,
+            "locator": "قسم مسار رمانة، الصفحة المطبوعة 26"
+          }
+        ]
+      },
+      "land_area": {
+        "proposedDatabaseValue": null,
+        "reportedHistoricalTotalDunums": 9650,
+        "status": "historical-total-unit-blocked",
+        "reason": "دليل PCBS التاريخي؛ ليست مساحة ما قبل 1949",
+        "unitDecision": "DB unit is undocumented. Do not write until team agrees unit, precision and scope.",
+        "evidence": [
+          {
+            "sourceKey": "pcbsJenin",
+            "url": "https://www.pcbs.gov.ps/Downloads/book608.pdf#page=23",
+            "physicalPdfPage": 23,
+            "reportedTotal": 9650,
+            "builtUp": 224.2,
+            "unit": "metric dunum",
+            "scope": "دليل PCBS التاريخي؛ ليست مساحة ما قبل 1949",
+            "status": "historical-reported-total"
+          }
+        ]
+      },
+      "alternativesReviewed": [],
+      "neighborLinksReviewed": [
+        [
+          7,
+          8
+        ]
+      ]
+    },
+    {
+      "id": 8,
+      "pcbsCode": "010005",
+      "name_ar": "زبوبا",
+      "name_en": "Zububa",
+      "governorateId": 3,
+      "governorate": "جنين",
+      "existing": {
+        "name_origin": null,
+        "local_administration": null,
+        "elevation": null,
+        "land_area": null
+      },
+      "name_origin": {
+        "proposedValue": null,
+        "status": "withheld",
+        "reason": "لم يثبت أصل التسمية في المصادر المراجعة.",
+        "evidence": []
+      },
+      "local_administration": {
+        "proposedValue": "مجلس قروي زبوبا",
+        "status": "verified-in-2025-directory",
+        "officialAuthorityName": "زَبُوبَا",
+        "authorityCode": "010005",
+        "authorityType": "مجلس قروي",
+        "evidence": [
+          {
+            "sourceKey": "cec2025",
+            "url": "https://www.elections.ps/Portals/0/dalel2025.pdf#page=11",
+            "physicalPdfPage": 11,
+            "workbookUrl": "https://www.elections.ps/Portals/0/dalel2025ex.xlsx",
+            "sheet": "المحافظات",
+            "xml": "xl/worksheets/sheet3.xml",
+            "xlsxRow": 52,
+            "localityCells": "I52:J52",
+            "authorityColumns": "C / E / F; merged parent cells resolved",
+            "matchedLocalityCode": "010005"
+          }
+        ]
+      },
+      "elevation": {
+        "proposedMissingValue": 100,
+        "effectiveValueAfterHypotheticalApproval": 100,
+        "status": "new-historical-fill",
+        "reason": "ارتفاع مبلغ عنه للتجمع، لا ارتفاعًا مقاسًا عند نقطة الإحداثيات؛ الموضع والمرجع الرأسي غير محددين.",
+        "evidence": [
+          {
+            "sourceKey": "pcbsJenin",
+            "url": "https://www.pcbs.gov.ps/Downloads/book608.pdf#page=21",
+            "physicalPdfPage": 21,
+            "supports": 100,
+            "unit": "m relative to sea level"
+          }
+        ]
+      },
+      "land_area": {
+        "proposedDatabaseValue": null,
+        "reportedHistoricalTotalDunums": 1750,
+        "status": "historical-total-unit-blocked",
+        "reason": "دليل PCBS التاريخي",
+        "unitDecision": "DB unit is undocumented. Do not write until team agrees unit, precision and scope.",
+        "evidence": [
+          {
+            "sourceKey": "pcbsJenin",
+            "url": "https://www.pcbs.gov.ps/Downloads/book608.pdf#page=21",
+            "physicalPdfPage": 21,
+            "reportedTotal": 1750,
+            "builtUp": 253,
+            "unit": "metric dunum",
+            "scope": "دليل PCBS التاريخي",
+            "status": "historical-reported-total"
+          }
+        ]
+      },
+      "alternativesReviewed": [
+        {
+          "villageId": 8,
+          "name": "زبوبة",
+          "language": "ar",
+          "name_type": "alternative_spelling",
+          "evidence": [
+            {
+              "sourceKey": "pcbsJenin",
+              "url": "https://www.pcbs.gov.ps/Downloads/book608.pdf#page=21",
+              "physicalPdfPage": 21,
+              "locator": "عنوان التجمع"
+            }
+          ],
+          "note": "تهجئة في دليل أقدم للتجمع نفسه؛ ليست إثباتًا لتغيير تاريخي للاسم."
+        }
+      ],
+      "neighborLinksReviewed": [
+        [
+          7,
+          8
+        ]
+      ]
+    },
+    {
+      "id": 9,
+      "pcbsCode": "010030",
+      "name_ar": "الجلمة",
+      "name_en": "Al Jalama",
+      "governorateId": 3,
+      "governorate": "جنين",
+      "existing": {
+        "name_origin": null,
+        "local_administration": null,
+        "elevation": null,
+        "land_area": null
+      },
+      "name_origin": {
+        "proposedValue": null,
+        "status": "withheld",
+        "reason": "لم يثبت أصل التسمية في المصادر المراجعة.",
+        "evidence": []
+      },
+      "local_administration": {
+        "proposedValue": "مجلس قروي الجلمة",
+        "status": "verified-in-2025-directory",
+        "officialAuthorityName": "الجَلَمَة",
+        "authorityCode": "010030",
+        "authorityType": "مجلس قروي",
+        "evidence": [
+          {
+            "sourceKey": "cec2025",
+            "url": "https://www.elections.ps/Portals/0/dalel2025.pdf#page=10",
+            "physicalPdfPage": 10,
+            "workbookUrl": "https://www.elections.ps/Portals/0/dalel2025ex.xlsx",
+            "sheet": "المحافظات",
+            "xml": "xl/worksheets/sheet3.xml",
+            "xlsxRow": 5,
+            "localityCells": "I5:J5",
+            "authorityColumns": "C / E / F; merged parent cells resolved",
+            "matchedLocalityCode": "010030"
+          }
+        ]
+      },
+      "elevation": {
+        "proposedMissingValue": 120,
+        "effectiveValueAfterHypotheticalApproval": 120,
+        "status": "new-historical-fill",
+        "reason": "ارتفاع مبلغ عنه للتجمع، لا ارتفاعًا مقاسًا عند نقطة الإحداثيات؛ الموضع والمرجع الرأسي غير محددين.",
+        "evidence": [
+          {
+            "sourceKey": "pcbsJenin",
+            "url": "https://www.pcbs.gov.ps/Downloads/book608.pdf#page=31",
+            "physicalPdfPage": 31,
+            "supports": 120,
+            "unit": "m relative to sea level"
+          }
+        ]
+      },
+      "land_area": {
+        "proposedDatabaseValue": null,
+        "reportedHistoricalTotalDunums": 3700,
+        "status": "historical-total-unit-blocked",
+        "reason": "دليل PCBS التاريخي",
+        "unitDecision": "DB unit is undocumented. Do not write until team agrees unit, precision and scope.",
+        "evidence": [
+          {
+            "sourceKey": "pcbsJenin",
+            "url": "https://www.pcbs.gov.ps/Downloads/book608.pdf#page=31",
+            "physicalPdfPage": 31,
+            "reportedTotal": 3700,
+            "builtUp": 353,
+            "unit": "metric dunum",
+            "scope": "دليل PCBS التاريخي",
+            "status": "historical-reported-total"
+          }
+        ]
+      },
+      "alternativesReviewed": [],
+      "neighborLinksReviewed": []
+    },
+    {
+      "id": 10,
+      "pcbsCode": "050420",
+      "name_ar": "بردلة",
+      "name_en": "Bardala",
+      "governorateId": 4,
+      "governorate": "طوباس والأغوار الشمالية",
+      "existing": {
+        "name_origin": null,
+        "local_administration": null,
+        "elevation": -71,
+        "land_area": null
+      },
+      "name_origin": {
+        "proposedValue": null,
+        "status": "withheld",
+        "reason": "رواية بردويل الأمير غير مؤيدة بسجل تسمية.",
+        "evidence": [
+          {
+            "sourceKey": "arij-050420",
+            "url": "http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=97#page=4",
+            "physicalPdfPage": 4,
+            "locator": "PDF page 4, History",
+            "role": "rejected narrative; not proof of origin"
+          }
+        ]
+      },
+      "local_administration": {
+        "proposedValue": "مجلس قروي بردلة",
+        "status": "verified-in-2025-directory",
+        "officialAuthorityName": "بَرْدَلَة",
+        "authorityCode": "050420",
+        "authorityType": "مجلس قروي",
+        "evidence": [
+          {
+            "sourceKey": "cec2025",
+            "url": "https://www.elections.ps/Portals/0/dalel2025.pdf#page=14",
+            "physicalPdfPage": 14,
+            "workbookUrl": "https://www.elections.ps/Portals/0/dalel2025ex.xlsx",
+            "sheet": "المحافظات",
+            "xml": "xl/worksheets/sheet3.xml",
+            "xlsxRow": 104,
+            "localityCells": "I104:J104",
+            "authorityColumns": "C / E / F; merged parent cells resolved",
+            "matchedLocalityCode": "050420"
+          }
+        ]
+      },
+      "elevation": {
+        "proposedMissingValue": null,
+        "effectiveValueAfterHypotheticalApproval": -71,
+        "status": "existing-value-confirmed-in-ARIJ",
+        "reason": "ارتفاع مبلغ عنه للتجمع، لا ارتفاعًا مقاسًا عند نقطة الإحداثيات؛ الموضع والمرجع الرأسي غير محددين.",
+        "evidence": [
+          {
+            "sourceKey": "arij-050420",
+            "url": "http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=97#page=3",
+            "physicalPdfPage": 3,
+            "supports": -71,
+            "unit": "m relative to sea level"
+          }
+        ]
+      },
+      "land_area": {
+        "proposedDatabaseValue": null,
+        "reportedHistoricalTotalDunums": 20000,
+        "status": "historical-total-unit-blocked",
+        "reason": "أريج 2006",
+        "unitDecision": "DB unit is undocumented. Do not write until team agrees unit, precision and scope.",
+        "evidence": [
+          {
+            "sourceKey": "arij-050420",
+            "url": "http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=97#page=3",
+            "physicalPdfPage": 3,
+            "reportedTotal": 20000,
+            "builtUp": 480,
+            "unit": "metric dunum",
+            "scope": "أريج 2006",
+            "status": "historical-reported-total"
+          }
+        ]
+      },
+      "alternativesReviewed": [],
+      "neighborLinksReviewed": [
+        [
+          10,
+          11
+        ]
+      ]
+    },
+    {
+      "id": 11,
+      "pcbsCode": "050450",
+      "name_ar": "عين البيضا",
+      "name_en": "'Ein el Beida",
+      "governorateId": 4,
+      "governorate": "طوباس والأغوار الشمالية",
+      "existing": {
+        "name_origin": null,
+        "local_administration": null,
+        "elevation": -166,
+        "land_area": null
+      },
+      "name_origin": {
+        "proposedValue": null,
+        "status": "withheld",
+        "reason": "ارتباط الاسم بالعين رواية محلية دون تثبيت تاريخ التسمية.",
+        "evidence": [
+          {
+            "sourceKey": "arij-050450",
+            "url": "http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=98#page=4",
+            "physicalPdfPage": 4,
+            "locator": "PDF page 4, History",
+            "role": "rejected narrative; not proof of origin"
+          }
+        ]
+      },
+      "local_administration": {
+        "proposedValue": "مجلس قروي عين البيضا",
+        "status": "verified-in-2025-directory",
+        "officialAuthorityName": "عِيْن البَيْضَا",
+        "authorityCode": "050450",
+        "authorityType": "مجلس قروي",
+        "evidence": [
+          {
+            "sourceKey": "cec2025",
+            "url": "https://www.elections.ps/Portals/0/dalel2025.pdf#page=14",
+            "physicalPdfPage": 14,
+            "workbookUrl": "https://www.elections.ps/Portals/0/dalel2025ex.xlsx",
+            "sheet": "المحافظات",
+            "xml": "xl/worksheets/sheet3.xml",
+            "xlsxRow": 115,
+            "localityCells": "I115:J115",
+            "authorityColumns": "C / E / F; merged parent cells resolved",
+            "matchedLocalityCode": "050450"
+          }
+        ]
+      },
+      "elevation": {
+        "proposedMissingValue": null,
+        "effectiveValueAfterHypotheticalApproval": -166,
+        "status": "existing-value-confirmed-in-ARIJ",
+        "reason": "ارتفاع مبلغ عنه للتجمع، لا ارتفاعًا مقاسًا عند نقطة الإحداثيات؛ الموضع والمرجع الرأسي غير محددين.",
+        "evidence": [
+          {
+            "sourceKey": "arij-050450",
+            "url": "http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=98#page=3",
+            "physicalPdfPage": 3,
+            "supports": -166,
+            "unit": "m relative to sea level"
+          }
+        ]
+      },
+      "land_area": {
+        "proposedDatabaseValue": null,
+        "reportedHistoricalTotalDunums": 15000,
+        "status": "historical-total-unit-blocked",
+        "reason": "أريج 2006",
+        "unitDecision": "DB unit is undocumented. Do not write until team agrees unit, precision and scope.",
+        "evidence": [
+          {
+            "sourceKey": "arij-050450",
+            "url": "http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=98#page=3",
+            "physicalPdfPage": 3,
+            "reportedTotal": 15000,
+            "builtUp": 480,
+            "unit": "metric dunum",
+            "scope": "أريج 2006",
+            "status": "historical-reported-total"
+          }
+        ]
+      },
+      "alternativesReviewed": [
+        {
+          "villageId": 11,
+          "name": "عين البيضاء",
+          "language": "ar",
+          "name_type": "alternative_spelling",
+          "evidence": [
+            {
+              "sourceKey": "cec2007",
+              "url": "https://www.elections.ps/tabid/828/language/ar-PS/Default.aspx",
+              "locator": "جدول دائرة طوباس، عين البيضاء"
+            }
+          ],
+          "note": "تهجئة عربية موثقة؛ لا تعني هيئة إدارية مختلفة."
+        }
+      ],
+      "neighborLinksReviewed": [
+        [
+          10,
+          11
+        ]
+      ]
+    },
+    {
+      "id": 12,
+      "pcbsCode": "050550",
+      "name_ar": "تياسير",
+      "name_en": "Tayasir",
+      "governorateId": 4,
+      "governorate": "طوباس والأغوار الشمالية",
+      "existing": {
+        "name_origin": null,
+        "local_administration": null,
+        "elevation": 300,
+        "land_area": null
+      },
+      "name_origin": {
+        "proposedValue": null,
+        "status": "withheld",
+        "reason": "الاشتقاق الكنعاني المنقول غير مؤيد لغويًا.",
+        "evidence": [
+          {
+            "sourceKey": "arij-050550",
+            "url": "http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=104#page=4",
+            "physicalPdfPage": 4,
+            "locator": "PDF page 4, History",
+            "role": "rejected narrative; not proof of origin"
+          }
+        ]
+      },
+      "local_administration": {
+        "proposedValue": "مجلس قروي تياسير",
+        "status": "verified-in-2025-directory",
+        "officialAuthorityName": "تَياسِير",
+        "authorityCode": "050550",
+        "authorityType": "مجلس قروي",
+        "evidence": [
+          {
+            "sourceKey": "cec2025",
+            "url": "https://www.elections.ps/Portals/0/dalel2025.pdf#page=14",
+            "physicalPdfPage": 14,
+            "workbookUrl": "https://www.elections.ps/Portals/0/dalel2025ex.xlsx",
+            "sheet": "المحافظات",
+            "xml": "xl/worksheets/sheet3.xml",
+            "xlsxRow": 105,
+            "localityCells": "I105:J105",
+            "authorityColumns": "C / E / F; merged parent cells resolved",
+            "matchedLocalityCode": "050550"
+          }
+        ]
+      },
+      "elevation": {
+        "proposedMissingValue": null,
+        "effectiveValueAfterHypotheticalApproval": 300,
+        "status": "existing-value-confirmed-in-ARIJ",
+        "reason": "ارتفاع مبلغ عنه للتجمع، لا ارتفاعًا مقاسًا عند نقطة الإحداثيات؛ الموضع والمرجع الرأسي غير محددين.",
+        "evidence": [
+          {
+            "sourceKey": "arij-050550",
+            "url": "http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=104#page=3",
+            "physicalPdfPage": 3,
+            "supports": 300,
+            "unit": "m relative to sea level"
+          }
+        ]
+      },
+      "land_area": {
+        "proposedDatabaseValue": null,
+        "reportedHistoricalTotalDunums": 26000,
+        "status": "historical-total-unit-blocked",
+        "reason": "أريج 2006",
+        "unitDecision": "DB unit is undocumented. Do not write until team agrees unit, precision and scope.",
+        "evidence": [
+          {
+            "sourceKey": "arij-050550",
+            "url": "http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=104#page=3",
+            "physicalPdfPage": 3,
+            "reportedTotal": 26000,
+            "builtUp": 500,
+            "unit": "metric dunum",
+            "scope": "أريج 2006",
+            "status": "historical-reported-total"
+          }
+        ]
+      },
+      "alternativesReviewed": [],
+      "neighborLinksReviewed": []
+    },
+    {
+      "id": 13,
+      "pcbsCode": "100690",
+      "name_ar": "كفر اللبد",
+      "name_en": "Kafr al Labad",
+      "governorateId": 5,
+      "governorate": "طولكرم",
+      "existing": {
+        "name_origin": null,
+        "local_administration": null,
+        "elevation": null,
+        "land_area": null
+      },
+      "name_origin": {
+        "proposedValue": null,
+        "status": "withheld",
+        "reason": "لم يثبت أصل التسمية في المصادر المراجعة.",
+        "evidence": []
+      },
+      "local_administration": {
+        "proposedValue": "بلدية كفر اللبد",
+        "status": "verified-in-2025-directory",
+        "officialAuthorityName": "كَفْر اللَبَد",
+        "authorityCode": "100690",
+        "authorityType": "مجلس بلدي ج",
+        "evidence": [
+          {
+            "sourceKey": "cec2025",
+            "url": "https://www.elections.ps/Portals/0/dalel2025.pdf#page=17",
+            "physicalPdfPage": 17,
+            "workbookUrl": "https://www.elections.ps/Portals/0/dalel2025ex.xlsx",
+            "sheet": "المحافظات",
+            "xml": "xl/worksheets/sheet3.xml",
+            "xlsxRow": 157,
+            "localityCells": "I157:J157",
+            "authorityColumns": "C / E / F; merged parent cells resolved",
+            "matchedLocalityCode": "100690"
+          }
+        ]
+      },
+      "elevation": {
+        "proposedMissingValue": 320,
+        "effectiveValueAfterHypotheticalApproval": 320,
+        "status": "new-historical-fill",
+        "reason": "ارتفاع مبلغ عنه للتجمع، لا ارتفاعًا مقاسًا عند نقطة الإحداثيات؛ الموضع والمرجع الرأسي غير محددين.",
+        "evidence": [
+          {
+            "sourceKey": "pcbsTulkarm",
+            "url": "https://www.pcbs.gov.ps/Downloads/book619.pdf#page=73",
+            "physicalPdfPage": 73,
+            "supports": 320,
+            "unit": "m relative to sea level"
+          }
+        ]
+      },
+      "land_area": {
+        "proposedDatabaseValue": null,
+        "reportedHistoricalTotalDunums": null,
+        "status": "scope-conflict-or-missing",
+        "reason": "14757 دونم في PCBS مقابل 11917 دونم في LRC 2009؛ نطاق وتاريخ مختلفان محتملان، فلا يُختار أحدهما تلقائيًا.",
+        "unitDecision": "DB unit is undocumented. Do not write until team agrees unit, precision and scope.",
+        "evidence": [
+          {
+            "sourceKey": "pcbsTulkarm",
+            "url": "https://www.pcbs.gov.ps/Downloads/book619.pdf#page=73",
+            "physicalPdfPage": 73,
+            "reportedTotal": 14757,
+            "builtUp": 368,
+            "unit": "metric dunum"
+          },
+          {
+            "sourceKey": "labadLrc",
+            "url": "https://poica.org/2009/08/%D8%A3%D8%B9%D9%85%D8%A7%D9%84-%D8%AA%D9%88%D8%B3%D9%8A%D8%B9-%D9%81%D9%8A-%D9%85%D8%B3%D8%AA%D8%B9%D9%85%D8%B1%D8%A9-%D8%A3%D9%81%D9%86%D9%8A-%D8%AD%D9%8A%D9%81%D8%AA%D8%B3-%D8%B9%D9%84%D9%89/",
+            "reportedTotal": 11917,
+            "builtUp": 732,
+            "unit": "metric dunum",
+            "locator": "فقرة نبذة عن كفر اللبد"
+          }
+        ]
+      },
+      "alternativesReviewed": [],
+      "neighborLinksReviewed": []
+    },
+    {
+      "id": 14,
+      "pcbsCode": "100710",
+      "name_ar": "كفا",
+      "name_en": "Kafa",
+      "governorateId": 5,
+      "governorate": "طولكرم",
+      "existing": {
+        "name_origin": null,
+        "local_administration": null,
+        "elevation": null,
+        "land_area": null
+      },
+      "name_origin": {
+        "proposedValue": null,
+        "status": "withheld",
+        "reason": "لم يثبت أصل التسمية في المصادر المراجعة.",
+        "evidence": []
+      },
+      "local_administration": {
+        "proposedValue": "بلدية طولكرم",
+        "status": "verified-in-2025-directory",
+        "officialAuthorityName": "طُولكَرْم",
+        "authorityCode": "100645",
+        "authorityType": "مجلس بلدي أ",
+        "evidence": [
+          {
+            "sourceKey": "cec2025",
+            "url": "https://www.elections.ps/Portals/0/dalel2025.pdf#page=16",
+            "physicalPdfPage": 16,
+            "workbookUrl": "https://www.elections.ps/Portals/0/dalel2025ex.xlsx",
+            "sheet": "المحافظات",
+            "xml": "xl/worksheets/sheet3.xml",
+            "xlsxRow": 144,
+            "localityCells": "I144:J144",
+            "authorityColumns": "C / E / F; merged parent cells resolved",
+            "matchedLocalityCode": "100710"
+          }
+        ]
+      },
+      "elevation": {
+        "proposedMissingValue": 150,
+        "effectiveValueAfterHypotheticalApproval": 150,
+        "status": "new-historical-fill",
+        "reason": "ارتفاع مبلغ عنه للتجمع، لا ارتفاعًا مقاسًا عند نقطة الإحداثيات؛ الموضع والمرجع الرأسي غير محددين.",
+        "evidence": [
+          {
+            "sourceKey": "pcbsTulkarm",
+            "url": "https://www.pcbs.gov.ps/Downloads/book619.pdf#page=76",
+            "physicalPdfPage": 76,
+            "supports": 150,
+            "unit": "m relative to sea level"
+          }
+        ]
+      },
+      "land_area": {
+        "proposedDatabaseValue": null,
+        "reportedHistoricalTotalDunums": null,
+        "status": "scope-conflict-or-missing",
+        "reason": "لم تثبت مساحة إجمالية في المصادر المراجعة.",
+        "unitDecision": "DB unit is undocumented. Do not write until team agrees unit, precision and scope.",
+        "evidence": [
+          {
+            "sourceKey": "pcbsTulkarm",
+            "url": "https://www.pcbs.gov.ps/Downloads/book619.pdf#page=76",
+            "physicalPdfPage": 76,
+            "reportedTotal": null,
+            "builtUp": null,
+            "unit": "metric dunum"
+          }
+        ]
+      },
+      "alternativesReviewed": [],
+      "neighborLinksReviewed": []
+    },
+    {
+      "id": 15,
+      "pcbsCode": "100595",
+      "name_ar": "إكتابا",
+      "name_en": "Iktaba",
+      "governorateId": 5,
+      "governorate": "طولكرم",
+      "existing": {
+        "name_origin": null,
+        "local_administration": null,
+        "elevation": null,
+        "land_area": null
+      },
+      "name_origin": {
+        "proposedValue": null,
+        "status": "withheld",
+        "reason": "لم يثبت أصل التسمية في المصادر المراجعة.",
+        "evidence": []
+      },
+      "local_administration": {
+        "proposedValue": "مجلس قروي إكتابا",
+        "status": "verified-in-2025-directory",
+        "officialAuthorityName": "إكتَابَا",
+        "authorityCode": "100595",
+        "authorityType": "مجلس قروي",
+        "evidence": [
+          {
+            "sourceKey": "cec2025",
+            "url": "https://www.elections.ps/Portals/0/dalel2025.pdf#page=16",
+            "physicalPdfPage": 16,
+            "workbookUrl": "https://www.elections.ps/Portals/0/dalel2025ex.xlsx",
+            "sheet": "المحافظات",
+            "xml": "xl/worksheets/sheet3.xml",
+            "xlsxRow": 121,
+            "localityCells": "I121:J121",
+            "authorityColumns": "C / E / F; merged parent cells resolved",
+            "matchedLocalityCode": "100595"
+          }
+        ]
+      },
+      "elevation": {
+        "proposedMissingValue": 170,
+        "effectiveValueAfterHypotheticalApproval": 170,
+        "status": "new-historical-fill",
+        "reason": "ارتفاع مبلغ عنه للتجمع، لا ارتفاعًا مقاسًا عند نقطة الإحداثيات؛ الموضع والمرجع الرأسي غير محددين.",
+        "evidence": [
+          {
+            "sourceKey": "pcbsTulkarm",
+            "url": "https://www.pcbs.gov.ps/Downloads/book619.pdf#page=52",
+            "physicalPdfPage": 52,
+            "supports": 170,
+            "unit": "m relative to sea level"
+          }
+        ]
+      },
+      "land_area": {
+        "proposedDatabaseValue": null,
+        "reportedHistoricalTotalDunums": null,
+        "status": "scope-conflict-or-missing",
+        "reason": "177 دونم مساحة مبنية فقط؛ المساحة الإجمالية غير مثبتة.",
+        "unitDecision": "DB unit is undocumented. Do not write until team agrees unit, precision and scope.",
+        "evidence": [
+          {
+            "sourceKey": "pcbsTulkarm",
+            "url": "https://www.pcbs.gov.ps/Downloads/book619.pdf#page=52",
+            "physicalPdfPage": 52,
+            "reportedTotal": null,
+            "builtUp": 177,
+            "unit": "metric dunum"
+          }
+        ]
+      },
+      "alternativesReviewed": [],
+      "neighborLinksReviewed": []
+    },
+    {
+      "id": 16,
+      "pcbsCode": "251250",
+      "name_ar": "دير إستيا",
+      "name_en": "Deir Istiya",
+      "governorateId": 6,
+      "governorate": "سلفيت",
+      "existing": {
+        "name_origin": null,
+        "local_administration": null,
+        "elevation": 379,
+        "land_area": null
+      },
+      "name_origin": {
+        "proposedValue": null,
+        "status": "withheld",
+        "reason": "الاشتقاق السرياني مصاغ كاحتمال.",
+        "evidence": [
+          {
+            "sourceKey": "arij-251250",
+            "url": "http://vprofile.arij.org/salfit/pdfs/vprofile/Deir.pdf#page=6",
+            "physicalPdfPage": 6,
+            "locator": "PDF page 6, History",
+            "role": "rejected narrative; not proof of origin"
+          }
+        ]
+      },
+      "local_administration": {
+        "proposedValue": "بلدية دير إستيا",
+        "status": "verified-in-2025-directory",
+        "officialAuthorityName": "دِير إستْيا",
+        "authorityCode": "251250",
+        "authorityType": "مجلس بلدي ج",
+        "evidence": [
+          {
+            "sourceKey": "cec2025",
+            "url": "https://www.elections.ps/Portals/0/dalel2025.pdf#page=25",
+            "physicalPdfPage": 25,
+            "workbookUrl": "https://www.elections.ps/Portals/0/dalel2025ex.xlsx",
+            "sheet": "المحافظات",
+            "xml": "xl/worksheets/sheet3.xml",
+            "xlsxRow": 281,
+            "localityCells": "I281:J281",
+            "authorityColumns": "C / E / F; merged parent cells resolved",
+            "matchedLocalityCode": "251250"
+          }
+        ]
+      },
+      "elevation": {
+        "proposedMissingValue": null,
+        "effectiveValueAfterHypotheticalApproval": 379,
+        "status": "existing-value-confirmed-in-ARIJ",
+        "reason": "ارتفاع مبلغ عنه للتجمع، لا ارتفاعًا مقاسًا عند نقطة الإحداثيات؛ الموضع والمرجع الرأسي غير محددين.",
+        "evidence": [
+          {
+            "sourceKey": "arij-251250",
+            "url": "http://vprofile.arij.org/salfit/pdfs/vprofile/Deir.pdf#page=5",
+            "physicalPdfPage": 5,
+            "supports": 379,
+            "unit": "m relative to sea level"
+          }
+        ]
+      },
+      "land_area": {
+        "proposedDatabaseValue": null,
+        "reportedHistoricalTotalDunums": 34129,
+        "status": "historical-total-unit-blocked",
+        "reason": "ARIJ GIS 2012",
+        "unitDecision": "DB unit is undocumented. Do not write until team agrees unit, precision and scope.",
+        "evidence": [
+          {
+            "sourceKey": "arij-251250",
+            "url": "http://vprofile.arij.org/salfit/pdfs/vprofile/Deir.pdf#page=11",
+            "physicalPdfPage": 11,
+            "reportedTotal": 34129,
+            "builtUp": 492,
+            "unit": "metric dunum",
+            "scope": "ARIJ GIS 2012",
+            "status": "historical-reported-total"
+          }
+        ]
+      },
+      "alternativesReviewed": [],
+      "neighborLinksReviewed": [
+        [
+          4,
+          16
+        ]
+      ]
+    },
+    {
+      "id": 17,
+      "pcbsCode": "251300",
+      "name_ar": "مردا",
+      "name_en": "Marda",
+      "governorateId": 6,
+      "governorate": "سلفيت",
+      "existing": {
+        "name_origin": null,
+        "local_administration": null,
+        "elevation": 449,
+        "land_area": null
+      },
+      "name_origin": {
+        "proposedValue": null,
+        "status": "withheld",
+        "reason": "تفسيرات لغوية متنافسة.",
+        "evidence": [
+          {
+            "sourceKey": "arij-251300",
+            "url": "http://vprofile.arij.org/salfit/pdfs/vprofile/Marda_vp_en.pdf#page=6",
+            "physicalPdfPage": 6,
+            "locator": "PDF page 6, History",
+            "role": "rejected narrative; not proof of origin"
+          }
+        ]
+      },
+      "local_administration": {
+        "proposedValue": "مجلس قروي مردا",
+        "status": "verified-in-2025-directory",
+        "officialAuthorityName": "مَرْدَا",
+        "authorityCode": "251300",
+        "authorityType": "مجلس قروي",
+        "evidence": [
+          {
+            "sourceKey": "cec2025",
+            "url": "https://www.elections.ps/Portals/0/dalel2025.pdf#page=25",
+            "physicalPdfPage": 25,
+            "workbookUrl": "https://www.elections.ps/Portals/0/dalel2025ex.xlsx",
+            "sheet": "المحافظات",
+            "xml": "xl/worksheets/sheet3.xml",
+            "xlsxRow": 293,
+            "localityCells": "I293:J293",
+            "authorityColumns": "C / E / F; merged parent cells resolved",
+            "matchedLocalityCode": "251300"
+          }
+        ]
+      },
+      "elevation": {
+        "proposedMissingValue": null,
+        "effectiveValueAfterHypotheticalApproval": 449,
+        "status": "existing-value-confirmed-in-ARIJ",
+        "reason": "ارتفاع مبلغ عنه للتجمع، لا ارتفاعًا مقاسًا عند نقطة الإحداثيات؛ الموضع والمرجع الرأسي غير محددين.",
+        "evidence": [
+          {
+            "sourceKey": "arij-251300",
+            "url": "http://vprofile.arij.org/salfit/pdfs/vprofile/Marda_vp_en.pdf#page=5",
+            "physicalPdfPage": 5,
+            "supports": 449,
+            "unit": "m relative to sea level"
+          }
+        ]
+      },
+      "land_area": {
+        "proposedDatabaseValue": null,
+        "reportedHistoricalTotalDunums": 8816,
+        "status": "historical-total-unit-blocked",
+        "reason": "ARIJ GIS 2012",
+        "unitDecision": "DB unit is undocumented. Do not write until team agrees unit, precision and scope.",
+        "evidence": [
+          {
+            "sourceKey": "arij-251300",
+            "url": "http://vprofile.arij.org/salfit/pdfs/vprofile/Marda_vp_en.pdf#page=12",
+            "physicalPdfPage": 12,
+            "reportedTotal": 8816,
+            "builtUp": 279,
+            "unit": "metric dunum",
+            "scope": "ARIJ GIS 2012",
+            "status": "historical-reported-total"
+          }
+        ]
+      },
+      "alternativesReviewed": [],
+      "neighborLinksReviewed": [
+        [
+          2,
+          17
+        ]
+      ]
+    },
+    {
+      "id": 18,
+      "pcbsCode": "251425",
+      "name_ar": "كفر الديك",
+      "name_en": "Kafr ad Dik",
+      "governorateId": 6,
+      "governorate": "سلفيت",
+      "existing": {
+        "name_origin": null,
+        "local_administration": null,
+        "elevation": 375,
+        "land_area": null
+      },
+      "name_origin": {
+        "proposedValue": null,
+        "status": "withheld",
+        "reason": "قصة صاحب اسم الديك منقولة دون تأييد مستقل.",
+        "evidence": [
+          {
+            "sourceKey": "arij-251425",
+            "url": "http://vprofile.arij.org/salfit/pdfs/vprofile/Kafr%20ad%20Dik_tp_en.pdf#page=6",
+            "physicalPdfPage": 6,
+            "locator": "PDF page 6, History",
+            "role": "rejected narrative; not proof of origin"
+          }
+        ]
+      },
+      "local_administration": {
+        "proposedValue": "بلدية كفر الديك",
+        "status": "verified-in-2025-directory",
+        "officialAuthorityName": "كَفْر الدِيك",
+        "authorityCode": "251425",
+        "authorityType": "مجلس بلدي ج",
+        "evidence": [
+          {
+            "sourceKey": "cec2025",
+            "url": "https://www.elections.ps/Portals/0/dalel2025.pdf#page=25",
+            "physicalPdfPage": 25,
+            "workbookUrl": "https://www.elections.ps/Portals/0/dalel2025ex.xlsx",
+            "sheet": "المحافظات",
+            "xml": "xl/worksheets/sheet3.xml",
+            "xlsxRow": 291,
+            "localityCells": "I291:J291",
+            "authorityColumns": "C / E / F; merged parent cells resolved",
+            "matchedLocalityCode": "251425"
+          }
+        ]
+      },
+      "elevation": {
+        "proposedMissingValue": null,
+        "effectiveValueAfterHypotheticalApproval": 375,
+        "status": "existing-value-confirmed-in-ARIJ",
+        "reason": "ارتفاع مبلغ عنه للتجمع، لا ارتفاعًا مقاسًا عند نقطة الإحداثيات؛ الموضع والمرجع الرأسي غير محددين.",
+        "evidence": [
+          {
+            "sourceKey": "arij-251425",
+            "url": "http://vprofile.arij.org/salfit/pdfs/vprofile/Kafr%20ad%20Dik_tp_en.pdf#page=5",
+            "physicalPdfPage": 5,
+            "supports": 375,
+            "unit": "m relative to sea level"
+          }
+        ]
+      },
+      "land_area": {
+        "proposedDatabaseValue": null,
+        "reportedHistoricalTotalDunums": 15529,
+        "status": "historical-total-unit-blocked",
+        "reason": "ARIJ GIS 2012",
+        "unitDecision": "DB unit is undocumented. Do not write until team agrees unit, precision and scope.",
+        "evidence": [
+          {
+            "sourceKey": "arij-251425",
+            "url": "http://vprofile.arij.org/salfit/pdfs/vprofile/Kafr%20ad%20Dik_tp_en.pdf#page=11",
+            "physicalPdfPage": 11,
+            "reportedTotal": 15529,
+            "builtUp": 621,
+            "unit": "metric dunum",
+            "scope": "ARIJ GIS 2012",
+            "status": "historical-reported-total"
+          }
+        ]
+      },
+      "alternativesReviewed": [],
+      "neighborLinksReviewed": []
+    },
+    {
+      "id": 19,
+      "pcbsCode": "301760",
+      "name_ar": "بلعين",
+      "name_en": "Bil'in",
+      "governorateId": 7,
+      "governorate": "رام الله والبيرة",
+      "existing": {
+        "name_origin": null,
+        "local_administration": null,
+        "elevation": 350,
+        "land_area": null
+      },
+      "name_origin": {
+        "proposedValue": null,
+        "status": "withheld",
+        "reason": "قصة القائد الروماني غير مسندة بمرجع تاريخي محدد.",
+        "evidence": [
+          {
+            "sourceKey": "arij-301760",
+            "url": "http://vprofile.arij.org/ramallah/pdfs/vprofile/Bi%27lin.pdf#page=6",
+            "physicalPdfPage": 6,
+            "locator": "PDF page 6, History",
+            "role": "rejected narrative; not proof of origin"
+          }
+        ]
+      },
+      "local_administration": {
+        "proposedValue": "مجلس قروي بلعين",
+        "status": "verified-in-2025-directory",
+        "officialAuthorityName": "بِلْعِين",
+        "authorityCode": "301760",
+        "authorityType": "مجلس قروي",
+        "evidence": [
+          {
+            "sourceKey": "cec2025",
+            "url": "https://www.elections.ps/Portals/0/dalel2025.pdf#page=27",
+            "physicalPdfPage": 27,
+            "workbookUrl": "https://www.elections.ps/Portals/0/dalel2025ex.xlsx",
+            "sheet": "المحافظات",
+            "xml": "xl/worksheets/sheet3.xml",
+            "xlsxRow": 315,
+            "localityCells": "I315:J315",
+            "authorityColumns": "C / E / F; merged parent cells resolved",
+            "matchedLocalityCode": "301760"
+          }
+        ]
+      },
+      "elevation": {
+        "proposedMissingValue": null,
+        "effectiveValueAfterHypotheticalApproval": 350,
+        "status": "existing-value-confirmed-in-ARIJ",
+        "reason": "ارتفاع مبلغ عنه للتجمع، لا ارتفاعًا مقاسًا عند نقطة الإحداثيات؛ الموضع والمرجع الرأسي غير محددين.",
+        "evidence": [
+          {
+            "sourceKey": "arij-301760",
+            "url": "http://vprofile.arij.org/ramallah/pdfs/vprofile/Bi%27lin.pdf#page=5",
+            "physicalPdfPage": 5,
+            "supports": 350,
+            "unit": "m relative to sea level"
+          }
+        ]
+      },
+      "land_area": {
+        "proposedDatabaseValue": null,
+        "reportedHistoricalTotalDunums": 4659,
+        "status": "historical-total-unit-blocked",
+        "reason": "ARIJ GIS 2012",
+        "unitDecision": "DB unit is undocumented. Do not write until team agrees unit, precision and scope.",
+        "evidence": [
+          {
+            "sourceKey": "arij-301760",
+            "url": "http://vprofile.arij.org/ramallah/pdfs/vprofile/Bi%27lin.pdf#page=11",
+            "physicalPdfPage": 11,
+            "reportedTotal": 4659,
+            "builtUp": 390,
+            "unit": "metric dunum",
+            "scope": "ARIJ GIS 2012",
+            "status": "historical-reported-total"
+          }
+        ]
+      },
+      "alternativesReviewed": [],
+      "neighborLinksReviewed": [
+        [
+          19,
+          20
+        ]
+      ]
+    },
+    {
+      "id": 20,
+      "pcbsCode": "301755",
+      "name_ar": "كفر نعمة",
+      "name_en": "Kafr Ni'ma",
+      "governorateId": 7,
+      "governorate": "رام الله والبيرة",
+      "existing": {
+        "name_origin": null,
+        "local_administration": null,
+        "elevation": 494,
+        "land_area": null
+      },
+      "name_origin": {
+        "proposedValue": null,
+        "status": "withheld",
+        "reason": "قصة الزعيم نعمة غير مؤيدة بسجل مستقل.",
+        "evidence": [
+          {
+            "sourceKey": "arij-301755",
+            "url": "http://vprofile.arij.org/ramallah/pdfs/vprofile/Kafr%20Ni%27ma_vp_en.pdf#page=6",
+            "physicalPdfPage": 6,
+            "locator": "PDF page 6, History",
+            "role": "rejected narrative; not proof of origin"
+          }
+        ]
+      },
+      "local_administration": {
+        "proposedValue": "مجلس قروي كفر نعمة",
+        "status": "verified-in-2025-directory",
+        "officialAuthorityName": "كَفْر نِعْمَة",
+        "authorityCode": "301755",
+        "authorityType": "مجلس قروي",
+        "evidence": [
+          {
+            "sourceKey": "cec2025",
+            "url": "https://www.elections.ps/Portals/0/dalel2025.pdf#page=29",
+            "physicalPdfPage": 29,
+            "workbookUrl": "https://www.elections.ps/Portals/0/dalel2025ex.xlsx",
+            "sheet": "المحافظات",
+            "xml": "xl/worksheets/sheet3.xml",
+            "xlsxRow": 376,
+            "localityCells": "I376:J376",
+            "authorityColumns": "C / E / F; merged parent cells resolved",
+            "matchedLocalityCode": "301755"
+          }
+        ]
+      },
+      "elevation": {
+        "proposedMissingValue": null,
+        "effectiveValueAfterHypotheticalApproval": 494,
+        "status": "existing-value-confirmed-in-ARIJ",
+        "reason": "ارتفاع مبلغ عنه للتجمع، لا ارتفاعًا مقاسًا عند نقطة الإحداثيات؛ الموضع والمرجع الرأسي غير محددين.",
+        "evidence": [
+          {
+            "sourceKey": "arij-301755",
+            "url": "http://vprofile.arij.org/ramallah/pdfs/vprofile/Kafr%20Ni%27ma_vp_en.pdf#page=5",
+            "physicalPdfPage": 5,
+            "supports": 494,
+            "unit": "m relative to sea level"
+          }
+        ]
+      },
+      "land_area": {
+        "proposedDatabaseValue": null,
+        "reportedHistoricalTotalDunums": 8191,
+        "status": "historical-total-unit-blocked",
+        "reason": "ARIJ GIS 2012",
+        "unitDecision": "DB unit is undocumented. Do not write until team agrees unit, precision and scope.",
+        "evidence": [
+          {
+            "sourceKey": "arij-301755",
+            "url": "http://vprofile.arij.org/ramallah/pdfs/vprofile/Kafr%20Ni%27ma_vp_en.pdf#page=11",
+            "physicalPdfPage": 11,
+            "reportedTotal": 8191,
+            "builtUp": 860,
+            "unit": "metric dunum",
+            "scope": "ARIJ GIS 2012",
+            "status": "historical-reported-total"
+          }
+        ]
+      },
+      "alternativesReviewed": [],
+      "neighborLinksReviewed": [
+        [
+          19,
+          20
+        ]
+      ]
+    },
+    {
+      "id": 21,
+      "pcbsCode": "301850",
+      "name_ar": "بيت سيرا",
+      "name_en": "Beit Sira",
+      "governorateId": 7,
+      "governorate": "رام الله والبيرة",
+      "existing": {
+        "name_origin": null,
+        "local_administration": null,
+        "elevation": 285,
+        "land_area": null
+      },
+      "name_origin": {
+        "proposedValue": null,
+        "status": "withheld",
+        "reason": "روايات القوافل والاشتقاق الآرامي واليوناني غير محسومة.",
+        "evidence": [
+          {
+            "sourceKey": "arij-301850",
+            "url": "http://vprofile.arij.org/ramallah/pdfs/vprofile/Beit_Sira_vp_en.pdf#page=6",
+            "physicalPdfPage": 6,
+            "locator": "PDF page 6, History",
+            "role": "rejected narrative; not proof of origin"
+          }
+        ]
+      },
+      "local_administration": {
+        "proposedValue": "مجلس قروي بيت سيرا",
+        "status": "verified-in-2025-directory",
+        "officialAuthorityName": "بِيت سِيرَا",
+        "authorityCode": "301850",
+        "authorityType": "مجلس قروي",
+        "evidence": [
+          {
+            "sourceKey": "cec2025",
+            "url": "https://www.elections.ps/Portals/0/dalel2025.pdf#page=27",
+            "physicalPdfPage": 27,
+            "workbookUrl": "https://www.elections.ps/Portals/0/dalel2025ex.xlsx",
+            "sheet": "المحافظات",
+            "xml": "xl/worksheets/sheet3.xml",
+            "xlsxRow": 318,
+            "localityCells": "I318:J318",
+            "authorityColumns": "C / E / F; merged parent cells resolved",
+            "matchedLocalityCode": "301850"
+          }
+        ]
+      },
+      "elevation": {
+        "proposedMissingValue": null,
+        "effectiveValueAfterHypotheticalApproval": 285,
+        "status": "existing-value-confirmed-in-ARIJ",
+        "reason": "ارتفاع مبلغ عنه للتجمع، لا ارتفاعًا مقاسًا عند نقطة الإحداثيات؛ الموضع والمرجع الرأسي غير محددين.",
+        "evidence": [
+          {
+            "sourceKey": "arij-301850",
+            "url": "http://vprofile.arij.org/ramallah/pdfs/vprofile/Beit_Sira_vp_en.pdf#page=5",
+            "physicalPdfPage": 5,
+            "supports": 285,
+            "unit": "m relative to sea level"
+          }
+        ]
+      },
+      "land_area": {
+        "proposedDatabaseValue": null,
+        "reportedHistoricalTotalDunums": 5614,
+        "status": "historical-total-unit-blocked",
+        "reason": "ARIJ GIS 2012",
+        "unitDecision": "DB unit is undocumented. Do not write until team agrees unit, precision and scope.",
+        "evidence": [
+          {
+            "sourceKey": "arij-301850",
+            "url": "http://vprofile.arij.org/ramallah/pdfs/vprofile/Beit_Sira_vp_en.pdf#page=11",
+            "physicalPdfPage": 11,
+            "reportedTotal": 5614,
+            "builtUp": 357,
+            "unit": "metric dunum",
+            "scope": "ARIJ GIS 2012",
+            "status": "historical-reported-total"
+          }
+        ]
+      },
+      "alternativesReviewed": [],
+      "neighborLinksReviewed": []
+    },
+    {
+      "id": 22,
+      "pcbsCode": "351140",
+      "name_ar": "الجفتلك",
+      "name_en": "Al Jiftlik",
+      "governorateId": 8,
+      "governorate": "أريحا والأغوار",
+      "existing": {
+        "name_origin": null,
+        "local_administration": null,
+        "elevation": -189,
+        "land_area": null
+      },
+      "name_origin": {
+        "proposedValue": null,
+        "status": "withheld",
+        "reason": "المعنى المعجمي التركي لا يثبت وحده واقعة تسمية التجمع.",
+        "evidence": [
+          {
+            "sourceKey": "arij-351140",
+            "url": "http://vprofile.arij.org/jericho/pdfs/vprofile/Al%20Jiftlik_en_FINAL.pdf#page=6",
+            "physicalPdfPage": 6,
+            "locator": "PDF page 6, History",
+            "role": "rejected narrative; not proof of origin"
+          }
+        ]
+      },
+      "local_administration": {
+        "proposedValue": "مجلس قروي الجفتلك",
+        "status": "verified-in-2025-directory",
+        "officialAuthorityName": "الجِفْتْلِك",
+        "authorityCode": "351140",
+        "authorityType": "مجلس قروي",
+        "evidence": [
+          {
+            "sourceKey": "cec2025",
+            "url": "https://www.elections.ps/Portals/0/dalel2025.pdf#page=31",
+            "physicalPdfPage": 31,
+            "workbookUrl": "https://www.elections.ps/Portals/0/dalel2025ex.xlsx",
+            "sheet": "المحافظات",
+            "xml": "xl/worksheets/sheet3.xml",
+            "xlsxRow": 389,
+            "localityCells": "I389:J389",
+            "authorityColumns": "C / E / F; merged parent cells resolved",
+            "matchedLocalityCode": "351140"
+          }
+        ]
+      },
+      "elevation": {
+        "proposedMissingValue": null,
+        "effectiveValueAfterHypotheticalApproval": -189,
+        "status": "existing-value-confirmed-in-ARIJ",
+        "reason": "ارتفاع مبلغ عنه للتجمع، لا ارتفاعًا مقاسًا عند نقطة الإحداثيات؛ الموضع والمرجع الرأسي غير محددين.",
+        "evidence": [
+          {
+            "sourceKey": "arij-351140",
+            "url": "http://vprofile.arij.org/jericho/pdfs/vprofile/Al%20Jiftlik_en_FINAL.pdf#page=5",
+            "physicalPdfPage": 5,
+            "supports": -189,
+            "unit": "m relative to sea level"
+          }
+        ]
+      },
+      "land_area": {
+        "proposedDatabaseValue": null,
+        "reportedHistoricalTotalDunums": 185032,
+        "status": "historical-total-unit-blocked",
+        "reason": "ARIJ GIS 2011",
+        "unitDecision": "DB unit is undocumented. Do not write until team agrees unit, precision and scope.",
+        "evidence": [
+          {
+            "sourceKey": "arij-351140",
+            "url": "http://vprofile.arij.org/jericho/pdfs/vprofile/Al%20Jiftlik_en_FINAL.pdf#page=11",
+            "physicalPdfPage": 11,
+            "reportedTotal": 185032,
+            "builtUp": 972,
+            "unit": "metric dunum",
+            "scope": "ARIJ GIS 2011",
+            "status": "historical-reported-total"
+          }
+        ]
+      },
+      "alternativesReviewed": [],
+      "neighborLinksReviewed": [
+        [
+          1,
+          22
+        ],
+        [
+          22,
+          23
+        ]
+      ]
+    },
+    {
+      "id": 23,
+      "pcbsCode": "351510",
+      "name_ar": "فصايل",
+      "name_en": "Fasayil",
+      "governorateId": 8,
+      "governorate": "أريحا والأغوار",
+      "existing": {
+        "name_origin": null,
+        "local_administration": null,
+        "elevation": -281,
+        "land_area": null
+      },
+      "name_origin": {
+        "proposedValue": null,
+        "status": "withheld",
+        "reason": "رواية فرق الخيل غير مؤيدة؛ لا يُفترض تطابق التجمع مع موقع أثري قديم.",
+        "evidence": [
+          {
+            "sourceKey": "arij-351510",
+            "url": "http://vprofile.arij.org/jericho/pdfs/vprofile/Fasayil_vp_Final.pdf#page=6",
+            "physicalPdfPage": 6,
+            "locator": "PDF page 6, History",
+            "role": "rejected narrative; not proof of origin"
+          }
+        ]
+      },
+      "local_administration": {
+        "proposedValue": "مجلس قروي فصايل",
+        "status": "verified-in-2025-directory",
+        "officialAuthorityName": "فَصَايِل",
+        "authorityCode": "351510",
+        "authorityType": "مجلس قروي",
+        "evidence": [
+          {
+            "sourceKey": "cec2025",
+            "url": "https://www.elections.ps/Portals/0/dalel2025.pdf#page=31",
+            "physicalPdfPage": 31,
+            "workbookUrl": "https://www.elections.ps/Portals/0/dalel2025ex.xlsx",
+            "sheet": "المحافظات",
+            "xml": "xl/worksheets/sheet3.xml",
+            "xlsxRow": 394,
+            "localityCells": "I394:J394",
+            "authorityColumns": "C / E / F; merged parent cells resolved",
+            "matchedLocalityCode": "351510"
+          }
+        ]
+      },
+      "elevation": {
+        "proposedMissingValue": null,
+        "effectiveValueAfterHypotheticalApproval": -281,
+        "status": "existing-value-confirmed-in-ARIJ",
+        "reason": "ارتفاع مبلغ عنه للتجمع، لا ارتفاعًا مقاسًا عند نقطة الإحداثيات؛ الموضع والمرجع الرأسي غير محددين.",
+        "evidence": [
+          {
+            "sourceKey": "arij-351510",
+            "url": "http://vprofile.arij.org/jericho/pdfs/vprofile/Fasayil_vp_Final.pdf#page=5",
+            "physicalPdfPage": 5,
+            "supports": -281,
+            "unit": "m relative to sea level"
+          }
+        ]
+      },
+      "land_area": {
+        "proposedDatabaseValue": null,
+        "reportedHistoricalTotalDunums": 46826,
+        "status": "historical-total-unit-blocked",
+        "reason": "ARIJ GIS 2011؛ خطأ فرعي في عنوان مجموع الأراضي الصالحة للزراعة لا يغيّر الإجمالي المتطابق مع الفقرة",
+        "unitDecision": "DB unit is undocumented. Do not write until team agrees unit, precision and scope.",
+        "evidence": [
+          {
+            "sourceKey": "arij-351510",
+            "url": "http://vprofile.arij.org/jericho/pdfs/vprofile/Fasayil_vp_Final.pdf#page=11",
+            "physicalPdfPage": 11,
+            "reportedTotal": 46826,
+            "builtUp": 322,
+            "unit": "metric dunum",
+            "scope": "ARIJ GIS 2011؛ خطأ فرعي في عنوان مجموع الأراضي الصالحة للزراعة لا يغيّر الإجمالي المتطابق مع الفقرة",
+            "status": "historical-reported-total"
+          }
+        ]
+      },
+      "alternativesReviewed": [],
+      "neighborLinksReviewed": [
+        [
+          22,
+          23
+        ]
+      ]
+    },
+    {
+      "id": 24,
+      "pcbsCode": "351110",
+      "name_ar": "الزبيدات",
+      "name_en": "Az Zubeidat",
+      "governorateId": 8,
+      "governorate": "أريحا والأغوار",
+      "existing": {
+        "name_origin": null,
+        "local_administration": null,
+        "elevation": -275,
+        "land_area": null
+      },
+      "name_origin": {
+        "proposedValue": null,
+        "status": "withheld",
+        "reason": "نسبة الاسم للعشيرة منقولة؛ لم يثبت تاريخ التسمية استقلالًا.",
+        "evidence": [
+          {
+            "sourceKey": "arij-351110",
+            "url": "http://vprofile.arij.org/jericho/pdfs/vprofile/Az%20Zubeidat_en_Final.pdf#page=6",
+            "physicalPdfPage": 6,
+            "locator": "PDF page 6, History",
+            "role": "rejected narrative; not proof of origin"
+          }
+        ]
+      },
+      "local_administration": {
+        "proposedValue": "مجلس قروي الزبيدات",
+        "status": "verified-in-2025-directory",
+        "officialAuthorityName": "الزُبَيْدات",
+        "authorityCode": "351110",
+        "authorityType": "مجلس قروي",
+        "evidence": [
+          {
+            "sourceKey": "cec2025",
+            "url": "https://www.elections.ps/Portals/0/dalel2025.pdf#page=31",
+            "physicalPdfPage": 31,
+            "workbookUrl": "https://www.elections.ps/Portals/0/dalel2025ex.xlsx",
+            "sheet": "المحافظات",
+            "xml": "xl/worksheets/sheet3.xml",
+            "xlsxRow": 390,
+            "localityCells": "I390:J390",
+            "authorityColumns": "C / E / F; merged parent cells resolved",
+            "matchedLocalityCode": "351110"
+          }
+        ]
+      },
+      "elevation": {
+        "proposedMissingValue": null,
+        "effectiveValueAfterHypotheticalApproval": -275,
+        "status": "existing-value-confirmed-in-ARIJ",
+        "reason": "ارتفاع مبلغ عنه للتجمع، لا ارتفاعًا مقاسًا عند نقطة الإحداثيات؛ الموضع والمرجع الرأسي غير محددين.",
+        "evidence": [
+          {
+            "sourceKey": "arij-351110",
+            "url": "http://vprofile.arij.org/jericho/pdfs/vprofile/Az%20Zubeidat_en_Final.pdf#page=5",
+            "physicalPdfPage": 5,
+            "supports": -275,
+            "unit": "m relative to sea level"
+          }
+        ]
+      },
+      "land_area": {
+        "proposedDatabaseValue": null,
+        "reportedHistoricalTotalDunums": 4123,
+        "status": "historical-total-unit-blocked",
+        "reason": "ARIJ GIS 2011",
+        "unitDecision": "DB unit is undocumented. Do not write until team agrees unit, precision and scope.",
+        "evidence": [
+          {
+            "sourceKey": "arij-351110",
+            "url": "http://vprofile.arij.org/jericho/pdfs/vprofile/Az%20Zubeidat_en_Final.pdf#page=11",
+            "physicalPdfPage": 11,
+            "reportedTotal": 4123,
+            "builtUp": 131,
+            "unit": "metric dunum",
+            "scope": "ARIJ GIS 2011",
+            "status": "historical-reported-total"
+          }
+        ]
+      },
+      "alternativesReviewed": [],
+      "neighborLinksReviewed": []
+    },
+    {
+      "id": 25,
+      "pcbsCode": "401930",
+      "name_ar": "بيت دقو",
+      "name_en": "Beit Duqqu",
+      "governorateId": 9,
+      "governorate": "القدس",
+      "existing": {
+        "name_origin": null,
+        "local_administration": null,
+        "elevation": 664,
+        "land_area": null
+      },
+      "name_origin": {
+        "proposedValue": null,
+        "status": "withheld",
+        "reason": "قصة المؤسس الدقاق غير مؤيدة بسجل تأسيس.",
+        "evidence": [
+          {
+            "sourceKey": "arij-401930",
+            "url": "http://vprofile.arij.org/jerusalem/pdfs/vprofile/Beit%20Duqqu_EN.pdf#page=6",
+            "physicalPdfPage": 6,
+            "locator": "PDF page 6, History",
+            "role": "rejected narrative; not proof of origin"
+          }
+        ]
+      },
+      "local_administration": {
+        "proposedValue": "مجلس قروي بيت دقو",
+        "status": "verified-in-2025-directory",
+        "officialAuthorityName": "بِيت دُقُّو",
+        "authorityCode": "401930",
+        "authorityType": "مجلس قروي",
+        "evidence": [
+          {
+            "sourceKey": "cec2025",
+            "url": "https://www.elections.ps/Portals/0/dalel2025.pdf#page=33",
+            "physicalPdfPage": 33,
+            "workbookUrl": "https://www.elections.ps/Portals/0/dalel2025ex.xlsx",
+            "sheet": "المحافظات",
+            "xml": "xl/worksheets/sheet3.xml",
+            "xlsxRow": 416,
+            "localityCells": "I416:J416",
+            "authorityColumns": "C / E / F; merged parent cells resolved",
+            "matchedLocalityCode": "401930"
+          }
+        ]
+      },
+      "elevation": {
+        "proposedMissingValue": null,
+        "effectiveValueAfterHypotheticalApproval": 664,
+        "status": "existing-value-confirmed-in-ARIJ",
+        "reason": "ارتفاع مبلغ عنه للتجمع، لا ارتفاعًا مقاسًا عند نقطة الإحداثيات؛ الموضع والمرجع الرأسي غير محددين.",
+        "evidence": [
+          {
+            "sourceKey": "arij-401930",
+            "url": "http://vprofile.arij.org/jerusalem/pdfs/vprofile/Beit%20Duqqu_EN.pdf#page=5",
+            "physicalPdfPage": 5,
+            "supports": 664,
+            "unit": "m relative to sea level"
+          }
+        ]
+      },
+      "land_area": {
+        "proposedDatabaseValue": null,
+        "reportedHistoricalTotalDunums": 5512,
+        "status": "historical-total-unit-blocked",
+        "reason": "ARIJ GIS 2012",
+        "unitDecision": "DB unit is undocumented. Do not write until team agrees unit, precision and scope.",
+        "evidence": [
+          {
+            "sourceKey": "arij-401930",
+            "url": "http://vprofile.arij.org/jerusalem/pdfs/vprofile/Beit%20Duqqu_EN.pdf#page=11",
+            "physicalPdfPage": 11,
+            "reportedTotal": 5512,
+            "builtUp": 206,
+            "unit": "metric dunum",
+            "scope": "ARIJ GIS 2012",
+            "status": "historical-reported-total"
+          }
+        ]
+      },
+      "alternativesReviewed": [],
+      "neighborLinksReviewed": [
+        [
+          25,
+          26
+        ]
+      ]
+    },
+    {
+      "id": 26,
+      "pcbsCode": "401980",
+      "name_ar": "القبيبة",
+      "name_en": "Al Qubeiba",
+      "governorateId": 9,
+      "governorate": "القدس",
+      "existing": {
+        "name_origin": null,
+        "local_administration": null,
+        "elevation": 751,
+        "land_area": null
+      },
+      "name_origin": {
+        "proposedValue": null,
+        "status": "withheld",
+        "reason": "اشتقاق القباب مطروح كاحتمال.",
+        "evidence": [
+          {
+            "sourceKey": "arij-401980",
+            "url": "http://vprofile.arij.org/jerusalem/pdfs/vprofile/Al%20Qubeiba_EN.pdf#page=6",
+            "physicalPdfPage": 6,
+            "locator": "PDF page 6, History",
+            "role": "rejected narrative; not proof of origin"
+          }
+        ]
+      },
+      "local_administration": {
+        "proposedValue": "بلدية القبيبة",
+        "status": "verified-in-2025-directory",
+        "officialAuthorityName": "القُبَيْبَة",
+        "authorityCode": "401980",
+        "authorityType": "مجلس بلدي ج",
+        "evidence": [
+          {
+            "sourceKey": "cec2025",
+            "url": "https://www.elections.ps/Portals/0/dalel2025.pdf#page=33",
+            "physicalPdfPage": 33,
+            "workbookUrl": "https://www.elections.ps/Portals/0/dalel2025ex.xlsx",
+            "sheet": "المحافظات",
+            "xml": "xl/worksheets/sheet3.xml",
+            "xlsxRow": 410,
+            "localityCells": "I410:J410",
+            "authorityColumns": "C / E / F; merged parent cells resolved",
+            "matchedLocalityCode": "401980"
+          }
+        ]
+      },
+      "elevation": {
+        "proposedMissingValue": null,
+        "effectiveValueAfterHypotheticalApproval": 751,
+        "status": "existing-value-confirmed-in-ARIJ",
+        "reason": "ارتفاع مبلغ عنه للتجمع، لا ارتفاعًا مقاسًا عند نقطة الإحداثيات؛ الموضع والمرجع الرأسي غير محددين.",
+        "evidence": [
+          {
+            "sourceKey": "arij-401980",
+            "url": "http://vprofile.arij.org/jerusalem/pdfs/vprofile/Al%20Qubeiba_EN.pdf#page=5",
+            "physicalPdfPage": 5,
+            "supports": 751,
+            "unit": "m relative to sea level"
+          }
+        ]
+      },
+      "land_area": {
+        "proposedDatabaseValue": null,
+        "reportedHistoricalTotalDunums": 2160,
+        "status": "historical-total-unit-blocked",
+        "reason": "ARIJ GIS 2012",
+        "unitDecision": "DB unit is undocumented. Do not write until team agrees unit, precision and scope.",
+        "evidence": [
+          {
+            "sourceKey": "arij-401980",
+            "url": "http://vprofile.arij.org/jerusalem/pdfs/vprofile/Al%20Qubeiba_EN.pdf#page=11",
+            "physicalPdfPage": 11,
+            "reportedTotal": 2160,
+            "builtUp": 535,
+            "unit": "metric dunum",
+            "scope": "ARIJ GIS 2012",
+            "status": "historical-reported-total"
+          }
+        ]
+      },
+      "alternativesReviewed": [],
+      "neighborLinksReviewed": [
+        [
+          25,
+          26
+        ]
+      ]
+    },
+    {
+      "id": 27,
+      "pcbsCode": "402020",
+      "name_ar": "بيت سوريك",
+      "name_en": "Beit Surik",
+      "governorateId": 9,
+      "governorate": "القدس",
+      "existing": {
+        "name_origin": null,
+        "local_administration": null,
+        "elevation": null,
+        "land_area": null
+      },
+      "name_origin": {
+        "proposedValue": null,
+        "status": "withheld",
+        "reason": "لم يثبت أصل التسمية في المصادر المراجعة.",
+        "evidence": []
+      },
+      "local_administration": {
+        "proposedValue": "بلدية بيت سوريك",
+        "status": "verified-in-2025-directory",
+        "officialAuthorityName": "بِيت سُورِيك",
+        "authorityCode": "402020",
+        "authorityType": "مجلس بلدي ج",
+        "evidence": [
+          {
+            "sourceKey": "cec2025",
+            "url": "https://www.elections.ps/Portals/0/dalel2025.pdf#page=33",
+            "physicalPdfPage": 33,
+            "workbookUrl": "https://www.elections.ps/Portals/0/dalel2025ex.xlsx",
+            "sheet": "المحافظات",
+            "xml": "xl/worksheets/sheet3.xml",
+            "xlsxRow": 417,
+            "localityCells": "I417:J417",
+            "authorityColumns": "C / E / F; merged parent cells resolved",
+            "matchedLocalityCode": "402020"
+          }
+        ]
+      },
+      "elevation": {
+        "proposedMissingValue": null,
+        "effectiveValueAfterHypotheticalApproval": null,
+        "status": "withheld",
+        "reason": "عبارة 829 مترًا تحت سطح البحر في ملف أريج مشكوك في إشارتها؛ لا تُصحح إلى موجب بالتخمين.",
+        "evidence": [
+          {
+            "sourceKey": "arij-402020",
+            "url": "http://vprofile.arij.org/jerusalem/pdfs/vprofile/Beit%20Surik_Tp_En.pdf#page=5",
+            "physicalPdfPage": 5,
+            "supports": "829 m below sea level (suspect sign)"
+          }
+        ]
+      },
+      "land_area": {
+        "proposedDatabaseValue": null,
+        "reportedHistoricalTotalDunums": 5778,
+        "status": "historical-total-unit-blocked",
+        "reason": "ARIJ GIS 2012",
+        "unitDecision": "DB unit is undocumented. Do not write until team agrees unit, precision and scope.",
+        "evidence": [
+          {
+            "sourceKey": "arij-402020",
+            "url": "http://vprofile.arij.org/jerusalem/pdfs/vprofile/Beit%20Surik_Tp_En.pdf#page=11",
+            "physicalPdfPage": 11,
+            "reportedTotal": 5778,
+            "builtUp": 315,
+            "unit": "metric dunum",
+            "scope": "ARIJ GIS 2012",
+            "status": "historical-reported-total"
+          }
+        ]
+      },
+      "alternativesReviewed": [],
+      "neighborLinksReviewed": []
+    },
+    {
+      "id": 28,
+      "pcbsCode": "452175",
+      "name_ar": "بتير",
+      "name_en": "Battir",
+      "governorateId": 10,
+      "governorate": "بيت لحم",
+      "existing": {
+        "name_origin": null,
+        "local_administration": null,
+        "elevation": 761,
+        "land_area": null
+      },
+      "name_origin": {
+        "proposedValue": null,
+        "status": "withheld",
+        "reason": "روايتا باتارا وبيت الطيور غير محسومتين.",
+        "evidence": [
+          {
+            "sourceKey": "arij-452175",
+            "url": "http://vprofile.arij.org/bethlehem/pdfs/VP/Battir_vp_en.pdf#page=6",
+            "physicalPdfPage": 6,
+            "locator": "PDF page 6, History",
+            "role": "rejected narrative; not proof of origin"
+          }
+        ]
+      },
+      "local_administration": {
+        "proposedValue": "بلدية بتير",
+        "status": "verified-in-2025-directory",
+        "officialAuthorityName": "بَتِّير",
+        "authorityCode": "452175",
+        "authorityType": "مجلس بلدي ج",
+        "evidence": [
+          {
+            "sourceKey": "cec2025",
+            "url": "https://www.elections.ps/Portals/0/dalel2025.pdf#page=35",
+            "physicalPdfPage": 35,
+            "workbookUrl": "https://www.elections.ps/Portals/0/dalel2025ex.xlsx",
+            "sheet": "المحافظات",
+            "xml": "xl/worksheets/sheet3.xml",
+            "xlsxRow": 448,
+            "localityCells": "I448:J448",
+            "authorityColumns": "C / E / F; merged parent cells resolved",
+            "matchedLocalityCode": "452175"
+          }
+        ]
+      },
+      "elevation": {
+        "proposedMissingValue": null,
+        "effectiveValueAfterHypotheticalApproval": 761,
+        "status": "existing-value-confirmed-in-ARIJ",
+        "reason": "ارتفاع مبلغ عنه للتجمع، لا ارتفاعًا مقاسًا عند نقطة الإحداثيات؛ الموضع والمرجع الرأسي غير محددين.",
+        "evidence": [
+          {
+            "sourceKey": "arij-452175",
+            "url": "http://vprofile.arij.org/bethlehem/pdfs/VP/Battir_vp_en.pdf#page=5",
+            "physicalPdfPage": 5,
+            "supports": 761,
+            "unit": "m relative to sea level"
+          }
+        ]
+      },
+      "land_area": {
+        "proposedDatabaseValue": null,
+        "reportedHistoricalTotalDunums": 6795,
+        "status": "qualified-total-unit-blocked",
+        "reason": "ARIJ GIS 2008؛ فقرة بتير صريحة لكن عنوان جدول الاستعمالات يسمي وادي رحال خطأً؛ رقم مشروط بتأييد إضافي",
+        "unitDecision": "DB unit is undocumented. Do not write until team agrees unit, precision and scope.",
+        "evidence": [
+          {
+            "sourceKey": "arij-452175",
+            "url": "http://vprofile.arij.org/bethlehem/pdfs/VP/Battir_vp_en.pdf#page=11",
+            "physicalPdfPage": 11,
+            "reportedTotal": 6795,
+            "builtUp": 159,
+            "unit": "metric dunum",
+            "scope": "ARIJ GIS 2008؛ فقرة بتير صريحة لكن عنوان جدول الاستعمالات يسمي وادي رحال خطأً؛ رقم مشروط بتأييد إضافي",
+            "status": "qualified-table-caption-conflict"
+          }
+        ]
+      },
+      "alternativesReviewed": [],
+      "neighborLinksReviewed": []
+    },
+    {
+      "id": 29,
+      "pcbsCode": "452300",
+      "name_ar": "إرطاس",
+      "name_en": "Artas",
+      "governorateId": 10,
+      "governorate": "بيت لحم",
+      "existing": {
+        "name_origin": null,
+        "local_administration": null,
+        "elevation": 732,
+        "land_area": null
+      },
+      "name_origin": {
+        "proposedValue": "اسمها مشتق من «هورتوس» اللاتينية، ومعناها الحديقة.",
+        "status": "documented-academic-derivation",
+        "reason": "اقتُصر على الاشتقاق اللاتيني المشترك؛ لم تُعتمد القصص الدينية أو Artasium.",
+        "evidence": [
+          {
+            "sourceKey": "nameArtas2009",
+            "url": "https://ciaotest.cc.columbia.edu/journals/jps/v38i4/f_0025852_21144.pdf#page=2",
+            "physicalPdfPage": 2
+          },
+          {
+            "sourceKey": "nameArtas2014",
+            "url": "https://www.fime.fi/wp-content/uploads/2017/02/Levant-Letters-1-2014.pdf#page=1",
+            "physicalPdfPage": 1
+          }
+        ]
+      },
+      "local_administration": {
+        "proposedValue": "مجلس قروي إرطاس",
+        "status": "verified-in-2025-directory",
+        "officialAuthorityName": "إرْطَاس",
+        "authorityCode": "452300",
+        "authorityType": "مجلس قروي",
+        "evidence": [
+          {
+            "sourceKey": "cec2025",
+            "url": "https://www.elections.ps/Portals/0/dalel2025.pdf#page=35",
+            "physicalPdfPage": 35,
+            "workbookUrl": "https://www.elections.ps/Portals/0/dalel2025ex.xlsx",
+            "sheet": "المحافظات",
+            "xml": "xl/worksheets/sheet3.xml",
+            "xlsxRow": 446,
+            "localityCells": "I446:J446",
+            "authorityColumns": "C / E / F; merged parent cells resolved",
+            "matchedLocalityCode": "452300"
+          }
+        ]
+      },
+      "elevation": {
+        "proposedMissingValue": null,
+        "effectiveValueAfterHypotheticalApproval": 732,
+        "status": "existing-value-confirmed-in-ARIJ",
+        "reason": "ارتفاع مبلغ عنه للتجمع، لا ارتفاعًا مقاسًا عند نقطة الإحداثيات؛ الموضع والمرجع الرأسي غير محددين.",
+        "evidence": [
+          {
+            "sourceKey": "arij-452300",
+            "url": "http://vprofile.arij.org/bethlehem/pdfs/VP/Artas_vp_en.pdf#page=5",
+            "physicalPdfPage": 5,
+            "supports": 732,
+            "unit": "m relative to sea level"
+          }
+        ]
+      },
+      "land_area": {
+        "proposedDatabaseValue": null,
+        "reportedHistoricalTotalDunums": 3514,
+        "status": "historical-total-unit-blocked",
+        "reason": "ARIJ GIS 2008",
+        "unitDecision": "DB unit is undocumented. Do not write until team agrees unit, precision and scope.",
+        "evidence": [
+          {
+            "sourceKey": "arij-452300",
+            "url": "http://vprofile.arij.org/bethlehem/pdfs/VP/Artas_vp_en.pdf#page=11",
+            "physicalPdfPage": 11,
+            "reportedTotal": 3514,
+            "builtUp": 180,
+            "unit": "metric dunum",
+            "scope": "ARIJ GIS 2008",
+            "status": "historical-reported-total"
+          }
+        ]
+      },
+      "alternativesReviewed": [
+        {
+          "villageId": 29,
+          "name": "Ertas",
+          "language": "en",
+          "name_type": "transliteration",
+          "evidence": [
+            {
+              "sourceKey": "geonames",
+              "url": "https://download.geonames.org/export/dump/PS.zip",
+              "locator": "PS.txt row geonameid 284868, alternate names column",
+              "featureClass": "P",
+              "featureCode": "PPL",
+              "countryCode": "PS",
+              "latitude": 31.68939,
+              "longitude": 35.18681,
+              "modified": "2023-11-13",
+              "gazetteerUrl": "https://www.geonames.org/284868"
+            }
+          ],
+          "note": "نقل لاتيني في معجم جغرافي؛ ليس إثباتًا لاسم تاريخي. حقل الارتفاع فارغ و708 قيمة DEM، فلا تُستخدم لتعديل 732 مترًا."
+        }
+      ],
+      "neighborLinksReviewed": []
+    },
+    {
+      "id": 30,
+      "pcbsCode": "452235",
+      "name_ar": "وادي فوكين",
+      "name_en": "Wadi Fukin",
+      "governorateId": 10,
+      "governorate": "بيت لحم",
+      "existing": {
+        "name_origin": null,
+        "local_administration": null,
+        "elevation": 643,
+        "land_area": null
+      },
+      "name_origin": {
+        "proposedValue": null,
+        "status": "withheld",
+        "reason": "سلسلة اشتقاق آرامي بلا مرجع لغوي محدد.",
+        "evidence": [
+          {
+            "sourceKey": "arij-452235",
+            "url": "http://vprofile.arij.org/bethlehem/pdfs/VP/Wadi%20Fukin_vp_en.pdf#page=6",
+            "physicalPdfPage": 6,
+            "locator": "PDF page 6, History",
+            "role": "rejected narrative; not proof of origin"
+          }
+        ]
+      },
+      "local_administration": {
+        "proposedValue": "مجلس قروي وادي فوكين",
+        "status": "verified-in-2025-directory",
+        "officialAuthorityName": "وادي فُوكِين",
+        "authorityCode": "452235",
+        "authorityType": "مجلس قروي",
+        "evidence": [
+          {
+            "sourceKey": "cec2025",
+            "url": "https://www.elections.ps/Portals/0/dalel2025.pdf#page=36",
+            "physicalPdfPage": 36,
+            "workbookUrl": "https://www.elections.ps/Portals/0/dalel2025ex.xlsx",
+            "sheet": "المحافظات",
+            "xml": "xl/worksheets/sheet3.xml",
+            "xlsxRow": 485,
+            "localityCells": "I485:J485",
+            "authorityColumns": "C / E / F; merged parent cells resolved",
+            "matchedLocalityCode": "452235"
+          }
+        ]
+      },
+      "elevation": {
+        "proposedMissingValue": null,
+        "effectiveValueAfterHypotheticalApproval": 643,
+        "status": "existing-value-confirmed-in-ARIJ",
+        "reason": "ارتفاع مبلغ عنه للتجمع، لا ارتفاعًا مقاسًا عند نقطة الإحداثيات؛ الموضع والمرجع الرأسي غير محددين.",
+        "evidence": [
+          {
+            "sourceKey": "arij-452235",
+            "url": "http://vprofile.arij.org/bethlehem/pdfs/VP/Wadi%20Fukin_vp_en.pdf#page=5",
+            "physicalPdfPage": 5,
+            "supports": 643,
+            "unit": "m relative to sea level"
+          }
+        ]
+      },
+      "land_area": {
+        "proposedDatabaseValue": null,
+        "reportedHistoricalTotalDunums": 3262,
+        "status": "historical-total-unit-blocked",
+        "reason": "ARIJ GIS 2009",
+        "unitDecision": "DB unit is undocumented. Do not write until team agrees unit, precision and scope.",
+        "evidence": [
+          {
+            "sourceKey": "arij-452235",
+            "url": "http://vprofile.arij.org/bethlehem/pdfs/VP/Wadi%20Fukin_vp_en.pdf#page=11",
+            "physicalPdfPage": 11,
+            "reportedTotal": 3262,
+            "builtUp": 51,
+            "unit": "metric dunum",
+            "scope": "ARIJ GIS 2009",
+            "status": "historical-reported-total"
+          }
+        ]
+      },
+      "alternativesReviewed": [],
+      "neighborLinksReviewed": []
+    },
+    {
+      "id": 31,
+      "pcbsCode": "502680",
+      "name_ar": "بيت عينون",
+      "name_en": "Beit E’inun",
+      "governorateId": 11,
+      "governorate": "الخليل",
+      "existing": {
+        "name_origin": null,
+        "local_administration": null,
+        "elevation": null,
+        "land_area": null
+      },
+      "name_origin": {
+        "proposedValue": null,
+        "status": "withheld",
+        "reason": "لم يثبت أصل التسمية في المصادر المراجعة.",
+        "evidence": []
+      },
+      "local_administration": {
+        "proposedValue": "بلدية سعير",
+        "status": "verified-in-2025-directory",
+        "officialAuthorityName": "سَعِيْر",
+        "authorityCode": "502620",
+        "authorityType": "مجلس بلدي ب",
+        "evidence": [
+          {
+            "sourceKey": "cec2025",
+            "url": "https://www.elections.ps/Portals/0/dalel2025.pdf#page=41",
+            "physicalPdfPage": 41,
+            "workbookUrl": "https://www.elections.ps/Portals/0/dalel2025ex.xlsx",
+            "sheet": "المحافظات",
+            "xml": "xl/worksheets/sheet3.xml",
+            "xlsxRow": 590,
+            "localityCells": "I590:J590",
+            "authorityColumns": "C / E / F; merged parent cells resolved",
+            "matchedLocalityCode": "502680"
+          }
+        ]
+      },
+      "elevation": {
+        "proposedMissingValue": 960,
+        "effectiveValueAfterHypotheticalApproval": 960,
+        "status": "new-historical-fill",
+        "reason": "ارتفاع مبلغ عنه للتجمع، لا ارتفاعًا مقاسًا عند نقطة الإحداثيات؛ الموضع والمرجع الرأسي غير محددين.",
+        "evidence": [
+          {
+            "sourceKey": "pcbsHebron",
+            "url": "https://www.pcbs.gov.ps/Downloads/book627.pdf#page=82",
+            "physicalPdfPage": 82,
+            "supports": 960,
+            "unit": "m relative to sea level"
+          }
+        ]
+      },
+      "land_area": {
+        "proposedDatabaseValue": null,
+        "reportedHistoricalTotalDunums": null,
+        "status": "scope-conflict-or-missing",
+        "reason": "225 دونم مساحة مبنية فقط؛ المساحة الإجمالية غير مثبتة.",
+        "unitDecision": "DB unit is undocumented. Do not write until team agrees unit, precision and scope.",
+        "evidence": [
+          {
+            "sourceKey": "pcbsHebron",
+            "url": "https://www.pcbs.gov.ps/Downloads/book627.pdf#page=82",
+            "physicalPdfPage": 82,
+            "reportedTotal": null,
+            "builtUp": 225,
+            "unit": "metric dunum"
+          }
+        ]
+      },
+      "alternativesReviewed": [],
+      "neighborLinksReviewed": []
+    },
+    {
+      "id": 32,
+      "pcbsCode": "502765",
+      "name_ar": "بيت مقدوم",
+      "name_en": "Beit Maqdum",
+      "governorateId": 11,
+      "governorate": "الخليل",
+      "existing": {
+        "name_origin": null,
+        "local_administration": null,
+        "elevation": null,
+        "land_area": null
+      },
+      "name_origin": {
+        "proposedValue": null,
+        "status": "withheld",
+        "reason": "لم يثبت أصل التسمية في المصادر المراجعة.",
+        "evidence": []
+      },
+      "local_administration": {
+        "proposedValue": "بلدية الكوم المورق",
+        "status": "verified-in-2025-directory",
+        "officialAuthorityName": "الكُوم المُوَرَّقْ",
+        "authorityCode": "502770",
+        "authorityType": "مجلس بلدي ج",
+        "evidence": [
+          {
+            "sourceKey": "cec2025",
+            "url": "https://www.elections.ps/Portals/0/dalel2025.pdf#page=39",
+            "physicalPdfPage": 39,
+            "workbookUrl": "https://www.elections.ps/Portals/0/dalel2025ex.xlsx",
+            "sheet": "المحافظات",
+            "xml": "xl/worksheets/sheet3.xml",
+            "xlsxRow": 534,
+            "localityCells": "I534:J534",
+            "authorityColumns": "C / E / F; merged parent cells resolved",
+            "matchedLocalityCode": "502765"
+          }
+        ]
+      },
+      "elevation": {
+        "proposedMissingValue": 450,
+        "effectiveValueAfterHypotheticalApproval": 450,
+        "status": "new-historical-fill",
+        "reason": "ارتفاع مبلغ عنه للتجمع، لا ارتفاعًا مقاسًا عند نقطة الإحداثيات؛ الموضع والمرجع الرأسي غير محددين.",
+        "evidence": [
+          {
+            "sourceKey": "pcbsHebron",
+            "url": "https://www.pcbs.gov.ps/Downloads/book627.pdf#page=100",
+            "physicalPdfPage": 100,
+            "supports": 450,
+            "unit": "m relative to sea level"
+          }
+        ]
+      },
+      "land_area": {
+        "proposedDatabaseValue": null,
+        "reportedHistoricalTotalDunums": null,
+        "status": "scope-conflict-or-missing",
+        "reason": "133 دونم مساحة مبنية في PCBS؛ 7000 دونم في أريج مجموع أربع تجمعات، وليست مساحة بيت مقدوم منفردة.",
+        "unitDecision": "DB unit is undocumented. Do not write until team agrees unit, precision and scope.",
+        "evidence": [
+          {
+            "sourceKey": "pcbsHebron",
+            "url": "https://www.pcbs.gov.ps/Downloads/book627.pdf#page=100",
+            "physicalPdfPage": 100,
+            "reportedTotal": null,
+            "builtUp": 133,
+            "unit": "metric dunum"
+          },
+          {
+            "sourceKey": "arij-502765",
+            "url": "http://vprofile.arij.org/hebron/pdfs/Al%20Kum-Al%20Muwaraq-Beit%20Maqdum-humsa_pr_en.pdf#page=5",
+            "physicalPdfPage": 5,
+            "reportedTotal": 7000,
+            "builtUp": 400,
+            "unit": "metric dunum",
+            "scope": "Al Kum, Al Muwarraq, Beit Maqdum and Humsa combined; excluded"
+          }
+        ]
+      },
+      "alternativesReviewed": [],
+      "neighborLinksReviewed": []
+    },
+    {
+      "id": 33,
+      "pcbsCode": "502855",
+      "name_ar": "قلقس",
+      "name_en": "Qalqas",
+      "governorateId": 11,
+      "governorate": "الخليل",
+      "existing": {
+        "name_origin": null,
+        "local_administration": null,
+        "elevation": 850,
+        "land_area": null
+      },
+      "name_origin": {
+        "proposedValue": null,
+        "status": "withheld",
+        "reason": "لم يثبت أصل التسمية في المصادر المراجعة.",
+        "evidence": []
+      },
+      "local_administration": {
+        "proposedValue": "بلدية الخليل",
+        "status": "verified-in-2025-directory",
+        "officialAuthorityName": "الخَليل",
+        "authorityCode": "502780",
+        "authorityType": "مجلس بلدي أ",
+        "evidence": [
+          {
+            "sourceKey": "cec2025",
+            "url": "https://www.elections.ps/Portals/0/dalel2025.pdf#page=38",
+            "physicalPdfPage": 38,
+            "workbookUrl": "https://www.elections.ps/Portals/0/dalel2025ex.xlsx",
+            "sheet": "المحافظات",
+            "xml": "xl/worksheets/sheet3.xml",
+            "xlsxRow": 505,
+            "localityCells": "I505:J505",
+            "authorityColumns": "C / E / F; merged parent cells resolved",
+            "matchedLocalityCode": "502855"
+          }
+        ]
+      },
+      "elevation": {
+        "proposedMissingValue": null,
+        "effectiveValueAfterHypotheticalApproval": 850,
+        "status": "preserve-existing-with-conflict",
+        "reason": "الحالي 850 مترًا؛ PCBS يذكر 860 مترًا. لا تغيير قبل حسم مرجع القياس.",
+        "evidence": [
+          {
+            "sourceKey": "arij-502855",
+            "url": "http://vprofile.arij.org/hebron/pdfs/Qalqas.pdf#page=5",
+            "physicalPdfPage": 5,
+            "supports": 850,
+            "unit": "m relative to sea level"
+          },
+          {
+            "sourceKey": "pcbsHebron",
+            "url": "https://www.pcbs.gov.ps/Downloads/book627.pdf#page=131",
+            "physicalPdfPage": 131,
+            "supports": 860,
+            "unit": "m relative to sea level"
+          }
+        ]
+      },
+      "land_area": {
+        "proposedDatabaseValue": null,
+        "reportedHistoricalTotalDunums": 7000,
+        "status": "historical-total-unit-blocked",
+        "reason": "أريج 2009",
+        "unitDecision": "DB unit is undocumented. Do not write until team agrees unit, precision and scope.",
+        "evidence": [
+          {
+            "sourceKey": "arij-502855",
+            "url": "http://vprofile.arij.org/hebron/pdfs/Qalqas.pdf#page=5",
+            "physicalPdfPage": 5,
+            "reportedTotal": 7000,
+            "builtUp": 300,
+            "unit": "metric dunum",
+            "scope": "أريج 2009",
+            "status": "historical-reported-total"
+          }
+        ]
+      },
+      "alternativesReviewed": [],
+      "neighborLinksReviewed": []
+    }
+  ],
+  "alternativeNames": [
+    {
+      "villageId": 3,
+      "name": "Huwwara",
+      "language": "en",
+      "name_type": "transliteration",
+      "evidence": [
+        {
+          "sourceKey": "pcbs2017",
+          "url": "https://www.pcbs.gov.ps/Downloads/book2498.pdf#page=42",
+          "physicalPdfPage": 42,
+          "locator": "Table 5, PCBS locality 151185"
+        }
+      ],
+      "note": "تهجئة إنجليزية للاسم الحالي، وليست اسمًا تاريخيًا."
+    },
+    {
+      "villageId": 8,
+      "name": "زبوبة",
+      "language": "ar",
+      "name_type": "alternative_spelling",
+      "evidence": [
+        {
+          "sourceKey": "pcbsJenin",
+          "url": "https://www.pcbs.gov.ps/Downloads/book608.pdf#page=21",
+          "physicalPdfPage": 21,
+          "locator": "عنوان التجمع"
+        }
+      ],
+      "note": "تهجئة في دليل أقدم للتجمع نفسه؛ ليست إثباتًا لتغيير تاريخي للاسم."
+    },
+    {
+      "villageId": 11,
+      "name": "عين البيضاء",
+      "language": "ar",
+      "name_type": "alternative_spelling",
+      "evidence": [
+        {
+          "sourceKey": "cec2007",
+          "url": "https://www.elections.ps/tabid/828/language/ar-PS/Default.aspx",
+          "locator": "جدول دائرة طوباس، عين البيضاء"
+        }
+      ],
+      "note": "تهجئة عربية موثقة؛ لا تعني هيئة إدارية مختلفة."
+    },
+    {
+      "villageId": 29,
+      "name": "Ertas",
+      "language": "en",
+      "name_type": "transliteration",
+      "evidence": [
+        {
+          "sourceKey": "geonames",
+          "url": "https://download.geonames.org/export/dump/PS.zip",
+          "locator": "PS.txt row geonameid 284868, alternate names column",
+          "featureClass": "P",
+          "featureCode": "PPL",
+          "countryCode": "PS",
+          "latitude": 31.68939,
+          "longitude": 35.18681,
+          "modified": "2023-11-13",
+          "gazetteerUrl": "https://www.geonames.org/284868"
+        }
+      ],
+      "note": "نقل لاتيني في معجم جغرافي؛ ليس إثباتًا لاسم تاريخي. حقل الارتفاع فارغ و708 قيمة DEM، فلا تُستخدم لتعديل 732 مترًا."
+    }
+  ],
+  "neighborRelations": [
+    {
+      "from": 1,
+      "to": 22,
+      "relation_type": "neighbor",
+      "distance_km": null,
+      "state": "existing-preserve",
+      "evidence": [
+        {
+          "sourceKey": "arij-151090",
+          "url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Beit%20Furik_vp_en.pdf#page=5",
+          "physicalPdfPage": 5,
+          "locator": "PDF page 5, location/borders paragraph"
+        }
+      ],
+      "note": "جوار أراضٍ تاريخي؛ لا قياس مسافة ولا إثبات حدود قانونية حالية."
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "relation_type": "neighbor",
+      "distance_km": null,
+      "state": "existing-preserve",
+      "evidence": [
+        {
+          "sourceKey": "arij-151245",
+          "url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Jamma%27in_vp_en.pdf#page=5",
+          "physicalPdfPage": 5,
+          "locator": "PDF page 5, location/borders paragraph"
+        },
+        {
+          "sourceKey": "arij-151185",
+          "url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Huwwara_tp_en.pdf#page=5",
+          "physicalPdfPage": 5,
+          "locator": "PDF page 5, location/borders paragraph"
+        }
+      ],
+      "note": "جوار أراضٍ تاريخي؛ لا قياس مسافة ولا إثبات حدود قانونية حالية."
+    },
+    {
+      "from": 2,
+      "to": 17,
+      "relation_type": "neighbor",
+      "distance_km": null,
+      "state": "existing-preserve",
+      "evidence": [
+        {
+          "sourceKey": "arij-151245",
+          "url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Jamma%27in_vp_en.pdf#page=5",
+          "physicalPdfPage": 5,
+          "locator": "PDF page 5, location/borders paragraph"
+        },
+        {
+          "sourceKey": "arij-251300",
+          "url": "http://vprofile.arij.org/salfit/pdfs/vprofile/Marda_vp_en.pdf#page=5",
+          "physicalPdfPage": 5,
+          "locator": "PDF page 5, location/borders paragraph"
+        }
+      ],
+      "note": "جوار أراضٍ تاريخي؛ لا قياس مسافة ولا إثبات حدود قانونية حالية."
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "relation_type": "neighbor",
+      "distance_km": null,
+      "state": "existing-preserve",
+      "evidence": [
+        {
+          "sourceKey": "arij-200945",
+          "url": "http://vprofile.arij.org/qalqiliya/pdfs/vprofile/jit_vp_en.pdf#page=5",
+          "physicalPdfPage": 5,
+          "locator": "PDF page 5, location/borders paragraph"
+        }
+      ],
+      "note": "جوار أراضٍ تاريخي؛ لا قياس مسافة ولا إثبات حدود قانونية حالية."
+    },
+    {
+      "from": 4,
+      "to": 6,
+      "relation_type": "neighbor",
+      "distance_km": null,
+      "state": "existing-preserve",
+      "evidence": [
+        {
+          "sourceKey": "arij-200925",
+          "url": "http://vprofile.arij.org/qalqiliya/pdfs/vprofile/kafqaddum-vp-en.pdf#page=5",
+          "physicalPdfPage": 5,
+          "locator": "PDF page 5, location/borders paragraph"
+        }
+      ],
+      "note": "جوار أراضٍ تاريخي؛ لا قياس مسافة ولا إثبات حدود قانونية حالية."
+    },
+    {
+      "from": 4,
+      "to": 16,
+      "relation_type": "neighbor",
+      "distance_km": null,
+      "state": "existing-preserve",
+      "evidence": [
+        {
+          "sourceKey": "arij-251250",
+          "url": "http://vprofile.arij.org/salfit/pdfs/vprofile/Deir.pdf#page=5",
+          "physicalPdfPage": 5,
+          "locator": "PDF page 5, location/borders paragraph"
+        }
+      ],
+      "note": "جوار أراضٍ تاريخي؛ لا قياس مسافة ولا إثبات حدود قانونية حالية."
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "relation_type": "neighbor",
+      "distance_km": null,
+      "state": "existing-preserve",
+      "evidence": [
+        {
+          "sourceKey": "arij-200945",
+          "url": "http://vprofile.arij.org/qalqiliya/pdfs/vprofile/jit_vp_en.pdf#page=5",
+          "physicalPdfPage": 5,
+          "locator": "PDF page 5, location/borders paragraph"
+        },
+        {
+          "sourceKey": "arij-200925",
+          "url": "http://vprofile.arij.org/qalqiliya/pdfs/vprofile/kafqaddum-vp-en.pdf#page=5",
+          "physicalPdfPage": 5,
+          "locator": "PDF page 5, location/borders paragraph"
+        }
+      ],
+      "note": "جوار أراضٍ تاريخي؛ لا قياس مسافة ولا إثبات حدود قانونية حالية."
+    },
+    {
+      "from": 10,
+      "to": 11,
+      "relation_type": "neighbor",
+      "distance_km": null,
+      "state": "existing-preserve",
+      "evidence": [
+        {
+          "sourceKey": "arij-050420",
+          "url": "http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=97#page=3",
+          "physicalPdfPage": 3,
+          "locator": "PDF page 3, location/borders paragraph"
+        },
+        {
+          "sourceKey": "arij-050450",
+          "url": "http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=98#page=3",
+          "physicalPdfPage": 3,
+          "locator": "PDF page 3, location/borders paragraph"
+        }
+      ],
+      "note": "جوار أراضٍ تاريخي؛ لا قياس مسافة ولا إثبات حدود قانونية حالية."
+    },
+    {
+      "from": 19,
+      "to": 20,
+      "relation_type": "neighbor",
+      "distance_km": null,
+      "state": "existing-preserve",
+      "evidence": [
+        {
+          "sourceKey": "arij-301760",
+          "url": "http://vprofile.arij.org/ramallah/pdfs/vprofile/Bi%27lin.pdf#page=5",
+          "physicalPdfPage": 5,
+          "locator": "PDF page 5, location/borders paragraph"
+        },
+        {
+          "sourceKey": "arij-301755",
+          "url": "http://vprofile.arij.org/ramallah/pdfs/vprofile/Kafr%20Ni%27ma_vp_en.pdf#page=5",
+          "physicalPdfPage": 5,
+          "locator": "PDF page 5, location/borders paragraph"
+        }
+      ],
+      "note": "جوار أراضٍ تاريخي؛ لا قياس مسافة ولا إثبات حدود قانونية حالية."
+    },
+    {
+      "from": 22,
+      "to": 23,
+      "relation_type": "neighbor",
+      "distance_km": null,
+      "state": "existing-preserve",
+      "evidence": [
+        {
+          "sourceKey": "arij-351140",
+          "url": "http://vprofile.arij.org/jericho/pdfs/vprofile/Al%20Jiftlik_en_FINAL.pdf#page=5",
+          "physicalPdfPage": 5,
+          "locator": "PDF page 5, location/borders paragraph"
+        },
+        {
+          "sourceKey": "arij-351510",
+          "url": "http://vprofile.arij.org/jericho/pdfs/vprofile/Fasayil_vp_Final.pdf#page=5",
+          "physicalPdfPage": 5,
+          "locator": "PDF page 5, location/borders paragraph"
+        }
+      ],
+      "note": "جوار أراضٍ تاريخي؛ لا قياس مسافة ولا إثبات حدود قانونية حالية."
+    },
+    {
+      "from": 25,
+      "to": 26,
+      "relation_type": "neighbor",
+      "distance_km": null,
+      "state": "existing-preserve",
+      "evidence": [
+        {
+          "sourceKey": "arij-401930",
+          "url": "http://vprofile.arij.org/jerusalem/pdfs/vprofile/Beit%20Duqqu_EN.pdf#page=5",
+          "physicalPdfPage": 5,
+          "locator": "PDF page 5, location/borders paragraph"
+        },
+        {
+          "sourceKey": "arij-401980",
+          "url": "http://vprofile.arij.org/jerusalem/pdfs/vprofile/Al%20Qubeiba_EN.pdf#page=5",
+          "physicalPdfPage": 5,
+          "locator": "PDF page 5, location/borders paragraph"
+        }
+      ],
+      "note": "جوار أراضٍ تاريخي؛ لا قياس مسافة ولا إثبات حدود قانونية حالية."
+    },
+    {
+      "from": 7,
+      "to": 8,
+      "relation_type": "neighbor",
+      "distance_km": null,
+      "state": "new-proposal-only",
+      "evidence": [
+        {
+          "sourceKey": "pcbsJenin",
+          "url": "https://www.pcbs.gov.ps/Downloads/book608.pdf#page=21",
+          "physicalPdfPage": 21,
+          "locator": "فقرة زبوبا: تحيط بها أراضي رمانة"
+        }
+      ],
+      "note": "تجاور أراضٍ موثق في دليل تاريخي، وليس اتصالًا بين مركزي العمران أو حدًا قانونيًا مساحيًا."
+    }
+  ],
+  "excludedNameCandidates": [
+    {
+      "villageId": 29,
+      "names": [
+        "Artasium",
+        "Ortas",
+        "Urtas",
+        "Ourtass"
+      ],
+      "reason": "Artasium لم يثبت اسمًا تاريخيًا للتجمع من معجم بدائل وحده؛ نصا Jerusalem Quarterly الكاملان تعذر تنزيلهما/التحقق منهما، فلا تُعتمد نتائج البحث المختصرة."
+    }
+  ]
+}

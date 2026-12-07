@@ -1,9 +1,11 @@
+
 // Qaryati - agreed 14-table database schema (draft before initial migration)
 // Prisma 7.10.x / PostgreSQL 17
 
 generator client {
-  provider = "prisma-client"
-  output   = "../generated/prisma"
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
 }
 
 datasource db {
@@ -43,7 +45,7 @@ model Village {
   elevation              Int?
   land_area              Decimal? @db.Decimal(10, 2)
 
-  administrative_area AdministrativeArea @relation(fields: [administrative_area_id], references: [id], onDelete: Restrict)
+  administrative_area AdministrativeArea @relation(fields: [administrative_area_id], references: [id], onDelete: Restrict, map: "Villages_administrative_area_id_fkey")
   names               VillageName[]
   relations_from      VillageRelation[]  @relation("VillageRelationFrom")
   relations_to        VillageRelation[]  @relation("VillageRelationTo")

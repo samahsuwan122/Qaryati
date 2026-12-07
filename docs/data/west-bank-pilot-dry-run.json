@@ -1,0 +1,311 @@
+{
+  "mode": "dry-run",
+  "writesApplied": false,
+  "target": "127.0.0.1:5433/qaryati_db",
+  "datasetVersion": 1,
+  "referenceYear": 2017,
+  "existing": {
+    "governorates": 2,
+    "villages": 4
+  },
+  "proposedAdditions": {
+    "governorates": [
+      {
+        "key": "01",
+        "name_ar": "جنين",
+        "name_en": "Jenin"
+      },
+      {
+        "key": "05",
+        "name_ar": "طوباس والأغوار الشمالية",
+        "name_en": "Tubas & Northern Valleys"
+      },
+      {
+        "key": "10",
+        "name_ar": "طولكرم",
+        "name_en": "Tulkarm"
+      },
+      {
+        "key": "25",
+        "name_ar": "سلفيت",
+        "name_en": "Salfit"
+      },
+      {
+        "key": "30",
+        "name_ar": "رام الله والبيرة",
+        "name_en": "Ramallah & Al Bireh"
+      },
+      {
+        "key": "35",
+        "name_ar": "أريحا والأغوار",
+        "name_en": "Jericho & Al Aghwar"
+      },
+      {
+        "key": "40",
+        "name_ar": "القدس",
+        "name_en": "Jerusalem"
+      },
+      {
+        "key": "45",
+        "name_ar": "بيت لحم",
+        "name_en": "Bethlehem"
+      },
+      {
+        "key": "50",
+        "name_ar": "الخليل",
+        "name_en": "Hebron"
+      }
+    ],
+    "villages": [
+      {
+        "pcbsCode": "010010",
+        "governorate": "01",
+        "name_ar": "رمانة",
+        "name_en": "Rummana"
+      },
+      {
+        "pcbsCode": "010005",
+        "governorate": "01",
+        "name_ar": "زبوبا",
+        "name_en": "Zububa"
+      },
+      {
+        "pcbsCode": "010030",
+        "governorate": "01",
+        "name_ar": "الجلمة",
+        "name_en": "Al Jalama"
+      },
+      {
+        "pcbsCode": "050420",
+        "governorate": "05",
+        "name_ar": "بردلة",
+        "name_en": "Bardala"
+      },
+      {
+        "pcbsCode": "050450",
+        "governorate": "05",
+        "name_ar": "عين البيضا",
+        "name_en": "'Ein el Beida"
+      },
+      {
+        "pcbsCode": "050550",
+        "governorate": "05",
+        "name_ar": "تياسير",
+        "name_en": "Tayasir"
+      },
+      {
+        "pcbsCode": "100690",
+        "governorate": "10",
+        "name_ar": "كفر اللبد",
+        "name_en": "Kafr al Labad"
+      },
+      {
+        "pcbsCode": "100710",
+        "governorate": "10",
+        "name_ar": "كفا",
+        "name_en": "Kafa"
+      },
+      {
+        "pcbsCode": "100595",
+        "governorate": "10",
+        "name_ar": "إكتابا",
+        "name_en": "Iktaba"
+      },
+      {
+        "pcbsCode": "200945",
+        "governorate": "20",
+        "name_ar": "جيت",
+        "name_en": "Jit"
+      },
+      {
+        "pcbsCode": "200925",
+        "governorate": "20",
+        "name_ar": "كفر قدوم",
+        "name_en": "Kafr Qaddum"
+      },
+      {
+        "pcbsCode": "251250",
+        "governorate": "25",
+        "name_ar": "دير إستيا",
+        "name_en": "Deir Istiya"
+      },
+      {
+        "pcbsCode": "251300",
+        "governorate": "25",
+        "name_ar": "مردا",
+        "name_en": "Marda"
+      },
+      {
+        "pcbsCode": "251425",
+        "governorate": "25",
+        "name_ar": "كفر الديك",
+        "name_en": "Kafr ad Dik"
+      },
+      {
+        "pcbsCode": "301760",
+        "governorate": "30",
+        "name_ar": "بلعين",
+        "name_en": "Bil'in"
+      },
+      {
+        "pcbsCode": "301755",
+        "governorate": "30",
+        "name_ar": "كفر نعمة",
+        "name_en": "Kafr Ni'ma"
+      },
+      {
+        "pcbsCode": "301850",
+        "governorate": "30",
+        "name_ar": "بيت سيرا",
+        "name_en": "Beit Sira"
+      },
+      {
+        "pcbsCode": "351140",
+        "governorate": "35",
+        "name_ar": "الجفتلك",
+        "name_en": "Al Jiftlik"
+      },
+      {
+        "pcbsCode": "351510",
+        "governorate": "35",
+        "name_ar": "فصايل",
+        "name_en": "Fasayil"
+      },
+      {
+        "pcbsCode": "351110",
+        "governorate": "35",
+        "name_ar": "الزبيدات",
+        "name_en": "Az Zubeidat"
+      },
+      {
+        "pcbsCode": "401930",
+        "governorate": "40",
+        "name_ar": "بيت دقو",
+        "name_en": "Beit Duqqu"
+      },
+      {
+        "pcbsCode": "401980",
+        "governorate": "40",
+        "name_ar": "القبيبة",
+        "name_en": "Al Qubeiba"
+      },
+      {
+        "pcbsCode": "402020",
+        "governorate": "40",
+        "name_ar": "بيت سوريك",
+        "name_en": "Beit Surik"
+      },
+      {
+        "pcbsCode": "452175",
+        "governorate": "45",
+        "name_ar": "بتير",
+        "name_en": "Battir"
+      },
+      {
+        "pcbsCode": "452300",
+        "governorate": "45",
+        "name_ar": "إرطاس",
+        "name_en": "Artas"
+      },
+      {
+        "pcbsCode": "452235",
+        "governorate": "45",
+        "name_ar": "وادي فوكين",
+        "name_en": "Wadi Fukin"
+      },
+      {
+        "pcbsCode": "502680",
+        "governorate": "50",
+        "name_ar": "بيت عينون",
+        "name_en": "Beit E’inun"
+      },
+      {
+        "pcbsCode": "502765",
+        "governorate": "50",
+        "name_ar": "بيت مقدوم",
+        "name_en": "Beit Maqdum"
+      },
+      {
+        "pcbsCode": "502855",
+        "governorate": "50",
+        "name_ar": "قلقس",
+        "name_en": "Qalqas"
+      }
+    ]
+  },
+  "preserved": {
+    "governorates": [
+      {
+        "key": "15",
+        "id": 1,
+        "name_ar": "نابلس",
+        "name_en": "Nablus"
+      },
+      {
+        "key": "20",
+        "id": 2,
+        "name_ar": "قلقيلية",
+        "name_en": "Qalqilya"
+      }
+    ],
+    "villages": [
+      {
+        "pcbsCode": "151090",
+        "id": 1,
+        "name_ar": "بيت فوريك",
+        "name_en": "Beit Furik"
+      },
+      {
+        "pcbsCode": "151245",
+        "id": 2,
+        "name_ar": "جماعين",
+        "name_en": "Jamma'in"
+      },
+      {
+        "pcbsCode": "151185",
+        "id": 3,
+        "name_ar": "حوارة",
+        "name_en": "Huwara"
+      },
+      {
+        "pcbsCode": "201020",
+        "id": 4,
+        "name_ar": "إماتين",
+        "name_en": "Immatin"
+      }
+    ]
+  },
+  "conflicts": [],
+  "missingRequiredEvidence": [],
+  "unverifiedOptionalFields": [
+    "latitude",
+    "longitude",
+    "elevation",
+    "land_area",
+    "name_origin",
+    "description",
+    "local_administration",
+    "historical names",
+    "neighbors",
+    "distances"
+  ],
+  "expectedFinalTotals": {
+    "governorates": 11,
+    "villages": 33
+  },
+  "selectedTargetTotals": {
+    "governorates": 11,
+    "localities": 33
+  },
+  "note": "Existing rows are never updated or deleted, including null fields. Unrelated records are preserved and may increase global totals beyond the selected target.",
+  "reviewDate": "2026-10-26",
+  "preservationVerification": {
+    "beforeSHA256": "5587a6de6f02db422b633a1601dc22e227dfe808264e4e4fcb0c18aeb470abcd",
+    "afterSHA256": "5587a6de6f02db422b633a1601dc22e227dfe808264e4e4fcb0c18aeb470abcd",
+    "unchanged": true,
+    "tables": [
+      "Administrative_Areas",
+      "Villages"
+    ]
+  }
+}

@@ -1,0 +1,245 @@
+{
+  "version": 1,
+  "reviewedOn": "2026-10-29",
+  "target": "127.0.0.1:5433/qaryati_db",
+  "applied": true,
+  "sourceId": 58,
+  "original": {
+    "id": 58,
+    "notes": "مرجع بحثي قيد التحقق.",
+    "title": "بلعين — روايات التسمية",
+    "publisher": "موسوعة القرى الفلسطينية",
+    "created_at": "2026-10-27T15:57:08.021",
+    "source_url": "https://palqura.com/ar/article/1056/%D8%B3%D8%A8%D8%A8-%D8%A7%D9%84%D8%AA%D8%B3%D9%85%D9%8A%D8%A9",
+    "updated_at": "2026-10-27T15:57:08.021",
+    "accessed_at": "2026-10-27T00:00:00",
+    "publication_date": null
+  },
+  "originalSeedSpecification": {
+    "title": "بلعين — روايات التسمية",
+    "publisher": "موسوعة القرى الفلسطينية",
+    "url": "https://palqura.com/ar/article/1056/%D8%B3%D8%A8%D8%A8-%D8%A7%D9%84%D8%AA%D8%B3%D9%85%D9%8A%D8%A9",
+    "year": null,
+    "accessedOn": "2026-10-27",
+    "notes": "مرجع بحثي قيد التحقق.",
+    "nameOriginCitations": [
+      {
+        "villageId": 19,
+        "pcbsCode": "301760",
+        "name_ar": "بلعين",
+        "value": "تُفسَّر بلعين في رواية بمعنى بلا عيون ماء، وتوجد رواية أخرى عن قائد روماني.",
+        "category": "C",
+        "locator": "سبب التسمية; ARIJ History when cited",
+        "attribution": "القسم المفهرس يقول بلا عين ماء؛ أريج ص6 ينقل عن مجلس 2010 رواية القائد بل يين. مقابلة منشورة لدى مدار 2013 تكرر تفسير بلا عين، لكنها ليست دراسة اشتقاق ولا تفسر التعارض. تعذر فتح بعض مسارات المقال مباشرة؛ النص مفهرس لا معاينة حية مضمونة."
+      }
+    ],
+    "researchNotes": "القسم المفهرس يقول بلا عين ماء؛ أريج ص6 ينقل عن مجلس 2010 رواية القائد بل يين. مقابلة منشورة لدى مدار 2013 تكرر تفسير بلا عين، لكنها ليست دراسة اشتقاق ولا تفسر التعارض. تعذر فتح بعض مسارات المقال مباشرة؛ النص مفهرس لا معاينة حية مضمونة. Browser reader/indexed copies; direct HTTPS download failed certificate validation. Some routes returned cache miss/403. No claim that every URL was fetched live.",
+    "presentationVersion": 1,
+    "provenanceArchive": "docs/data/sources-audit-20261028.json"
+  },
+  "originalSha256": "afc01cccea3bea0be66a379d133dd9fa841e28268d1bff8b5ba9af98378c619e",
+  "changes": {
+    "title": "بلعين: من القرى التسعة",
+    "source_url": "https://www.palqura.com/ar/article/1056/%D8%B3%D8%A8%D8%A8-%D8%A7%D9%84%D8%AA%D8%B3%D9%85%D9%8A%D8%A9",
+    "notes": "رواية منشورة عن تسمية بلعين."
+  },
+  "expected": {
+    "id": 58,
+    "notes": "رواية منشورة عن تسمية بلعين.",
+    "title": "بلعين: من القرى التسعة",
+    "publisher": "موسوعة القرى الفلسطينية",
+    "created_at": "2026-10-27T15:57:08.021",
+    "source_url": "https://www.palqura.com/ar/article/1056/%D8%B3%D8%A8%D8%A8-%D8%A7%D9%84%D8%AA%D8%B3%D9%85%D9%8A%D8%A9",
+    "updated_at": "2026-10-27T15:57:08.021",
+    "accessed_at": "2026-10-27T00:00:00",
+    "publication_date": null
+  },
+  "backup": {
+    "verified": true,
+    "target": "127.0.0.1:5433/qaryati_db",
+    "createdAt": "2026-10-28T21:59:34.309Z",
+    "path": "backups/source58-verification-20261028/qaryati_db-before-source58.dump",
+    "bytes": 65268,
+    "sha256": "e53f477359cafe22a58073519b35ef235f5f23b294632861102ca2f65206eadf",
+    "tables": 15,
+    "fullArchiveDecoded": true,
+    "restoreTestPerformed": false
+  },
+  "foreignKeys": [
+    {
+      "conname": "Agriculture_source_id_fkey",
+      "child": "\"Agriculture\"",
+      "definition": "FOREIGN KEY (source_id) REFERENCES \"Sources\"(id) ON UPDATE CASCADE ON DELETE SET NULL"
+    },
+    {
+      "conname": "Facilities_source_id_fkey",
+      "child": "\"Facilities\"",
+      "definition": "FOREIGN KEY (source_id) REFERENCES \"Sources\"(id) ON UPDATE CASCADE ON DELETE SET NULL"
+    },
+    {
+      "conname": "Heritage_Items_source_id_fkey",
+      "child": "\"Heritage_Items\"",
+      "definition": "FOREIGN KEY (source_id) REFERENCES \"Sources\"(id) ON UPDATE CASCADE ON DELETE SET NULL"
+    },
+    {
+      "conname": "Historical_Events_source_id_fkey",
+      "child": "\"Historical_Events\"",
+      "definition": "FOREIGN KEY (source_id) REFERENCES \"Sources\"(id) ON UPDATE CASCADE ON DELETE SET NULL"
+    },
+    {
+      "conname": "Landmarks_source_id_fkey",
+      "child": "\"Landmarks\"",
+      "definition": "FOREIGN KEY (source_id) REFERENCES \"Sources\"(id) ON UPDATE CASCADE ON DELETE SET NULL"
+    },
+    {
+      "conname": "Population_Records_source_id_fkey",
+      "child": "\"Population_Records\"",
+      "definition": "FOREIGN KEY (source_id) REFERENCES \"Sources\"(id) ON UPDATE CASCADE ON DELETE SET NULL"
+    },
+    {
+      "conname": "Village_Names_source_id_fkey",
+      "child": "\"Village_Names\"",
+      "definition": "FOREIGN KEY (source_id) REFERENCES \"Sources\"(id) ON UPDATE CASCADE ON DELETE SET NULL"
+    }
+  ],
+  "childReferences": [],
+  "seedUses": [
+    {
+      "villageId": 19,
+      "pcbsCode": "301760",
+      "name_ar": "بلعين",
+      "field": "name_origin",
+      "value": "تُفسَّر بلعين في رواية بمعنى بلا عيون ماء، وتوجد رواية أخرى عن قائد روماني."
+    }
+  ],
+  "verificationEvidence": {
+    "contentRead": true,
+    "originalLocalityMatched": true,
+    "method": "browser_indexed_page_content",
+    "liveHttpValidated": false,
+    "originalAttempt": "Direct URL failed DNS lookup; browser original non-www route returned cache miss. This does not prove permanent deletion.",
+    "verifiedUrl": "https://www.palqura.com/ar/article/1056/%D8%B3%D8%A8%D8%A8-%D8%A7%D9%84%D8%AA%D8%B3%D9%85%D9%8A%D8%A9",
+    "articleId": 1056,
+    "publisher": "موسوعة القرى الفلسطينية",
+    "actualTitle": "بلعين: من القرى التسعة",
+    "locationMatch": "بلعين في قضاء رام الله، غرب المدينة؛ ليست بلعين أخرى.",
+    "locator": "قسم سبب التسمية، ثم معلومات عامة والباحث والمراجع؛ أسطر37–53 و102–110 في قراءة الصفحة.",
+    "claim": "تفسير منشور يربط الاسم بغياب عيون الماء؛ لا يثبت أصل الاسم تاريخيًا.",
+    "attribution": "المراجع المذكورة بالصفحة: ريم عصام العتيبي، ظافر البزور، وصفحة القرية الرسمية؛ لا نعتبر هذه الأسماء تلقائيًا مؤلفي المقال.",
+    "publicationDate": null,
+    "dateLimits": "لا تاريخ نشر صريح؛1967 تاريخ احتلال، و2026 تذييل حقوق نشر؛ لا يستخدمان كتاريخ نشر.",
+    "browserCapture": {
+      "path": "backups/source58-verification-20261028/source58sections.txt",
+      "sha256": "c1bd27fecf544fef5242b2111de6fdd6e443035650557d93d9d041cfd81df597"
+    },
+    "directAttempts": [
+      {
+        "key": "original",
+        "url": "https://palqura.com/ar/article/1056/%D8%B3%D8%A8%D8%A8-%D8%A7%D9%84%D8%AA%D8%B3%D9%85%D9%8A%D8%A9",
+        "error": "URLError",
+        "detail": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1010)>",
+        "status": null
+      },
+      {
+        "key": "article",
+        "url": "https://www.palqura.com/ar/article/1056/%D8%A8%D9%84%D8%B9%D9%8A%D9%86%3A-%D9%85%D9%86-%D8%A7%D9%84%D9%82%D8%B1%D9%89-%D8%A7%D9%84%D8%AA%D8%B3%D8%B9%D8%A9",
+        "error": "URLError",
+        "detail": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1010)>",
+        "status": null
+      },
+      {
+        "key": "export",
+        "url": "https://palqura.com/ar/download/1056/%D8%A8%D9%84%D8%B9%D9%8A%D9%86%3A-%D9%85%D9%86-%D8%A7%D9%84%D9%82%D8%B1%D9%89-%D8%A7%D9%84%D8%AA%D8%B3%D8%B9%D8%A9",
+        "error": "URLError",
+        "detail": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1010)>",
+        "status": null
+      },
+      {
+        "key": "arij",
+        "url": "http://vprofile.arij.org/ramallah/pdfs/vprofile/Bi%27lin.pdf",
+        "status": 200,
+        "finalUrl": "http://vprofile.arij.org/ramallah/pdfs/vprofile/Bi%27lin.pdf",
+        "contentType": "application/pdf",
+        "sha256": "9030d436e8b010c2c3962e5fa9cb82080004af75e7cff27257992f3fc4a37826",
+        "bytes": 1632176,
+        "pages": 24
+      }
+    ]
+  },
+  "claimMatrix": [
+    {
+      "clause": "تفسير بلا عيون ماء",
+      "supportedBySource58": true,
+      "classification": "published interpretation, not established historical derivation",
+      "primaryUrl": "https://www.palqura.com/ar/article/1056/%D8%B3%D8%A8%D8%A8-%D8%A7%D9%84%D8%AA%D8%B3%D9%85%D9%8A%D8%A9",
+      "corroboration": {
+        "publisher": "المركز الفلسطيني للدراسات الإسرائيلية — مدار",
+        "url": "https://www.madarcenter.org/mash_had_pdf/al-mashhad-05-02-2013.pdf",
+        "publicationDate": "2013-02-05",
+        "locator": "صفحة8: مقابلة هبة زعبي مع غاي دافيدي؛ حديثه عن اسم بلعين ومشكلة المياه.",
+        "role": "مقابلة منشورة تكرر التفسير، وليست دراسة اشتقاق."
+      }
+    },
+    {
+      "clause": "رواية القائد الروماني",
+      "supportedBySource58": false,
+      "supportedByExistingSource": 21,
+      "url": "http://vprofile.arij.org/ramallah/pdfs/vprofile/Bi%27lin.pdf",
+      "locator": "صفحةPDF6، History؛ ينسب النص الرواية إلى مجلس قروي بلعين2010.",
+      "sha256": "9030d436e8b010c2c3962e5fa9cb82080004af75e7cff27257992f3fc4a37826",
+      "role": "دعم الشطر الثاني من القيمة المركبة؛ بقي المصدر21 وقيم القرية دون تغيير."
+    }
+  ],
+  "limits": [
+    "التحقق هو من المحتوى المنشور والهوية؛ قراءة الموقع عبر أداة التصفح مفهرسة، وليست ضمان توفر HTTP حي في كل وقت.",
+    "روايات أخرى في فقرة تاريخ القرية لا تضاف إلى name_origin تلقائيًا.",
+    "لم تُنقل أرقام المسافة أو الارتفاع من المقال؛ القيم الجغرافية تبقى كما كانت.",
+    "لا يُستبدل المصدر بمقال آخر: التغيير لمسارwww في المقال1056 نفسه.",
+    "تبقى حالة unverified في تقارير التدقيق السابقة وصفًا تاريخيًا؛ هذا التقرير يوثق التحقق اللاحق."
+  ],
+  "currentAuditStatus": "published_content_verified_via_indexed_publisher_page",
+  "historicalCertainty": "not_established",
+  "appliedAt": "2026-10-28T22:02:53.676Z",
+  "databaseVerification": {
+    "passed": true,
+    "tablesCompared": 15,
+    "onlySource58TitleUrlNotesChanged": true,
+    "all91OtherSourcesPreserved": true,
+    "allVillageDataForeignKeysDatesAndSequencesPreserved": true
+  },
+  "finalVerification": {
+    "passed": true,
+    "tablesCompared": 15,
+    "foreignKeys": 7,
+    "source58ChildReferences": 0,
+    "source58Unique": true
+  },
+  "seedDryRun": {
+    "passed": true,
+    "reusedSources": 92,
+    "proposedChanges": 0
+  },
+  "tests": {
+    "targetedTests": 24,
+    "typecheck": true,
+    "testTypecheck": true,
+    "gitDiffCheck": true,
+    "fullIntegrationOrPerformanceSuiteRun": false
+  },
+  "filesModified": [
+    "docs/villages-geography-design.md",
+    "prisma/data/west-bank-geography-enrichment.json",
+    "tests/villages/geography-enrichment.test.ts",
+    "tests/villages/source-presentation.test.ts"
+  ],
+  "filesCreated": [
+    "docs/data/source58-verification-20261028.json",
+    "docs/data/source58-verification-20261028.md"
+  ],
+  "preservation": {
+    "existingFilesChecked": 169,
+    "allEarlierAuditAndResearchReportsUnchanged": true,
+    "all91OtherSeedSourcesUnchanged": true,
+    "allSeedVillageFactsUnchanged": true
+  }
+}

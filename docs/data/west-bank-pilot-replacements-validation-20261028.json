@@ -1,0 +1,324 @@
+{
+  "reviewedOn": "2026-10-28",
+  "passed": true,
+  "target": "127.0.0.1:5433/qaryati_db",
+  "backup": {
+    "verified": true,
+    "target": "127.0.0.1:5433/qaryati_db",
+    "createdAt": "2026-10-27T23:39:59.532Z",
+    "path": "backups/pilot-replacement-apply-20261028/qaryati_db-before-approved-pilot-replacements.dump",
+    "bytes": 81063,
+    "sha256": "5842e787e61f0b1783bf1a7a4695baa33cd5c16cd13e4d1f12b6aabf792a828d",
+    "tables": 15,
+    "fullArchiveDecoded": true,
+    "allTableDataInToc": true,
+    "restoreTestPerformed": false,
+    "databaseUnchanged": true
+  },
+  "archive": {
+    "path": "docs/data/west-bank-pilot-retired-identities-20261028.json",
+    "sha256": "7f0bf21f94207f28a78ebffd64e8fcf1916489968f26fd5dd9c4990a58579439",
+    "retiredIdentities": 3,
+    "originalIds": [
+      15,
+      31,
+      32
+    ]
+  },
+  "externalReferenceCheck": {
+    "reviewed": [
+      {
+        "ref": "refs/heads/feature/database-schema",
+        "matches": [],
+        "remoteFetchPerformed": false
+      },
+      {
+        "ref": "refs/heads/feature/villages-geography",
+        "matches": [
+          "refs/heads/feature/villages-geography:prisma/data/west-bank-geography-enrichment.json",
+          "refs/heads/feature/villages-geography:prisma/data/west-bank-locality-descriptions.json",
+          "refs/heads/feature/villages-geography:prisma/data/west-bank-pilot.json",
+          "refs/heads/feature/villages-geography:prisma/data/west-bank-village-id-order.json",
+          "refs/heads/feature/villages-geography:tests/fixtures/pcbs-west-bank-selected.csv",
+          "refs/heads/feature/villages-geography:tests/villages/geography-enrichment.test.ts"
+        ],
+        "remoteFetchPerformed": false
+      },
+      {
+        "ref": "refs/heads/main",
+        "matches": [],
+        "remoteFetchPerformed": false
+      },
+      {
+        "ref": "refs/heads/setup/backend-initialization",
+        "matches": [],
+        "remoteFetchPerformed": false
+      },
+      {
+        "ref": "refs/heads/setup/project-architecture",
+        "matches": [],
+        "remoteFetchPerformed": false
+      },
+      {
+        "ref": "refs/remotes/origin/HEAD",
+        "matches": [],
+        "remoteFetchPerformed": false
+      },
+      {
+        "ref": "refs/remotes/origin/feature/database-schema",
+        "matches": [],
+        "remoteFetchPerformed": false
+      },
+      {
+        "ref": "refs/remotes/origin/feature/villages-geography",
+        "matches": [
+          "refs/remotes/origin/feature/villages-geography:prisma/data/west-bank-geography-enrichment.json",
+          "refs/remotes/origin/feature/villages-geography:prisma/data/west-bank-locality-descriptions.json",
+          "refs/remotes/origin/feature/villages-geography:prisma/data/west-bank-pilot.json",
+          "refs/remotes/origin/feature/villages-geography:prisma/data/west-bank-village-id-order.json",
+          "refs/remotes/origin/feature/villages-geography:tests/fixtures/pcbs-west-bank-selected.csv",
+          "refs/remotes/origin/feature/villages-geography:tests/villages/geography-enrichment.test.ts"
+        ],
+        "remoteFetchPerformed": false
+      },
+      {
+        "ref": "refs/remotes/origin/main",
+        "matches": [],
+        "remoteFetchPerformed": false
+      },
+      {
+        "ref": "refs/remotes/origin/setup/backend-initialization",
+        "matches": [],
+        "remoteFetchPerformed": false
+      },
+      {
+        "ref": "refs/remotes/origin/setup/project-architecture",
+        "matches": [],
+        "remoteFetchPerformed": false
+      }
+    ],
+    "externalUsageAbsentConfirmedByUser": true,
+    "teammateImplementationsPresentLocally": false,
+    "limitations": "Available refs only; user explicitly confirmed no external usage or team conflict before reassignment."
+  },
+  "database": {
+    "all15TablesCompared": true,
+    "all30OtherVillagesPreservedExactly": true,
+    "all83ExistingSourcesPreservedExactly": true,
+    "allExisting5NamesAnd12RelationsPreserved": true,
+    "foreignKeysReviewed": 9,
+    "dependentRecordsReinterpreted": false,
+    "allUnrelatedTablesPreserved": true,
+    "finalCounts": {
+      "villages": 33,
+      "governorates": 11,
+      "landAreas": 33,
+      "elevations": 33,
+      "nameOrigins": 33,
+      "sources": 92,
+      "names": 6,
+      "neighbors": 13
+    },
+    "ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33
+    ],
+    "perGovernorate": 3,
+    "nextGeneratedId": 34,
+    "sequence": {
+      "last_value": "34",
+      "is_called": false
+    },
+    "temporaryDatabasesRemaining": 0
+  },
+  "checks": {
+    "typecheck": {
+      "command": "npm.cmd run typecheck",
+      "passed": true
+    },
+    "build": {
+      "command": "npm.cmd run build",
+      "passed": true
+    },
+    "testTypecheck": {
+      "command": "npm.cmd run test:typecheck",
+      "passed": true
+    },
+    "targetedUnit": {
+      "passed": 25,
+      "failed": 0,
+      "skipped": 0,
+      "files": [
+        "tests/villages/geography-enrichment.test.ts",
+        "tests/villages/pilot.test.ts",
+        "tests/villages/pilot-replacement.test.ts"
+      ]
+    },
+    "targetedIntegration": {
+      "uniqueTestsPassed": 34,
+      "failed": 0,
+      "skipped": 0,
+      "suites": [
+        "pilot-replacement",
+        "geography-enrichment",
+        "locality-descriptions",
+        "village-governorate-order"
+      ],
+      "eachSuiteOwnsTemporaryDatabase": true,
+      "historicalGroupingRechecked": 6,
+      "faultInjectionRollsBackAllRowsAndSequences": true,
+      "fullIntegrationSuiteRun": false
+    },
+    "api": {
+      "passed": true,
+      "requests": 14,
+      "all33ListRowsCompared": true,
+      "targetedVillageAndGeographyReads": 3,
+      "elevations": 33,
+      "landAreas": 33,
+      "remainingLandNullIds": [],
+      "mode": "GET only; loopback Express; database READ ONLY"
+    },
+    "publicSeedDryRuns": {
+      "passed": true,
+      "pilotAdditions": 0,
+      "geographyWrites": 0,
+      "databaseUnchanged": true
+    },
+    "sql": {
+      "passed": true,
+      "readOnly": true,
+      "databaseUnchanged": true,
+      "checks": [
+        {
+          "file": "docs/sql/verify-west-bank-pilot-replacements.sql",
+          "passed": true,
+          "trueAssertions": 15
+        },
+        {
+          "file": "docs/sql/verify-west-bank-land-area.sql",
+          "passed": true,
+          "trueAssertions": 17
+        },
+        {
+          "file": "docs/sql/verify-west-bank-name-origins.sql",
+          "passed": true,
+          "trueAssertions": 16
+        },
+        {
+          "file": "docs/sql/verify-village-governorate-id-order.sql",
+          "passed": true,
+          "trueAssertions": 10
+        },
+        {
+          "file": "docs/sql/verify-west-bank-geography-enrichment.sql",
+          "passed": true,
+          "trueAssertions": 2
+        }
+      ]
+    },
+    "openapi": {
+      "command": "npm.cmd run docs:validate",
+      "passed": true,
+      "operations": 15
+    },
+    "performanceSuiteRun": false,
+    "replacementDryRun": {
+      "passed": true,
+      "proposedReplacements": 0,
+      "alreadyApplied": true
+    },
+    "localDocumentation": {
+      "passed": true,
+      "jsonValid": true,
+      "utf8Valid": true,
+      "localLinksValid": true,
+      "newFileWhitespaceValid": true
+    },
+    "gitDiffCheck": {
+      "passed": true
+    }
+  },
+  "workspacePreservation": {
+    "preexistingFilesCompared": 144,
+    "modifiedPreexistingFiles": [
+      "docs/sql/verify-west-bank-land-area.sql",
+      "docs/sql/verify-west-bank-name-origins.sql",
+      "docs/api/villages-geography.openapi.yaml",
+      "docs/data/west-bank-geography-enrichment.md",
+      "docs/locality-descriptions.md",
+      "docs/sql/verify-village-governorate-id-order.sql",
+      "docs/sql/verify-west-bank-geography-enrichment.sql",
+      "docs/village-governorate-id-order.md",
+      "docs/villages-geography-design.md",
+      "docs/villages-geography-integration-handoff.md",
+      "docs/villages-geography-pilot-dataset.md",
+      "docs/villages-geography-requirements-checklist.md",
+      "prisma/data/west-bank-geography-enrichment.json",
+      "prisma/data/west-bank-locality-descriptions.json",
+      "prisma/data/west-bank-pilot.json",
+      "prisma/data/west-bank-village-id-order.json",
+      "prisma/pilot/group-village-ids.ts",
+      "tests/fixtures/pcbs-west-bank-selected.csv",
+      "tests/integration/geography-enrichment.test.ts",
+      "tests/integration/locality-descriptions.test.ts",
+      "tests/integration/village-governorate-order.test.ts",
+      "tests/run-integration.cjs",
+      "tests/villages/geography-enrichment.test.ts",
+      "tests/villages/pilot.test.ts"
+    ],
+    "unchangedPreexistingFiles": 120,
+    "allHistoricalEventReportsPreservedExactly": true,
+    "schemaMigrationsTeammateModulesAndPriorRuntimeEditsUnchanged": true,
+    "newFiles": [
+      "docs/data/west-bank-pilot-replacements-validation-20261028.json",
+      "docs/data/west-bank-pilot-replacements-apply-20261028.json",
+      "docs/data/west-bank-pilot-replacements-20261028.md",
+      "docs/data/west-bank-pilot-retired-identities-20261028.json",
+      "docs/sql/verify-west-bank-pilot-replacements.sql",
+      "prisma/data/west-bank-pilot-replacements.json",
+      "prisma/pilot/replace-localities.ts",
+      "tests/helpers/replacement-fixture.ts",
+      "tests/villages/pilot-replacement.test.ts",
+      "tests/integration/pilot-replacement.test.ts"
+    ]
+  },
+  "limitations": [
+    "User explicitly confirmed no external usage or team conflict; inaccessible teammate repositories/databases were not independently inspected.",
+    "Coordinates are approximate locality reference points, not surveyed centers.",
+    "Land totals retain source date/scope differences; measurement years unknown.",
+    "Published origin traditions are uncertain; Qalqas remains a recorded-name note.",
+    "Backup archive fully decoded, but no restore-to-database test was performed."
+  ]
+}

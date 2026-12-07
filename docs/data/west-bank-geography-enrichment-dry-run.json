@@ -1,0 +1,1387 @@
+{
+  "executedAt": "2026-10-26T16:09:47.646Z",
+  "stage": "final-reviewed pre-apply; historical preview with 23 origins superseded",
+  "command": "npm.cmd run seed:geography -- --dry-run",
+  "mode": "dry-run",
+  "writesApplied": false,
+  "target": "127.0.0.1:5433/qaryati_db",
+  "actualTotals": {
+    "governorates": 11,
+    "localities": 33,
+    "sources": 0,
+    "alternativeNames": 0,
+    "relationships": 0
+  },
+  "verified": {
+    "coordinatePairs": 33,
+    "approximatePoints": 33,
+    "documentedSurveyedCenters": 0,
+    "descriptions": 33,
+    "nameOriginsApproved": 0,
+    "elevationsReported": 23,
+    "alternativeNamesForInsertion": 0,
+    "neighboringRelationships": 11
+  },
+  "excludedResearch": {
+    "nameOrigins": 23
+  },
+  "proposed": {
+    "villageUpdates": 33,
+    "coordinatePairs": 33,
+    "descriptions": 32,
+    "nameOrigins": 0,
+    "elevations": 23,
+    "sourcesToInsert": 34,
+    "sourcesToReuse": 0,
+    "relationshipsToInsert": 11,
+    "alternativeNamesToInsert": 0,
+    "villagesToCreate": 0
+  },
+  "conflicts": [],
+  "preservedDifferences": [
+    {
+      "villageId": 1,
+      "field": "description",
+      "existing": "قرية فلسطينية تقع شرق مدينة نابلس",
+      "proposed": "تقع بيت فوريك في محافظة نابلس إلى الجنوب الشرقي من مدينة نابلس بحسب ملف أريج.",
+      "action": "preserve existing non-null value; no overwrite"
+    }
+  ],
+  "remainingNulls": {
+    "latitude": [],
+    "longitude": [],
+    "description": [],
+    "name_origin": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      1,
+      2,
+      3,
+      4,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33
+    ],
+    "elevation": [
+      5,
+      6,
+      7,
+      11,
+      12,
+      13,
+      4,
+      27,
+      31,
+      32
+    ],
+    "land_area": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      1,
+      2,
+      3,
+      4,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33
+    ],
+    "local_administration": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      1,
+      2,
+      3,
+      4,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33
+    ]
+  },
+  "mappings": [
+    {
+      "pcbsCode": "010010",
+      "villageId": 5,
+      "name_ar": "رمانة",
+      "existing": {
+        "latitude": null,
+        "longitude": null,
+        "description": null,
+        "name_origin": null,
+        "elevation": null,
+        "land_area": null,
+        "local_administration": null
+      },
+      "proposed": {
+        "latitude": 32.523948,
+        "longitude": 35.2059,
+        "description": "تقع رمانة شمال غرب مدينة جنين على منحدر تل وفق مسار التراث الفلسطيني."
+      },
+      "changes": {
+        "latitude": 32.523948,
+        "longitude": 35.2059,
+        "description": "تقع رمانة شمال غرب مدينة جنين على منحدر تل وفق مسار التراث الفلسطيني."
+      }
+    },
+    {
+      "pcbsCode": "010005",
+      "villageId": 6,
+      "name_ar": "زبوبا",
+      "existing": {
+        "latitude": null,
+        "longitude": null,
+        "description": null,
+        "name_origin": null,
+        "elevation": null,
+        "land_area": null,
+        "local_administration": null
+      },
+      "proposed": {
+        "latitude": 32.544129,
+        "longitude": 35.223358,
+        "description": "تقع زبوبا شمال غرب جنين بمحاذاة الخط الأخضر وفق دراسة معهد ماس."
+      },
+      "changes": {
+        "latitude": 32.544129,
+        "longitude": 35.223358,
+        "description": "تقع زبوبا شمال غرب جنين بمحاذاة الخط الأخضر وفق دراسة معهد ماس."
+      }
+    },
+    {
+      "pcbsCode": "010030",
+      "villageId": 7,
+      "name_ar": "الجلمة",
+      "existing": {
+        "latitude": null,
+        "longitude": null,
+        "description": null,
+        "name_origin": null,
+        "elevation": null,
+        "land_area": null,
+        "local_administration": null
+      },
+      "proposed": {
+        "latitude": 32.508513,
+        "longitude": 35.313256,
+        "description": "تقع قرية الجلمة شمال مدينة جنين بحسب وصف منشور في مركز معلومات وفا."
+      },
+      "changes": {
+        "latitude": 32.508513,
+        "longitude": 35.313256,
+        "description": "تقع قرية الجلمة شمال مدينة جنين بحسب وصف منشور في مركز معلومات وفا."
+      }
+    },
+    {
+      "pcbsCode": "050420",
+      "villageId": 8,
+      "name_ar": "بردلة",
+      "existing": {
+        "latitude": null,
+        "longitude": null,
+        "description": null,
+        "name_origin": null,
+        "elevation": null,
+        "land_area": null,
+        "local_administration": null
+      },
+      "proposed": {
+        "latitude": 32.386215,
+        "longitude": 35.480699,
+        "description": "تقع بردلة شمال شرق مدينة طوباس في شمال الأغوار؛ يذكر أريج عين البيضا وكردلة شرقها وجنوب شرقها.",
+        "elevation": -71
+      },
+      "changes": {
+        "latitude": 32.386215,
+        "longitude": 35.480699,
+        "description": "تقع بردلة شمال شرق مدينة طوباس في شمال الأغوار؛ يذكر أريج عين البيضا وكردلة شرقها وجنوب شرقها.",
+        "elevation": -71
+      }
+    },
+    {
+      "pcbsCode": "050450",
+      "villageId": 9,
+      "name_ar": "عين البيضا",
+      "existing": {
+        "latitude": null,
+        "longitude": null,
+        "description": null,
+        "name_origin": null,
+        "elevation": null,
+        "land_area": null,
+        "local_administration": null
+      },
+      "proposed": {
+        "latitude": 32.380681,
+        "longitude": 35.510344,
+        "description": "تقع عين البيضا شمال مدينة طوباس في الأغوار الشمالية؛ يذكر أريج نهر الأردن شرقها وبردلة وكردلة غربها.",
+        "elevation": -166
+      },
+      "changes": {
+        "latitude": 32.380681,
+        "longitude": 35.510344,
+        "description": "تقع عين البيضا شمال مدينة طوباس في الأغوار الشمالية؛ يذكر أريج نهر الأردن شرقها وبردلة وكردلة غربها.",
+        "elevation": -166
+      }
+    },
+    {
+      "pcbsCode": "050550",
+      "villageId": 10,
+      "name_ar": "تياسير",
+      "existing": {
+        "latitude": null,
+        "longitude": null,
+        "description": null,
+        "name_origin": null,
+        "elevation": null,
+        "land_area": null,
+        "local_administration": null
+      },
+      "proposed": {
+        "latitude": 32.339211,
+        "longitude": 35.396533,
+        "description": "تقع تياسير شمال مدينة طوباس، ويذكر أريج العقبة شرقها وعقابا غربها وطوباس والثغرة جنوبها.",
+        "elevation": 300
+      },
+      "changes": {
+        "latitude": 32.339211,
+        "longitude": 35.396533,
+        "description": "تقع تياسير شمال مدينة طوباس، ويذكر أريج العقبة شرقها وعقابا غربها وطوباس والثغرة جنوبها.",
+        "elevation": 300
+      }
+    },
+    {
+      "pcbsCode": "100690",
+      "villageId": 11,
+      "name_ar": "كفر اللبد",
+      "existing": {
+        "latitude": null,
+        "longitude": null,
+        "description": null,
+        "name_origin": null,
+        "elevation": null,
+        "land_area": null,
+        "local_administration": null
+      },
+      "proposed": {
+        "latitude": 32.296101,
+        "longitude": 35.107543,
+        "description": "تقع كفر اللبد شرق مدينة طولكرم وإلى الجنوب من عنبتا وفق مركز أبحاث الأراضي."
+      },
+      "changes": {
+        "latitude": 32.296101,
+        "longitude": 35.107543,
+        "description": "تقع كفر اللبد شرق مدينة طولكرم وإلى الجنوب من عنبتا وفق مركز أبحاث الأراضي."
+      }
+    },
+    {
+      "pcbsCode": "100710",
+      "villageId": 12,
+      "name_ar": "كفا",
+      "existing": {
+        "latitude": null,
+        "longitude": null,
+        "description": null,
+        "name_origin": null,
+        "elevation": null,
+        "land_area": null,
+        "local_administration": null
+      },
+      "proposed": {
+        "latitude": 32.29308,
+        "longitude": 35.050448,
+        "description": "كفا تجمع فلسطيني ضمن محافظة طولكرم بحسب جداول PCBS لعام 2017."
+      },
+      "changes": {
+        "latitude": 32.29308,
+        "longitude": 35.050448,
+        "description": "كفا تجمع فلسطيني ضمن محافظة طولكرم بحسب جداول PCBS لعام 2017."
+      }
+    },
+    {
+      "pcbsCode": "100595",
+      "villageId": 13,
+      "name_ar": "إكتابا",
+      "existing": {
+        "latitude": null,
+        "longitude": null,
+        "description": null,
+        "name_origin": null,
+        "elevation": null,
+        "land_area": null,
+        "local_administration": null
+      },
+      "proposed": {
+        "latitude": 32.323715,
+        "longitude": 35.04732,
+        "description": "إكتابا تجمع فلسطيني ضمن محافظة طولكرم بحسب جداول PCBS لعام 2017."
+      },
+      "changes": {
+        "latitude": 32.323715,
+        "longitude": 35.04732,
+        "description": "إكتابا تجمع فلسطيني ضمن محافظة طولكرم بحسب جداول PCBS لعام 2017."
+      }
+    },
+    {
+      "pcbsCode": "151090",
+      "villageId": 1,
+      "name_ar": "بيت فوريك",
+      "existing": {
+        "latitude": null,
+        "longitude": null,
+        "description": "قرية فلسطينية تقع شرق مدينة نابلس",
+        "name_origin": null,
+        "elevation": null,
+        "land_area": null,
+        "local_administration": null
+      },
+      "proposed": {
+        "latitude": 32.179144,
+        "longitude": 35.334947,
+        "description": "تقع بيت فوريك في محافظة نابلس إلى الجنوب الشرقي من مدينة نابلس بحسب ملف أريج.",
+        "elevation": 520
+      },
+      "changes": {
+        "latitude": 32.179144,
+        "longitude": 35.334947,
+        "elevation": 520
+      }
+    },
+    {
+      "pcbsCode": "151245",
+      "villageId": 2,
+      "name_ar": "جماعين",
+      "existing": {
+        "latitude": null,
+        "longitude": null,
+        "description": null,
+        "name_origin": null,
+        "elevation": null,
+        "land_area": null,
+        "local_administration": null
+      },
+      "proposed": {
+        "latitude": 32.131742,
+        "longitude": 35.202159,
+        "description": "تقع جماعين جنوب مدينة نابلس، ويذكر ملف أريج حوارة وعينابوس شرقها ومردا ضمن حدودها الجنوبية.",
+        "elevation": 542
+      },
+      "changes": {
+        "latitude": 32.131742,
+        "longitude": 35.202159,
+        "description": "تقع جماعين جنوب مدينة نابلس، ويذكر ملف أريج حوارة وعينابوس شرقها ومردا ضمن حدودها الجنوبية.",
+        "elevation": 542
+      }
+    },
+    {
+      "pcbsCode": "151185",
+      "villageId": 3,
+      "name_ar": "حوارة",
+      "existing": {
+        "latitude": null,
+        "longitude": null,
+        "description": null,
+        "name_origin": null,
+        "elevation": null,
+        "land_area": null,
+        "local_administration": null
+      },
+      "proposed": {
+        "latitude": 32.152136,
+        "longitude": 35.257133,
+        "description": "تقع حوارة جنوب مدينة نابلس، ويذكر أريج جماعين وعينابوس غربها.",
+        "elevation": 503
+      },
+      "changes": {
+        "latitude": 32.152136,
+        "longitude": 35.257133,
+        "description": "تقع حوارة جنوب مدينة نابلس، ويذكر أريج جماعين وعينابوس غربها.",
+        "elevation": 503
+      }
+    },
+    {
+      "pcbsCode": "201020",
+      "villageId": 4,
+      "name_ar": "إماتين",
+      "existing": {
+        "latitude": null,
+        "longitude": null,
+        "description": null,
+        "name_origin": null,
+        "elevation": null,
+        "land_area": null,
+        "local_administration": null
+      },
+      "proposed": {
+        "latitude": 32.19164,
+        "longitude": 35.15836,
+        "description": "إماتين تجمع في محافظة قلقيلية؛ يتناوله ملف أريج مع تجمع فرعتا، ويذكر جيت وكفر قدوم ضمن الحدود الشمالية."
+      },
+      "changes": {
+        "latitude": 32.19164,
+        "longitude": 35.15836,
+        "description": "إماتين تجمع في محافظة قلقيلية؛ يتناوله ملف أريج مع تجمع فرعتا، ويذكر جيت وكفر قدوم ضمن الحدود الشمالية."
+      }
+    },
+    {
+      "pcbsCode": "200945",
+      "villageId": 14,
+      "name_ar": "جيت",
+      "existing": {
+        "latitude": null,
+        "longitude": null,
+        "description": null,
+        "name_origin": null,
+        "elevation": null,
+        "land_area": null,
+        "local_administration": null
+      },
+      "proposed": {
+        "latitude": 32.21152,
+        "longitude": 35.171758,
+        "description": "تقع جيت شمال شرق مدينة قلقيلية، وتجاورها كفر قدوم غربًا وإماتين وفرعتا جنوبًا بحسب أريج.",
+        "elevation": 501
+      },
+      "changes": {
+        "latitude": 32.21152,
+        "longitude": 35.171758,
+        "description": "تقع جيت شمال شرق مدينة قلقيلية، وتجاورها كفر قدوم غربًا وإماتين وفرعتا جنوبًا بحسب أريج.",
+        "elevation": 501
+      }
+    },
+    {
+      "pcbsCode": "200925",
+      "villageId": 15,
+      "name_ar": "كفر قدوم",
+      "existing": {
+        "latitude": null,
+        "longitude": null,
+        "description": null,
+        "name_origin": null,
+        "elevation": null,
+        "land_area": null,
+        "local_administration": null
+      },
+      "proposed": {
+        "latitude": 32.220615,
+        "longitude": 35.142905,
+        "description": "تقع كفر قدوم شمال شرق مدينة قلقيلية، ويذكر ملف أريج جيت شرقها وإماتين جنوبها.",
+        "elevation": 379
+      },
+      "changes": {
+        "latitude": 32.220615,
+        "longitude": 35.142905,
+        "description": "تقع كفر قدوم شمال شرق مدينة قلقيلية، ويذكر ملف أريج جيت شرقها وإماتين جنوبها.",
+        "elevation": 379
+      }
+    },
+    {
+      "pcbsCode": "251250",
+      "villageId": 16,
+      "name_ar": "دير إستيا",
+      "existing": {
+        "latitude": null,
+        "longitude": null,
+        "description": null,
+        "name_origin": null,
+        "elevation": null,
+        "land_area": null,
+        "local_administration": null
+      },
+      "proposed": {
+        "latitude": 32.129125,
+        "longitude": 35.140875,
+        "description": "تقع دير إستيا شمال مدينة سلفيت؛ يذكر أريج إماتين وجينصافوط وكفر لاقف ضمن حدودها الشمالية.",
+        "elevation": 379
+      },
+      "changes": {
+        "latitude": 32.129125,
+        "longitude": 35.140875,
+        "description": "تقع دير إستيا شمال مدينة سلفيت؛ يذكر أريج إماتين وجينصافوط وكفر لاقف ضمن حدودها الشمالية.",
+        "elevation": 379
+      }
+    },
+    {
+      "pcbsCode": "251300",
+      "villageId": 17,
+      "name_ar": "مردا",
+      "existing": {
+        "latitude": null,
+        "longitude": null,
+        "description": null,
+        "name_origin": null,
+        "elevation": null,
+        "land_area": null,
+        "local_administration": null
+      },
+      "proposed": {
+        "latitude": 32.114325,
+        "longitude": 35.195635,
+        "description": "تقع مردا شمال مدينة سلفيت، ويذكر ملف أريج جماعين إلى شمالها وشرقها.",
+        "elevation": 449
+      },
+      "changes": {
+        "latitude": 32.114325,
+        "longitude": 35.195635,
+        "description": "تقع مردا شمال مدينة سلفيت، ويذكر ملف أريج جماعين إلى شمالها وشرقها.",
+        "elevation": 449
+      }
+    },
+    {
+      "pcbsCode": "251425",
+      "villageId": 18,
+      "name_ar": "كفر الديك",
+      "existing": {
+        "latitude": null,
+        "longitude": null,
+        "description": null,
+        "name_origin": null,
+        "elevation": null,
+        "land_area": null,
+        "local_administration": null
+      },
+      "proposed": {
+        "latitude": 32.066284,
+        "longitude": 35.083506,
+        "description": "تقع كفر الديك غرب مدينة سلفيت؛ يذكر أريج بروقين شرقها ورافات ودير بلوط غربها.",
+        "elevation": 375
+      },
+      "changes": {
+        "latitude": 32.066284,
+        "longitude": 35.083506,
+        "description": "تقع كفر الديك غرب مدينة سلفيت؛ يذكر أريج بروقين شرقها ورافات ودير بلوط غربها.",
+        "elevation": 375
+      }
+    },
+    {
+      "pcbsCode": "301760",
+      "villageId": 19,
+      "name_ar": "بلعين",
+      "existing": {
+        "latitude": null,
+        "longitude": null,
+        "description": null,
+        "name_origin": null,
+        "elevation": null,
+        "land_area": null,
+        "local_administration": null
+      },
+      "proposed": {
+        "latitude": 31.928564,
+        "longitude": 35.072006,
+        "description": "تقع بلعين غرب مدينة رام الله، ويذكر أريج كفر نعمة شرقها وصفا جنوبها.",
+        "elevation": 350
+      },
+      "changes": {
+        "latitude": 31.928564,
+        "longitude": 35.072006,
+        "description": "تقع بلعين غرب مدينة رام الله، ويذكر أريج كفر نعمة شرقها وصفا جنوبها.",
+        "elevation": 350
+      }
+    },
+    {
+      "pcbsCode": "301755",
+      "villageId": 20,
+      "name_ar": "كفر نعمة",
+      "existing": {
+        "latitude": null,
+        "longitude": null,
+        "description": null,
+        "name_origin": null,
+        "elevation": null,
+        "land_area": null,
+        "local_administration": null
+      },
+      "proposed": {
+        "latitude": 31.927124,
+        "longitude": 35.094051,
+        "description": "تقع كفر نعمة غرب مدينة رام الله، ويذكر أريج بلعين وأراضي صفا إلى غربها.",
+        "elevation": 494
+      },
+      "changes": {
+        "latitude": 31.927124,
+        "longitude": 35.094051,
+        "description": "تقع كفر نعمة غرب مدينة رام الله، ويذكر أريج بلعين وأراضي صفا إلى غربها.",
+        "elevation": 494
+      }
+    },
+    {
+      "pcbsCode": "301850",
+      "villageId": 21,
+      "name_ar": "بيت سيرا",
+      "existing": {
+        "latitude": null,
+        "longitude": null,
+        "description": null,
+        "name_origin": null,
+        "elevation": null,
+        "land_area": null,
+        "local_administration": null
+      },
+      "proposed": {
+        "latitude": 31.887747,
+        "longitude": 35.044369,
+        "description": "تقع بيت سيرا غرب مدينة رام الله، ويذكر أريج أراضي صفا شمالها وبيت نوبا جنوبها.",
+        "elevation": 285
+      },
+      "changes": {
+        "latitude": 31.887747,
+        "longitude": 35.044369,
+        "description": "تقع بيت سيرا غرب مدينة رام الله، ويذكر أريج أراضي صفا شمالها وبيت نوبا جنوبها.",
+        "elevation": 285
+      }
+    },
+    {
+      "pcbsCode": "351140",
+      "villageId": 22,
+      "name_ar": "الجفتلك",
+      "existing": {
+        "latitude": null,
+        "longitude": null,
+        "description": null,
+        "name_origin": null,
+        "elevation": null,
+        "land_area": null,
+        "local_administration": null
+      },
+      "proposed": {
+        "latitude": 32.143865,
+        "longitude": 35.497059,
+        "description": "تقع الجفتلك شمال مدينة أريحا في الأغوار؛ يذكر أريج نهر الأردن شرقها وفصايل جنوبها.",
+        "elevation": -189
+      },
+      "changes": {
+        "latitude": 32.143865,
+        "longitude": 35.497059,
+        "description": "تقع الجفتلك شمال مدينة أريحا في الأغوار؛ يذكر أريج نهر الأردن شرقها وفصايل جنوبها.",
+        "elevation": -189
+      }
+    },
+    {
+      "pcbsCode": "351510",
+      "villageId": 23,
+      "name_ar": "فصايل",
+      "existing": {
+        "latitude": null,
+        "longitude": null,
+        "description": null,
+        "name_origin": null,
+        "elevation": null,
+        "land_area": null,
+        "local_administration": null
+      },
+      "proposed": {
+        "latitude": 32.025974,
+        "longitude": 35.444737,
+        "description": "تقع فصايل شمال مدينة أريحا، ويذكر أريج الجفتلك شمالها والعوجا جنوبها.",
+        "elevation": -281
+      },
+      "changes": {
+        "latitude": 32.025974,
+        "longitude": 35.444737,
+        "description": "تقع فصايل شمال مدينة أريحا، ويذكر أريج الجفتلك شمالها والعوجا جنوبها.",
+        "elevation": -281
+      }
+    },
+    {
+      "pcbsCode": "351110",
+      "villageId": 24,
+      "name_ar": "الزبيدات",
+      "existing": {
+        "latitude": null,
+        "longitude": null,
+        "description": null,
+        "name_origin": null,
+        "elevation": null,
+        "land_area": null,
+        "local_administration": null
+      },
+      "proposed": {
+        "latitude": 32.172488,
+        "longitude": 35.529986,
+        "description": "تقع الزبيدات شمال مدينة أريحا في الأغوار؛ يذكر أريج مرج نعجة شمالها ومرج الغزال جنوبها.",
+        "elevation": -275
+      },
+      "changes": {
+        "latitude": 32.172488,
+        "longitude": 35.529986,
+        "description": "تقع الزبيدات شمال مدينة أريحا في الأغوار؛ يذكر أريج مرج نعجة شمالها ومرج الغزال جنوبها.",
+        "elevation": -275
+      }
+    },
+    {
+      "pcbsCode": "401930",
+      "villageId": 25,
+      "name_ar": "بيت دقو",
+      "existing": {
+        "latitude": null,
+        "longitude": null,
+        "description": null,
+        "name_origin": null,
+        "elevation": null,
+        "land_area": null,
+        "local_administration": null
+      },
+      "proposed": {
+        "latitude": 31.858232,
+        "longitude": 35.132501,
+        "description": "تقع بيت دقو شمال غرب مدينة القدس، ويذكر أريج القبيبة جنوبها والطيرة شمالها.",
+        "elevation": 664
+      },
+      "changes": {
+        "latitude": 31.858232,
+        "longitude": 35.132501,
+        "description": "تقع بيت دقو شمال غرب مدينة القدس، ويذكر أريج القبيبة جنوبها والطيرة شمالها.",
+        "elevation": 664
+      }
+    },
+    {
+      "pcbsCode": "401980",
+      "villageId": 26,
+      "name_ar": "القبيبة",
+      "existing": {
+        "latitude": null,
+        "longitude": null,
+        "description": null,
+        "name_origin": null,
+        "elevation": null,
+        "land_area": null,
+        "local_administration": null
+      },
+      "proposed": {
+        "latitude": 31.840301,
+        "longitude": 35.137149,
+        "description": "تقع القبيبة شمال غرب مدينة القدس، ويذكر أريج بيت دقو شمالها وبدو غربها وجنوبها.",
+        "elevation": 751
+      },
+      "changes": {
+        "latitude": 31.840301,
+        "longitude": 35.137149,
+        "description": "تقع القبيبة شمال غرب مدينة القدس، ويذكر أريج بيت دقو شمالها وبدو غربها وجنوبها.",
+        "elevation": 751
+      }
+    },
+    {
+      "pcbsCode": "402020",
+      "villageId": 27,
+      "name_ar": "بيت سوريك",
+      "existing": {
+        "latitude": null,
+        "longitude": null,
+        "description": null,
+        "name_origin": null,
+        "elevation": null,
+        "land_area": null,
+        "local_administration": null
+      },
+      "proposed": {
+        "latitude": 31.823018,
+        "longitude": 35.149594,
+        "description": "تقع بيت سوريك شمال غرب مدينة القدس، ويذكر أريج بيت إكسا شرقها وبدو شمالها وقطنة غربها."
+      },
+      "changes": {
+        "latitude": 31.823018,
+        "longitude": 35.149594,
+        "description": "تقع بيت سوريك شمال غرب مدينة القدس، ويذكر أريج بيت إكسا شرقها وبدو شمالها وقطنة غربها."
+      }
+    },
+    {
+      "pcbsCode": "452175",
+      "villageId": 28,
+      "name_ar": "بتير",
+      "existing": {
+        "latitude": null,
+        "longitude": null,
+        "description": null,
+        "name_origin": null,
+        "elevation": null,
+        "land_area": null,
+        "local_administration": null
+      },
+      "proposed": {
+        "latitude": 31.725431,
+        "longitude": 35.135404,
+        "description": "تقع بتير شمال غرب مدينة بيت لحم، ويذكر أريج بيت جالا والولجة شرقها وحوسان غربها.",
+        "elevation": 761
+      },
+      "changes": {
+        "latitude": 31.725431,
+        "longitude": 35.135404,
+        "description": "تقع بتير شمال غرب مدينة بيت لحم، ويذكر أريج بيت جالا والولجة شرقها وحوسان غربها.",
+        "elevation": 761
+      }
+    },
+    {
+      "pcbsCode": "452300",
+      "villageId": 29,
+      "name_ar": "إرطاس",
+      "existing": {
+        "latitude": null,
+        "longitude": null,
+        "description": null,
+        "name_origin": null,
+        "elevation": null,
+        "land_area": null,
+        "local_administration": null
+      },
+      "proposed": {
+        "latitude": 31.690545,
+        "longitude": 35.187471,
+        "description": "تقع إرطاس جنوب غرب مدينة بيت لحم، ويذكر أريج هندازة شرقها والخضر غربها ووادي رحال جنوبها.",
+        "elevation": 732
+      },
+      "changes": {
+        "latitude": 31.690545,
+        "longitude": 35.187471,
+        "description": "تقع إرطاس جنوب غرب مدينة بيت لحم، ويذكر أريج هندازة شرقها والخضر غربها ووادي رحال جنوبها.",
+        "elevation": 732
+      }
+    },
+    {
+      "pcbsCode": "452235",
+      "villageId": 30,
+      "name_ar": "وادي فوكين",
+      "existing": {
+        "latitude": null,
+        "longitude": null,
+        "description": null,
+        "name_origin": null,
+        "elevation": null,
+        "land_area": null,
+        "local_administration": null
+      },
+      "proposed": {
+        "latitude": 31.707398,
+        "longitude": 35.103465,
+        "description": "يقع وادي فوكين جنوب غرب مدينة بيت لحم، ويذكر أريج نحالين شرقًا وحوسان شمالًا والجبعة جنوبًا.",
+        "elevation": 643
+      },
+      "changes": {
+        "latitude": 31.707398,
+        "longitude": 35.103465,
+        "description": "يقع وادي فوكين جنوب غرب مدينة بيت لحم، ويذكر أريج نحالين شرقًا وحوسان شمالًا والجبعة جنوبًا.",
+        "elevation": 643
+      }
+    },
+    {
+      "pcbsCode": "502680",
+      "villageId": 31,
+      "name_ar": "بيت عينون",
+      "existing": {
+        "latitude": null,
+        "longitude": null,
+        "description": null,
+        "name_origin": null,
+        "elevation": null,
+        "land_area": null,
+        "local_administration": null
+      },
+      "proposed": {
+        "latitude": 31.5587,
+        "longitude": 35.1244,
+        "description": "تقع بيت عينون في الجهة الشرقية لمدينة الخليل بحسب جدول المداخل المنشور لدى مركز أبحاث الأراضي."
+      },
+      "changes": {
+        "latitude": 31.5587,
+        "longitude": 35.1244,
+        "description": "تقع بيت عينون في الجهة الشرقية لمدينة الخليل بحسب جدول المداخل المنشور لدى مركز أبحاث الأراضي."
+      }
+    },
+    {
+      "pcbsCode": "502765",
+      "villageId": 32,
+      "name_ar": "بيت مقدوم",
+      "existing": {
+        "latitude": null,
+        "longitude": null,
+        "description": null,
+        "name_origin": null,
+        "elevation": null,
+        "land_area": null,
+        "local_administration": null
+      },
+      "proposed": {
+        "latitude": 31.53537,
+        "longitude": 34.97192,
+        "description": "تقع بيت مقدوم ضمن مجموعة الكوم والمورق وبيت مقدوم وحمصا غرب مدينة الخليل كما يتناولها ملف أريج المشترك."
+      },
+      "changes": {
+        "latitude": 31.53537,
+        "longitude": 34.97192,
+        "description": "تقع بيت مقدوم ضمن مجموعة الكوم والمورق وبيت مقدوم وحمصا غرب مدينة الخليل كما يتناولها ملف أريج المشترك."
+      }
+    },
+    {
+      "pcbsCode": "502855",
+      "villageId": 33,
+      "name_ar": "قلقس",
+      "existing": {
+        "latitude": null,
+        "longitude": null,
+        "description": null,
+        "name_origin": null,
+        "elevation": null,
+        "land_area": null,
+        "local_administration": null
+      },
+      "proposed": {
+        "latitude": 31.493244,
+        "longitude": 35.095795,
+        "description": "تقع قلقس جنوب مدينة الخليل، ويذكر أريج خلة الدار شرقها والخليل شمالها ويطا جنوبها ودورا غربها.",
+        "elevation": 850
+      },
+      "changes": {
+        "latitude": 31.493244,
+        "longitude": 35.095795,
+        "description": "تقع قلقس جنوب مدينة الخليل، ويذكر أريج خلة الدار شرقها والخليل شمالها ويطا جنوبها ودورا غربها.",
+        "elevation": 850
+      }
+    }
+  ],
+  "sourcePlan": [
+    {
+      "key": "osm",
+      "url": "http://download.geofabrik.de/asia/israel-and-palestine-261024.osm.pbf",
+      "action": "insert",
+      "existingId": null
+    },
+    {
+      "key": "geonames",
+      "url": "https://download.geonames.org/export/dump/PS.zip",
+      "action": "insert",
+      "existingId": null
+    },
+    {
+      "key": "pcbs",
+      "url": "https://www.pcbs.gov.ps/Downloads/book2498.pdf",
+      "action": "insert",
+      "existingId": null
+    },
+    {
+      "key": "rummana",
+      "url": "https://www.paltrails.ps/content/hike-trail/rummana-to-burqin.html",
+      "action": "insert",
+      "existingId": null
+    },
+    {
+      "key": "zububa",
+      "url": "https://mas.ps/cached_uploads/download/migrated_files/20142210142134-1640016321.pdf",
+      "action": "insert",
+      "existingId": null
+    },
+    {
+      "key": "jalama",
+      "url": "https://info.wafa.ps/pages/details/30667",
+      "action": "insert",
+      "existingId": null
+    },
+    {
+      "key": "labad",
+      "url": "https://poica.org/2009/08/%D8%A3%D8%B9%D9%85%D8%A7%D9%84-%D8%AA%D9%88%D8%B3%D9%8A%D8%B9-%D9%81%D9%8A-%D9%85%D8%B3%D8%AA%D8%B9%D9%85%D8%B1%D8%A9-%D8%A3%D9%81%D9%86%D9%8A-%D8%AD%D9%8A%D9%81%D8%AA%D8%B3-%D8%B9%D9%84%D9%89/",
+      "action": "insert",
+      "existingId": null
+    },
+    {
+      "key": "einun",
+      "url": "https://poica.org/2023/11/%D8%A7%D9%84%D8%AD%D8%B1%D8%A8-%D8%B9%D9%84%D9%89-%D9%82%D8%B7%D8%A7%D8%B9-%D8%BA%D8%B2%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D8%B5%D8%B1-%D8%AA%D9%84%D9%82%D9%8A-%D8%A8%D8%B8%D9%84%D8%A7%D9%84%D9%87/",
+      "action": "insert",
+      "existingId": null
+    },
+    {
+      "key": "arij-050420",
+      "url": "http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=97",
+      "action": "insert",
+      "existingId": null
+    },
+    {
+      "key": "arij-050450",
+      "url": "http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=98",
+      "action": "insert",
+      "existingId": null
+    },
+    {
+      "key": "arij-050550",
+      "url": "http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=104",
+      "action": "insert",
+      "existingId": null
+    },
+    {
+      "key": "arij-151090",
+      "url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Beit%20Furik_vp_en.pdf",
+      "action": "insert",
+      "existingId": null
+    },
+    {
+      "key": "arij-151245",
+      "url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Jamma%27in_vp_en.pdf",
+      "action": "insert",
+      "existingId": null
+    },
+    {
+      "key": "arij-151185",
+      "url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Huwwara_tp_en.pdf",
+      "action": "insert",
+      "existingId": null
+    },
+    {
+      "key": "arij-201020",
+      "url": "http://vprofile.arij.org/qalqiliya/pdfs/vprofile/immatin_vp_en.pdf",
+      "action": "insert",
+      "existingId": null
+    },
+    {
+      "key": "arij-200945",
+      "url": "http://vprofile.arij.org/qalqiliya/pdfs/vprofile/jit_vp_en.pdf",
+      "action": "insert",
+      "existingId": null
+    },
+    {
+      "key": "arij-200925",
+      "url": "http://vprofile.arij.org/qalqiliya/pdfs/vprofile/kafqaddum-vp-en.pdf",
+      "action": "insert",
+      "existingId": null
+    },
+    {
+      "key": "arij-251250",
+      "url": "http://vprofile.arij.org/salfit/pdfs/vprofile/Deir.pdf",
+      "action": "insert",
+      "existingId": null
+    },
+    {
+      "key": "arij-251300",
+      "url": "http://vprofile.arij.org/salfit/pdfs/vprofile/Marda_vp_en.pdf",
+      "action": "insert",
+      "existingId": null
+    },
+    {
+      "key": "arij-251425",
+      "url": "http://vprofile.arij.org/salfit/pdfs/vprofile/Kafr%20ad%20Dik_tp_en.pdf",
+      "action": "insert",
+      "existingId": null
+    },
+    {
+      "key": "arij-301760",
+      "url": "http://vprofile.arij.org/ramallah/pdfs/vprofile/Bi%27lin.pdf",
+      "action": "insert",
+      "existingId": null
+    },
+    {
+      "key": "arij-301755",
+      "url": "http://vprofile.arij.org/ramallah/pdfs/vprofile/Kafr%20Ni%27ma_vp_en.pdf",
+      "action": "insert",
+      "existingId": null
+    },
+    {
+      "key": "arij-301850",
+      "url": "http://vprofile.arij.org/ramallah/pdfs/vprofile/Beit_Sira_vp_en.pdf",
+      "action": "insert",
+      "existingId": null
+    },
+    {
+      "key": "arij-351140",
+      "url": "http://vprofile.arij.org/jericho/pdfs/vprofile/Al%20Jiftlik_en_FINAL.pdf",
+      "action": "insert",
+      "existingId": null
+    },
+    {
+      "key": "arij-351510",
+      "url": "http://vprofile.arij.org/jericho/pdfs/vprofile/Fasayil_vp_Final.pdf",
+      "action": "insert",
+      "existingId": null
+    },
+    {
+      "key": "arij-351110",
+      "url": "http://vprofile.arij.org/jericho/pdfs/vprofile/Az%20Zubeidat_en_Final.pdf",
+      "action": "insert",
+      "existingId": null
+    },
+    {
+      "key": "arij-401930",
+      "url": "http://vprofile.arij.org/jerusalem/pdfs/vprofile/Beit%20Duqqu_EN.pdf",
+      "action": "insert",
+      "existingId": null
+    },
+    {
+      "key": "arij-401980",
+      "url": "http://vprofile.arij.org/jerusalem/pdfs/vprofile/Al%20Qubeiba_EN.pdf",
+      "action": "insert",
+      "existingId": null
+    },
+    {
+      "key": "arij-402020",
+      "url": "http://vprofile.arij.org/jerusalem/pdfs/vprofile/Beit%20Surik_Tp_En.pdf",
+      "action": "insert",
+      "existingId": null
+    },
+    {
+      "key": "arij-452175",
+      "url": "http://vprofile.arij.org/bethlehem/pdfs/VP/Battir_vp_en.pdf",
+      "action": "insert",
+      "existingId": null
+    },
+    {
+      "key": "arij-452300",
+      "url": "http://vprofile.arij.org/bethlehem/pdfs/VP/Artas_vp_en.pdf",
+      "action": "insert",
+      "existingId": null
+    },
+    {
+      "key": "arij-452235",
+      "url": "http://vprofile.arij.org/bethlehem/pdfs/VP/Wadi%20Fukin_vp_en.pdf",
+      "action": "insert",
+      "existingId": null
+    },
+    {
+      "key": "arij-502765",
+      "url": "http://vprofile.arij.org/hebron/pdfs/Al%20Kum-Al%20Muwaraq-Beit%20Maqdum-humsa_pr_en.pdf",
+      "action": "insert",
+      "existingId": null
+    },
+    {
+      "key": "arij-502855",
+      "url": "http://vprofile.arij.org/hebron/pdfs/Qalqas.pdf",
+      "action": "insert",
+      "existingId": null
+    }
+  ],
+  "relationshipPlan": [
+    {
+      "villageId": 1,
+      "relatedVillageId": 22,
+      "distance_km": null,
+      "action": "insert"
+    },
+    {
+      "villageId": 2,
+      "relatedVillageId": 3,
+      "distance_km": null,
+      "action": "insert"
+    },
+    {
+      "villageId": 2,
+      "relatedVillageId": 17,
+      "distance_km": null,
+      "action": "insert"
+    },
+    {
+      "villageId": 4,
+      "relatedVillageId": 14,
+      "distance_km": null,
+      "action": "insert"
+    },
+    {
+      "villageId": 4,
+      "relatedVillageId": 15,
+      "distance_km": null,
+      "action": "insert"
+    },
+    {
+      "villageId": 4,
+      "relatedVillageId": 16,
+      "distance_km": null,
+      "action": "insert"
+    },
+    {
+      "villageId": 14,
+      "relatedVillageId": 15,
+      "distance_km": null,
+      "action": "insert"
+    },
+    {
+      "villageId": 8,
+      "relatedVillageId": 9,
+      "distance_km": null,
+      "action": "insert"
+    },
+    {
+      "villageId": 19,
+      "relatedVillageId": 20,
+      "distance_km": null,
+      "action": "insert"
+    },
+    {
+      "villageId": 22,
+      "relatedVillageId": 23,
+      "distance_km": null,
+      "action": "insert"
+    },
+    {
+      "villageId": 25,
+      "relatedVillageId": 26,
+      "distance_km": null,
+      "action": "insert"
+    }
+  ],
+  "canApply": true,
+  "limitations": [
+    "All point coordinates are approximate reference locations, not official centers, area boundaries or surveyed extents.",
+    "All 23 attributed name-origin accounts are excluded from application; publication of a narrative does not verify its etymology.",
+    "No land_area writes: unit/scope decisions pending.",
+    "Scalar geography and relations have no Source FK; new Sources are bibliography, not fabricated foreign keys.",
+    "No VillageName insertions: transliterations and ambiguous historical candidates are withheld.",
+    "Existing non-null values and their timestamps are preserved; no implicit updated_at change."
+  ],
+  "preservationVerification": {
+    "allTablesUnchanged": true,
+    "sequencesUnchanged": true,
+    "method": "Operator compared complete read-only snapshots and sequence values before/after backup and dry-run",
+    "tables": [
+      {
+        "table": "public.Administrative_Areas",
+        "count": 11,
+        "sha256": "0fc43265cd5ef33f3f5ad78d1c0336b358e15223c4ecf02a7b8e040ae6c36b73"
+      },
+      {
+        "table": "public.Agriculture",
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "table": "public.Audit_Logs",
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "table": "public.Facilities",
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "table": "public.Heritage_Items",
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "table": "public.Historical_Events",
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "table": "public.Landmarks",
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "table": "public.Population_Records",
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "table": "public.Roles",
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "table": "public.Sources",
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "table": "public.Users",
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "table": "public.Village_Names",
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "table": "public.Village_Relations",
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "table": "public.Villages",
+        "count": 33,
+        "sha256": "1bf9e30d829aa612d1349bde678ad2c00a8d6a67e6a802ea99ffa184db7f1281"
+      },
+      {
+        "table": "public._prisma_migrations",
+        "count": 1,
+        "sha256": "1407c93780fa3d681bf0bb55890072fa2127d37a1adb9a341217934571e35a4b"
+      }
+    ]
+  },
+  "villageIdNamespace": "Current village IDs after 2026-10-26 correction: old 1-4 unchanged, old 6-34 mapped to 5-33. Original event artifacts are retained in ignored backups/village-id-correction-20261026/pre-correction-files/.",
+  "historicalInputHashes": {
+    "prisma/data/west-bank-geography-enrichment.json": "499d09d7a7f378b508a102951331f55fb8a3eb43176207b772b3ebfdf4b5db62",
+    "prisma/pilot/geography-enrichment.ts": "e43433a8a3c074f7162bfc5f45fa19b0a6765292e041916998f1d4aee9aaab28",
+    "prisma/seed-geography-enrichment.ts": "da96a4039ea8665b5a49a713880b3ec4c035a427c0efebd97dc459f2e0ee7c16",
+    "docs/data/west-bank-geography-coordinate-evidence.json": "979bf23fc1777b56a3b45afe558644bff3b406f0d0487d984923fd1f29e5d17e",
+    "docs/data/west-bank-geography-elevation-audit.json": "ba3ed3227548cc536df653c4b90be543d053f2e0c5d4eb90d7a89725d1ed4317",
+    "docs/data/west-bank-geography-final-review.json": "4b6455add35828b81b104630a2490357311be84f144f252c21faa2e2f4d501ba",
+    "prisma/schema.prisma": "ef062f52ee04f2086343e8d3eaf735d9b3481feba51648012a01734cd28fb080"
+  },
+  "historicalEventNote": "Historical pre-enrichment dry-run, not a fresh execution after ID correction. Village references are translated to current IDs; original hashes and artifacts refer to the original run."
+}

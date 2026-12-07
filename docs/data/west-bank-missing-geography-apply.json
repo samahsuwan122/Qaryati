@@ -1,0 +1,881 @@
+{
+  "applied": true,
+  "verifiedAt": "2026-10-27T11:56:51.584Z",
+  "target": "127.0.0.1:5433/qaryati_db",
+  "backup": {
+    "createdAt": "2026-10-27T11:54:26.706Z",
+    "target": "127.0.0.1:5433/qaryati_db",
+    "path": "backups/missing-geography-apply-20261027/qaryati_db-before-missing-geography.dump",
+    "bytes": 59197,
+    "sha256": "33c3c66b9f7da3da0881d32c4c5217b2f172f1fc6833ddd68a75a3444a4bf7ca",
+    "format": "Full custom-format PostgreSQL database dump; schema, all table data, sequences, owners and ACLs; not cluster-global roles",
+    "tables": 15,
+    "dumpExitCode": 0,
+    "allTableDataInToc": true,
+    "fullArchiveDecoded": true,
+    "databaseUnchanged": true,
+    "verified": true,
+    "inputHashes": {
+      "prisma/schema.prisma": "ef062f52ee04f2086343e8d3eaf735d9b3481feba51648012a01734cd28fb080",
+      "prisma/migrations/20261024214005_init_qaryati/migration.sql": "4c84ea448535154b1a7d77d0421b5a5660fb4167e9633b824bedefc2bdb16614",
+      "prisma/data/west-bank-geography-enrichment.json": "f98c1d31493712986a131bec4b79609b74758c53a73951e6b6a3b499c073c3ae",
+      "prisma/data/west-bank-pilot.json": "4653bf4473ea32af834c27e4f344971b40e6754a8ebc2e77a9bd0f8f7237cab5",
+      "prisma/data/west-bank-village-id-order.json": "c01b88116c20d58e66088de1af052d567c67c52d068495fb34d95474bd331fca",
+      "prisma/pilot/geography-enrichment.ts": "9f1cc593c92c52a930b98f7bc66b5ab8ec1390fa6c7f23d95a8bd88fca38c4f5",
+      "prisma/pilot/west-bank.ts": "93404638a40d1b33b4e30f6826d47119a835e9f586fdbbeeaea2e2396fb5c837",
+      "prisma/seed-geography-enrichment.ts": "da96a4039ea8665b5a49a713880b3ec4c035a427c0efebd97dc459f2e0ee7c16",
+      "docs/data/west-bank-missing-geography-research.json": "5bdf61dd72880b6e854a849f6f9960932318f15454bdb2f52d9ea4e92a8602ac"
+    }
+  },
+  "before": {
+    "governorates": 11,
+    "villages": 33,
+    "localAdministrations": 0,
+    "nameOrigins": 0,
+    "elevations": 23,
+    "landAreas": 0,
+    "coordinatePairs": 33,
+    "descriptions": 33,
+    "alternativeNames": 0,
+    "neighborRelations": 11,
+    "sources": 34
+  },
+  "after": {
+    "governorates": 11,
+    "villages": 33,
+    "localAdministrations": 33,
+    "nameOrigins": 1,
+    "elevations": 30,
+    "landAreas": 0,
+    "coordinatePairs": 33,
+    "descriptions": 33,
+    "alternativeNames": 4,
+    "neighborRelations": 12,
+    "sources": 41
+  },
+  "fieldsUpdated": [
+    {
+      "id": 7,
+      "name_ar": "رمانة",
+      "changes": {
+        "local_administration": "مجلس قروي رمانة"
+      }
+    },
+    {
+      "id": 8,
+      "name_ar": "زبوبا",
+      "changes": {
+        "local_administration": "مجلس قروي زبوبا",
+        "elevation": 100
+      }
+    },
+    {
+      "id": 9,
+      "name_ar": "الجلمة",
+      "changes": {
+        "local_administration": "مجلس قروي الجلمة",
+        "elevation": 120
+      }
+    },
+    {
+      "id": 10,
+      "name_ar": "بردلة",
+      "changes": {
+        "local_administration": "مجلس قروي بردلة"
+      }
+    },
+    {
+      "id": 11,
+      "name_ar": "عين البيضا",
+      "changes": {
+        "local_administration": "مجلس قروي عين البيضا"
+      }
+    },
+    {
+      "id": 12,
+      "name_ar": "تياسير",
+      "changes": {
+        "local_administration": "مجلس قروي تياسير"
+      }
+    },
+    {
+      "id": 13,
+      "name_ar": "كفر اللبد",
+      "changes": {
+        "local_administration": "بلدية كفر اللبد",
+        "elevation": 320
+      }
+    },
+    {
+      "id": 14,
+      "name_ar": "كفا",
+      "changes": {
+        "local_administration": "بلدية طولكرم",
+        "elevation": 150
+      }
+    },
+    {
+      "id": 15,
+      "name_ar": "إكتابا",
+      "changes": {
+        "local_administration": "مجلس قروي إكتابا",
+        "elevation": 170
+      }
+    },
+    {
+      "id": 1,
+      "name_ar": "بيت فوريك",
+      "changes": {
+        "local_administration": "بلدية بيت فوريك"
+      }
+    },
+    {
+      "id": 2,
+      "name_ar": "جماعين",
+      "changes": {
+        "local_administration": "بلدية جماعين"
+      }
+    },
+    {
+      "id": 3,
+      "name_ar": "حوارة",
+      "changes": {
+        "local_administration": "بلدية حوارة"
+      }
+    },
+    {
+      "id": 4,
+      "name_ar": "إماتين",
+      "changes": {
+        "local_administration": "مجلس قروي إماتين"
+      }
+    },
+    {
+      "id": 5,
+      "name_ar": "جيت",
+      "changes": {
+        "local_administration": "مجلس قروي جيت"
+      }
+    },
+    {
+      "id": 6,
+      "name_ar": "كفر قدوم",
+      "changes": {
+        "local_administration": "مجلس قروي كفر قدوم"
+      }
+    },
+    {
+      "id": 16,
+      "name_ar": "دير إستيا",
+      "changes": {
+        "local_administration": "بلدية دير إستيا"
+      }
+    },
+    {
+      "id": 17,
+      "name_ar": "مردا",
+      "changes": {
+        "local_administration": "مجلس قروي مردا"
+      }
+    },
+    {
+      "id": 18,
+      "name_ar": "كفر الديك",
+      "changes": {
+        "local_administration": "بلدية كفر الديك"
+      }
+    },
+    {
+      "id": 19,
+      "name_ar": "بلعين",
+      "changes": {
+        "local_administration": "مجلس قروي بلعين"
+      }
+    },
+    {
+      "id": 20,
+      "name_ar": "كفر نعمة",
+      "changes": {
+        "local_administration": "مجلس قروي كفر نعمة"
+      }
+    },
+    {
+      "id": 21,
+      "name_ar": "بيت سيرا",
+      "changes": {
+        "local_administration": "مجلس قروي بيت سيرا"
+      }
+    },
+    {
+      "id": 22,
+      "name_ar": "الجفتلك",
+      "changes": {
+        "local_administration": "مجلس قروي الجفتلك"
+      }
+    },
+    {
+      "id": 23,
+      "name_ar": "فصايل",
+      "changes": {
+        "local_administration": "مجلس قروي فصايل"
+      }
+    },
+    {
+      "id": 24,
+      "name_ar": "الزبيدات",
+      "changes": {
+        "local_administration": "مجلس قروي الزبيدات"
+      }
+    },
+    {
+      "id": 25,
+      "name_ar": "بيت دقو",
+      "changes": {
+        "local_administration": "مجلس قروي بيت دقو"
+      }
+    },
+    {
+      "id": 26,
+      "name_ar": "القبيبة",
+      "changes": {
+        "local_administration": "بلدية القبيبة"
+      }
+    },
+    {
+      "id": 27,
+      "name_ar": "بيت سوريك",
+      "changes": {
+        "local_administration": "بلدية بيت سوريك"
+      }
+    },
+    {
+      "id": 28,
+      "name_ar": "بتير",
+      "changes": {
+        "local_administration": "بلدية بتير"
+      }
+    },
+    {
+      "id": 29,
+      "name_ar": "إرطاس",
+      "changes": {
+        "local_administration": "مجلس قروي إرطاس",
+        "name_origin": "اسمها مشتق من «هورتوس» اللاتينية، ومعناها الحديقة."
+      }
+    },
+    {
+      "id": 30,
+      "name_ar": "وادي فوكين",
+      "changes": {
+        "local_administration": "مجلس قروي وادي فوكين"
+      }
+    },
+    {
+      "id": 31,
+      "name_ar": "بيت عينون",
+      "changes": {
+        "local_administration": "بلدية سعير",
+        "elevation": 960
+      }
+    },
+    {
+      "id": 32,
+      "name_ar": "بيت مقدوم",
+      "changes": {
+        "local_administration": "بلدية الكوم المورق",
+        "elevation": 450
+      }
+    },
+    {
+      "id": 33,
+      "name_ar": "قلقس",
+      "changes": {
+        "local_administration": "بلدية الخليل"
+      }
+    }
+  ],
+  "sourcePlan": [
+    {
+      "key": "osm",
+      "url": "http://download.geofabrik.de/asia/israel-and-palestine-261024.osm.pbf",
+      "action": "reuse",
+      "existingId": 1
+    },
+    {
+      "key": "geonames",
+      "url": "https://download.geonames.org/export/dump/PS.zip",
+      "action": "reuse",
+      "existingId": 2
+    },
+    {
+      "key": "pcbs",
+      "url": "https://www.pcbs.gov.ps/Downloads/book2498.pdf",
+      "action": "reuse",
+      "existingId": 3
+    },
+    {
+      "key": "rummana",
+      "url": "https://www.paltrails.ps/content/hike-trail/rummana-to-burqin.html",
+      "action": "reuse",
+      "existingId": 4
+    },
+    {
+      "key": "zububa",
+      "url": "https://mas.ps/cached_uploads/download/migrated_files/20142210142134-1640016321.pdf",
+      "action": "reuse",
+      "existingId": 5
+    },
+    {
+      "key": "jalama",
+      "url": "https://info.wafa.ps/pages/details/30667",
+      "action": "reuse",
+      "existingId": 6
+    },
+    {
+      "key": "labad",
+      "url": "https://poica.org/2009/08/%D8%A3%D8%B9%D9%85%D8%A7%D9%84-%D8%AA%D9%88%D8%B3%D9%8A%D8%B9-%D9%81%D9%8A-%D9%85%D8%B3%D8%AA%D8%B9%D9%85%D8%B1%D8%A9-%D8%A3%D9%81%D9%86%D9%8A-%D8%AD%D9%8A%D9%81%D8%AA%D8%B3-%D8%B9%D9%84%D9%89/",
+      "action": "reuse",
+      "existingId": 7
+    },
+    {
+      "key": "einun",
+      "url": "https://poica.org/2023/11/%D8%A7%D9%84%D8%AD%D8%B1%D8%A8-%D8%B9%D9%84%D9%89-%D9%82%D8%B7%D8%A7%D8%B9-%D8%BA%D8%B2%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D8%B5%D8%B1-%D8%AA%D9%84%D9%82%D9%8A-%D8%A8%D8%B8%D9%84%D8%A7%D9%84%D9%87/",
+      "action": "reuse",
+      "existingId": 8
+    },
+    {
+      "key": "arij-050420",
+      "url": "http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=97",
+      "action": "reuse",
+      "existingId": 9
+    },
+    {
+      "key": "arij-050450",
+      "url": "http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=98",
+      "action": "reuse",
+      "existingId": 10
+    },
+    {
+      "key": "arij-050550",
+      "url": "http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=104",
+      "action": "reuse",
+      "existingId": 11
+    },
+    {
+      "key": "arij-151090",
+      "url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Beit%20Furik_vp_en.pdf",
+      "action": "reuse",
+      "existingId": 12
+    },
+    {
+      "key": "arij-151245",
+      "url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Jamma%27in_vp_en.pdf",
+      "action": "reuse",
+      "existingId": 13
+    },
+    {
+      "key": "arij-151185",
+      "url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Huwwara_tp_en.pdf",
+      "action": "reuse",
+      "existingId": 14
+    },
+    {
+      "key": "arij-201020",
+      "url": "http://vprofile.arij.org/qalqiliya/pdfs/vprofile/immatin_vp_en.pdf",
+      "action": "reuse",
+      "existingId": 15
+    },
+    {
+      "key": "arij-200945",
+      "url": "http://vprofile.arij.org/qalqiliya/pdfs/vprofile/jit_vp_en.pdf",
+      "action": "reuse",
+      "existingId": 16
+    },
+    {
+      "key": "arij-200925",
+      "url": "http://vprofile.arij.org/qalqiliya/pdfs/vprofile/kafqaddum-vp-en.pdf",
+      "action": "reuse",
+      "existingId": 17
+    },
+    {
+      "key": "arij-251250",
+      "url": "http://vprofile.arij.org/salfit/pdfs/vprofile/Deir.pdf",
+      "action": "reuse",
+      "existingId": 18
+    },
+    {
+      "key": "arij-251300",
+      "url": "http://vprofile.arij.org/salfit/pdfs/vprofile/Marda_vp_en.pdf",
+      "action": "reuse",
+      "existingId": 19
+    },
+    {
+      "key": "arij-251425",
+      "url": "http://vprofile.arij.org/salfit/pdfs/vprofile/Kafr%20ad%20Dik_tp_en.pdf",
+      "action": "reuse",
+      "existingId": 20
+    },
+    {
+      "key": "arij-301760",
+      "url": "http://vprofile.arij.org/ramallah/pdfs/vprofile/Bi%27lin.pdf",
+      "action": "reuse",
+      "existingId": 21
+    },
+    {
+      "key": "arij-301755",
+      "url": "http://vprofile.arij.org/ramallah/pdfs/vprofile/Kafr%20Ni%27ma_vp_en.pdf",
+      "action": "reuse",
+      "existingId": 22
+    },
+    {
+      "key": "arij-301850",
+      "url": "http://vprofile.arij.org/ramallah/pdfs/vprofile/Beit_Sira_vp_en.pdf",
+      "action": "reuse",
+      "existingId": 23
+    },
+    {
+      "key": "arij-351140",
+      "url": "http://vprofile.arij.org/jericho/pdfs/vprofile/Al%20Jiftlik_en_FINAL.pdf",
+      "action": "reuse",
+      "existingId": 24
+    },
+    {
+      "key": "arij-351510",
+      "url": "http://vprofile.arij.org/jericho/pdfs/vprofile/Fasayil_vp_Final.pdf",
+      "action": "reuse",
+      "existingId": 25
+    },
+    {
+      "key": "arij-351110",
+      "url": "http://vprofile.arij.org/jericho/pdfs/vprofile/Az%20Zubeidat_en_Final.pdf",
+      "action": "reuse",
+      "existingId": 26
+    },
+    {
+      "key": "arij-401930",
+      "url": "http://vprofile.arij.org/jerusalem/pdfs/vprofile/Beit%20Duqqu_EN.pdf",
+      "action": "reuse",
+      "existingId": 27
+    },
+    {
+      "key": "arij-401980",
+      "url": "http://vprofile.arij.org/jerusalem/pdfs/vprofile/Al%20Qubeiba_EN.pdf",
+      "action": "reuse",
+      "existingId": 28
+    },
+    {
+      "key": "arij-402020",
+      "url": "http://vprofile.arij.org/jerusalem/pdfs/vprofile/Beit%20Surik_Tp_En.pdf",
+      "action": "reuse",
+      "existingId": 29
+    },
+    {
+      "key": "arij-452175",
+      "url": "http://vprofile.arij.org/bethlehem/pdfs/VP/Battir_vp_en.pdf",
+      "action": "reuse",
+      "existingId": 30
+    },
+    {
+      "key": "arij-452300",
+      "url": "http://vprofile.arij.org/bethlehem/pdfs/VP/Artas_vp_en.pdf",
+      "action": "reuse",
+      "existingId": 31
+    },
+    {
+      "key": "arij-452235",
+      "url": "http://vprofile.arij.org/bethlehem/pdfs/VP/Wadi%20Fukin_vp_en.pdf",
+      "action": "reuse",
+      "existingId": 32
+    },
+    {
+      "key": "arij-502765",
+      "url": "http://vprofile.arij.org/hebron/pdfs/Al%20Kum-Al%20Muwaraq-Beit%20Maqdum-humsa_pr_en.pdf",
+      "action": "reuse",
+      "existingId": 33
+    },
+    {
+      "key": "arij-502855",
+      "url": "http://vprofile.arij.org/hebron/pdfs/Qalqas.pdf",
+      "action": "reuse",
+      "existingId": 34
+    },
+    {
+      "key": "cec2025",
+      "url": "https://www.elections.ps/Portals/0/dalel2025.pdf",
+      "action": "insert",
+      "existingId": null
+    },
+    {
+      "key": "pcbsJenin",
+      "url": "https://www.pcbs.gov.ps/Downloads/book608.pdf",
+      "action": "insert",
+      "existingId": null
+    },
+    {
+      "key": "pcbsTulkarm",
+      "url": "https://www.pcbs.gov.ps/Downloads/book619.pdf",
+      "action": "insert",
+      "existingId": null
+    },
+    {
+      "key": "pcbsHebron",
+      "url": "https://www.pcbs.gov.ps/Downloads/book627.pdf",
+      "action": "insert",
+      "existingId": null
+    },
+    {
+      "key": "nameArtas2009",
+      "url": "https://ciaotest.cc.columbia.edu/journals/jps/v38i4/f_0025852_21144.pdf",
+      "action": "insert",
+      "existingId": null
+    },
+    {
+      "key": "nameArtas2014",
+      "url": "https://www.fime.fi/wp-content/uploads/2017/02/Levant-Letters-1-2014.pdf",
+      "action": "insert",
+      "existingId": null
+    },
+    {
+      "key": "cec2007",
+      "url": "https://www.elections.ps/tabid/828/language/ar-PS/Default.aspx",
+      "action": "insert",
+      "existingId": null
+    }
+  ],
+  "alternativeNamePlan": [
+    {
+      "villageId": 8,
+      "name": "زبوبة",
+      "language": "ar",
+      "name_type": "alternative_spelling",
+      "source": "pcbsJenin",
+      "action": "insert"
+    },
+    {
+      "villageId": 11,
+      "name": "عين البيضاء",
+      "language": "ar",
+      "name_type": "alternative_spelling",
+      "source": "cec2007",
+      "action": "insert"
+    },
+    {
+      "villageId": 3,
+      "name": "Huwwara",
+      "language": "en",
+      "name_type": "transliteration",
+      "source": "pcbs",
+      "action": "insert"
+    },
+    {
+      "villageId": 29,
+      "name": "Ertas",
+      "language": "en",
+      "name_type": "transliteration",
+      "source": "geonames",
+      "action": "insert"
+    }
+  ],
+  "relationshipPlan": [
+    {
+      "villageId": 1,
+      "relatedVillageId": 22,
+      "distance_km": null,
+      "action": "preserve"
+    },
+    {
+      "villageId": 2,
+      "relatedVillageId": 3,
+      "distance_km": null,
+      "action": "preserve"
+    },
+    {
+      "villageId": 2,
+      "relatedVillageId": 17,
+      "distance_km": null,
+      "action": "preserve"
+    },
+    {
+      "villageId": 4,
+      "relatedVillageId": 5,
+      "distance_km": null,
+      "action": "preserve"
+    },
+    {
+      "villageId": 4,
+      "relatedVillageId": 6,
+      "distance_km": null,
+      "action": "preserve"
+    },
+    {
+      "villageId": 4,
+      "relatedVillageId": 16,
+      "distance_km": null,
+      "action": "preserve"
+    },
+    {
+      "villageId": 5,
+      "relatedVillageId": 6,
+      "distance_km": null,
+      "action": "preserve"
+    },
+    {
+      "villageId": 10,
+      "relatedVillageId": 11,
+      "distance_km": null,
+      "action": "preserve"
+    },
+    {
+      "villageId": 19,
+      "relatedVillageId": 20,
+      "distance_km": null,
+      "action": "preserve"
+    },
+    {
+      "villageId": 22,
+      "relatedVillageId": 23,
+      "distance_km": null,
+      "action": "preserve"
+    },
+    {
+      "villageId": 25,
+      "relatedVillageId": 26,
+      "distance_km": null,
+      "action": "preserve"
+    },
+    {
+      "villageId": 7,
+      "relatedVillageId": 8,
+      "distance_km": null,
+      "action": "insert"
+    }
+  ],
+  "allOriginalNonNullValuesPreserved": true,
+  "all33IdsPreserved": true,
+  "governorateIdsPreserved": true,
+  "unrelatedTablesUnchanged": [
+    "public.Administrative_Areas",
+    "public.Agriculture",
+    "public.Audit_Logs",
+    "public.Facilities",
+    "public.Heritage_Items",
+    "public.Historical_Events",
+    "public.Landmarks",
+    "public.Population_Records",
+    "public.Roles",
+    "public.Users",
+    "public._prisma_migrations"
+  ],
+  "onlyExpectedSequencesChanged": [
+    "public.Sources_id_seq",
+    "public.Village_Names_id_seq",
+    "public.Village_Relations_id_seq"
+  ],
+  "duplicates": 0,
+  "selfRelations": 0,
+  "remainingNulls": {
+    "latitude": [],
+    "longitude": [],
+    "description": [],
+    "name_origin": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      30,
+      31,
+      32,
+      33
+    ],
+    "elevation": [
+      7,
+      4,
+      27
+    ],
+    "land_area": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33
+    ],
+    "local_administration": []
+  },
+  "postApplyDryRun": {
+    "villageUpdates": 0,
+    "coordinatePairs": 0,
+    "descriptions": 0,
+    "localAdministrations": 0,
+    "nameOrigins": 0,
+    "elevations": 0,
+    "sourcesToInsert": 0,
+    "sourcesToReuse": 41,
+    "relationshipsToInsert": 0,
+    "alternativeNamesToInsert": 0,
+    "villagesToCreate": 0
+  },
+  "perGovernorate": [
+    {
+      "id": 1,
+      "name_ar": "نابلس",
+      "count": 3
+    },
+    {
+      "id": 2,
+      "name_ar": "قلقيلية",
+      "count": 3
+    },
+    {
+      "id": 3,
+      "name_ar": "جنين",
+      "count": 3
+    },
+    {
+      "id": 4,
+      "name_ar": "طوباس والأغوار الشمالية",
+      "count": 3
+    },
+    {
+      "id": 5,
+      "name_ar": "طولكرم",
+      "count": 3
+    },
+    {
+      "id": 6,
+      "name_ar": "سلفيت",
+      "count": 3
+    },
+    {
+      "id": 7,
+      "name_ar": "رام الله والبيرة",
+      "count": 3
+    },
+    {
+      "id": 8,
+      "name_ar": "أريحا والأغوار",
+      "count": 3
+    },
+    {
+      "id": 9,
+      "name_ar": "القدس",
+      "count": 3
+    },
+    {
+      "id": 10,
+      "name_ar": "بيت لحم",
+      "count": 3
+    },
+    {
+      "id": 11,
+      "name_ar": "الخليل",
+      "count": 3
+    }
+  ],
+  "apiVerification": {
+    "passed": true,
+    "verifiedAt": "2026-10-27T12:02:08.289Z",
+    "requests": 216,
+    "method": "GET only; real Express app on ephemeral loopback port; database sessions default READ ONLY",
+    "listTotal": 33,
+    "localAdministrationChecks": 33,
+    "nameOriginChecks": 33,
+    "elevationChecks": 33,
+    "descriptionAndCoordinateChecks": 33,
+    "alternativeNames": 4,
+    "neighborPairs": 12,
+    "individualEndpoints": 33,
+    "geographyEndpoints": 33,
+    "namesEndpoints": 33,
+    "neighborsEndpoints": 33,
+    "arabicSearchChecks": 33,
+    "englishSearchChecks": 33,
+    "governorateFilters": 11,
+    "paginationPassed": true
+  },
+  "finalVerification": {
+    "passed": true,
+    "verifiedAt": "2026-10-27T12:10:37.487Z",
+    "readOnly": true,
+    "all15TablesAndSequencesStillMatch": true,
+    "backupSha256Verified": true,
+    "seedAndSchemaInputHashesUnchanged": true,
+    "dbeaverSqlExecuted": true,
+    "newNeighborBooleanPassed": true,
+    "newReportWhitespacePassed": true
+  },
+  "qualityChecks": {
+    "typecheck": "passed",
+    "build": "passed",
+    "testTypecheck": "passed",
+    "unitAndHttp": {
+      "passed": 50,
+      "failed": 0
+    },
+    "isolatedPostgres": {
+      "passed": 39,
+      "failed": 0,
+      "disposableDatabases": 5
+    },
+    "openapi": {
+      "passed": true,
+      "operations": 15
+    },
+    "performanceFoundation": {
+      "passed": 7,
+      "failed": 0
+    },
+    "diffCheck": "passed"
+  }
+}

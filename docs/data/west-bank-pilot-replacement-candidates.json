@@ -1,0 +1,1098 @@
+{
+  "version": 1,
+  "reviewedOn": "2026-10-27",
+  "purpose": "research_only_not_a_seed",
+  "applyAuthorized": false,
+  "readyForReplacement": false,
+  "blockingIssues": [
+    "لم تُحسم مساحتا بيت كاحل وبيت أولا للتجمع المنفرد",
+    "مساحة بلعا مقترح تاريخي2000 وتعارض26000 غير محلول هندسيًا",
+    "تحتاج السياسة موافقة الفريق على تقاعد الهويات ومعرفات جديدة؛ لا إعادة تفسيرIDs15/31/32",
+    "الفروع/القواعد الخارجية والكاش لم تُراجع مع أصحابها"
+  ],
+  "sources": {
+    "pcbs2017": {
+      "url": "https://www.pcbs.gov.ps/Downloads/book2498.pdf",
+      "publisher": "الجهاز المركزي للإحصاء الفلسطيني",
+      "title": "التعداد العام 2017: المؤشرات الرئيسية حسب نوع التجمع",
+      "publicationYear": 2019,
+      "measurementYear": null,
+      "accessedOn": "2026-10-27",
+      "limits": "سنة الإحصاء 2017؛ لا يثبت الوضع القانوني للهيئة المحلية في 2026.",
+      "locator": "PDF 39/55, Tables 4/12; SHA256 0785a086c589a8f7c6d548812d508c00b59ce13f69032e9dba2f394990c54a57"
+    },
+    "pcbsTulkarm": {
+      "url": "https://www.pcbs.gov.ps/Downloads/book619.pdf#page=50",
+      "publisher": "الجهاز المركزي للإحصاء الفلسطيني",
+      "title": "دليل التجمعات السكانية: محافظة طولكرم، المجلد الثالث",
+      "publicationYear": 2000,
+      "measurementYear": null,
+      "accessedOn": "2026-10-27",
+      "limits": "نشر يوليو 2000؛ مسح 1998 وتحديث 1999. سنة قياس المساحة والمنسوب ومضلعهما غير محددة. أُعيدت قراءة PDF المحفوظ وصورة ص50؛ التنزيل الحي متعثر.",
+      "locator": "PDF/printed page 50"
+    },
+    "pcbsHebron": {
+      "url": "https://www.pcbs.gov.ps/Downloads/book627.pdf#page=76",
+      "publisher": "الجهاز المركزي للإحصاء الفلسطيني",
+      "title": "دليل التجمعات السكانية: محافظة الخليل، المجلد الحادي عشر",
+      "publicationYear": 2000,
+      "measurementYear": null,
+      "accessedOn": "2026-10-27",
+      "limits": "نشر أغسطس 2000؛ إجمالي تاريخي خاص بالتجمع، لا ضمان لحدود معاصرة. PDF المحفوظ وصورة ص76 راجعا بصريًا.",
+      "locator": "PDF/printed page 76"
+    },
+    "cec2025": {
+      "url": "https://www.elections.ps/Portals/0/dalel2025ex.xlsx",
+      "publisher": "لجنة الانتخابات المركزية",
+      "title": "دليل الهيئات المحلية 2025",
+      "publicationYear": 2025,
+      "measurementYear": null,
+      "accessedOn": "2026-10-27",
+      "limits": "المحلية والبلدية مفهومان مختلفان؛ تضم هيئة بيت أولا رأس الجورة وقيلا. قرئت الصفوف المحفوظة من الملف الأصلي.",
+      "locator": "xl/worksheets/sheet3.xml rows 128,550,556"
+    },
+    "riwaqBala": {
+      "url": "https://buildings.riwaq.org/riwaq-register/district-town/709",
+      "publisher": "رواق — مركز المعمار الشعبي",
+      "title": "سجل بلعا",
+      "publicationYear": null,
+      "measurementYear": null,
+      "accessedOn": "2026-10-27",
+      "limits": "قُرئ النص المفهرس للناشر؛ الصفحة المباشرة تعثرت بالمهلة. 26000 إجمالي تقريبي دون تاريخ مساحة أو مضلع، وليس رقمًا معاصرًا محسومًا.",
+      "locator": null
+    },
+    "riwaqKahil": {
+      "url": "https://buildings.riwaq.org/ar/riwaq-register/district-town/284",
+      "publisher": "رواق — مركز المعمار الشعبي",
+      "title": "سجل بيت كاحل",
+      "publicationYear": null,
+      "measurementYear": null,
+      "accessedOn": "2026-10-27",
+      "limits": "يفصل الإجمالي 5795 عن المبني 863 ويذكر ارتفاعًا تقريبيًا 850. سنة المسح المعماري 1999 وسكان 2004 ليستا سنة قياس جغرافي.",
+      "locator": null
+    },
+    "riwaqUla": {
+      "url": "https://buildings.riwaq.org/ar/riwaq-register/district-town/280",
+      "publisher": "رواق — مركز المعمار الشعبي",
+      "title": "سجل بيت أولا",
+      "publicationYear": null,
+      "measurementYear": null,
+      "accessedOn": "2026-10-27",
+      "limits": "نص الناشر المفهرس: إجمالي 21850 ومبني 413، وارتفاع نحو 550؛ تاريخ القياس وحدود الإجمالي غير موضحين. الفتح المباشر أعاد صفحة تحقق، لم تُتجاوز.",
+      "locator": null
+    },
+    "palquraBala": {
+      "url": "https://palqura.com/ar/article/985/أعلام-من-القرية",
+      "publisher": "موسوعة القرى الفلسطينية",
+      "title": "بَلْعَا — قضاء طولكرم",
+      "publicationYear": null,
+      "measurementYear": null,
+      "accessedOn": "2026-10-27",
+      "limits": "قسم سبب التسمية: روايتان؛ لا إسناد أصلي مفصل للادعاء الكنعاني. المصدر الناشر لا يجعل الرواية حقيقة تاريخية مثبتة.",
+      "locator": null
+    },
+    "palquraBalaReferences": {
+      "url": "https://palqura.com/download/985/بَلْعَا",
+      "publisher": "موسوعة القرى الفلسطينية",
+      "title": "تصدير مادة بلعا: الباحث والمراجع",
+      "publicationYear": null,
+      "measurementYear": null,
+      "accessedOn": "2026-10-27",
+      "limits": "تذكر فلسطين في الذاكرة وماجد سليمان وراديو صبا؛ لا تحدد إسناد كل رواية على حدة. ليس تحققًا مستقلًا.",
+      "locator": null
+    },
+    "palquraKahil": {
+      "url": "https://palqura.com/ar/article/723/بيت-كاحل",
+      "publisher": "موسوعة القرى الفلسطينية",
+      "title": "بيت كاحل — سبب التسمية",
+      "publicationYear": null,
+      "measurementYear": null,
+      "accessedOn": "2026-10-27",
+      "limits": "تفسيرات متعددة بالكحل أو رجل اسمه كاحل؛ يرد اسم الدباغ دون إحالة صفحة أصلية محققة. الصفحة نفسها تورد أرقام مساحة/ارتفاع مختلفة.",
+      "locator": null
+    },
+    "palquraUla": {
+      "url": "https://palqura.com/ar/article/717/بيت-أولا",
+      "publisher": "موسوعة القرى الفلسطينية",
+      "title": "بيت أولا — تاريخ القرية",
+      "publicationYear": null,
+      "measurementYear": null,
+      "accessedOn": "2026-10-27",
+      "limits": "تفسير لغوي منشور، لا برهان لغوي مستقل. تورد 34000 تاريخيًا و24000 بعد 1948 إلى جانب 21850، فلا تُعامل الأرقام كقياس واحد.",
+      "locator": null
+    },
+    "arijKahil": {
+      "url": "https://palqura.com/books/بيت-كاحل.pdf",
+      "publisher": "معهد الأبحاث التطبيقية — القدس (أريج)",
+      "title": "دليل قرية بيت كاحل — نسخة عربية مستضافة لدى PalQura",
+      "publicationYear": 2009,
+      "measurementYear": null,
+      "accessedOn": "2026-10-27",
+      "limits": "قُرئت طبقة نص PDF عبر الويب؛ تنزيله المحلي ولقطته تعثرا. يتبع بيت كاحل جمرورة بحسب ص5؛ لا تثبت مطابقة إجمالي 8850 للتجمع الإحصائي المنفرد.",
+      "locator": "PDF5/printed4 altitude 827; PDF6/printed5 naming; PDF11/printed10 table6 total 8850, MOA2006"
+    },
+    "arijUla": {
+      "url": "https://www.palestineremembered.com/images/V2/Books/Arij/Hebron/Bayt-Aula/ar/Bayt-Aula-ar.pdf",
+      "publisher": "معهد الأبحاث التطبيقية — القدس (أريج)",
+      "title": "دليل بلدة بيت أولا — نسخة عربية مستضافة لدى فلسطين في الذاكرة",
+      "publicationYear": 2009,
+      "measurementYear": null,
+      "accessedOn": "2026-10-27",
+      "limits": "قُرئت طبقة نص PDF عبر الويب؛ تنزيله المحلي ولقطته تعثرا. يشمل بيت أولا وقيلا ورأس الجورة إداريًا؛ 550 موصوف بأنه أعلى منطقة، لا متوسط ارتفاع.",
+      "locator": "PDF5/printed4 geography and administrative grouping; PDF6/printed5 naming; PDF11/printed10 area table7 MOA2006"
+    },
+    "plaKahil": {
+      "url": "https://www.pla.pna.ps/ar/Village/56/بيت-كاحل",
+      "publisher": "سلطة الأراضي الفلسطينية",
+      "title": "مكتب تسوية بيت كاحل",
+      "publicationYear": null,
+      "measurementYear": null,
+      "accessedOn": "2026-10-27",
+      "limits": "5647 إجمالي مقابل 6023 منجز: تناقض داخلي غير محلول. لا نختار رقمًا ولا نصلح الصفحة تخمينًا. تواريخ تعليق الجداول 2017–2018 ليست تاريخ قياس الإجمالي.",
+      "locator": null
+    },
+    "plaUla": {
+      "url": "https://www.pla.pna.ps/ar/Village/81/بيت-اولا",
+      "publisher": "سلطة الأراضي الفلسطينية",
+      "title": "مكتب تسوية بيت أولا",
+      "publicationYear": null,
+      "measurementYear": null,
+      "accessedOn": "2026-10-27",
+      "limits": "22263 إجمالي مكتب التسوية، 7945 منجز؛ نطاق التجمع المنفرد مقابل أراضي الهيئة الأوسع غير مثبت. تواريخ جداول الحقوق لا تؤرخ إجمالي المساحة.",
+      "locator": null
+    },
+    "molgKahil": {
+      "url": "https://www.molg.pna.ps/AR/articles/29800/",
+      "publisher": "وزارة الحكم المحلي",
+      "title": "تسليم المجلس البلدي المنتخب لبلدية بيت كاحل",
+      "publicationYear": 2026,
+      "measurementYear": null,
+      "accessedOn": "2026-10-27",
+      "limits": "نشر 2026-05-17؛ يثبت اسم ونوع البلدية، لا مساحة التجمع.",
+      "locator": null
+    },
+    "balaAuthority": {
+      "url": "https://www.shiraa.gov.ps/ProcurementView?refID=18250",
+      "publisher": "المجلس الأعلى لسياسات الشراء العام / بلدية بلعا",
+      "title": "تأهيل وتعبيد طرق داخلية في بلعا / محافظة طولكرم",
+      "publicationYear": 2026,
+      "measurementYear": null,
+      "accessedOn": "2026-10-27",
+      "limits": "عملية MOLG-IsDB-2026-027، موعد تسليم 2026-05-20؛ النص المفهرس يثبت البلدية والمحافظة. تعثر الفتح المباشر ولا نختلق تاريخ نشر.",
+      "locator": null
+    },
+    "ulaAuthority": {
+      "url": "https://www.shiraa.gov.ps/ar-JO/ProcurementView/refID/17297",
+      "publisher": "المجلس الأعلى لسياسات الشراء العام / بلدية بيت أولا",
+      "title": "إعلان تأهيل مسبق — بلدية بيت أولا",
+      "publicationYear": 2025,
+      "measurementYear": null,
+      "accessedOn": "2026-10-27",
+      "limits": "موعد تقديم 2025-10-13؛ النص المفهرس يثبت البلدية. تاريخ النشر غير محدد.",
+      "locator": null
+    },
+    "ulaMunicipal": {
+      "url": "https://www.b-meter.ps/municipalities/304.html",
+      "publisher": "منصة بلدية ميتر / صفحة بلدية بيت أولا",
+      "title": "بلدية بيت أولا",
+      "publicationYear": null,
+      "measurementYear": null,
+      "accessedOn": "2026-10-27",
+      "limits": "تورد 580م و24000 دونم بعد 10000 مصادرة؛ لا تاريخ رصد أو مضلع، فلا تحسم اختلاف المصادر.",
+      "locator": null
+    },
+    "wafaBalaVariants": {
+      "url": "https://info.wafa.ps/userfiles/server/pdf/post_office.pdf",
+      "publisher": "نسخة مستضافة في مركز المعلومات الوطني الفلسطيني — وفا",
+      "title": "دليل البريد، مادة Bala’a / بلعا",
+      "publicationYear": null,
+      "measurementYear": null,
+      "accessedOn": "2026-10-27",
+      "limits": "يعرض Balaa وBal’a كصيغ لاتينية. استضافة وفا لا تعني أن كل مادة الدليل من تأليفها، ولا تثبت أصل التسمية. إحداثياته بالدقائق أغلظ من نقطة OSM.",
+      "locator": null
+    },
+    "osm": {
+      "url": "https://download.geofabrik.de/asia/israel-and-palestine-261024.osm.pbf",
+      "publisher": "مساهمو OpenStreetMap، توزيع Geofabrik",
+      "title": "استخراج نقاط التجمعات، لقطة 2026-10-24",
+      "publicationYear": 2026,
+      "measurementYear": null,
+      "accessedOn": "2026-10-27",
+      "limits": "ODbL؛ نقاط مرجعية تقريبية من place nodes، ليست مراكز مساحية رسمية أو حدودًا. فحصت اللقطة المحلية المحفوظة؛ صفحات العقد المباشرة تعثرت. SHA256 62eac87387b85b55fb4e4ea8aac4bd7d3d1ed2d60c0c936f755c534c78bf1fbb",
+      "locator": null
+    },
+    "geonames": {
+      "url": "https://download.geonames.org/export/dump/PS.zip",
+      "publisher": "GeoNames",
+      "title": "PS.txt — أسماء وأماكن فلسطين",
+      "publicationYear": null,
+      "measurementYear": null,
+      "accessedOn": "2026-10-27",
+      "limits": "CC BY4.0؛ استخدمت نسخة البحث السابقة. تُراجع الفئة P/PPL والهوية؛ أعمدة DEM ليست قياسات ارتفاع التجمع. أسماء بديلة تلقائية ليست أسماء تاريخية.",
+      "locator": "https://download.geonames.org/export/dump/readme.txt"
+    }
+  },
+  "candidates": [
+    {
+      "replacesCurrentId": 15,
+      "proposedFreshId": 34,
+      "pcbsCode": "100570",
+      "governorateId": 5,
+      "governorate_ar": "طولكرم",
+      "classification2017": {
+        "code": 1,
+        "label": "Urban"
+      },
+      "fields": {
+        "name_ar": {
+          "value": "بلعا",
+          "sources": [
+            "pcbs2017"
+          ],
+          "locator": "PDF39/Table4",
+          "scope": "التجمع الإحصائي 100570",
+          "status": "supported"
+        },
+        "name_en": {
+          "value": "Bal'a",
+          "sources": [
+            "pcbs2017",
+            "cec2025"
+          ],
+          "locator": "PCBS Bala’a; CEC row128 Bal'a",
+          "scope": "اختلاف نقل لاتيني موثق، لا تغير هوية",
+          "status": "supported"
+        },
+        "local_administration": {
+          "value": "بلدية بلعا",
+          "sources": [
+            "cec2025",
+            "balaAuthority"
+          ],
+          "locator": "CEC row128",
+          "scope": "التجمع وهيئته المحلية؛ administrative_area_id يظل محافظة طولكرم 5",
+          "status": "supported"
+        },
+        "description": {
+          "value": "تقع بلعا شمال شرق مدينة طولكرم، وتتبع محافظة طولكرم في الضفة الغربية.",
+          "sources": [
+            "pcbsTulkarm",
+            "riwaqBala"
+          ],
+          "locator": "PCBS50",
+          "scope": "وصف قصير؛ لا مسافات متعارضة",
+          "status": "supported"
+        },
+        "coordinates": {
+          "value": {
+            "latitude": 32.331089,
+            "longitude": 35.111694
+          },
+          "sources": [
+            "osm",
+            "geonames"
+          ],
+          "locator": "https://www.openstreetmap.org/node/432385222",
+          "scope": "WGS84 EPSG:4326؛ خط عرض ثم خط طول، نقطة تسمية التجمع لا طريق/معلم",
+          "status": "supported",
+          "approximate": true,
+          "nodeId": 432385222,
+          "version": 5,
+          "nodeModifiedAt": "2024-04-14 13:58:53+00:00",
+          "originalLatitude": 32.3310891,
+          "originalLongitude": 35.1116941
+        },
+        "elevation": {
+          "value": 400,
+          "sources": [
+            "pcbsTulkarm"
+          ],
+          "locator": "PDF50",
+          "scope": "متر فوق سطح البحر؛ ارتفاع مرجعي تاريخي للتجمع منشور سنة 2000، وليس منسوب عقدة OSM أو أعلى قمة",
+          "status": "supported"
+        },
+        "land_area": {
+          "value": 21151,
+          "sources": [
+            "pcbsTulkarm"
+          ],
+          "locator": "PDF50",
+          "scope": "دونم متري؛ إجمالي أرض بلعا في مرجع 2000، منفصل عن المبني 835؛ مضلع وسنة القياس غير معلومين. يحتاج قبول النطاق التاريخي مقابل 26000 التقريبي.",
+          "status": "conditional_historical_reference"
+        },
+        "name_origin": {
+          "value": "تربط رواية الاسم ببلعام بن قيس، وتفسره رواية شعبية بقدرة البلدة على صدّ الغزاة.",
+          "sources": [
+            "palquraBala",
+            "palquraBalaReferences"
+          ],
+          "locator": "قسم سبب التسمية",
+          "scope": "C: روايتان منشورتان؛ لا إثبات للشخص أو التأريخ الكنعاني",
+          "status": "published_tradition_not_established"
+        }
+      },
+      "alternativeNames": [
+        {
+          "name": "Balaa",
+          "language": "en",
+          "name_type": "transliteration",
+          "sources": [
+            "wafaBalaVariants"
+          ]
+        },
+        {
+          "name": "Bala'a",
+          "language": "en",
+          "name_type": "transliteration",
+          "sources": [
+            "wafaBalaVariants"
+          ]
+        },
+        {
+          "name": "Bala’a",
+          "language": "en",
+          "name_type": "transliteration",
+          "sources": [
+            "pcbs2017"
+          ]
+        }
+      ],
+      "nearbyRegisteredNow": [
+        {
+          "villageId": 15,
+          "name_ar": "إكتابا",
+          "sources": [
+            "pcbsTulkarm",
+            "palquraBala"
+          ],
+          "meaning": "جوار أراضٍ موثق، لكن هذا هو السجل المقترح إخراجه؛ لا يتحول إلى وصلة ذاتية أو يُنسب لبلعا"
+        }
+      ],
+      "futureSelectedNeighborProposals": [],
+      "numericConflicts": [
+        {
+          "field": "elevation",
+          "values": [
+            {
+              "value": 400,
+              "unit": "m",
+              "source": "pcbsTulkarm",
+              "scope": "مرجع التجمع"
+            },
+            {
+              "value": 500,
+              "unit": "m",
+              "source": "palquraBala",
+              "scope": "وصف قمم يصل إليها الارتفاع؛ لا متوسط"
+            },
+            {
+              "value": 417,
+              "unit": "m",
+              "url": "https://repository.najah.edu/bitstream/20.500.11888/6431/1/tulkarem_and_its_vicinity_1281_1337_a.h__1864_1918_a.d.pdf",
+              "publicationYear": 2011,
+              "locator": "printed45",
+              "scope": "وصف جغرافي تاريخي؛ لا يحدد نقطة مطابقة"
+            }
+          ],
+          "resolution": "400 للمقترح التاريخي الرسمي، لا متوسط حسابي ولا ادعاء قياس نفس النقطة"
+        },
+        {
+          "field": "land_area",
+          "values": [
+            {
+              "value": 21151,
+              "source": "pcbsTulkarm",
+              "scope": "إجمالي التجمع، 2000"
+            },
+            {
+              "value": 26000,
+              "source": "riwaqBala",
+              "scope": "أرض تابعة تقريبية، تاريخ ومضلع غير معروفين"
+            }
+          ],
+          "resolution": "لا تطابق حدود مثبت؛ 21151 مشروط بقبول مرجع تاريخي معلوم، لا رقم حالي محسوم"
+        }
+      ],
+      "unresolved": [
+        "تطابق حدود المساحة القديمة والحالية وتفسير 26000 مقابل 21151",
+        "لا إثبات تاريخي مستقل للروايتين",
+        "لا جار آخر من العينة المستقبلية موثق في الأدلة المقروءة"
+      ]
+    },
+    {
+      "replacesCurrentId": 31,
+      "proposedFreshId": 35,
+      "pcbsCode": "502655",
+      "governorateId": 11,
+      "governorate_ar": "الخليل",
+      "classification2017": {
+        "code": 1,
+        "label": "Urban"
+      },
+      "fields": {
+        "name_ar": {
+          "value": "بيت كاحل",
+          "sources": [
+            "pcbs2017"
+          ],
+          "locator": "PDF55/Table12",
+          "scope": "التجمع الإحصائي 502655",
+          "status": "supported"
+        },
+        "name_en": {
+          "value": "Beit Kahil",
+          "sources": [
+            "pcbs2017",
+            "cec2025"
+          ],
+          "locator": "PCBS55; CEC row556",
+          "scope": "الاسم الإنجليزي الإحصائي",
+          "status": "supported"
+        },
+        "local_administration": {
+          "value": "بلدية بيت كاحل",
+          "sources": [
+            "molgKahil",
+            "cec2025"
+          ],
+          "locator": "MOLG 2026-05-17; CEC row556",
+          "scope": "بلدية مستقلة عن محافظة الخليل 11",
+          "status": "supported"
+        },
+        "description": {
+          "value": "تقع بيت كاحل شمال غرب مدينة الخليل، وتتبع محافظة الخليل في الضفة الغربية.",
+          "sources": [
+            "arijKahil"
+          ],
+          "locator": "PDF5/printed4",
+          "scope": "لا مسافة مختارة بين 5 و6 و8 كم",
+          "status": "supported"
+        },
+        "coordinates": {
+          "value": {
+            "latitude": 31.570936,
+            "longitude": 35.066311
+          },
+          "sources": [
+            "osm",
+            "geonames"
+          ],
+          "locator": "https://www.openstreetmap.org/node/432085820",
+          "scope": "WGS84 EPSG:4326؛ خط عرض ثم خط طول، نقطة تسمية التجمع لا طريق/معلم",
+          "status": "supported",
+          "approximate": true,
+          "nodeId": 432085820,
+          "version": 8,
+          "nodeModifiedAt": "2026-10-05 11:54:58+00:00",
+          "originalLatitude": 31.5709362,
+          "originalLongitude": 35.0663109
+        },
+        "elevation": {
+          "value": 827,
+          "sources": [
+            "arijKahil"
+          ],
+          "locator": "PDF5/printed4, GIS",
+          "scope": "متر فوق البحر؛ وصف ارتفاع التجمع في أريج 2009، نقطة القياس والمرجع الرأسي غير محددين؛ ليس ارتفاعًا محسوبًا عند OSM",
+          "status": "supported"
+        },
+        "land_area": {
+          "value": null,
+          "sources": [
+            "pcbsHebron",
+            "arijKahil",
+            "plaKahil"
+          ],
+          "locator": "PCBS76; ARIJ table6; PLA totals",
+          "scope": "إجماليات متعارضة ونطاق جمرورة غير محسوم؛ يمنع التطبيق",
+          "status": "withheld_scope_conflict"
+        },
+        "name_origin": {
+          "value": "تُروى تفسيرات تربط الاسم بمعالجة العيون بالكحل أو صناعته، وأخرى بشخص يُدعى كاحل؛ ولم يُحسم الأصل.",
+          "sources": [
+            "palquraKahil",
+            "arijKahil"
+          ],
+          "locator": "PalQura سبب التسمية; ARIJ PDF6/printed5",
+          "scope": "C: تقاليد وتفسيرات متعددة؛ لا إثبات لرواية الراهب الكنعاني",
+          "status": "published_tradition_not_established"
+        }
+      },
+      "alternativeNames": [
+        {
+          "name": "Beit Kahel",
+          "language": "en",
+          "name_type": "transliteration",
+          "sources": [
+            "osm"
+          ],
+          "locator": "node432085820 name:en"
+        },
+        {
+          "name": "Bayt Kahil",
+          "language": "en",
+          "name_type": "transliteration",
+          "sources": [
+            "geonames"
+          ],
+          "locator": "geoname284320"
+        }
+      ],
+      "nearbyRegisteredNow": [],
+      "futureSelectedNeighborProposals": [
+        {
+          "candidatePcbsCode": "502615",
+          "proposedFreshVillageId": 36,
+          "relation_type": "neighbor",
+          "distance_km": null,
+          "sources": [
+            "riwaqKahil",
+            "riwaqUla"
+          ],
+          "scope": "جوار أراضٍ بين بيت كاحل وبيت أولا كما ورد في المرجعين؛ لا استنتاج مسافة أو مسح حدود حالي"
+        }
+      ],
+      "numericConflicts": [
+        {
+          "field": "elevation",
+          "values": [
+            {
+              "value": 827,
+              "source": "arijKahil"
+            },
+            {
+              "value": 850,
+              "source": "pcbsHebron"
+            },
+            {
+              "value": 850,
+              "source": "riwaqKahil",
+              "approximate": true
+            },
+            {
+              "value": 830,
+              "source": "palquraKahil",
+              "approximate": true
+            }
+          ],
+          "resolution": "827 مرجع GIS2009؛ لا نثبت تطابق نقاط القياس أو نأخذ متوسطها"
+        },
+        {
+          "field": "land_area",
+          "values": [
+            {
+              "value": 5795,
+              "source": "pcbsHebron",
+              "referenceYear": 2000,
+              "scope": "إجمالي تجمع منشور، مبني863 منفصل"
+            },
+            {
+              "value": 5795,
+              "source": "riwaqKahil",
+              "referenceYear": null,
+              "scope": "إجمالي معلن؛ ليس مسحًا مستقلًا مثبتًا"
+            },
+            {
+              "value": 8850,
+              "source": "arijKahil",
+              "referenceYear": 2006,
+              "scope": "جدول استخدامات MOA؛ تبعية جمرورة تثير اختلاف النطاق"
+            },
+            {
+              "value": 9000,
+              "source": "palquraKahil",
+              "referenceYear": null,
+              "scope": "تقريب بلا مضلع"
+            },
+            {
+              "value": 5647,
+              "source": "plaKahil",
+              "scope": "إجمالي مكتب التسوية"
+            },
+            {
+              "value": 6023,
+              "source": "plaKahil",
+              "scope": "منجز يتجاوز الإجمالي في الصفحة نفسها"
+            }
+          ],
+          "resolution": "لا قيمة تطبيق؛ مراجعة البلدية/التسوية لمضلع التجمع المنفرد وتاريخ المساحة"
+        }
+      ],
+      "unresolved": [
+        "land_area: تعارض الإجماليات والنطاق وتناقض صفحة التسوية",
+        "الأصل تسمية منشورة غير مثبتة استقلاليًا"
+      ]
+    },
+    {
+      "replacesCurrentId": 32,
+      "proposedFreshId": 36,
+      "pcbsCode": "502615",
+      "governorateId": 11,
+      "governorate_ar": "الخليل",
+      "classification2017": {
+        "code": 1,
+        "label": "Urban"
+      },
+      "fields": {
+        "name_ar": {
+          "value": "بيت أولا",
+          "sources": [
+            "pcbs2017"
+          ],
+          "locator": "PDF55/Table12",
+          "scope": "التجمع الإحصائي 502615، منفصل عن قيلا ورأس الجورة",
+          "status": "supported"
+        },
+        "name_en": {
+          "value": "Beit Ula",
+          "sources": [
+            "pcbs2017",
+            "cec2025"
+          ],
+          "locator": "PCBS55; CEC row550",
+          "scope": "الاسم الإنجليزي الإحصائي",
+          "status": "supported"
+        },
+        "local_administration": {
+          "value": "بلدية بيت أولا",
+          "sources": [
+            "cec2025",
+            "ulaAuthority"
+          ],
+          "locator": "CEC row550",
+          "scope": "بلدية تضم أيضًا قيلا ورأس الجورة؛ لا تصبح كل بياناتها بيانات التجمع الفردي، governorateId=11",
+          "status": "supported"
+        },
+        "description": {
+          "value": "تقع بيت أولا شمال غرب مدينة الخليل، وتتبع محافظة الخليل في الضفة الغربية.",
+          "sources": [
+            "arijUla",
+            "riwaqUla"
+          ],
+          "locator": "ARIJ PDF5/printed4",
+          "scope": "تجنب الاختيار بين مسافات 10 و16 و17كم",
+          "status": "supported"
+        },
+        "coordinates": {
+          "value": {
+            "latitude": 31.596787,
+            "longitude": 35.028491
+          },
+          "sources": [
+            "osm",
+            "geonames"
+          ],
+          "locator": "https://www.openstreetmap.org/node/332951207",
+          "scope": "WGS84 EPSG:4326؛ خط عرض ثم خط طول، نقطة تسمية التجمع لا طريق/معلم",
+          "status": "supported",
+          "approximate": true,
+          "nodeId": 332951207,
+          "version": 13,
+          "nodeModifiedAt": "2026-10-05 11:54:58+00:00",
+          "originalLatitude": 31.5967865,
+          "originalLongitude": 35.0284908
+        },
+        "elevation": {
+          "value": 550,
+          "sources": [
+            "riwaqUla"
+          ],
+          "locator": "فقرة الموقع",
+          "scope": "ارتفاع تقريبي للتجمع كما يورده رواق، لا متوسط محسوب أو ارتفاع عقدة OSM. يصف أريج550 كأعلى منطقة؛ و580 في الصفحة البلدية دون نقطة قياس.",
+          "status": "supported_approximate_reference"
+        },
+        "land_area": {
+          "value": null,
+          "sources": [
+            "arijUla",
+            "riwaqUla",
+            "plaUla",
+            "ulaMunicipal"
+          ],
+          "locator": "ARIJ PDF5 and11; PLA totals",
+          "scope": "التجمع الفردي مقابل البلدية المجمعة والأراضي التاريخية لم تُطابق حدودها",
+          "status": "withheld_combined_scope"
+        },
+        "name_origin": {
+          "value": "يُرجّح أن «أولا» آرامية بمعنى الأول أو المقدّم أو الشريف، دون حسم لغوي مستقل.",
+          "sources": [
+            "arijUla",
+            "palquraUla"
+          ],
+          "locator": "ARIJ PDF6/printed5, citation Dabbagh1991; PalQura تاريخ القرية",
+          "scope": "B: تفسير لغوي مرجح؛ ورد لعل في أريج. لم يُقرأ أصل الدباغ مباشرة.",
+          "status": "published_hypothesis_not_established"
+        }
+      },
+      "alternativeNames": [
+        {
+          "name": "Bayt Ula",
+          "language": "en",
+          "name_type": "transliteration",
+          "sources": [
+            "geonames"
+          ],
+          "locator": "geoname284347"
+        },
+        {
+          "name": "Beit Aula",
+          "language": "en",
+          "name_type": "transliteration",
+          "sources": [
+            "geonames"
+          ],
+          "locator": "geoname284347 alternate names; not a historical-name flag"
+        }
+      ],
+      "nearbyRegisteredNow": [],
+      "futureSelectedNeighborProposals": [],
+      "numericConflicts": [
+        {
+          "field": "elevation",
+          "values": [
+            {
+              "value": 550,
+              "source": "riwaqUla",
+              "scope": "مرجع تقريبي للبلدة"
+            },
+            {
+              "value": 550,
+              "source": "arijUla",
+              "scope": "أعلى منطقة في البلدة، لا متوسط"
+            },
+            {
+              "value": 580,
+              "source": "ulaMunicipal",
+              "scope": "منسوب وصفي غير محدد الموضع"
+            }
+          ],
+          "resolution": "550 مسموح كمرجع وصفي تقريبي من رواق فقط؛ لا نستخدم أعلى نقطة أو DEM كأنهما متوسط"
+        },
+        {
+          "field": "land_area",
+          "values": [
+            {
+              "value": 21850,
+              "source": "riwaqUla",
+              "scope": "إجمالي معلن دون مضلع موثق"
+            },
+            {
+              "value": 24000,
+              "source": "arijUla",
+              "referenceYear": 2006,
+              "scope": "الدليل يشمل ثلاثة تجمعات إداريًا؛ لا يثبت فصل مساحة بيت أولا"
+            },
+            {
+              "value": 34000,
+              "source": "palquraUla",
+              "scope": "أحواض تاريخية قبل1948، لا يتطابق مع الحاضر"
+            },
+            {
+              "value": 24000,
+              "source": "ulaMunicipal",
+              "scope": "باقٍ بعد1948 وفق الصفحة، تغطية بلدية غير منفصلة"
+            },
+            {
+              "value": 22263,
+              "source": "plaUla",
+              "scope": "إجمالي مكتب تسوية؛ تغطية الثلاثة غير موضحة"
+            },
+            {
+              "value": 7945,
+              "source": "plaUla",
+              "scope": "منجز جزئي وليس الإجمالي"
+            },
+            {
+              "value": 5000,
+              "source": "arijUla",
+              "scope": "مخطط هيكلي، ليس إجمالي أرض"
+            }
+          ],
+          "resolution": "لا تُخصص قيمة مجمعة أو تاريخية لبيت أولا وحدها دون مطابقة النطاق"
+        }
+      ],
+      "unresolved": [
+        "land_area: لا إجمالي منفرد بحدود قابلة للمطابقة",
+        "550 ليس متوسطًا أو قياسًا عند الإحداثيات؛ اختلاف580 لا يحسم دون نقاط",
+        "فرضية الأصل لغوية منشورة غير محسومة"
+      ]
+    }
+  ],
+  "coordinateEvidence": {
+    "osmDataset": "http://download.geofabrik.de/asia/israel-and-palestine-261024.osm.pbf",
+    "osmDatasetFileSha256": "62eac87387b85b55fb4e4ea8aac4bd7d3d1ed2d60c0c936f755c534c78bf1fbb",
+    "osmNodes": [
+      {
+        "type": "node",
+        "id": 332951207,
+        "lat": 31.5967865,
+        "lon": 35.0284908,
+        "version": 13,
+        "timestamp": "2026-10-05 11:54:58+00:00",
+        "tags": {
+          "name": "بيت أولا",
+          "name:ar": "بيت أولا",
+          "name:en": "Beit Ula",
+          "place": "town",
+          "wikidata": "Q4881463"
+        }
+      },
+      {
+        "type": "node",
+        "id": 432085820,
+        "lat": 31.5709362,
+        "lon": 35.0663109,
+        "version": 8,
+        "timestamp": "2026-10-05 11:54:58+00:00",
+        "tags": {
+          "name": "بيت كاحل",
+          "name:ar": "بيت كاحل",
+          "name:en": "Beit Kahel",
+          "place": "village",
+          "wikidata": "Q2898790"
+        }
+      },
+      {
+        "type": "node",
+        "id": 432385222,
+        "lat": 32.3310891,
+        "lon": 35.1116941,
+        "version": 5,
+        "timestamp": "2024-04-14 13:58:53+00:00",
+        "tags": {
+          "name": "بلعا",
+          "name:en": "Bal'a",
+          "place": "village",
+          "wikidata": "Q4849622"
+        }
+      }
+    ],
+    "geonames": [
+      [
+        "284320",
+        "Bayt Kāḩil",
+        "Bayt Kahil",
+        "Bayt Kahil,Bayt Kāḩil,Beit Kahil,Beit Kāḥil,byt kahl,بيت كاحل",
+        "31.57011",
+        "35.06502",
+        "P",
+        "PPL",
+        "PS",
+        "",
+        "WE",
+        "",
+        "",
+        "",
+        "5663",
+        "",
+        "859",
+        "Asia/Hebron",
+        "2023-11-13"
+      ],
+      [
+        "284347",
+        "Bayt Ūlā",
+        "Bayt Ula",
+        "Bayt Aula,Bayt Awla,Bayt Awlā,Bayt Ula,Bayt Ūlā,Beit Aula,Beit Aulā,Beit Ula,Beitula,byt awla,بيت أولا",
+        "31.59618",
+        "35.0296",
+        "P",
+        "PPL",
+        "PS",
+        "",
+        "WE",
+        "7870658",
+        "",
+        "",
+        "9159",
+        "",
+        "563",
+        "Asia/Hebron",
+        "2023-11-13"
+      ],
+      [
+        "284461",
+        "Bal‘ā",
+        "Bal'a",
+        "Bal`a,Bal`ah,Bal‘ah,Bal‘ā,بلعا",
+        "32.33392",
+        "35.1116",
+        "P",
+        "PPL",
+        "PS",
+        "",
+        "WE",
+        "7870644",
+        "",
+        "",
+        "6545",
+        "",
+        "352",
+        "Asia/Hebron",
+        "2023-11-13"
+      ],
+      [
+        "7870329",
+        "Bal'a",
+        "Bal'a",
+        "Bala",
+        "32.33317",
+        "35.10865",
+        "P",
+        "PPL",
+        "PS",
+        "",
+        "WE",
+        "7870644",
+        "",
+        "",
+        "0",
+        "",
+        "401",
+        "Asia/Hebron",
+        "2017-09-05"
+      ]
+    ]
+  },
+  "localAuthorityRows": [
+    {
+      "sheet": "xl/worksheets/sheet3.xml",
+      "row": "128",
+      "values": {
+        "A128": "92",
+        "B128": "8",
+        "C128": "بَلْعا",
+        "D128": "Bal'a",
+        "E128": "مجلس بلدي ج",
+        "F128": "100570",
+        "G128": "8923",
+        "H128": "11",
+        "I128": "بَلْعا",
+        "J128": "100570",
+        "K128": "8923"
+      }
+    },
+    {
+      "sheet": "xl/worksheets/sheet3.xml",
+      "row": "550",
+      "values": {
+        "A550": "387",
+        "B550": "26",
+        "C550": "بِيت أُولا",
+        "D550": "Beit Ula",
+        "E550": "مجلس بلدي ب",
+        "F550": "502615",
+        "G550": "17656",
+        "H550": "13",
+        "I550": "بِيت أُولا",
+        "J550": "502615",
+        "K550": "17656",
+        "L550": "تشمل راس الجُورَة، وقيلا، \nقرار وزير الحكم المحلي رقم (11\\1-4150) 2019"
+      }
+    },
+    {
+      "sheet": "xl/worksheets/sheet3.xml",
+      "row": "556",
+      "values": {
+        "A556": "390",
+        "B556": "29",
+        "C556": "بِيت كاحِل",
+        "D556": "Beit Kahil",
+        "E556": "مجلس بلدي ج",
+        "F556": "502655",
+        "G556": "10785",
+        "H556": "11",
+        "I556": "بِيت كاحِل",
+        "J556": "502655",
+        "K556": "10785"
+      }
+    }
+  ],
+  "identityPlan": {
+    "status": "proposal_only_no_database_change",
+    "reuseOldPrimaryKeys": false,
+    "replaceMeaning": "عضوية العينة وليست مطابقة أو إعادة تسمية لنفس القرية",
+    "mapping": [
+      {
+        "oldVillageId": 15,
+        "oldPcbsCode": "100595",
+        "newVillageIdProposed": 34,
+        "newPcbsCode": "100570",
+        "governorateId": 5
+      },
+      {
+        "oldVillageId": 31,
+        "oldPcbsCode": "502680",
+        "newVillageIdProposed": 35,
+        "newPcbsCode": "502655",
+        "governorateId": 11
+      },
+      {
+        "oldVillageId": 32,
+        "oldPcbsCode": "502765",
+        "newVillageIdProposed": 36,
+        "newPcbsCode": "502615",
+        "governorateId": 11
+      }
+    ],
+    "newIdsAreTentative": true,
+    "expectedVillageSequence": {
+      "lastValue": 36,
+      "isCalled": true,
+      "onlyAfterApprovedApply": true
+    },
+    "finalIdsIfExactPlanApproved": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      33,
+      34,
+      35,
+      36
+    ],
+    "expectedTotalLocalities": 33,
+    "expectedPerGovernorate": 3,
+    "expectedGovernorates": 11,
+    "expectedClassification2017": {
+      "rural": 22,
+      "urban": 11
+    },
+    "existingRelationsPreserved": 12,
+    "affectedExistingRelations": 0,
+    "newRelationsProposed": 1,
+    "expectedRelationsIfVerifiedEdgeApproved": 13,
+    "notes": [
+      "لا تُنشأ aliases تربط الهوية القديمة بالبديل ولا HTTPredirect بينهما",
+      "إن أُبقيت القرى القديمة داخل جدولVillages وصارت البدائل ثلاثة إضافية يصبح العدد36؛ لا يحقق شرط33دون نموذج عضوية جديد",
+      "الخيار ذي33سجلًا يتطلب إخراجًا/حذفًا صريحًا للسجلات الثلاثة بعد أرشفتها، وهو غير منفذ وغير مأذون ضمن تقرير التحضير",
+      "لا تُعدل حقائق حقيقية أو تدقيق تاريخي للإشارة إلى هوية مختلفة",
+      "على seedالتهيئة الجديدة إعادة إنتاج المعرفات34–36صراحة في قاعدة فارغة وفجوات15/31/32؛ seedالحالي لا يفعل ذلك، فلا يُستعمل للاستبدال"
+    ]
+  }
+}

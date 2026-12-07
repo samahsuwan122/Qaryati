@@ -1,0 +1,338 @@
+{
+  "version": 1,
+  "reviewedOn": "2026-10-28",
+  "scope": "Local primary-key grouping by governorate. PCBS codes, evidence IDs and governorate IDs do not change. IDs15/31/32 explicitly reassigned before team integration on2026-10-28; see retired identity archive.",
+  "localities": [
+    {
+      "pcbsCode": "151090",
+      "previousId": 1,
+      "villageId": 1,
+      "governorateId": 1,
+      "governorateKey": "15",
+      "governorate_ar": "نابلس",
+      "name_ar": "بيت فوريك",
+      "storedNameEn": "Beit Furik"
+    },
+    {
+      "pcbsCode": "151245",
+      "previousId": 2,
+      "villageId": 2,
+      "governorateId": 1,
+      "governorateKey": "15",
+      "governorate_ar": "نابلس",
+      "name_ar": "جماعين",
+      "storedNameEn": "Jamma'in"
+    },
+    {
+      "pcbsCode": "151185",
+      "previousId": 3,
+      "villageId": 3,
+      "governorateId": 1,
+      "governorateKey": "15",
+      "governorate_ar": "نابلس",
+      "name_ar": "حوارة",
+      "storedNameEn": "Huwara"
+    },
+    {
+      "pcbsCode": "201020",
+      "previousId": 4,
+      "villageId": 4,
+      "governorateId": 2,
+      "governorateKey": "20",
+      "governorate_ar": "قلقيلية",
+      "name_ar": "إماتين",
+      "storedNameEn": "Immatin"
+    },
+    {
+      "pcbsCode": "200945",
+      "previousId": 14,
+      "villageId": 5,
+      "governorateId": 2,
+      "governorateKey": "20",
+      "governorate_ar": "قلقيلية",
+      "name_ar": "جيت",
+      "storedNameEn": "Jit"
+    },
+    {
+      "pcbsCode": "200925",
+      "previousId": 15,
+      "villageId": 6,
+      "governorateId": 2,
+      "governorateKey": "20",
+      "governorate_ar": "قلقيلية",
+      "name_ar": "كفر قدوم",
+      "storedNameEn": "Kafr Qaddum"
+    },
+    {
+      "pcbsCode": "010010",
+      "previousId": 5,
+      "villageId": 7,
+      "governorateId": 3,
+      "governorateKey": "01",
+      "governorate_ar": "جنين",
+      "name_ar": "رمانة",
+      "storedNameEn": "Rummana"
+    },
+    {
+      "pcbsCode": "010005",
+      "previousId": 6,
+      "villageId": 8,
+      "governorateId": 3,
+      "governorateKey": "01",
+      "governorate_ar": "جنين",
+      "name_ar": "زبوبا",
+      "storedNameEn": "Zububa"
+    },
+    {
+      "pcbsCode": "010030",
+      "previousId": 7,
+      "villageId": 9,
+      "governorateId": 3,
+      "governorateKey": "01",
+      "governorate_ar": "جنين",
+      "name_ar": "الجلمة",
+      "storedNameEn": "Al Jalama"
+    },
+    {
+      "pcbsCode": "050420",
+      "previousId": 8,
+      "villageId": 10,
+      "governorateId": 4,
+      "governorateKey": "05",
+      "governorate_ar": "طوباس والأغوار الشمالية",
+      "name_ar": "بردلة",
+      "storedNameEn": "Bardala"
+    },
+    {
+      "pcbsCode": "050450",
+      "previousId": 9,
+      "villageId": 11,
+      "governorateId": 4,
+      "governorateKey": "05",
+      "governorate_ar": "طوباس والأغوار الشمالية",
+      "name_ar": "عين البيضا",
+      "storedNameEn": "'Ein el Beida"
+    },
+    {
+      "pcbsCode": "050550",
+      "previousId": 10,
+      "villageId": 12,
+      "governorateId": 4,
+      "governorateKey": "05",
+      "governorate_ar": "طوباس والأغوار الشمالية",
+      "name_ar": "تياسير",
+      "storedNameEn": "Tayasir"
+    },
+    {
+      "pcbsCode": "100690",
+      "previousId": 11,
+      "villageId": 13,
+      "governorateId": 5,
+      "governorateKey": "10",
+      "governorate_ar": "طولكرم",
+      "name_ar": "كفر اللبد",
+      "storedNameEn": "Kafr al Labad"
+    },
+    {
+      "pcbsCode": "100710",
+      "previousId": 12,
+      "villageId": 14,
+      "governorateId": 5,
+      "governorateKey": "10",
+      "governorate_ar": "طولكرم",
+      "name_ar": "كفا",
+      "storedNameEn": "Kafa"
+    },
+    {
+      "pcbsCode": "100730",
+      "previousId": null,
+      "villageId": 15,
+      "governorateId": 5,
+      "governorateKey": "10",
+      "governorate_ar": "طولكرم",
+      "name_ar": "رامين",
+      "storedNameEn": "Ramin"
+    },
+    {
+      "pcbsCode": "251250",
+      "previousId": 16,
+      "villageId": 16,
+      "governorateId": 6,
+      "governorateKey": "25",
+      "governorate_ar": "سلفيت",
+      "name_ar": "دير إستيا",
+      "storedNameEn": "Deir Istiya"
+    },
+    {
+      "pcbsCode": "251300",
+      "previousId": 17,
+      "villageId": 17,
+      "governorateId": 6,
+      "governorateKey": "25",
+      "governorate_ar": "سلفيت",
+      "name_ar": "مردا",
+      "storedNameEn": "Marda"
+    },
+    {
+      "pcbsCode": "251425",
+      "previousId": 18,
+      "villageId": 18,
+      "governorateId": 6,
+      "governorateKey": "25",
+      "governorate_ar": "سلفيت",
+      "name_ar": "كفر الديك",
+      "storedNameEn": "Kafr ad Dik"
+    },
+    {
+      "pcbsCode": "301760",
+      "previousId": 19,
+      "villageId": 19,
+      "governorateId": 7,
+      "governorateKey": "30",
+      "governorate_ar": "رام الله والبيرة",
+      "name_ar": "بلعين",
+      "storedNameEn": "Bil'in"
+    },
+    {
+      "pcbsCode": "301755",
+      "previousId": 20,
+      "villageId": 20,
+      "governorateId": 7,
+      "governorateKey": "30",
+      "governorate_ar": "رام الله والبيرة",
+      "name_ar": "كفر نعمة",
+      "storedNameEn": "Kafr Ni'ma"
+    },
+    {
+      "pcbsCode": "301850",
+      "previousId": 21,
+      "villageId": 21,
+      "governorateId": 7,
+      "governorateKey": "30",
+      "governorate_ar": "رام الله والبيرة",
+      "name_ar": "بيت سيرا",
+      "storedNameEn": "Beit Sira"
+    },
+    {
+      "pcbsCode": "351140",
+      "previousId": 22,
+      "villageId": 22,
+      "governorateId": 8,
+      "governorateKey": "35",
+      "governorate_ar": "أريحا والأغوار",
+      "name_ar": "الجفتلك",
+      "storedNameEn": "Al Jiftlik"
+    },
+    {
+      "pcbsCode": "351510",
+      "previousId": 23,
+      "villageId": 23,
+      "governorateId": 8,
+      "governorateKey": "35",
+      "governorate_ar": "أريحا والأغوار",
+      "name_ar": "فصايل",
+      "storedNameEn": "Fasayil"
+    },
+    {
+      "pcbsCode": "351110",
+      "previousId": 24,
+      "villageId": 24,
+      "governorateId": 8,
+      "governorateKey": "35",
+      "governorate_ar": "أريحا والأغوار",
+      "name_ar": "الزبيدات",
+      "storedNameEn": "Az Zubeidat"
+    },
+    {
+      "pcbsCode": "401930",
+      "previousId": 25,
+      "villageId": 25,
+      "governorateId": 9,
+      "governorateKey": "40",
+      "governorate_ar": "القدس",
+      "name_ar": "بيت دقو",
+      "storedNameEn": "Beit Duqqu"
+    },
+    {
+      "pcbsCode": "401980",
+      "previousId": 26,
+      "villageId": 26,
+      "governorateId": 9,
+      "governorateKey": "40",
+      "governorate_ar": "القدس",
+      "name_ar": "القبيبة",
+      "storedNameEn": "Al Qubeiba"
+    },
+    {
+      "pcbsCode": "402020",
+      "previousId": 27,
+      "villageId": 27,
+      "governorateId": 9,
+      "governorateKey": "40",
+      "governorate_ar": "القدس",
+      "name_ar": "بيت سوريك",
+      "storedNameEn": "Beit Surik"
+    },
+    {
+      "pcbsCode": "452175",
+      "previousId": 28,
+      "villageId": 28,
+      "governorateId": 10,
+      "governorateKey": "45",
+      "governorate_ar": "بيت لحم",
+      "name_ar": "بتير",
+      "storedNameEn": "Battir"
+    },
+    {
+      "pcbsCode": "452300",
+      "previousId": 29,
+      "villageId": 29,
+      "governorateId": 10,
+      "governorateKey": "45",
+      "governorate_ar": "بيت لحم",
+      "name_ar": "إرطاس",
+      "storedNameEn": "Artas"
+    },
+    {
+      "pcbsCode": "452235",
+      "previousId": 30,
+      "villageId": 30,
+      "governorateId": 10,
+      "governorateKey": "45",
+      "governorate_ar": "بيت لحم",
+      "name_ar": "وادي فوكين",
+      "storedNameEn": "Wadi Fukin"
+    },
+    {
+      "pcbsCode": "502640",
+      "previousId": null,
+      "villageId": 31,
+      "governorateId": 11,
+      "governorateKey": "50",
+      "governorate_ar": "الخليل",
+      "name_ar": "ترقوميا",
+      "storedNameEn": "Tarqumiya"
+    },
+    {
+      "pcbsCode": "502450",
+      "previousId": null,
+      "villageId": 32,
+      "governorateId": 11,
+      "governorateKey": "50",
+      "governorate_ar": "الخليل",
+      "name_ar": "صوريف",
+      "storedNameEn": "Surif"
+    },
+    {
+      "pcbsCode": "502855",
+      "previousId": 33,
+      "villageId": 33,
+      "governorateId": 11,
+      "governorateKey": "50",
+      "governorate_ar": "الخليل",
+      "name_ar": "قلقس",
+      "storedNameEn": "Qalqas"
+    }
+  ],
+  "previousIdMeaning": "Historical previous ID belongs to unchanged identities only. New identities15/31/32 have previousId=null: their first pilot IDs were explicitly assigned on2026-10-28. The historical grouping operator uses its frozen2026-10-26 report instead of this current map."
+}

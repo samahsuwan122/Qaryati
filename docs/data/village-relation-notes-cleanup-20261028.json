@@ -1,0 +1,1087 @@
+{
+  "reviewedOn": "2026-10-28",
+  "applied": true,
+  "target": "127.0.0.1:5433/qaryati_db",
+  "backup": {
+    "verified": true,
+    "target": "127.0.0.1:5433/qaryati_db",
+    "createdAt": "2026-10-28T19:46:29.852Z",
+    "path": "backups/village-relation-notes-20261028/qaryati_db-before-village-relation-notes.dump",
+    "bytes": 82064,
+    "sha256": "d31005e619b2e54eefabcaccf4b79ad0a45a5ba23f73ea5ea2d268c58b728593",
+    "tables": 15,
+    "allTableDataInToc": true,
+    "fullArchiveDecoded": true,
+    "restoreTestPerformed": false
+  },
+  "scope": "Only Village_Relations.notes of the13 existing records. All endpoints, IDs, distances, types, timestamps, sources and other data remain unchanged.",
+  "records": [
+    {
+      "village": "بيت فوريك",
+      "relatedVillage": "الجفتلك",
+      "original": {
+        "id": 1,
+        "notes": "جوار أراضٍ/حدود كما يورده المصدر؛ ليس قياس مسافة بين المركزين ولا إثباتًا لحدود قانونية حالية. http://vprofile.arij.org/nablus/pdfs/vprofile/Beit%20Furik_vp_en.pdf; PDF page 5, location/borders paragraph",
+        "created_at": "2026-10-26T16:12:15.376",
+        "updated_at": "2026-10-26T16:12:15.376",
+        "village_id": 1,
+        "distance_km": null,
+        "relation_type": "neighbor",
+        "related_village_id": 22
+      },
+      "originalSeedEvidence": {
+        "from": "151090",
+        "to": "351140",
+        "relation_type": "neighbor",
+        "distance_km": null,
+        "sources": [
+          "arij-151090"
+        ],
+        "locator": "PDF page 5, location/borders paragraph",
+        "notes": "جوار أراضٍ/حدود كما يورده المصدر؛ ليس قياس مسافة بين المركزين ولا إثباتًا لحدود قانونية حالية."
+      },
+      "proposedNotes": "جوار بين بيت فوريك والجفتلك.",
+      "sources": [
+        {
+          "manifestKey": "arij-151090",
+          "specification": {
+            "title": "ARIJ Beit Furik locality profile",
+            "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+            "url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Beit%20Furik_vp_en.pdf",
+            "year": 2014,
+            "accessedOn": "2026-10-26",
+            "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+            "sha256": "13d3def92da37163b8202311454c1a63d060665d8fc65915526df0d6910ab86d",
+            "nameOriginCitations": [
+              {
+                "villageId": 1,
+                "pcbsCode": "151090",
+                "name_ar": "بيت فوريك",
+                "value": "توجد روايتان تفسّران اسم بيت فوريك بارتباطه بجماعة فينيقية، أو بأصل كنعاني يعني بيت العبادة.",
+                "category": "C",
+                "locator": "PDF physical p6, History",
+                "attribution": "ARIJ / Beit Furik council 2013: Phoenician-group and Canaanite house-of-worship narratives; neither selected as proven."
+              }
+            ]
+          },
+          "databaseRecord": {
+            "id": 12,
+            "notes": "Publication year: 2014; exact publication date unavailable. Accessed 2026-10-26 (day precision; UTC midnight is a storage convention, not a known access time). Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.\n\n[Qaryati published name-origin evidence 2026-10-27]\nPublished interpretations, including local traditions; classification does not assert historical certainty. URL: http://vprofile.arij.org/nablus/pdfs/vprofile/Beit%20Furik_vp_en.pdf\nVillage 1; PCBS 151090; بيت فوريك; category C; value: توجد روايتان تفسّران اسم بيت فوريك بارتباطه بجماعة فينيقية، أو بأصل كنعاني يعني بيت العبادة.; locator: PDF physical p6, History; attribution: ARIJ / Beit Furik council 2013: Phoenician-group and Canaanite house-of-worship narratives; neither selected as proven.",
+            "title": "ARIJ Beit Furik locality profile",
+            "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+            "created_at": "2026-10-26T16:12:15.18",
+            "source_url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Beit%20Furik_vp_en.pdf",
+            "updated_at": "2026-10-26T16:12:15.18",
+            "accessed_at": "2026-10-26T00:00:00",
+            "publication_date": null
+          }
+        }
+      ]
+    },
+    {
+      "village": "جماعين",
+      "relatedVillage": "حوارة",
+      "original": {
+        "id": 2,
+        "notes": "جوار أراضٍ/حدود كما يورده المصدر؛ ليس قياس مسافة بين المركزين ولا إثباتًا لحدود قانونية حالية. http://vprofile.arij.org/nablus/pdfs/vprofile/Jamma%27in_vp_en.pdf http://vprofile.arij.org/nablus/pdfs/vprofile/Huwwara_tp_en.pdf; PDF page 5, location/borders paragraph",
+        "created_at": "2026-10-26T16:12:15.445",
+        "updated_at": "2026-10-26T16:12:15.445",
+        "village_id": 2,
+        "distance_km": null,
+        "relation_type": "neighbor",
+        "related_village_id": 3
+      },
+      "originalSeedEvidence": {
+        "from": "151245",
+        "to": "151185",
+        "relation_type": "neighbor",
+        "distance_km": null,
+        "sources": [
+          "arij-151245",
+          "arij-151185"
+        ],
+        "locator": "PDF page 5, location/borders paragraph",
+        "notes": "جوار أراضٍ/حدود كما يورده المصدر؛ ليس قياس مسافة بين المركزين ولا إثباتًا لحدود قانونية حالية."
+      },
+      "proposedNotes": "جوار بين جماعين وحوارة.",
+      "sources": [
+        {
+          "manifestKey": "arij-151245",
+          "specification": {
+            "title": "ARIJ Jamma'in locality profile",
+            "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+            "url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Jamma%27in_vp_en.pdf",
+            "year": 2014,
+            "accessedOn": "2026-10-26",
+            "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+            "sha256": "2bcf904dc6a42a982a574a451bdc57b5cb7a5c1c3eb1a7df8fffbc319f12a8a2",
+            "nameOriginCitations": [
+              {
+                "villageId": 2,
+                "pcbsCode": "151245",
+                "name_ar": "جماعين",
+                "value": "توجد تفسيرات تربط جماعين باجتماع العلماء أو الجيوش، وأخرى تربط جماعيل بعبارة آرامية تعني عين الإله.",
+                "category": "C",
+                "locator": "سبب التسمية; ARIJ physical PDF p6, History",
+                "attribution": "PalQura reports competing interpretations attributed to Dabbagh; Yaqut attests a name form, not the Aramaic derivation. ARIJ council 2013 adds armies alongside scholars."
+              }
+            ]
+          },
+          "databaseRecord": {
+            "id": 13,
+            "notes": "Publication year: 2014; exact publication date unavailable. Accessed 2026-10-26 (day precision; UTC midnight is a storage convention, not a known access time). Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.\n\n[Qaryati published name-origin evidence 2026-10-27]\nPublished interpretations, including local traditions; classification does not assert historical certainty. URL: http://vprofile.arij.org/nablus/pdfs/vprofile/Jamma%27in_vp_en.pdf\nVillage 2; PCBS 151245; جماعين; category C; value: توجد تفسيرات تربط جماعين باجتماع العلماء أو الجيوش، وأخرى تربط جماعيل بعبارة آرامية تعني عين الإله.; locator: سبب التسمية; ARIJ physical PDF p6, History; attribution: PalQura reports competing interpretations attributed to Dabbagh; Yaqut attests a name form, not the Aramaic derivation. ARIJ council 2013 adds armies alongside scholars.",
+            "title": "ARIJ Jamma'in locality profile",
+            "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+            "created_at": "2026-10-26T16:12:15.186",
+            "source_url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Jamma%27in_vp_en.pdf",
+            "updated_at": "2026-10-26T16:12:15.186",
+            "accessed_at": "2026-10-26T00:00:00",
+            "publication_date": null
+          }
+        },
+        {
+          "manifestKey": "arij-151185",
+          "specification": {
+            "title": "ARIJ Huwwara locality profile",
+            "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+            "url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Huwwara_tp_en.pdf",
+            "year": 2014,
+            "accessedOn": "2026-10-26",
+            "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+            "sha256": "bce6c156808eaa8e1d9469355cdc140e30226eb95b02c99be7449dc8b4acea39"
+          },
+          "databaseRecord": {
+            "id": 14,
+            "notes": "Publication year: 2014; exact publication date unavailable. Accessed 2026-10-26 (day precision; UTC midnight is a storage convention, not a known access time). Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+            "title": "ARIJ Huwwara locality profile",
+            "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+            "created_at": "2026-10-26T16:12:15.19",
+            "source_url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Huwwara_tp_en.pdf",
+            "updated_at": "2026-10-26T16:12:15.19",
+            "accessed_at": "2026-10-26T00:00:00",
+            "publication_date": null
+          }
+        }
+      ]
+    },
+    {
+      "village": "جماعين",
+      "relatedVillage": "مردا",
+      "original": {
+        "id": 3,
+        "notes": "جوار أراضٍ/حدود كما يورده المصدر؛ ليس قياس مسافة بين المركزين ولا إثباتًا لحدود قانونية حالية. http://vprofile.arij.org/nablus/pdfs/vprofile/Jamma%27in_vp_en.pdf http://vprofile.arij.org/salfit/pdfs/vprofile/Marda_vp_en.pdf; PDF page 5, location/borders paragraph",
+        "created_at": "2026-10-26T16:12:15.452",
+        "updated_at": "2026-10-26T16:12:15.452",
+        "village_id": 2,
+        "distance_km": null,
+        "relation_type": "neighbor",
+        "related_village_id": 17
+      },
+      "originalSeedEvidence": {
+        "from": "151245",
+        "to": "251300",
+        "relation_type": "neighbor",
+        "distance_km": null,
+        "sources": [
+          "arij-151245",
+          "arij-251300"
+        ],
+        "locator": "PDF page 5, location/borders paragraph",
+        "notes": "جوار أراضٍ/حدود كما يورده المصدر؛ ليس قياس مسافة بين المركزين ولا إثباتًا لحدود قانونية حالية."
+      },
+      "proposedNotes": "جوار بين جماعين ومردا.",
+      "sources": [
+        {
+          "manifestKey": "arij-151245",
+          "specification": {
+            "title": "ARIJ Jamma'in locality profile",
+            "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+            "url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Jamma%27in_vp_en.pdf",
+            "year": 2014,
+            "accessedOn": "2026-10-26",
+            "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+            "sha256": "2bcf904dc6a42a982a574a451bdc57b5cb7a5c1c3eb1a7df8fffbc319f12a8a2",
+            "nameOriginCitations": [
+              {
+                "villageId": 2,
+                "pcbsCode": "151245",
+                "name_ar": "جماعين",
+                "value": "توجد تفسيرات تربط جماعين باجتماع العلماء أو الجيوش، وأخرى تربط جماعيل بعبارة آرامية تعني عين الإله.",
+                "category": "C",
+                "locator": "سبب التسمية; ARIJ physical PDF p6, History",
+                "attribution": "PalQura reports competing interpretations attributed to Dabbagh; Yaqut attests a name form, not the Aramaic derivation. ARIJ council 2013 adds armies alongside scholars."
+              }
+            ]
+          },
+          "databaseRecord": {
+            "id": 13,
+            "notes": "Publication year: 2014; exact publication date unavailable. Accessed 2026-10-26 (day precision; UTC midnight is a storage convention, not a known access time). Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.\n\n[Qaryati published name-origin evidence 2026-10-27]\nPublished interpretations, including local traditions; classification does not assert historical certainty. URL: http://vprofile.arij.org/nablus/pdfs/vprofile/Jamma%27in_vp_en.pdf\nVillage 2; PCBS 151245; جماعين; category C; value: توجد تفسيرات تربط جماعين باجتماع العلماء أو الجيوش، وأخرى تربط جماعيل بعبارة آرامية تعني عين الإله.; locator: سبب التسمية; ARIJ physical PDF p6, History; attribution: PalQura reports competing interpretations attributed to Dabbagh; Yaqut attests a name form, not the Aramaic derivation. ARIJ council 2013 adds armies alongside scholars.",
+            "title": "ARIJ Jamma'in locality profile",
+            "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+            "created_at": "2026-10-26T16:12:15.186",
+            "source_url": "http://vprofile.arij.org/nablus/pdfs/vprofile/Jamma%27in_vp_en.pdf",
+            "updated_at": "2026-10-26T16:12:15.186",
+            "accessed_at": "2026-10-26T00:00:00",
+            "publication_date": null
+          }
+        },
+        {
+          "manifestKey": "arij-251300",
+          "specification": {
+            "title": "ARIJ Marda locality profile",
+            "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+            "url": "http://vprofile.arij.org/salfit/pdfs/vprofile/Marda_vp_en.pdf",
+            "year": 2013,
+            "accessedOn": "2026-10-26",
+            "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+            "sha256": "9033beb17fdc08d2b08da984de6d0da82d6a4fd4385000eb6eb14a9afaad886b",
+            "nameOriginCitations": [
+              {
+                "villageId": 17,
+                "pcbsCode": "251300",
+                "name_ar": "مردا",
+                "value": "تتعدد تفسيرات اسم مردا بين المكان الحصين والتمرد والأرض الرملية المنبسطة، ولا يُحسم أحدها.",
+                "category": "C",
+                "locator": "سبب التسمية; ARIJ History when cited",
+                "attribution": "قسم سبب التسمية يستخدم يعتقد وقد تعني، ويعرض ثلاثة معانٍ. النص السابق في أريج يكرر الاحتمالات؛ هذا لا يثبت استقلالًا. لا يُختار معنى التحصين لمجرد ملاءمته للموقع."
+              }
+            ]
+          },
+          "databaseRecord": {
+            "id": 19,
+            "notes": "Publication year: 2013; exact publication date unavailable. Accessed 2026-10-26 (day precision; UTC midnight is a storage convention, not a known access time). Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.\n\n[Qaryati published name-origin evidence 2026-10-27]\nPublished interpretations, including local traditions; classification does not assert historical certainty. URL: http://vprofile.arij.org/salfit/pdfs/vprofile/Marda_vp_en.pdf\nVillage 17; PCBS 251300; مردا; category C; value: تتعدد تفسيرات اسم مردا بين المكان الحصين والتمرد والأرض الرملية المنبسطة، ولا يُحسم أحدها.; locator: سبب التسمية; ARIJ History when cited; attribution: قسم سبب التسمية يستخدم يعتقد وقد تعني، ويعرض ثلاثة معانٍ. النص السابق في أريج يكرر الاحتمالات؛ هذا لا يثبت استقلالًا. لا يُختار معنى التحصين لمجرد ملاءمته للموقع.",
+            "title": "ARIJ Marda locality profile",
+            "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+            "created_at": "2026-10-26T16:12:15.216",
+            "source_url": "http://vprofile.arij.org/salfit/pdfs/vprofile/Marda_vp_en.pdf",
+            "updated_at": "2026-10-26T16:12:15.216",
+            "accessed_at": "2026-10-26T00:00:00",
+            "publication_date": null
+          }
+        }
+      ]
+    },
+    {
+      "village": "إماتين",
+      "relatedVillage": "جيت",
+      "original": {
+        "id": 4,
+        "notes": "جوار أراضٍ/حدود كما يورده المصدر؛ ليس قياس مسافة بين المركزين ولا إثباتًا لحدود قانونية حالية. http://vprofile.arij.org/qalqiliya/pdfs/vprofile/jit_vp_en.pdf; PDF page 5, location/borders paragraph",
+        "created_at": "2026-10-26T16:12:15.458",
+        "updated_at": "2026-10-26T16:12:15.458",
+        "village_id": 4,
+        "distance_km": null,
+        "relation_type": "neighbor",
+        "related_village_id": 5
+      },
+      "originalSeedEvidence": {
+        "from": "201020",
+        "to": "200945",
+        "relation_type": "neighbor",
+        "distance_km": null,
+        "sources": [
+          "arij-200945"
+        ],
+        "locator": "PDF page 5, location/borders paragraph",
+        "notes": "جوار أراضٍ/حدود كما يورده المصدر؛ ليس قياس مسافة بين المركزين ولا إثباتًا لحدود قانونية حالية."
+      },
+      "proposedNotes": "جوار بين إماتين وجيت.",
+      "sources": [
+        {
+          "manifestKey": "arij-200945",
+          "specification": {
+            "title": "ARIJ Jit locality profile",
+            "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+            "url": "http://vprofile.arij.org/qalqiliya/pdfs/vprofile/jit_vp_en.pdf",
+            "year": 2013,
+            "accessedOn": "2026-10-26",
+            "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+            "sha256": "1f8ec164d50285876b9e3cb59843a21f3ef7434a66aca869788f7ded8fc55c43",
+            "nameOriginCitations": [
+              {
+                "villageId": 5,
+                "pcbsCode": "200945",
+                "name_ar": "جيت",
+                "value": "تربط رواية المجلس القروي اسم جيت بلفظ قيل إنه لاتيني ويعني بلد الزيت.",
+                "category": "B",
+                "locator": "سبب التسمية; ARIJ History when cited",
+                "attribution": "قسم سبب التسمية ينسب تفسير جييت وبلد الزيت إلى المجلس القروي. قائمة المراجع تضم دليل أريج؛ إعادة الرواية ليست استقلالًا. بالمر ص187 يسجل اسم المكان دون إثبات المعنى اللاتيني المزعوم. جيت قلقيلية، لا جت المثلث ولا جيت قرى أخرى."
+              }
+            ]
+          },
+          "databaseRecord": {
+            "id": 16,
+            "notes": "Publication year: 2013; exact publication date unavailable. Accessed 2026-10-26 (day precision; UTC midnight is a storage convention, not a known access time). Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.\n\n[Qaryati published name-origin evidence 2026-10-27]\nPublished interpretations, including local traditions; classification does not assert historical certainty. URL: http://vprofile.arij.org/qalqiliya/pdfs/vprofile/jit_vp_en.pdf\nVillage 5; PCBS 200945; جيت; category B; value: تربط رواية المجلس القروي اسم جيت بلفظ قيل إنه لاتيني ويعني بلد الزيت.; locator: سبب التسمية; ARIJ History when cited; attribution: قسم سبب التسمية ينسب تفسير جييت وبلد الزيت إلى المجلس القروي. قائمة المراجع تضم دليل أريج؛ إعادة الرواية ليست استقلالًا. بالمر ص187 يسجل اسم المكان دون إثبات المعنى اللاتيني المزعوم. جيت قلقيلية، لا جت المثلث ولا جيت قرى أخرى.",
+            "title": "ARIJ Jit locality profile",
+            "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+            "created_at": "2026-10-26T16:12:15.207",
+            "source_url": "http://vprofile.arij.org/qalqiliya/pdfs/vprofile/jit_vp_en.pdf",
+            "updated_at": "2026-10-26T16:12:15.207",
+            "accessed_at": "2026-10-26T00:00:00",
+            "publication_date": null
+          }
+        }
+      ]
+    },
+    {
+      "village": "إماتين",
+      "relatedVillage": "كفر قدوم",
+      "original": {
+        "id": 5,
+        "notes": "جوار أراضٍ/حدود كما يورده المصدر؛ ليس قياس مسافة بين المركزين ولا إثباتًا لحدود قانونية حالية. http://vprofile.arij.org/qalqiliya/pdfs/vprofile/kafqaddum-vp-en.pdf; PDF page 5, location/borders paragraph",
+        "created_at": "2026-10-26T16:12:15.465",
+        "updated_at": "2026-10-26T16:12:15.465",
+        "village_id": 4,
+        "distance_km": null,
+        "relation_type": "neighbor",
+        "related_village_id": 6
+      },
+      "originalSeedEvidence": {
+        "from": "201020",
+        "to": "200925",
+        "relation_type": "neighbor",
+        "distance_km": null,
+        "sources": [
+          "arij-200925"
+        ],
+        "locator": "PDF page 5, location/borders paragraph",
+        "notes": "جوار أراضٍ/حدود كما يورده المصدر؛ ليس قياس مسافة بين المركزين ولا إثباتًا لحدود قانونية حالية."
+      },
+      "proposedNotes": "جوار بين إماتين وكفر قدوم.",
+      "sources": [
+        {
+          "manifestKey": "arij-200925",
+          "specification": {
+            "title": "ARIJ Kafr Qaddum locality profile",
+            "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+            "url": "http://vprofile.arij.org/qalqiliya/pdfs/vprofile/kafqaddum-vp-en.pdf",
+            "year": 2013,
+            "accessedOn": "2026-10-26",
+            "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+            "sha256": "6d508eab565f870fec2042fb5cea2e715d34885d9e868407447e82e366b0d16c"
+          },
+          "databaseRecord": {
+            "id": 17,
+            "notes": "Publication year: 2013; exact publication date unavailable. Accessed 2026-10-26 (day precision; UTC midnight is a storage convention, not a known access time). Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+            "title": "ARIJ Kafr Qaddum locality profile",
+            "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+            "created_at": "2026-10-26T16:12:15.21",
+            "source_url": "http://vprofile.arij.org/qalqiliya/pdfs/vprofile/kafqaddum-vp-en.pdf",
+            "updated_at": "2026-10-26T16:12:15.21",
+            "accessed_at": "2026-10-26T00:00:00",
+            "publication_date": null
+          }
+        }
+      ]
+    },
+    {
+      "village": "إماتين",
+      "relatedVillage": "دير إستيا",
+      "original": {
+        "id": 6,
+        "notes": "جوار أراضٍ/حدود كما يورده المصدر؛ ليس قياس مسافة بين المركزين ولا إثباتًا لحدود قانونية حالية. http://vprofile.arij.org/salfit/pdfs/vprofile/Deir.pdf; PDF page 5, location/borders paragraph",
+        "created_at": "2026-10-26T16:12:15.471",
+        "updated_at": "2026-10-26T16:12:15.471",
+        "village_id": 4,
+        "distance_km": null,
+        "relation_type": "neighbor",
+        "related_village_id": 16
+      },
+      "originalSeedEvidence": {
+        "from": "201020",
+        "to": "251250",
+        "relation_type": "neighbor",
+        "distance_km": null,
+        "sources": [
+          "arij-251250"
+        ],
+        "locator": "PDF page 5, location/borders paragraph",
+        "notes": "جوار أراضٍ/حدود كما يورده المصدر؛ ليس قياس مسافة بين المركزين ولا إثباتًا لحدود قانونية حالية."
+      },
+      "proposedNotes": "جوار بين إماتين ودير إستيا.",
+      "sources": [
+        {
+          "manifestKey": "arij-251250",
+          "specification": {
+            "title": "ARIJ Deir Istiya locality profile",
+            "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+            "url": "http://vprofile.arij.org/salfit/pdfs/vprofile/Deir.pdf",
+            "year": 2013,
+            "accessedOn": "2026-10-26",
+            "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+            "sha256": "751cf578ed99af77cdb49c228a3f26ef28af4976ea9a88d27270fd5557764f87",
+            "nameOriginCitations": [
+              {
+                "villageId": 16,
+                "pcbsCode": "251250",
+                "name_ar": "دير إستيا",
+                "value": "توجد تفسيرات تربط دير إستيا بلفظ سرياني يعني الحائط، أو بلقب شيخ صنعة أو قائد، دون حسم.",
+                "category": "C",
+                "locator": "سبب التسمية; ARIJ physical p6; Najah thesis printed p73 section 5:1",
+                "attribution": "Dabbagh-attributed Syriac wall versus Abu Hajla/local craft-master or leader derivation. Unread Isaiah hypothesis not used as evidence. Thesis full-download limitation recorded in source metadata."
+              }
+            ]
+          },
+          "databaseRecord": {
+            "id": 18,
+            "notes": "Publication year: 2013; exact publication date unavailable. Accessed 2026-10-26 (day precision; UTC midnight is a storage convention, not a known access time). Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.\n\n[Qaryati published name-origin evidence 2026-10-27]\nPublished interpretations, including local traditions; classification does not assert historical certainty. URL: http://vprofile.arij.org/salfit/pdfs/vprofile/Deir.pdf\nVillage 16; PCBS 251250; دير إستيا; category C; value: توجد تفسيرات تربط دير إستيا بلفظ سرياني يعني الحائط، أو بلقب شيخ صنعة أو قائد، دون حسم.; locator: سبب التسمية; ARIJ physical p6; Najah thesis printed p73 section 5:1; attribution: Dabbagh-attributed Syriac wall versus Abu Hajla/local craft-master or leader derivation. Unread Isaiah hypothesis not used as evidence. Thesis full-download limitation recorded in source metadata.",
+            "title": "ARIJ Deir Istiya locality profile",
+            "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+            "created_at": "2026-10-26T16:12:15.213",
+            "source_url": "http://vprofile.arij.org/salfit/pdfs/vprofile/Deir.pdf",
+            "updated_at": "2026-10-26T16:12:15.213",
+            "accessed_at": "2026-10-26T00:00:00",
+            "publication_date": null
+          }
+        }
+      ]
+    },
+    {
+      "village": "جيت",
+      "relatedVillage": "كفر قدوم",
+      "original": {
+        "id": 7,
+        "notes": "جوار أراضٍ/حدود كما يورده المصدر؛ ليس قياس مسافة بين المركزين ولا إثباتًا لحدود قانونية حالية. http://vprofile.arij.org/qalqiliya/pdfs/vprofile/jit_vp_en.pdf http://vprofile.arij.org/qalqiliya/pdfs/vprofile/kafqaddum-vp-en.pdf; PDF page 5, location/borders paragraph",
+        "created_at": "2026-10-26T16:12:15.477",
+        "updated_at": "2026-10-26T16:12:15.477",
+        "village_id": 5,
+        "distance_km": null,
+        "relation_type": "neighbor",
+        "related_village_id": 6
+      },
+      "originalSeedEvidence": {
+        "from": "200945",
+        "to": "200925",
+        "relation_type": "neighbor",
+        "distance_km": null,
+        "sources": [
+          "arij-200945",
+          "arij-200925"
+        ],
+        "locator": "PDF page 5, location/borders paragraph",
+        "notes": "جوار أراضٍ/حدود كما يورده المصدر؛ ليس قياس مسافة بين المركزين ولا إثباتًا لحدود قانونية حالية."
+      },
+      "proposedNotes": "جوار بين جيت وكفر قدوم.",
+      "sources": [
+        {
+          "manifestKey": "arij-200945",
+          "specification": {
+            "title": "ARIJ Jit locality profile",
+            "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+            "url": "http://vprofile.arij.org/qalqiliya/pdfs/vprofile/jit_vp_en.pdf",
+            "year": 2013,
+            "accessedOn": "2026-10-26",
+            "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+            "sha256": "1f8ec164d50285876b9e3cb59843a21f3ef7434a66aca869788f7ded8fc55c43",
+            "nameOriginCitations": [
+              {
+                "villageId": 5,
+                "pcbsCode": "200945",
+                "name_ar": "جيت",
+                "value": "تربط رواية المجلس القروي اسم جيت بلفظ قيل إنه لاتيني ويعني بلد الزيت.",
+                "category": "B",
+                "locator": "سبب التسمية; ARIJ History when cited",
+                "attribution": "قسم سبب التسمية ينسب تفسير جييت وبلد الزيت إلى المجلس القروي. قائمة المراجع تضم دليل أريج؛ إعادة الرواية ليست استقلالًا. بالمر ص187 يسجل اسم المكان دون إثبات المعنى اللاتيني المزعوم. جيت قلقيلية، لا جت المثلث ولا جيت قرى أخرى."
+              }
+            ]
+          },
+          "databaseRecord": {
+            "id": 16,
+            "notes": "Publication year: 2013; exact publication date unavailable. Accessed 2026-10-26 (day precision; UTC midnight is a storage convention, not a known access time). Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.\n\n[Qaryati published name-origin evidence 2026-10-27]\nPublished interpretations, including local traditions; classification does not assert historical certainty. URL: http://vprofile.arij.org/qalqiliya/pdfs/vprofile/jit_vp_en.pdf\nVillage 5; PCBS 200945; جيت; category B; value: تربط رواية المجلس القروي اسم جيت بلفظ قيل إنه لاتيني ويعني بلد الزيت.; locator: سبب التسمية; ARIJ History when cited; attribution: قسم سبب التسمية ينسب تفسير جييت وبلد الزيت إلى المجلس القروي. قائمة المراجع تضم دليل أريج؛ إعادة الرواية ليست استقلالًا. بالمر ص187 يسجل اسم المكان دون إثبات المعنى اللاتيني المزعوم. جيت قلقيلية، لا جت المثلث ولا جيت قرى أخرى.",
+            "title": "ARIJ Jit locality profile",
+            "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+            "created_at": "2026-10-26T16:12:15.207",
+            "source_url": "http://vprofile.arij.org/qalqiliya/pdfs/vprofile/jit_vp_en.pdf",
+            "updated_at": "2026-10-26T16:12:15.207",
+            "accessed_at": "2026-10-26T00:00:00",
+            "publication_date": null
+          }
+        },
+        {
+          "manifestKey": "arij-200925",
+          "specification": {
+            "title": "ARIJ Kafr Qaddum locality profile",
+            "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+            "url": "http://vprofile.arij.org/qalqiliya/pdfs/vprofile/kafqaddum-vp-en.pdf",
+            "year": 2013,
+            "accessedOn": "2026-10-26",
+            "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+            "sha256": "6d508eab565f870fec2042fb5cea2e715d34885d9e868407447e82e366b0d16c"
+          },
+          "databaseRecord": {
+            "id": 17,
+            "notes": "Publication year: 2013; exact publication date unavailable. Accessed 2026-10-26 (day precision; UTC midnight is a storage convention, not a known access time). Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+            "title": "ARIJ Kafr Qaddum locality profile",
+            "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+            "created_at": "2026-10-26T16:12:15.21",
+            "source_url": "http://vprofile.arij.org/qalqiliya/pdfs/vprofile/kafqaddum-vp-en.pdf",
+            "updated_at": "2026-10-26T16:12:15.21",
+            "accessed_at": "2026-10-26T00:00:00",
+            "publication_date": null
+          }
+        }
+      ]
+    },
+    {
+      "village": "بردلة",
+      "relatedVillage": "عين البيضا",
+      "original": {
+        "id": 8,
+        "notes": "جوار أراضٍ/حدود كما يورده المصدر؛ ليس قياس مسافة بين المركزين ولا إثباتًا لحدود قانونية حالية. http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=97 http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=98; PDF page 3, location/borders paragraph",
+        "created_at": "2026-10-26T16:12:15.482",
+        "updated_at": "2026-10-26T16:12:15.482",
+        "village_id": 10,
+        "distance_km": null,
+        "relation_type": "neighbor",
+        "related_village_id": 11
+      },
+      "originalSeedEvidence": {
+        "from": "050420",
+        "to": "050450",
+        "relation_type": "neighbor",
+        "distance_km": null,
+        "sources": [
+          "arij-050420",
+          "arij-050450"
+        ],
+        "locator": "PDF page 3, location/borders paragraph",
+        "notes": "جوار أراضٍ/حدود كما يورده المصدر؛ ليس قياس مسافة بين المركزين ولا إثباتًا لحدود قانونية حالية."
+      },
+      "proposedNotes": "جوار بين بردلة وعين البيضا.",
+      "sources": [
+        {
+          "manifestKey": "arij-050420",
+          "specification": {
+            "title": "ARIJ Bardala locality profile",
+            "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+            "url": "http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=97",
+            "year": 2006,
+            "accessedOn": "2026-10-26",
+            "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+            "sha256": "18ed716992d3f8236b592adf75c62f8343a28b5802a1747ea4dd1edf5f4f8d69",
+            "nameOriginCitations": [
+              {
+                "villageId": 10,
+                "pcbsCode": "050420",
+                "name_ar": "بردلة",
+                "value": "تُروى رواية تنسب اسم بردلة إلى أمير قديم اسمه بردويل، ارتبط اسمه بالمنطقة.",
+                "category": "B",
+                "locator": "PDF physical p4, History",
+                "attribution": "ARIJ 2006 publishes the prince Bardaweel local narrative; PalQura page has no naming section and is not the evidence."
+              }
+            ]
+          },
+          "databaseRecord": {
+            "id": 9,
+            "notes": "Publication year: 2006; exact publication date unavailable. Accessed 2026-10-26 (day precision; UTC midnight is a storage convention, not a known access time). Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.\n\n[Qaryati published name-origin evidence 2026-10-27]\nPublished interpretations, including local traditions; classification does not assert historical certainty. URL: http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=97\nVillage 10; PCBS 050420; بردلة; category B; value: تُروى رواية تنسب اسم بردلة إلى أمير قديم اسمه بردويل، ارتبط اسمه بالمنطقة.; locator: PDF physical p4, History; attribution: ARIJ 2006 publishes the prince Bardaweel local narrative; PalQura page has no naming section and is not the evidence.",
+            "title": "ARIJ Bardala locality profile",
+            "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+            "created_at": "2026-10-26T16:12:15.162",
+            "source_url": "http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=97",
+            "updated_at": "2026-10-26T16:12:15.162",
+            "accessed_at": "2026-10-26T00:00:00",
+            "publication_date": null
+          }
+        },
+        {
+          "manifestKey": "arij-050450",
+          "specification": {
+            "title": "ARIJ 'Ein el Beida locality profile",
+            "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+            "url": "http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=98",
+            "year": 2006,
+            "accessedOn": "2026-10-26",
+            "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+            "sha256": "54f0fc19e15574ac955aff7b76074759629168e0c653b18c67674e4143a27cea",
+            "nameOriginCitations": [
+              {
+                "villageId": 11,
+                "pcbsCode": "050450",
+                "name_ar": "عين البيضا",
+                "value": "يُقال إن اسم عين البيضا مرتبط بعين ماء كانت تجري في القرية قديمًا.",
+                "category": "B",
+                "locator": "PDF physical p4, History",
+                "attribution": "ARIJ 2006 publishes the old spring naming tradition; no claim about current spring flow."
+              }
+            ]
+          },
+          "databaseRecord": {
+            "id": 10,
+            "notes": "Publication year: 2006; exact publication date unavailable. Accessed 2026-10-26 (day precision; UTC midnight is a storage convention, not a known access time). Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.\n\n[Qaryati published name-origin evidence 2026-10-27]\nPublished interpretations, including local traditions; classification does not assert historical certainty. URL: http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=98\nVillage 11; PCBS 050450; عين البيضا; category B; value: يُقال إن اسم عين البيضا مرتبط بعين ماء كانت تجري في القرية قديمًا.; locator: PDF physical p4, History; attribution: ARIJ 2006 publishes the old spring naming tradition; no claim about current spring flow.",
+            "title": "ARIJ 'Ein el Beida locality profile",
+            "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+            "created_at": "2026-10-26T16:12:15.167",
+            "source_url": "http://vprofile.arij.org/tubas/?page=villages&mod=info&do=get_vp&id=98",
+            "updated_at": "2026-10-26T16:12:15.167",
+            "accessed_at": "2026-10-26T00:00:00",
+            "publication_date": null
+          }
+        }
+      ]
+    },
+    {
+      "village": "بلعين",
+      "relatedVillage": "كفر نعمة",
+      "original": {
+        "id": 9,
+        "notes": "جوار أراضٍ/حدود كما يورده المصدر؛ ليس قياس مسافة بين المركزين ولا إثباتًا لحدود قانونية حالية. http://vprofile.arij.org/ramallah/pdfs/vprofile/Bi%27lin.pdf http://vprofile.arij.org/ramallah/pdfs/vprofile/Kafr%20Ni%27ma_vp_en.pdf; PDF page 5, location/borders paragraph",
+        "created_at": "2026-10-26T16:12:15.489",
+        "updated_at": "2026-10-26T16:12:15.489",
+        "village_id": 19,
+        "distance_km": null,
+        "relation_type": "neighbor",
+        "related_village_id": 20
+      },
+      "originalSeedEvidence": {
+        "from": "301760",
+        "to": "301755",
+        "relation_type": "neighbor",
+        "distance_km": null,
+        "sources": [
+          "arij-301760",
+          "arij-301755"
+        ],
+        "locator": "PDF page 5, location/borders paragraph",
+        "notes": "جوار أراضٍ/حدود كما يورده المصدر؛ ليس قياس مسافة بين المركزين ولا إثباتًا لحدود قانونية حالية."
+      },
+      "proposedNotes": "جوار بين بلعين وكفر نعمة.",
+      "sources": [
+        {
+          "manifestKey": "arij-301760",
+          "specification": {
+            "title": "ARIJ Bil'in locality profile",
+            "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+            "url": "http://vprofile.arij.org/ramallah/pdfs/vprofile/Bi%27lin.pdf",
+            "year": 2012,
+            "accessedOn": "2026-10-26",
+            "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+            "sha256": "9030d436e8b010c2c3962e5fa9cb82080004af75e7cff27257992f3fc4a37826",
+            "nameOriginCitations": [
+              {
+                "villageId": 19,
+                "pcbsCode": "301760",
+                "name_ar": "بلعين",
+                "value": "تُفسَّر بلعين في رواية بمعنى بلا عيون ماء، وتوجد رواية أخرى عن قائد روماني.",
+                "category": "C",
+                "locator": "سبب التسمية; ARIJ History when cited",
+                "attribution": "القسم المفهرس يقول بلا عين ماء؛ أريج ص6 ينقل عن مجلس 2010 رواية القائد بل يين. مقابلة منشورة لدى مدار 2013 تكرر تفسير بلا عين، لكنها ليست دراسة اشتقاق ولا تفسر التعارض. تعذر فتح بعض مسارات المقال مباشرة؛ النص مفهرس لا معاينة حية مضمونة."
+              }
+            ]
+          },
+          "databaseRecord": {
+            "id": 21,
+            "notes": "Publication year: 2012; exact publication date unavailable. Accessed 2026-10-26 (day precision; UTC midnight is a storage convention, not a known access time). Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.\n\n[Qaryati published name-origin evidence 2026-10-27]\nPublished interpretations, including local traditions; classification does not assert historical certainty. URL: http://vprofile.arij.org/ramallah/pdfs/vprofile/Bi%27lin.pdf\nVillage 19; PCBS 301760; بلعين; category C; value: تُفسَّر بلعين في رواية بمعنى بلا عيون ماء، وتوجد رواية أخرى عن قائد روماني.; locator: سبب التسمية; ARIJ History when cited; attribution: القسم المفهرس يقول بلا عين ماء؛ أريج ص6 ينقل عن مجلس 2010 رواية القائد بل يين. مقابلة منشورة لدى مدار 2013 تكرر تفسير بلا عين، لكنها ليست دراسة اشتقاق ولا تفسر التعارض. تعذر فتح بعض مسارات المقال مباشرة؛ النص مفهرس لا معاينة حية مضمونة.",
+            "title": "ARIJ Bil'in locality profile",
+            "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+            "created_at": "2026-10-26T16:12:15.223",
+            "source_url": "http://vprofile.arij.org/ramallah/pdfs/vprofile/Bi%27lin.pdf",
+            "updated_at": "2026-10-26T16:12:15.223",
+            "accessed_at": "2026-10-26T00:00:00",
+            "publication_date": null
+          }
+        },
+        {
+          "manifestKey": "arij-301755",
+          "specification": {
+            "title": "ARIJ Kafr Ni'ma locality profile",
+            "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+            "url": "http://vprofile.arij.org/ramallah/pdfs/vprofile/Kafr%20Ni%27ma_vp_en.pdf",
+            "year": 2012,
+            "accessedOn": "2026-10-26",
+            "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+            "sha256": "4f647472060e85248cea52c5333a0e20501f5da78219fe6c5b18ae528849188a",
+            "nameOriginCitations": [
+              {
+                "villageId": 20,
+                "pcbsCode": "301755",
+                "name_ar": "كفر نعمة",
+                "value": "تُروى حكاية عن امرأة اسمها نعمة يعترض عليها باحثون، ورواية أخرى تربط الاسم بقصر زعيم حمل الاسم نفسه.",
+                "category": "C",
+                "locator": "سبب التسمية; ARIJ physical p6, History",
+                "attribution": "Woman Ni’ma account attributed to Dabbagh and challenged by Ahmad Dhiab; ARIJ council narrative refers to a leader’s palace. No single origin endorsed."
+              }
+            ]
+          },
+          "databaseRecord": {
+            "id": 22,
+            "notes": "Publication year: 2012; exact publication date unavailable. Accessed 2026-10-26 (day precision; UTC midnight is a storage convention, not a known access time). Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.\n\n[Qaryati published name-origin evidence 2026-10-27]\nPublished interpretations, including local traditions; classification does not assert historical certainty. URL: http://vprofile.arij.org/ramallah/pdfs/vprofile/Kafr%20Ni%27ma_vp_en.pdf\nVillage 20; PCBS 301755; كفر نعمة; category C; value: تُروى حكاية عن امرأة اسمها نعمة يعترض عليها باحثون، ورواية أخرى تربط الاسم بقصر زعيم حمل الاسم نفسه.; locator: سبب التسمية; ARIJ physical p6, History; attribution: Woman Ni’ma account attributed to Dabbagh and challenged by Ahmad Dhiab; ARIJ council narrative refers to a leader’s palace. No single origin endorsed.",
+            "title": "ARIJ Kafr Ni'ma locality profile",
+            "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+            "created_at": "2026-10-26T16:12:15.226",
+            "source_url": "http://vprofile.arij.org/ramallah/pdfs/vprofile/Kafr%20Ni%27ma_vp_en.pdf",
+            "updated_at": "2026-10-26T16:12:15.226",
+            "accessed_at": "2026-10-26T00:00:00",
+            "publication_date": null
+          }
+        }
+      ]
+    },
+    {
+      "village": "الجفتلك",
+      "relatedVillage": "فصايل",
+      "original": {
+        "id": 10,
+        "notes": "جوار أراضٍ/حدود كما يورده المصدر؛ ليس قياس مسافة بين المركزين ولا إثباتًا لحدود قانونية حالية. http://vprofile.arij.org/jericho/pdfs/vprofile/Al%20Jiftlik_en_FINAL.pdf http://vprofile.arij.org/jericho/pdfs/vprofile/Fasayil_vp_Final.pdf; PDF page 5, location/borders paragraph",
+        "created_at": "2026-10-26T16:12:15.496",
+        "updated_at": "2026-10-26T16:12:15.496",
+        "village_id": 22,
+        "distance_km": null,
+        "relation_type": "neighbor",
+        "related_village_id": 23
+      },
+      "originalSeedEvidence": {
+        "from": "351140",
+        "to": "351510",
+        "relation_type": "neighbor",
+        "distance_km": null,
+        "sources": [
+          "arij-351140",
+          "arij-351510"
+        ],
+        "locator": "PDF page 5, location/borders paragraph",
+        "notes": "جوار أراضٍ/حدود كما يورده المصدر؛ ليس قياس مسافة بين المركزين ولا إثباتًا لحدود قانونية حالية."
+      },
+      "proposedNotes": "جوار بين الجفتلك وفصايل.",
+      "sources": [
+        {
+          "manifestKey": "arij-351140",
+          "specification": {
+            "title": "ARIJ Al Jiftlik locality profile",
+            "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+            "url": "http://vprofile.arij.org/jericho/pdfs/vprofile/Al%20Jiftlik_en_FINAL.pdf",
+            "year": 2012,
+            "accessedOn": "2026-10-26",
+            "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+            "sha256": "3df6f4e3149229d61fd623d6d794ebcde8c479f865746c967251b563d238e515",
+            "nameOriginCitations": [
+              {
+                "villageId": 22,
+                "pcbsCode": "351140",
+                "name_ar": "الجفتلك",
+                "value": "يُقال إن اسم الجفتلك مأخوذ من لفظة تركية تعني المزرعة، وترتبط التسمية بالمصطلح الزراعي العثماني.",
+                "category": "B",
+                "locator": "PDF physical p6, History",
+                "attribution": "ARIJ / Al Jiftlik council 2011: Turkish agricultural term farm; no claim that empty PalQura library page supports it."
+              }
+            ]
+          },
+          "databaseRecord": {
+            "id": 24,
+            "notes": "Publication year: 2012; exact publication date unavailable. Accessed 2026-10-26 (day precision; UTC midnight is a storage convention, not a known access time). Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.\n\n[Qaryati published name-origin evidence 2026-10-27]\nPublished interpretations, including local traditions; classification does not assert historical certainty. URL: http://vprofile.arij.org/jericho/pdfs/vprofile/Al%20Jiftlik_en_FINAL.pdf\nVillage 22; PCBS 351140; الجفتلك; category B; value: يُقال إن اسم الجفتلك مأخوذ من لفظة تركية تعني المزرعة، وترتبط التسمية بالمصطلح الزراعي العثماني.; locator: PDF physical p6, History; attribution: ARIJ / Al Jiftlik council 2011: Turkish agricultural term farm; no claim that empty PalQura library page supports it.",
+            "title": "ARIJ Al Jiftlik locality profile",
+            "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+            "created_at": "2026-10-26T16:12:15.23",
+            "source_url": "http://vprofile.arij.org/jericho/pdfs/vprofile/Al%20Jiftlik_en_FINAL.pdf",
+            "updated_at": "2026-10-26T16:12:15.23",
+            "accessed_at": "2026-10-26T00:00:00",
+            "publication_date": null
+          }
+        },
+        {
+          "manifestKey": "arij-351510",
+          "specification": {
+            "title": "ARIJ Fasayil locality profile",
+            "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+            "url": "http://vprofile.arij.org/jericho/pdfs/vprofile/Fasayil_vp_Final.pdf",
+            "year": 2012,
+            "accessedOn": "2026-10-26",
+            "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+            "sha256": "9af67799a6ac1f4ffa4a01eb3bf78cebafc15829c7a2ec8e0c20afdf134b4554"
+          },
+          "databaseRecord": {
+            "id": 25,
+            "notes": "Publication year: 2012; exact publication date unavailable. Accessed 2026-10-26 (day precision; UTC midnight is a storage convention, not a known access time). Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+            "title": "ARIJ Fasayil locality profile",
+            "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+            "created_at": "2026-10-26T16:12:15.232",
+            "source_url": "http://vprofile.arij.org/jericho/pdfs/vprofile/Fasayil_vp_Final.pdf",
+            "updated_at": "2026-10-26T16:12:15.232",
+            "accessed_at": "2026-10-26T00:00:00",
+            "publication_date": null
+          }
+        }
+      ]
+    },
+    {
+      "village": "بيت دقو",
+      "relatedVillage": "القبيبة",
+      "original": {
+        "id": 11,
+        "notes": "جوار أراضٍ/حدود كما يورده المصدر؛ ليس قياس مسافة بين المركزين ولا إثباتًا لحدود قانونية حالية. http://vprofile.arij.org/jerusalem/pdfs/vprofile/Beit%20Duqqu_EN.pdf http://vprofile.arij.org/jerusalem/pdfs/vprofile/Al%20Qubeiba_EN.pdf; PDF page 5, location/borders paragraph",
+        "created_at": "2026-10-26T16:12:15.501",
+        "updated_at": "2026-10-26T16:12:15.501",
+        "village_id": 25,
+        "distance_km": null,
+        "relation_type": "neighbor",
+        "related_village_id": 26
+      },
+      "originalSeedEvidence": {
+        "from": "401930",
+        "to": "401980",
+        "relation_type": "neighbor",
+        "distance_km": null,
+        "sources": [
+          "arij-401930",
+          "arij-401980"
+        ],
+        "locator": "PDF page 5, location/borders paragraph",
+        "notes": "جوار أراضٍ/حدود كما يورده المصدر؛ ليس قياس مسافة بين المركزين ولا إثباتًا لحدود قانونية حالية."
+      },
+      "proposedNotes": "جوار بين بيت دقو والقبيبة.",
+      "sources": [
+        {
+          "manifestKey": "arij-401930",
+          "specification": {
+            "title": "ARIJ Beit Duqqu locality profile",
+            "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+            "url": "http://vprofile.arij.org/jerusalem/pdfs/vprofile/Beit%20Duqqu_EN.pdf",
+            "year": 2012,
+            "accessedOn": "2026-10-26",
+            "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+            "sha256": "63d66fdfe2210ed35f20251493a390767c440b333e06359df57e5f7bdbf7539f",
+            "nameOriginCitations": [
+              {
+                "villageId": 25,
+                "pcbsCode": "401930",
+                "name_ar": "بيت دقو",
+                "value": "تُروى حكاية تربط بيت دقو بلقب الدقّاق وأحد شيوخ التصوف، دون توثيق مستقل حاسم.",
+                "category": "B",
+                "locator": "سبب التسمية; ARIJ History",
+                "attribution": "Daqaq title / Sufi sheikh local narrative; competing personal names not selected or introduced into final field."
+              }
+            ]
+          },
+          "databaseRecord": {
+            "id": 27,
+            "notes": "Publication year: 2012; exact publication date unavailable. Accessed 2026-10-26 (day precision; UTC midnight is a storage convention, not a known access time). Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.\n\n[Qaryati published name-origin evidence 2026-10-27]\nPublished interpretations, including local traditions; classification does not assert historical certainty. URL: http://vprofile.arij.org/jerusalem/pdfs/vprofile/Beit%20Duqqu_EN.pdf\nVillage 25; PCBS 401930; بيت دقو; category B; value: تُروى حكاية تربط بيت دقو بلقب الدقّاق وأحد شيوخ التصوف، دون توثيق مستقل حاسم.; locator: سبب التسمية; ARIJ History; attribution: Daqaq title / Sufi sheikh local narrative; competing personal names not selected or introduced into final field.",
+            "title": "ARIJ Beit Duqqu locality profile",
+            "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+            "created_at": "2026-10-26T16:12:15.237",
+            "source_url": "http://vprofile.arij.org/jerusalem/pdfs/vprofile/Beit%20Duqqu_EN.pdf",
+            "updated_at": "2026-10-26T16:12:15.237",
+            "accessed_at": "2026-10-26T00:00:00",
+            "publication_date": null
+          }
+        },
+        {
+          "manifestKey": "arij-401980",
+          "specification": {
+            "title": "ARIJ Al Qubeiba locality profile",
+            "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+            "url": "http://vprofile.arij.org/jerusalem/pdfs/vprofile/Al%20Qubeiba_EN.pdf",
+            "year": 2012,
+            "accessedOn": "2026-10-26",
+            "notes": "Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.",
+            "sha256": "bce1d5c688c7db76c6cf3e4369f5cefbceba68bb1ceaf822d5f8dde7e73e16e6",
+            "nameOriginCitations": [
+              {
+                "villageId": 26,
+                "pcbsCode": "401980",
+                "name_ar": "القبيبة",
+                "value": "تُنسب تسمية القبيبة، بحسب رواية منشورة، إلى الأبنية ذات القباب في القرية.",
+                "category": "B",
+                "locator": "سبب التسمية; Palmer printed p313, sheet XVII, Ls",
+                "attribution": "PalQura and ARIJ domed-building tradition for Jerusalem Al Qubeiba. Palmer supports little-dome semantics only. Not Ramla or Hebron Al Qubeiba."
+              }
+            ]
+          },
+          "databaseRecord": {
+            "id": 28,
+            "notes": "Publication year: 2012; exact publication date unavailable. Accessed 2026-10-26 (day precision; UTC midnight is a storage convention, not a known access time). Historical profile; GIS and council observations may predate publication. Reported etymologies are attributed accounts, not independently proven linguistic facts.\n\n[Qaryati published name-origin evidence 2026-10-27]\nPublished interpretations, including local traditions; classification does not assert historical certainty. URL: http://vprofile.arij.org/jerusalem/pdfs/vprofile/Al%20Qubeiba_EN.pdf\nVillage 26; PCBS 401980; القبيبة; category B; value: تُنسب تسمية القبيبة، بحسب رواية منشورة، إلى الأبنية ذات القباب في القرية.; locator: سبب التسمية; Palmer printed p313, sheet XVII, Ls; attribution: PalQura and ARIJ domed-building tradition for Jerusalem Al Qubeiba. Palmer supports little-dome semantics only. Not Ramla or Hebron Al Qubeiba.",
+            "title": "ARIJ Al Qubeiba locality profile",
+            "publisher": "Applied Research Institute – Jerusalem (ARIJ)",
+            "created_at": "2026-10-26T16:12:15.239",
+            "source_url": "http://vprofile.arij.org/jerusalem/pdfs/vprofile/Al%20Qubeiba_EN.pdf",
+            "updated_at": "2026-10-26T16:12:15.239",
+            "accessed_at": "2026-10-26T00:00:00",
+            "publication_date": null
+          }
+        }
+      ]
+    },
+    {
+      "village": "رمانة",
+      "relatedVillage": "زبوبا",
+      "original": {
+        "id": 12,
+        "notes": "جوار أراضٍ موثق تاريخيًا؛ ليس مسافة بين المركزين أو إثباتًا لحدود قانونية حالية. https://www.pcbs.gov.ps/Downloads/book608.pdf; Physical PDF page 21, Zububa locality paragraph: surrounded by Rummana lands.",
+        "created_at": "2026-10-27T11:56:50.296",
+        "updated_at": "2026-10-27T11:56:50.296",
+        "village_id": 7,
+        "distance_km": null,
+        "relation_type": "neighbor",
+        "related_village_id": 8
+      },
+      "originalSeedEvidence": {
+        "from": "010010",
+        "to": "010005",
+        "relation_type": "neighbor",
+        "distance_km": null,
+        "sources": [
+          "pcbsJenin"
+        ],
+        "locator": "Physical PDF page 21, Zububa locality paragraph: surrounded by Rummana lands.",
+        "notes": "جوار أراضٍ موثق تاريخيًا؛ ليس مسافة بين المركزين أو إثباتًا لحدود قانونية حالية."
+      },
+      "proposedNotes": "جوار بين رمانة وزبوبا.",
+      "sources": [
+        {
+          "manifestKey": "pcbsJenin",
+          "specification": {
+            "title": "دليل التجمعات السكانية: محافظة جنين",
+            "publisher": "الجهاز المركزي للإحصاء الفلسطيني",
+            "url": "https://www.pcbs.gov.ps/Downloads/book608.pdf",
+            "year": 2000,
+            "accessedOn": "2026-10-27",
+            "notes": "دليل تاريخي من سلسلة مسح التجمعات/تعداد التسعينيات؛ تاريخ إصدار دليل طولكرم والخليل غير محسوم هنا. ليست أرقام مساحة أو ارتفاع مسحًا جديدًا لعام 2026.",
+            "sha256": "b82afd278576bbce1f9dc4ab0bd3d44deeb37a78a97f61b073c6c5031bb80731"
+          },
+          "databaseRecord": {
+            "id": 36,
+            "notes": "Publication year: 2000; exact publication date unavailable. Accessed 2026-10-27 (day precision; UTC midnight is a storage convention, not a known access time). دليل تاريخي من سلسلة مسح التجمعات/تعداد التسعينيات؛ تاريخ إصدار دليل طولكرم والخليل غير محسوم هنا. ليست أرقام مساحة أو ارتفاع مسحًا جديدًا لعام 2026.",
+            "title": "دليل التجمعات السكانية: محافظة جنين",
+            "publisher": "الجهاز المركزي للإحصاء الفلسطيني",
+            "created_at": "2026-10-27T11:56:50.216",
+            "source_url": "https://www.pcbs.gov.ps/Downloads/book608.pdf",
+            "updated_at": "2026-10-27T11:56:50.216",
+            "accessed_at": "2026-10-27T00:00:00",
+            "publication_date": null
+          }
+        }
+      ]
+    },
+    {
+      "village": "رامين",
+      "relatedVillage": "كفر اللبد",
+      "original": {
+        "id": 13,
+        "notes": "New Ramin identity15 borders registered Kafr al Labad13; no relation inherited from retired Iktaba; distance unverified. https://www.pcbs.gov.ps/Downloads/book619.pdf; PCBS Tulkarm2000 p82 surrounding lands includes Kafr al Labad",
+        "created_at": "2026-10-28T00:21:05.148",
+        "updated_at": "2026-10-28T00:21:05.148",
+        "village_id": 15,
+        "distance_km": null,
+        "relation_type": "neighbor",
+        "related_village_id": 13
+      },
+      "originalSeedEvidence": {
+        "from": "100730",
+        "to": "100690",
+        "relation_type": "neighbor",
+        "distance_km": null,
+        "sources": [
+          "pcbsTulkarm"
+        ],
+        "locator": "PCBS Tulkarm2000 p82 surrounding lands includes Kafr al Labad",
+        "notes": "New Ramin identity15 borders registered Kafr al Labad13; no relation inherited from retired Iktaba; distance unverified."
+      },
+      "proposedNotes": "جوار بين رامين وكفر اللبد.",
+      "sources": [
+        {
+          "manifestKey": "pcbsTulkarm",
+          "specification": {
+            "title": "دليل التجمعات السكانية: محافظة طولكرم",
+            "publisher": "الجهاز المركزي للإحصاء الفلسطيني",
+            "url": "https://www.pcbs.gov.ps/Downloads/book619.pdf",
+            "year": null,
+            "accessedOn": "2026-10-27",
+            "notes": "دليل تاريخي من سلسلة مسح التجمعات/تعداد التسعينيات؛ تاريخ إصدار دليل طولكرم والخليل غير محسوم هنا. ليست أرقام مساحة أو ارتفاع مسحًا جديدًا لعام 2026.",
+            "sha256": "5b804cd43af97d1222e1d751a003290dcc49ef7a502d26187feaf2faea04d758"
+          },
+          "databaseRecord": {
+            "id": 37,
+            "notes": "Publication year: unknown; exact publication date unavailable. Accessed 2026-10-27 (day precision; UTC midnight is a storage convention, not a known access time). دليل تاريخي من سلسلة مسح التجمعات/تعداد التسعينيات؛ تاريخ إصدار دليل طولكرم والخليل غير محسوم هنا. ليست أرقام مساحة أو ارتفاع مسحًا جديدًا لعام 2026.",
+            "title": "دليل التجمعات السكانية: محافظة طولكرم",
+            "publisher": "الجهاز المركزي للإحصاء الفلسطيني",
+            "created_at": "2026-10-27T11:56:50.218",
+            "source_url": "https://www.pcbs.gov.ps/Downloads/book619.pdf",
+            "updated_at": "2026-10-27T11:56:50.218",
+            "accessed_at": "2026-10-27T00:00:00",
+            "publication_date": null
+          }
+        }
+      ]
+    }
+  ],
+  "provenancePolicy": "Original database notes retained verbatim here, including all URLs and page locators. Seed researchNotes preserves prior annotations; sources/locator remain unchanged. Relations have no Source FK; field evidence remains in the manifest and research documentation. No Source records are edited.",
+  "appliedAt": "2026-10-28T19:53:31.310Z",
+  "verification": {
+    "all15TablesCompared": true,
+    "only13NotesChanged": true,
+    "all92SourcesPreservedExactly": true,
+    "allOtherColumnsIncludingDistanceAndTimestampsPreserved": true,
+    "allSequencesUnchanged": true
+  },
+  "apiVerification": {
+    "passed": true,
+    "requests": 9,
+    "readOnly": true,
+    "all13RelationsChecked": true,
+    "notesAndEndpointsAndDistancesMatched": true
+  },
+  "seedDryRun": {
+    "passed": true,
+    "allProposedWrites": 0,
+    "sourcesReused": 92
+  },
+  "finalDatabaseVerification": {
+    "passed": true,
+    "all15TablesCompared": true,
+    "all92SourcesPreservedExactly": true,
+    "allOtherFieldsAndDistancesPreserved": true,
+    "allSequencesUnchanged": true
+  },
+  "checks": {
+    "testTypecheck": {
+      "command": "npm.cmd run test:typecheck",
+      "passed": true
+    },
+    "targetedEnrichmentUnit": {
+      "passed": 19,
+      "failed": 0,
+      "skipped": 0
+    },
+    "isolatedFreshSeed": {
+      "passed": true,
+      "newDatabaseIsolated": true,
+      "createdRelations": 13,
+      "all13ShortNotesReproduced": true,
+      "documentedSourcesPreserved": true,
+      "repeatedSeedChanges": 0,
+      "temporaryDatabaseDropped": true
+    },
+    "api": {
+      "passed": true,
+      "requests": 9,
+      "readOnly": true,
+      "all13RelationsChecked": true,
+      "notesAndEndpointsAndDistancesMatched": true
+    },
+    "seedDryRun": {
+      "passed": true,
+      "allProposedWrites": 0,
+      "sourcesReused": 92
+    },
+    "database": {
+      "passed": true,
+      "all15TablesCompared": true,
+      "all92SourcesPreservedExactly": true,
+      "allOtherFieldsAndDistancesPreserved": true,
+      "allSequencesUnchanged": true
+    },
+    "gitDiffCheck": {
+      "passed": true
+    }
+  },
+  "workspacePreservation": {
+    "compared": 156,
+    "modifiedExistingFiles": [
+      "prisma/pilot/replace-localities.ts",
+      "docs/villages-geography-design.md",
+      "prisma/data/west-bank-geography-enrichment.json",
+      "prisma/pilot/geography-enrichment.ts"
+    ],
+    "otherExistingFilesUnchanged": 152,
+    "priorReportsAndNameNotesCleanupPreserved": true,
+    "schemaMigrationsAndTeammateModulesUnchanged": true
+  }
+}

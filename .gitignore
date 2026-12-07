@@ -153,3 +153,19 @@ vite.config.ts.timestamp-*
 .env.*
 !.env.example
 /generated/prisma
+# Prisma generated client
+/src/generated/prisma/
+
+# Local development assistant files
+.agents/
+.claude/
+.windsurf/
+skills-lock.json
+
+# Local performance artifacts (synthetic payloads, metrics and environment metadata)
+/tests/performance/results/
+
+# Local PostgreSQL backups and private verification artifacts
+/backups/
+/prisma/data/qaryati-auth-credentials.local.json
+prisma/data/qaryati-auth-tables.json
