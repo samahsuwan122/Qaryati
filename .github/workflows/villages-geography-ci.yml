@@ -55,6 +55,8 @@ jobs:
       - name: Typecheck tests and seed
         run: npm run test:typecheck
       - name: Unit and HTTP tests
+        env:
+          DATABASE_URL: postgresql://qaryati_ci:qaryati_ci_only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/postgres
         run: npm test
       - name: Validate OpenAPI
         run: npm run docs:validate
